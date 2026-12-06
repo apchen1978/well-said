@@ -23,6 +23,7 @@ import { isNegativePrompt, markNot, pickNotQuestions } from "./not-questions.js"
 import { daysBetween, toISO, addDays, dayPlan, fullPlan, toggleDone } from "./plan.js";
 import { buildDrill, summarize, KIND_LABEL } from "./drill.js";
 import { COLLOCATIONS, PARAPHRASES, EMAIL_PHRASES, clozeOf } from "./phrases.js";
+import { PACKS as INDUSTRY_PACKS } from "./industry-packs.js";
 import { audioEntries, countCached, downloadAll, formatMB } from "./offline.js";
 import { pickEveStudy, eveStudyMinutes, EVE_STUDY_NOTE, EVE_DAY_TIPS, pickReadingSkim } from "./eve-study.js";
 import { ZH } from "./eve-zh.js";
@@ -483,7 +484,7 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-meeting", "會議"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
+const HOME_NAV = [["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-meeting", "會議"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-industry", "行業"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
 
 // 考前重點模式：收起文法、聽力小課程與分項練習。沒設定過時，考前 14 天內自動開啟；手動切換後以使用者的選擇為準。
@@ -720,7 +721,7 @@ async function startOfflineDownload() {
   paintOffline();
 }
 
-const HOME_AREAS = [["daily", "精選"], ["speak", "說與寫"], ["tone", "語氣"], ["meeting", "會議"], ["review", "複習"]];
+const HOME_AREAS = [["daily", "精選"], ["speak", "說與寫"], ["tone", "語氣"], ["meeting", "會議"], ["industry", "行業"], ["review", "複習"]];
 function areaImage(area) {
   return `<img class="area-art" src="images/area-${area}-480.webp" srcset="images/area-${area}-480.webp 480w, images/area-${area}.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 340px" width="960" height="640" loading="lazy" decoding="async" alt="">`;
 }
@@ -742,7 +743,7 @@ function activityOverview() {
   const labels = HOME_AREAS.filter(([id]) => opened.includes(id)).map(([, label]) => label);
   const days = Array.from({length: 7}, (_, i) => addDays(today, i - 6));
   return `<section class="activity-overview" aria-label="最近的學習區使用紀錄">
-    <div class="activity-ring" style="--filled:${labels.length * 20}%" aria-hidden="true"><span>${labels.length}<small>/ 5</small></span></div>
+    <div class="activity-ring" style="--filled:${Math.round((labels.length / HOME_AREAS.length) * 100)}%" aria-hidden="true"><span>${labels.length}<small>/ ${HOME_AREAS.length}</small></span></div>
     <div><p class="activity-title">今天已開啟</p><p class="activity-detail">${labels.length ? labels.join('、') : '選一個感興趣的區域開始。'}</p>
     <div class="activity-days" aria-label="最近七天開啟紀錄">${days.map(day => `<span class="activity-day${Array.isArray(activity[day]) && activity[day].length ? ' is-used' : ''}" aria-label="${day} ${Array.isArray(activity[day]) && activity[day].length ? '已開啟' : '沒有紀錄'}" title="${day}"></span>`).join('')}</div>
     <p class="activity-note">最近 7 天 · 只記在這台裝置，累了就停。</p></div></section>`;
@@ -816,6 +817,14 @@ function renderHome() {
         <button class="btn primary" data-action="mk-open">開啟會議急救包（24 句）</button>
         <button class="btn" data-action="mk-saved">★ 我的常用句庫（${loadSavedPhraseIds(store).size}）</button>
       </div>
+    </section>
+
+    <section class="card industry-card" id="nav-industry" aria-labelledby="industry-title">
+      ${areaImage("industry")}
+      <p class="section-kicker">INDUSTRY PACKS · 行業字彙包</p>
+      <h2 id="industry-title">四個行業的商務實戰搭配詞（${INDUSTRY_PACKS.reduce((sum, pack) => sum + pack.items.length, 0)} 筆）</h2>
+      <p class="muted">貿易與出口、財會與風控、建材與居家裝飾、AI 與自動化工作，各 30 筆真實商務郵件例句；附中英對照與挖空自測。</p>
+      <button class="btn primary" data-action="industry-open">開啟行業字彙包（${INDUSTRY_PACKS.length} 包）</button>
     </section>
     ${EXAM_PREP_UI ? preExamCard() : ""}
 
@@ -2121,12 +2130,62 @@ function reviewGroup(g, entry) {
   </div>`;
 }
 
+function renderIndustryPacks() {
+  stopTimer();
+  audio.stop();
+  const total = INDUSTRY_PACKS.reduce((sum, pack) => sum + pack.items.length, 0);
+  app.innerHTML = `<section class="card industry-view" aria-labelledby="industry-list-title">
+    <div class="row"><button type="button" class="btn small" data-action="home">← 回首頁</button></div>
+    <p class="section-kicker" style="color:var(--area-industry)">INDUSTRY PACKS · 行業字彙包</p>
+    <h1 id="industry-list-title">行業字彙包（共 ${total} 筆）</h1>
+    <p class="muted">四個主題各 30 筆商務搭配詞與真實郵件例句。點進任一包即可閱讀中英對照，並用挖空自測練手感。</p>
+    <div class="industry-packs-grid">
+      ${INDUSTRY_PACKS.map((pack) => `<article class="industry-pack-card">
+        <div>
+          <p class="section-kicker" style="color:var(--area-industry)">${pack.items.length} 筆搭配詞</p>
+          <h2>${esc(pack.title)}</h2>
+          <p class="muted">${esc(pack.blurb)}</p>
+        </div>
+        <button type="button" class="btn primary" data-action="industry-pack" data-pack="${esc(pack.id)}">進入練習</button>
+      </article>`).join("")}
+    </div>
+    <div class="row"><button type="button" class="btn" data-action="home">回首頁</button></div>
+  </section>`;
+  window.scrollTo(0, 0);
+}
+
+function renderIndustryPack(packId) {
+  const pack = INDUSTRY_PACKS.find((item) => item.id === packId);
+  if (!pack) { renderIndustryPacks(); return; }
+  stopTimer();
+  audio.stop();
+  app.innerHTML = `<section class="card industry-pack-view" aria-labelledby="industry-pack-title">
+    <div class="row">
+      <button type="button" class="btn small" data-action="industry-open">← 回行業字彙包</button>
+      <button type="button" class="btn small" data-action="home">回首頁</button>
+    </div>
+    <p class="section-kicker" style="color:var(--area-industry)">INDUSTRY PACK · ${pack.items.length} 筆</p>
+    <h1 id="industry-pack-title">${esc(pack.title)}</h1>
+    <p class="muted">${esc(pack.blurb)}</p>
+    <h2>搭配詞與商務郵件例句（${pack.items.length} 筆）</h2>
+    <ul class="phrase-list">${pack.items.map((item) => `<li><b lang="en">${esc(item[0])}</b> · ${esc(item[1])}<br><span lang="en">${esc(item[2])}</span> <span class="muted">${esc(item[3])}</span></li>`).join("")}</ul>
+    <h2>自測：先猜空格，再點開看答案</h2>
+    <p class="muted">重用搭配詞挖空練習：先在心裡補上缺字，再點開核對片語與中文意思。</p>
+    ${pack.items.map((item) => `<details class="phrase-quiz"><summary lang="en">${esc(clozeOf(item))}</summary><p><b lang="en">${esc(item[0])}</b> · ${esc(item[1])}</p></details>`).join("")}
+    <div class="row">
+      <button type="button" class="btn primary" data-action="industry-open">切換其他行業包</button>
+      <button type="button" class="btn" data-action="home">回首頁</button>
+    </div>
+  </section>`;
+  window.scrollTo(0, 0);
+}
+
 /* ---------- Events ---------- */
 app.addEventListener("click", (e) => {
   const t = e.target.closest("[data-action]");
   if (!t) return;
   const d = t.dataset;
-  const areaActions = { ultimate: "daily", "sw-open": "speak", "tone-open": "tone", "mk-open": "meeting", "mk-saved": "meeting", "review-wrong": "review" };
+  const areaActions = { ultimate: "daily", "sw-open": "speak", "tone-open": "tone", "mk-open": "meeting", "mk-saved": "meeting", "industry-open": "industry", "industry-pack": "industry", "review-wrong": "review" };
   if (areaActions[d.action]) rememberArea(areaActions[d.action]);
   if (d.action === "home-jump" && d.target === "nav-review") rememberArea("review");
   switch (d.action) {
@@ -2272,6 +2331,8 @@ app.addEventListener("click", (e) => {
     case "mk-open": stopTimer(); audio.stop(); renderMeetingKit(app, store, "all"); break;
     case "mk-saved": stopTimer(); audio.stop(); renderMeetingKit(app, store, "saved"); break;
     case "mk-tab": case "mk-star": case "mk-copy": case "mk-speak": meetingAction(app, store, d.action, d, t); break;
+    case "industry-open": renderIndustryPacks(); break;
+    case "industry-pack": renderIndustryPack(d.pack); break;
     case "reading-skim": renderLessons(); setTimeout(() => document.getElementById("reading-skim")?.scrollIntoView(), 80); break;
     case "skim-jump": document.getElementById("reading-skim")?.scrollIntoView(); break;
     case "eve-pick": evePick(d); break;
