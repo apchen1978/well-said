@@ -39,6 +39,7 @@ const LETTERS = ["A", "B", "C", "D"];
 const EXAM_PREP_UI = false;
 const STORAGE_PREFIX = location.pathname.includes('/codex/') ? 'toeic950.codex' : 'toeic950';
 const KEY_SESSION = `${STORAGE_PREFIX}.session.v1`;
+const KEY_HOME_ACTIVITY = `${STORAGE_PREFIX}.home-activity.v1`;
 const KEY_HISTORY = `${STORAGE_PREFIX}.history.v1`;
 const KEY_WRONG_QUEUE = `${STORAGE_PREFIX}.wrong-answers.v1`;
 const KEY_WRONG_REASONS = `${STORAGE_PREFIX}.wrong-reasons.v1`;
@@ -638,7 +639,7 @@ function examPrepBlocks() {
 }
 
 function homeNav(reviewCount, focus = false) {
-  return `<nav class="home-nav" aria-label="首頁快速跳轉">${HOME_NAV.filter(([id]) => !(focus && HOME_NAV_EXTRA.has(id))).map(([id, label], i) => `<button type="button" class="home-nav-item${i === 0 ? " is-active" : ""}" data-action="home-jump" data-target="${id}">${label}${id === "nav-review" && reviewCount ? `<span class="home-nav-count" aria-label="${reviewCount} 項待複習">${reviewCount > 99 ? "99+" : reviewCount}</span>` : ""}</button>`).join("")}</nav>`;
+  return `<nav class="home-nav" aria-label="首頁快速跳轉">${HOME_NAV.filter(([id]) => !(focus && HOME_NAV_EXTRA.has(id))).map(([id, label], i) => `<button type="button" class="home-nav-item${i === 0 ? " is-active" : ""}" data-action="home-jump" data-target="${id}"><span class="nav-area-dot" aria-hidden="true"></span>${label}${id === "nav-review" && reviewCount ? `<span class="home-nav-count" aria-label="${reviewCount} 項待複習">${reviewCount > 99 ? "99+" : reviewCount}</span>` : ""}</button>`).join("")}</nav>`;
 }
 
 let navFrame = 0;
@@ -719,6 +720,34 @@ async function startOfflineDownload() {
   paintOffline();
 }
 
+const HOME_AREAS = [["daily", "精選"], ["speak", "說與寫"], ["tone", "語氣"], ["meeting", "會議"], ["review", "複習"]];
+function areaImage(area) {
+  return `<img class="area-art" src="images/area-${area}-480.webp" srcset="images/area-${area}-480.webp 480w, images/area-${area}.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 340px" width="960" height="640" loading="lazy" decoding="async" alt="">`;
+}
+function activityData() {
+  const saved = store.get(KEY_HOME_ACTIVITY, {});
+  return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+}
+function rememberArea(area) {
+  const today = toISO(), activity = activityData();
+  const existing = Array.isArray(activity[today]) ? activity[today] : [];
+  activity[today] = [...new Set([...existing, area])];
+  const cutoff = addDays(today, -6);
+  Object.keys(activity).filter(date => date < cutoff || date > today).forEach(date => delete activity[date]);
+  store.set(KEY_HOME_ACTIVITY, activity);
+}
+function activityOverview() {
+  const today = toISO(), activity = activityData();
+  const opened = Array.isArray(activity[today]) ? activity[today] : [];
+  const labels = HOME_AREAS.filter(([id]) => opened.includes(id)).map(([, label]) => label);
+  const days = Array.from({length: 7}, (_, i) => addDays(today, i - 6));
+  return `<section class="activity-overview" aria-label="最近的學習區使用紀錄">
+    <div class="activity-ring" style="--filled:${labels.length * 20}%" aria-hidden="true"><span>${labels.length}<small>/ 5</small></span></div>
+    <div><p class="activity-title">今天已開啟</p><p class="activity-detail">${labels.length ? labels.join('、') : '選一個感興趣的區域開始。'}</p>
+    <div class="activity-days" aria-label="最近七天開啟紀錄">${days.map(day => `<span class="activity-day${Array.isArray(activity[day]) && activity[day].length ? ' is-used' : ''}" aria-label="${day} ${Array.isArray(activity[day]) && activity[day].length ? '已開啟' : '沒有紀錄'}" title="${day}"></span>`).join('')}</div>
+    <p class="activity-note">最近 7 天 · 只記在這台裝置，累了就停。</p></div></section>`;
+}
+
 function renderHome() {
   stopTimer();
   audio.stop();
@@ -743,15 +772,18 @@ function renderHome() {
   app.classList.toggle("home-focus", focus);
   app.innerHTML = `
     <header class="home-header">
+      ${areaImage("hero")}
       <p class="home-eyebrow">BUSINESS ENGLISH <span aria-hidden="true">/</span> LISTENING &amp; READING</p>
       <h1><span class="brand-gold">Well Said</span><span class="brand-sub">Biz English</span></h1>
       <p class="home-intro">跟 Paul 一起練商務英文：四種口音的聽力，加上商務文章閱讀。<span class="home-intro-more">每天一點點：聽懂、讀懂，再說得漂亮。</span></p>
       <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
     </header>
+    ${activityOverview()}
     ${homeNav(dueQuestions.length, focus)}
     ${focusBar(focus)}
     ${session ? resumeCard() : ''}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
+      ${areaImage("daily")}
       <p class="section-kicker">DAILY PICK · 今日精選</p>
       <h2 id="ult-title">今日精選 ${ultimateMinutes()} 分鐘</h2>
       <p class="muted">聽美、英、加、澳四種口音，讀商務郵件、公告與文章，各挑最值得看的內容。中英對照：英文在上、中文在下，選一個答案立刻看到對錯與解析。不計分、不計時，累了就停。</p>
@@ -760,6 +792,7 @@ function renderHome() {
 
 
     <section class="card sw-card" id="nav-sw" aria-labelledby="sw-title">
+      ${areaImage("speak")}
       <p class="section-kicker">SPEAK &amp; WRITE · 說與寫</p>
       <h2 id="sw-title">商務說與寫：email、意見短文、口說錄音</h2>
       <p class="muted">練真實的職場訊息：回覆客戶 email、寫意見短文、30–60 秒口說。有計時、錄音回放、參考範例（中英對照）和自評清單；草稿與錄音只留在這台裝置。</p>
@@ -767,6 +800,7 @@ function renderHome() {
     </section>
 
     <section class="card tone-card" id="nav-tone" aria-labelledby="tone-title">
+      ${areaImage("tone")}
       <p class="section-kicker">TONE CALIBRATION · 語氣光譜</p>
       <h2 id="tone-title">Say It Better：外商職場高情商英文</h2>
       <p class="muted">8 個真實跨國情境（催簽核、拒交期、會議反對、通報延誤、談範圍邊界）。對照「太直白／過度客套／Well Said 專業版」，練出不卑不亢的商務語氣，並一鍵複製關鍵句型。</p>
@@ -774,6 +808,7 @@ function renderHome() {
     </section>
 
     <section class="card mk-card" id="nav-meeting" aria-labelledby="mk-title">
+      ${areaImage("meeting")}
       <p class="section-kicker">MEETING SURVIVAL KIT · 5 分鐘會議急救包</p>
       <h2 id="mk-title">跨國會議即時句庫 ＋ 我的常用句庫</h2>
       <p class="muted">開英文 Teams / Zoom 前 3 分鐘速覽：涵蓋開場、禮貌插話、聽不懂求確認、爭取思考時間、委婉反對與會後收尾 24 句；支援一鍵朗讀、複製與星號收藏（本機離線保存）。</p>
@@ -796,6 +831,7 @@ function renderHome() {
       </div></section>` : ""}
 
     <section class="card" id="nav-review">
+      ${areaImage("review")}
       <h2>弱項追蹤與推薦</h2>
       ${weak.length ? weak.map((w) => `
         <div class="skillrow"><div><b>${esc(skillLabel(w.skill))}</b><div class="muted">${esc(SKILLS[w.skill]?.tip ?? "")}</div></div>
@@ -2090,6 +2126,9 @@ app.addEventListener("click", (e) => {
   const t = e.target.closest("[data-action]");
   if (!t) return;
   const d = t.dataset;
+  const areaActions = { ultimate: "daily", "sw-open": "speak", "tone-open": "tone", "mk-open": "meeting", "mk-saved": "meeting", "review-wrong": "review" };
+  if (areaActions[d.action]) rememberArea(areaActions[d.action]);
+  if (d.action === "home-jump" && d.target === "nav-review") rememberArea("review");
   switch (d.action) {
     case "start-reading-rotation": startReadingFull(d.form, true); break;
     case "start-diagnostic": {
