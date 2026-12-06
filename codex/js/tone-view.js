@@ -97,6 +97,10 @@ export function renderToneCalibration(app, reset = false) {
         <p class="tone-brief-en muted">${esc(item.situationEn)}</p>
       </div>
 
+      <div class="tone-spectrum" aria-label="語氣光譜：太直白、剛好、過度客套">
+        <div class="tone-spectrum-band" aria-hidden="true"></div>
+        <div class="tone-spectrum-labels"><span>太直白</span><span>剛好</span><span>過度客套</span></div>
+      </div>
       <div class="opts tone-opts" role="group" aria-label="語氣選項">
         ${optionsHtml}
       </div>
