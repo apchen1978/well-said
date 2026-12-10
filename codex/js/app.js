@@ -32,6 +32,7 @@ import { renderToneCalibration, toneAction } from "./tone-view.js";
 import { loadSavedPhraseIds, meetingAction, renderMeetingKit } from "./meeting-view.js";
 import { portfolioHtml } from "./portfolio-view.js";
 import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
+import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml } from "./entry-levels.js";
 
 const EXAM_DATE = "2026-11-29";
 const MAX_PLAYS = 2;
@@ -484,8 +485,22 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-meeting", "會議"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-industry", "行業"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
+const HOME_NAV = [["nav-entry-levels", "輕鬆起步"], ["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-meeting", "會議"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-industry", "行業"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
+let entryTab = "words";
+function selectedEntryLevel() {
+  try { const value = localStorage.getItem(ENTRY_LEVEL_KEY); return ["beginner", "intermediate", "advanced"].includes(value) ? value : "beginner"; }
+  catch { return "beginner"; }
+}
+function renderEntrySelection() {
+  const level = selectedEntryLevel();
+  const card = document.querySelector("#nav-entry-levels");
+  const content = document.querySelector("#entry-content");
+  if (card) card.outerHTML = entryLevelCard(esc, level);
+  if (level === "advanced") content?.remove();
+  else if (content) content.outerHTML = entryContentHtml(level, entryTab, esc);
+  else document.querySelector("#nav-entry-levels")?.insertAdjacentHTML("afterend", entryContentHtml(level, entryTab, esc));
+}
 
 // 考前重點模式：收起文法、聽力小課程與分項練習。沒設定過時，考前 14 天內自動開啟；手動切換後以使用者的選擇為準。
 function homeFocus() {
@@ -781,6 +796,8 @@ function renderHome() {
     </header>
     ${activityOverview()}
     ${homeNav(dueQuestions.length, focus)}
+    ${entryLevelCard(esc, selectedEntryLevel())}
+    ${selectedEntryLevel() === "advanced" ? "" : entryContentHtml(selectedEntryLevel(), entryTab, esc)}
     ${focusBar(focus)}
     ${session ? resumeCard() : ''}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
@@ -2189,6 +2206,28 @@ app.addEventListener("click", (e) => {
   if (areaActions[d.action]) rememberArea(areaActions[d.action]);
   if (d.action === "home-jump" && d.target === "nav-review") rememberArea("review");
   switch (d.action) {
+    case "entry-level": {
+      if (!["beginner", "intermediate", "advanced"].includes(d.level)) break;
+      try { localStorage.setItem(ENTRY_LEVEL_KEY, d.level); } catch { /* Keep the selector usable when storage is unavailable. */ }
+      entryTab = "words";
+      renderEntrySelection();
+      break;
+    }
+    case "entry-tab": {
+      if (!["words", "phrases", "grammar"].includes(d.tab)) break;
+      entryTab = d.tab;
+      const content = document.querySelector("#entry-content");
+      if (content) content.outerHTML = entryContentHtml(selectedEntryLevel(), entryTab, esc);
+      break;
+    }
+    case "entry-grammar-answer": {
+      const feedback = t.closest(".entry-question")?.querySelector(".entry-feedback");
+      if (!feedback) break;
+      const correct = Number(d.i) === Number(d.answer);
+      feedback.textContent = `${correct ? "答對了。" : "再試一次。"} ${d.why}`;
+      feedback.className = `entry-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+      break;
+    }
     case "start-reading-rotation": startReadingFull(d.form, true); break;
     case "start-diagnostic": {
       const set = bank.meta.sets.find((s) => s.id === document.getElementById('test-set').value);
