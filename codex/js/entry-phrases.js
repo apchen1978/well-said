@@ -24,12 +24,12 @@ It's three o'clock.~現在三點。~It's three o'clock already.~已經三點了�
 See you tomorrow.~明天見。~See you tomorrow at work.~明天上班見。~See you tomorrow
 Have a nice day.~祝你今天愉快。~Have a nice day, Mr. Lee.~李先生，祝你今天愉快。~Have a nice day
 I'm ready.~我準備好了。~I'm ready for class.~我準備好上課了。~I'm ready
-I'd like water.~我想要水。~I'd like water, please.~麻煩給我水。~I'd like water
+I'd like water.~我想要水。~I'd like some water, please.~麻煩給我一些水。~I'd like
 Can I have this?~我可以拿這個嗎？~Can I have this, please?~請問我可以拿這個嗎？~Can I have this
 How much is it?~這個多少錢？~How much is it today?~今天這個多少錢？~How much is it
-Here you are.~給你。~Here you are, your coffee.~給你，你的咖啡。~Here you are
+Here you are.~給你。~Here you are. Here's your coffee.~給你，這是你的咖啡。~Here you are
 I need a bag.~我需要一個袋子。~I need a small bag.~我需要一個小袋子。~bag
-Where is the bus?~公車在哪裡？~Where is the bus stop?~公車站在哪裡？~Where is the bus
+Where is the bus?~公車在哪裡？~Where is the bus now?~公車現在在哪裡？~Where is the bus
 Turn left here.~在這裡左轉。~Turn left here, please.~請在這裡左轉。~Turn left
 Go straight ahead.~直走。~Go straight ahead to the bank.~直走到銀行。~Go straight ahead
 It's near here.~就在附近。~The school is near here.~學校就在附近。~near here
