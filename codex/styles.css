@@ -2096,7 +2096,7 @@ select:focus-visible,
 a:focus-visible,
 .home-nav-item:focus-visible,
 .linkish:focus-visible {
-  outline: 3px solid var(--gold-accent);
+  outline: 3px solid var(--gold-deep);
   outline-offset: 2px;
 }
 #nav-ult .btn.primary,
