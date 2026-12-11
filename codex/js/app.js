@@ -36,6 +36,7 @@ import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml } from "./entry-level
 import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
 import { BUSINESS_LEVEL_KEY, BUSINESS_PROGRESS_KEY, BUSINESS_LEVELS, businessHomeCard, businessPageHtml } from "./business-view.js";
 import { LEVEL_GUIDE_KEY, levelGuideHtml, levelDividerHtml, levelNoteHtml, applyLevelBadges } from "./level-guide.js";
+import { initMotion } from "./motion.js";
 
 const EXAM_DATE = "2026-11-29";
 const MAX_PLAYS = 2;
@@ -443,6 +444,7 @@ async function init() {
   wrongQueue = store.get(KEY_WRONG_QUEUE, {});
   document.getElementById("open-tips")?.addEventListener("click", () => renderTips());
   renderHome();
+  initMotion(app);
 }
 
 /* ---------- Home ---------- */
