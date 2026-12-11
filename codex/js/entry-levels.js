@@ -5,7 +5,7 @@ import { ENTRY_GRAMMAR } from "./entry-grammar.js";
 export const ENTRY_LEVEL_KEY = "toeic950.codex.entry-level.v1";
 export const ENTRY_LEVELS = ["beginner", "intermediate", "advanced"];
 export function entryLevelCard(esc, selected = "beginner") {
-  return `<section class="card entry-card" id="nav-entry-levels" aria-labelledby="entry-title"><p class="section-kicker">A GENTLER START · 初學者入口</p><h2 id="entry-title">輕鬆起步 · Easy Start</h2><p class="muted">從生活英文開始，循序建立單字、常用片語與文法基礎。選擇適合現在的程度；進階仍是 Well Said 現有的商務英文內容。</p><div class="entry-levels" role="group" aria-label="選擇英文程度">
+  return `<section class="card entry-card" id="nav-entry-levels" aria-labelledby="entry-title"><img class="entry-art" src="images/entry-easy-start-480.webp" srcset="images/entry-easy-start-480.webp 480w, images/entry-easy-start.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 300px" width="960" height="640" loading="lazy" decoding="async" alt=""><p class="section-kicker">A GENTLER START · 初學者入口</p><h2 id="entry-title">輕鬆起步 · Easy Start</h2><p class="muted">從生活英文開始，循序建立單字、常用片語與文法基礎。選擇適合現在的程度；進階仍是 Well Said 現有的商務英文內容。</p><div class="entry-levels" role="group" aria-label="選擇英文程度">
     <button class="btn ${selected === "beginner" ? "primary" : ""}" data-action="entry-level" data-level="beginner" aria-pressed="${selected === "beginner"}">初級 <span>Beginner</span></button>
     <button class="btn ${selected === "intermediate" ? "primary" : ""}" data-action="entry-level" data-level="intermediate" aria-pressed="${selected === "intermediate"}">中級 <span>Intermediate</span></button>
     <button class="btn ${selected === "advanced" ? "primary" : ""}" data-action="entry-level" data-level="advanced" aria-pressed="${selected === "advanced"}">進階 <span>Advanced</span></button>
