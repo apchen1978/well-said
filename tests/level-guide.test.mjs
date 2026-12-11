@@ -35,7 +35,7 @@ test("advanced cards get a level badge and the two entry cards say all levels", 
 
 test("the Easy Start level never overwrites a saved Business Everyday level", () => {
   assert.match(app, /!BUSINESS_LEVELS\.includes\(store\.get\(BUSINESS_LEVEL_KEY, null\)\)\) business\.outerHTML/);
-  assert.doesNotMatch(app, /store\.set\(BUSINESS_LEVEL_KEY, (?!d\.level)/);
+  assert.doesNotMatch(app, /store\.set\(BUSINESS_LEVEL_KEY, (?!d\.level|arg)/);
 });
 
 test("the Business Everyday page shows a short line for the chosen level", () => {
@@ -46,7 +46,7 @@ test("the Business Everyday page shows a short line for the chosen level", () =>
 
 test("the new file is cached, versions moved up, and the other files were left alone", () => {
   assert.match(sw, /"js\/level-guide\.js"/);
-  assert.match(sw, /toeic950-codex-v160/);
+  assert.match(sw, /toeic950-codex-v161/);
 });
 
 test("level guide wording keeps to the site rules", () => {

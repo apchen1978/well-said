@@ -1884,3 +1884,14 @@ body {
   .business-feedback.is-correct.m-pop, .entry-feedback.is-correct.m-pop { animation: none; }
   .entry-card:hover, .business-card:hover, .level-guide:hover, .ult-card:hover, .sw-card:hover, .industry-card:hover, .business-lesson:hover, .business-scene-nav .btn:hover:not(:disabled) { transform: none; }
 }
+
+/* resume: continue where you left off, quiet progress marks */
+.resume-card { border-left: 4px solid #b08b45; }
+.resume-line { margin: 4px 0 12px; font-size: 1.05rem; line-height: 1.5; }
+.resume-actions .btn { min-height: 44px; }
+.resume-note { margin: 10px 0 0; font-size: .8125rem; }
+.resume-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 12px; padding: 6px 12px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: .9rem; }
+.resume-banner .btn { min-height: 44px; }
+.prog { display: inline-block; margin-left: 6px; vertical-align: middle; }
+.prog-done { color: var(--ok); font-weight: 800; }
+progress.prog-part { width: 44px; height: 6px; accent-color: var(--ok); }

@@ -16,9 +16,12 @@ let state = {
   done: false,
 };
 
-export function renderToneCalibration(app, reset = false) {
+// startIndex lets "continue" open the practice at the scenario the learner stopped on (clamped to what exists).
+export const toneIndex = () => state.index;
+export function renderToneCalibration(app, reset = false, startIndex = 0) {
   if (reset) {
-    state = { index: 0, answers: {}, done: false };
+    const start = Number.isInteger(startIndex) ? Math.max(0, Math.min(startIndex, TONE_SCENARIOS.length - 1)) : 0;
+    state = { index: start, answers: {}, done: false };
   }
   if (state.done) {
     app.innerHTML = renderSummary();
