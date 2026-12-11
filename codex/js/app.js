@@ -551,6 +551,40 @@ function focusItem(el) {
   const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
   el.focus({ preventScroll: true });
+  keepItemInPlace(el);
+}
+// Photos on the 今日精選 page have no reserved height, so the layout above the target can still grow after the
+// scroll started. Once those images are in (or after a short wait), line the target up again, unless the learner
+// has scrolled or typed in the meantime.
+let placeToken = 0;
+function keepItemInPlace(el) {
+  const token = ++placeToken;
+  let cancelled = false;
+  let settled = false;
+  const cancel = () => { cancelled = true; };
+  const events = ["wheel", "touchstart", "pointerdown", "keydown"];
+  events.forEach((type) => window.addEventListener(type, cancel, { passive: true, capture: true }));
+  const settle = () => {
+    if (settled) return;
+    settled = true;
+    events.forEach((type) => window.removeEventListener(type, cancel, { capture: true }));
+    if (cancelled || token !== placeToken || !el.isConnected) return;
+    const top = el.getBoundingClientRect().top;
+    const nav = document.querySelector(".home-nav");
+    const navBottom = nav && getComputedStyle(nav).position === "sticky" ? nav.getBoundingClientRect().bottom : 0;
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const wanted = Math.max(navBottom, margin);
+    if (top < wanted - 1 || top > wanted + 24) {
+      el.scrollIntoView({ behavior: "auto", block: "start" });
+      // An earlier smooth scroll can keep animating towards its old target; pin the position once more on the next frame.
+      requestAnimationFrame(() => { if (!cancelled && token === placeToken && el.isConnected) el.scrollIntoView({ behavior: "auto", block: "start" }); });
+    }
+  };
+  const pending = [...document.images].filter((img) => !img.complete);
+  let left = pending.length;
+  const done = () => { if (--left <= 0) setTimeout(settle, 50); };
+  pending.forEach((img) => { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); });
+  setTimeout(settle, 1500);
 }
 function entryBanner() {
   document.querySelector("#entry-content .resume-banner")?.remove();

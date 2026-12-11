@@ -1866,6 +1866,7 @@ body {
 @media (max-width: 640px) {
   .home-header h1 .brand-sub { letter-spacing: .08em; }
   .home-header h1 .brand-sub-zh { margin-left: 42px; font-size: .9rem; letter-spacing: .14em; }
+}
 
 /* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */
 :root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
@@ -1895,3 +1896,7 @@ body {
 .prog { display: inline-block; margin-left: 6px; vertical-align: middle; }
 .prog-done { color: var(--ok); font-weight: 800; }
 progress.prog-part { width: 44px; height: 6px; accent-color: var(--ok); }
+/* resume: on wide screens the home shortcut bar is sticky at the top, so keep the resumed spot below it */
+@media (min-width: 641px) {
+  #entry-content .entry-question, #entry-content details.entry-fold > summary, #entry-content .entry-phrase-list > li { scroll-margin-top: 76px; }
+}
