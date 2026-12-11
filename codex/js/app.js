@@ -28,7 +28,7 @@ import { audioEntries, countCached, downloadAll, formatMB } from "./offline.js";
 import { pickEveStudy, eveStudyMinutes, EVE_STUDY_NOTE, EVE_DAY_TIPS, pickReadingSkim } from "./eve-study.js";
 import { ZH } from "./eve-zh.js";
 import { renderSpeakWrite, renderSwItem, swAction } from "./sw-view.js";
-import { renderToneCalibration, toneAction } from "./tone-view.js";
+import { renderToneCalibration, toneAction, toneIndex } from "./tone-view.js";
 import { loadSavedPhraseIds, meetingAction, renderMeetingKit } from "./meeting-view.js";
 import { portfolioHtml } from "./portfolio-view.js";
 import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
@@ -37,6 +37,7 @@ import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
 import { BUSINESS_LEVEL_KEY, BUSINESS_PROGRESS_KEY, BUSINESS_LEVELS, businessHomeCard, businessPageHtml } from "./business-view.js";
 import { LEVEL_GUIDE_KEY, levelGuideHtml, levelDividerHtml, levelNoteHtml, applyLevelBadges } from "./level-guide.js";
 import { initMotion } from "./motion.js";
+import { PROGRESS_KEY, normalizeProgress, getUnit, entryUnitId, businessUnitId, currentPosition, unitPosition, startPosition, recordAction, resumeCardHtml, bannerHtml, applyProgressMarks } from "./resume.js";
 
 const EXAM_DATE = "2026-11-29";
 const MAX_PLAYS = 2;
@@ -503,6 +504,13 @@ function renderBusinessPage() {
   app.classList.remove("home-focus");
   app.innerHTML = businessPageHtml(selectedBusinessLevel(), businessSceneId, store.get(BUSINESS_PROGRESS_KEY, {}), esc);
   app.querySelector(".business-levels")?.insertAdjacentHTML("afterend", levelNoteHtml(selectedBusinessLevel()));
+  const level = selectedBusinessLevel();
+  if (level !== "advanced") {
+    const here = unitPosition(progressNow(), businessUnitId(level));
+    const html = here?.lesson === businessSceneId ? bannerHtml(progressNow(), businessUnitId(level)) : "";
+    if (html) app.querySelector(".business-page-header")?.insertAdjacentHTML("afterend", html);
+  }
+  refreshMarks();
   window.scrollTo(0, 0);
 }
 function selectedEntryLevel() {
@@ -521,7 +529,125 @@ function renderEntrySelection() {
   const business = document.querySelector("#nav-business");
   if (business && !BUSINESS_LEVELS.includes(store.get(BUSINESS_LEVEL_KEY, null))) business.outerHTML = businessHomeCard(selectedBusinessLevel());
   applyLevelBadges(app);
+  afterEntryRender();
 }
+/* ---------- continue where you left off (data and HTML live in resume.js) ---------- */
+const progressNow = () => normalizeProgress(store.get(PROGRESS_KEY, null));
+function progressCtx() {
+  return { businessProgress: store.get(BUSINESS_PROGRESS_KEY, {}), drafts: store.get(KEY_SW_DRAFTS, {}), entry: { level: selectedEntryLevel(), tab: entryTab }, businessLevel: selectedBusinessLevel() };
+}
+// While the code itself opens or scrolls something for the learner (continue / start over), nothing is recorded.
+let progressQuiet = false;
+function holdProgress() { progressQuiet = true; setTimeout(() => { progressQuiet = false; }, 120); }
+function refreshMarks() { applyProgressMarks(app, progressNow(), progressCtx()); }
+function recordProgress(action) {
+  if (progressQuiet) return;
+  store.set(PROGRESS_KEY, recordAction(progressNow(), action));
+  refreshMarks();
+}
+function focusItem(el) {
+  if (!el) return;
+  if (!el.matches("button, a, input, summary, select, textarea")) el.setAttribute("tabindex", "-1");
+  const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  el.focus({ preventScroll: true });
+  keepItemInPlace(el);
+}
+// Photos on the 今日精選 page have no reserved height, so the layout above the target can still grow after the
+// scroll started. Once those images are in (or after a short wait), line the target up again, unless the learner
+// has scrolled or typed in the meantime.
+let placeToken = 0;
+function keepItemInPlace(el) {
+  const token = ++placeToken;
+  let cancelled = false;
+  let settled = false;
+  const cancel = () => { cancelled = true; };
+  const events = ["wheel", "touchstart", "pointerdown", "keydown"];
+  events.forEach((type) => window.addEventListener(type, cancel, { passive: true, capture: true }));
+  const settle = () => {
+    if (settled) return;
+    settled = true;
+    events.forEach((type) => window.removeEventListener(type, cancel, { capture: true }));
+    if (cancelled || token !== placeToken || !el.isConnected) return;
+    const top = el.getBoundingClientRect().top;
+    const nav = document.querySelector(".home-nav");
+    const navBottom = nav && getComputedStyle(nav).position === "sticky" ? nav.getBoundingClientRect().bottom : 0;
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const wanted = Math.max(navBottom, margin);
+    if (top < wanted - 1 || top > wanted + 24) {
+      el.scrollIntoView({ behavior: "auto", block: "start" });
+      // An earlier smooth scroll can keep animating towards its old target; pin the position once more on the next frame.
+      requestAnimationFrame(() => { if (!cancelled && token === placeToken && el.isConnected) el.scrollIntoView({ behavior: "auto", block: "start" }); });
+    }
+  };
+  const pending = [...document.images].filter((img) => !img.complete);
+  let left = pending.length;
+  const done = () => { if (--left <= 0) setTimeout(settle, 50); };
+  pending.forEach((img) => { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); });
+  setTimeout(settle, 1500);
+}
+function entryBanner() {
+  document.querySelector("#entry-content .resume-banner")?.remove();
+  const html = bannerHtml(progressNow(), entryUnitId(entryTab, selectedEntryLevel()));
+  if (html) document.querySelector("#entry-content .entry-tabs")?.insertAdjacentHTML("afterend", html);
+}
+function afterEntryRender() { entryBanner(); refreshMarks(); }
+function unitBanner(unitId) {
+  const html = bannerHtml(progressNow(), unitId);
+  if (html) app.insertAdjacentHTML("afterbegin", html);
+}
+// Open the lesson the learner stopped on (used when they switch Easy Start tabs; nothing is scrolled or recorded).
+function openLastEntryLesson() {
+  const position = unitPosition(progressNow(), entryUnitId(entryTab, selectedEntryLevel()));
+  const desc = position && getUnit(position.unit);
+  if (!desc || entryTab === "phrases") return;
+  const fold = app.querySelectorAll("#entry-content details.entry-fold")[desc.lessons.findIndex((l) => l.id === position.lesson)];
+  if (fold) { holdProgress(); fold.open = true; }
+}
+function goToPosition(position) {
+  const desc = position && getUnit(position.unit);
+  if (!desc) return;
+  const [kind, arg] = position.unit.split(":");
+  const index = Math.max(0, desc.lessons.findIndex((l) => l.id === position.lesson));
+  holdProgress();
+  if (kind.startsWith("entry-")) {
+    if (selectedEntryLevel() !== arg) { try { localStorage.setItem(ENTRY_LEVEL_KEY, arg); } catch { /* storage unavailable */ } }
+    entryTab = kind.slice(6);
+    if (!app.querySelector("#nav-entry-levels")) renderHome();
+    renderEntrySelection();
+    if (kind === "entry-phrases") focusItem(app.querySelectorAll("#entry-content .entry-phrase-list > li")[position.item] ?? app.querySelector("#entry-content"));
+    else {
+      const fold = app.querySelectorAll("#entry-content details.entry-fold")[index];
+      if (fold) { fold.open = true; focusItem(kind === "entry-grammar" ? (fold.querySelectorAll(".entry-question")[position.item] ?? fold.querySelector("summary")) : fold.querySelector("summary")); }
+    }
+  } else if (kind === "business") {
+    if (selectedBusinessLevel() !== arg) store.set(BUSINESS_LEVEL_KEY, arg);
+    businessSceneId = position.lesson;
+    renderBusinessPage();
+    focusItem(app.querySelectorAll(".business-task")[position.item] ?? app.querySelector("#business-lesson"));
+  } else if (kind === "ultimate") {
+    renderUltimate();
+    unitBanner(position.unit);
+    focusItem(app.querySelectorAll(".eve-q")[position.item]);
+  } else if (kind === "tone") {
+    stopTimer(); audio.stop(); renderToneCalibration(app, true, position.item);
+    unitBanner(position.unit);
+  } else if (kind === "industry") {
+    renderIndustryPack(arg);
+    unitBanner(position.unit);
+    focusItem(app.querySelectorAll(".phrase-quiz")[position.item]);
+  } else if (kind === "sw") {
+    renderSwItem(app, store, KEY_SW_DRAFTS, arg);
+    unitBanner(position.unit);
+  }
+}
+function resumeUltimate() {
+  const here = unitPosition(progressNow(), "ultimate");
+  unitBanner("ultimate");
+  if (here && here.item > 0) focusItem(app.querySelectorAll(".eve-q")[here.item]);
+  recordProgress({ unit: "ultimate", n: app.querySelectorAll(".eve-q").length });
+}
+function businessStartScene(level) { return unitPosition(progressNow(), businessUnitId(level))?.lesson ?? "greeting"; }
 function levelGuideOpen() {
   const saved = store.get(LEVEL_GUIDE_KEY, null);
   return saved && typeof saved.open === "boolean" ? saved.open : true;
@@ -819,6 +945,7 @@ function renderHome() {
       <p class="home-intro">跟 Paul 一起練商務英文：四種口音的聽力，加上商務文章閱讀。<span class="home-intro-more">每天一點點：聽懂、讀懂，再說得漂亮。</span></p>
       <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
     </header>
+    ${resumeCardHtml(progressNow(), progressCtx())}
     ${activityOverview()}
     ${homeNav(dueQuestions.length, focus)}
     ${levelGuideHtml(levelGuideOpen())}
@@ -1090,6 +1217,7 @@ function renderHome() {
   `;
   document.getElementById('speech-rate').value = String(audio.getRate());
   applyLevelBadges(app);
+  afterEntryRender();
   paintVocab();
   fillVoices();
   refreshOffline();
@@ -1199,6 +1327,7 @@ function renderUltimate() {
     <section class="card"><p>今天就到這裡。That is enough for today.</p><div class="row"><button class="btn primary" data-action="home">回首頁</button></div></section>`;
   window.scrollTo(0, 0);
 }
+let currentPackId = null;
 function renderLessons(jumpToSkim = false) {
   stopTimer(); audio.stop();
   app.innerHTML = `<section class="card"><p class="section-kicker">LISTENING LESSONS</p><h1>聽力小課程</h1><p>先聽錄音，再展開概要與逐字稿。錄音可重播；內容為本站原創，使用合成語音。共 ${LESSONS.length} 段，美式、英式、澳洲、加拿大口音都有。</p><label class="muted"><input type="checkbox" id="lesson-auto" checked> 播完自動接著播下一段（適合在車上連續聽）</label><p><button type="button" class="btn small" data-action="skim-jump">跳到最下面：Part 5、6、7 快速過一遍 ↓</button></p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
@@ -2203,6 +2332,7 @@ function renderIndustryPacks() {
 function renderIndustryPack(packId) {
   const pack = INDUSTRY_PACKS.find((item) => item.id === packId);
   if (!pack) { renderIndustryPacks(); return; }
+  currentPackId = pack.id;
   stopTimer();
   audio.stop();
   app.innerHTML = `<section class="card industry-pack-view" aria-labelledby="industry-pack-title">
@@ -2238,7 +2368,7 @@ app.addEventListener("click", (e) => {
     case "business-level": {
       if (!BUSINESS_LEVELS.includes(d.level)) break;
       store.set(BUSINESS_LEVEL_KEY, d.level);
-      businessSceneId = "greeting";
+      businessSceneId = d.level === "advanced" ? "greeting" : businessStartScene(d.level);
       if (app.querySelector(".business-page-header")) renderBusinessPage();
       else {
         const card = app.querySelector("#nav-business");
@@ -2259,8 +2389,15 @@ app.addEventListener("click", (e) => {
       target?.querySelector("h2")?.focus({ preventScroll: true });
       break;
     }
-    case "business-open": renderBusinessPage(); break;
-    case "business-scene": businessSceneId = d.scene; renderBusinessPage(); break;
+    case "business-open": {
+      if (selectedBusinessLevel() !== "advanced") businessSceneId = businessStartScene(selectedBusinessLevel());
+      renderBusinessPage();
+      const here = unitPosition(progressNow(), businessUnitId(selectedBusinessLevel()));
+      if (here && here.lesson === businessSceneId && here.item > 0) focusItem(app.querySelectorAll(".business-task")[here.item]);
+      recordProgress({ unit: businessUnitId(selectedBusinessLevel()), lesson: businessSceneId });
+      break;
+    }
+    case "business-scene": businessSceneId = d.scene; renderBusinessPage(); recordProgress({ unit: businessUnitId(selectedBusinessLevel()), lesson: d.scene }); break;
     case "business-answer": {
       const level = selectedBusinessLevel();
       const scene = BUSINESS_SCENARIOS.find((item) => item.level === level && item.id === d.scene);
@@ -2270,6 +2407,7 @@ app.addEventListener("click", (e) => {
       const correct = Number(d.i) === task.answer;
       feedback.textContent = `${correct ? "答對了。" : "再想想。"} ${task.why}`;
       feedback.className = `business-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+      recordProgress({ unit: businessUnitId(level), lesson: scene.id, item: Number(d.q), seen: true });
       if (correct) {
         const progress = store.get(BUSINESS_PROGRESS_KEY, {});
         progress[`${level}:${scene.id}:${d.q}`] = true;
@@ -2291,6 +2429,8 @@ app.addEventListener("click", (e) => {
       entryTab = d.tab;
       const content = document.querySelector("#entry-content");
       if (content) content.outerHTML = entryContentHtml(selectedEntryLevel(), entryTab, esc);
+      afterEntryRender();
+      openLastEntryLesson();
       break;
     }
     case "entry-grammar-answer": {
@@ -2299,6 +2439,7 @@ app.addEventListener("click", (e) => {
       const correct = Number(d.i) === Number(d.answer);
       feedback.textContent = `${correct ? "答對了。" : "再試一次。"} ${d.why}`;
       feedback.className = `entry-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+      recordProgress({ unit: entryUnitId("grammar", selectedEntryLevel()), lesson: d.topic, item: Number(d.q), seen: true });
       break;
     }
     case "start-reading-rotation": startReadingFull(d.form, true); break;
@@ -2433,21 +2574,48 @@ app.addEventListener("click", (e) => {
     case "show-tips": store.set(KEY_TIPS, true); if (session) renderTest(); else renderHome(); break;
     case "lessons": renderLessons(); break;
     case "eve-study": renderEveStudy(); break;
-    case "ultimate": renderUltimate(); break;
+    case "ultimate": renderUltimate(); resumeUltimate(); break;
     case "portfolio": stopTimer(); audio.stop(); app.innerHTML = portfolioHtml(); window.scrollTo(0, 0); break;
     case "sw-open": renderSpeakWrite(app, store, KEY_SW_DRAFTS); break;
-    case "sw-item": renderSwItem(app, store, KEY_SW_DRAFTS, d.id); break;
+    case "sw-item": renderSwItem(app, store, KEY_SW_DRAFTS, d.id); recordProgress({ unit: `sw:${d.id}` }); refreshMarks(); break;
     case "sw-timer": case "sw-speak": case "sw-stop": swAction(d.action, d); break;
-    case "tone-open": stopTimer(); audio.stop(); renderToneCalibration(app, true); break;
-    case "tone-pick": case "tone-next": case "tone-prev": case "tone-reset": case "tone-copy": toneAction(app, d.action, d, t); break;
+    case "tone-open": {
+      stopTimer(); audio.stop();
+      const here = unitPosition(progressNow(), "tone");
+      renderToneCalibration(app, true, here?.item ?? 0);
+      if (here) unitBanner("tone");
+      recordProgress({ unit: "tone", item: toneIndex() });
+      break;
+    }
+    case "tone-pick": case "tone-next": case "tone-prev": case "tone-reset": case "tone-copy":
+      toneAction(app, d.action, d, t);
+      if (d.action === "tone-pick" || d.action === "tone-next" || d.action === "tone-prev") recordProgress({ unit: "tone", item: toneIndex(), seen: d.action === "tone-pick" });
+      break;
     case "mk-open": stopTimer(); audio.stop(); renderMeetingKit(app, store, "all"); break;
     case "mk-saved": stopTimer(); audio.stop(); renderMeetingKit(app, store, "saved"); break;
     case "mk-tab": case "mk-star": case "mk-copy": case "mk-speak": meetingAction(app, store, d.action, d, t); break;
     case "industry-open": renderIndustryPacks(); break;
-    case "industry-pack": renderIndustryPack(d.pack); break;
+    case "industry-pack": {
+      const unit = `industry:${d.pack}`;
+      const here = unitPosition(progressNow(), unit);
+      renderIndustryPack(d.pack);
+      if (here) { unitBanner(unit); if (here.item > 0) focusItem(app.querySelectorAll(".phrase-quiz")[here.item]); }
+      recordProgress({ unit });
+      break;
+    }
     case "reading-skim": renderLessons(); setTimeout(() => document.getElementById("reading-skim")?.scrollIntoView(), 80); break;
     case "skim-jump": document.getElementById("reading-skim")?.scrollIntoView(); break;
-    case "eve-pick": evePick(d); break;
+    case "eve-pick": {
+      evePick(d);
+      if (app.querySelector(".section-kicker")?.textContent.includes("DAILY PICK")) {
+        const boxes = [...app.querySelectorAll(".eve-q")];
+        const index = boxes.findIndex((box) => box.dataset.q === d.q);
+        if (index >= 0) recordProgress({ unit: "ultimate", item: index, seen: true, n: boxes.length });
+      }
+      break;
+    }
+    case "resume-go": goToPosition(currentPosition(progressNow())); break;
+    case "resume-restart": goToPosition(startPosition(d.unit ?? currentPosition(progressNow())?.unit)); break;
     case "lesson-retry": {
       const card = t.closest('.lesson-card');
       const player = card.querySelector('audio');
@@ -2584,6 +2752,19 @@ app.addEventListener("click", (e) => {
 // The level guide remembers whether the visitor folded it (toggle does not bubble, so listen in the capture phase).
 app.addEventListener("toggle", (e) => {
   if (e.target?.id === "level-guide") store.set(LEVEL_GUIDE_KEY, { open: e.target.open });
+  const node = e.target;
+  if (!node?.open || progressQuiet || !node.matches) return;
+  // Opening a lesson or a "try to recall" item is the learner's own action (toggle does not bubble, so this is in the capture phase).
+  if (node.matches("#entry-content details.entry-fold") && entryTab !== "phrases") {
+    const unit = entryUnitId(entryTab, selectedEntryLevel());
+    const desc = getUnit(unit);
+    const lesson = desc?.lessons[[...app.querySelectorAll("#entry-content details.entry-fold")].indexOf(node)];
+    if (lesson) recordProgress(entryTab === "words" ? { unit, lesson: lesson.id, item: 0, seen: true } : { unit, lesson: lesson.id });
+  } else if (node.matches("#entry-content details.entry-cloze")) {
+    recordProgress({ unit: entryUnitId("phrases", selectedEntryLevel()), lesson: "_", item: [...app.querySelectorAll("#entry-content details.entry-cloze")].indexOf(node), seen: true });
+  } else if (node.matches("details.phrase-quiz") && currentPackId) {
+    recordProgress({ unit: `industry:${currentPackId}`, lesson: "_", item: [...app.querySelectorAll("details.phrase-quiz")].indexOf(node), seen: true });
+  }
 }, true);
 app.addEventListener("change", (e) => {
   if (e.target.dataset?.action === "preexam-tick") {
