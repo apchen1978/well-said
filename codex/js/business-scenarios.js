@@ -1,0 +1,91 @@
+// Original, fictional B2B furnishing scenarios. All names are generic; no real orders are implied.
+const parse = (text, fields) => text.split("|").map((line) => {
+  const parts = line.split("~");
+  if (parts.length !== fields) throw new Error(`Incomplete business line: ${line}`);
+  return parts;
+});
+const scene = (id, title, level, intro, keys, task1, task2, writing, email = false) => ({
+  id, title, level, intro, email,
+  keys: parse(keys, 3),
+  sample: parse(keys, 3).slice(0, 4).map(([en, zh]) => [en, zh]),
+  tasks: [task1, task2].map(([q, correct, impolite, unrelated, why], index) => {
+    const answer = (index + (level === "intermediate" ? 1 : 0)) % 3;
+    const options = [impolite, unrelated];
+    options.splice(answer, 0, correct);
+    return { q, options, answer, why };
+  }),
+  writing: { prompt: writing[0], en: writing[1], zh: writing[2], checks: ["說明這次的目的", "寫出具體資訊或下一步", "語氣禮貌、清楚"] }
+});
+
+export const BUSINESS_SCENARIOS = [
+  scene("greeting", "客戶寒暄", "beginner", "你在展場第一次見到想看壁紙的客戶。先介紹自己，再問對方想找什麼。",
+    "Hello, I'm Chen from the sales team.~你好，我是業務團隊的陳小姐。~初次見面|Nice to meet you.~很高興認識你。~回應介紹|How was your trip?~旅途還順利嗎？~開始寒暄|It was good, thank you.~很順利，謝謝你。~回應關心|Would you like to see our wallpaper?~想看看我們的壁紙嗎？~介紹產品|We can talk again tomorrow.~我們明天可以再談。~約下次見面",
+    ["第一次見面，你先說什麼？", "Hello, I'm Chen from the sales team.", "Tell me what you want now.", "The floor is wet today.", "先有禮貌地介紹自己。"],
+    ["客戶想看產品，你怎麼邀請？", "Would you like to see our wallpaper?", "Look at it now.", "My bus came early.", "用 Would you like 邀請較自然。"],
+    ["寫 2–4 句介紹自己並邀請客戶看壁紙。", "Hello, I'm Chen from the sales team. Nice to meet you. Would you like to see our wallpaper?", "你好，我是業務團隊的陳小姐。很高興認識你。想看看我們的壁紙嗎？"]),
+  scene("phone", "電話", "beginner", "一位客戶打來詢問窗簾樣品。你接電話、請對方稍等，再確認要留言的事。",
+    "Good morning. This is Chen speaking.~早安，我是陳小姐。~接電話|May I ask who is calling?~請問是哪位來電？~確認身分|Please hold for a moment.~請稍等一下。~請對方稍等|Thank you. I can wait.~謝謝，我可以等。~回應等待|Can I take a message?~需要我幫您留言嗎？~轉達訊息|I will call you back today.~我今天會回電給您。~承諾回覆",
+    ["接起客戶電話，哪一句合適？", "Good morning. This is Chen speaking.", "What do you want?", "The curtains are blue.", "先有禮貌地報上姓名。"],
+    ["需要對方稍等，你怎麼說？", "Please hold for a moment.", "Wait there.", "Our floor is made of wood.", "Please hold for a moment 是簡短的電話用語。"],
+    ["寫 2–4 句，接電話並告知客戶會回電。", "Good morning. This is Chen speaking. Can I take a message? I will call you back today.", "早安，我是陳小姐。需要我幫您留言嗎？我今天會回電給您。"]),
+  scene("email", "商務 Email", "beginner", "你要寄信給客戶，附上地板樣品照片，並請對方確認是否收到。",
+    "Dear Ms. Lin,~林小姐您好：~開信稱呼|Thank you for your email.~謝謝您的來信。~回覆來信|Please see the floor sample photos attached.~請參閱附件中的地板樣品照片。~說明附件|Please let me know if you get them.~收到後請告訴我。~請求確認|I can send more photos if needed.~如有需要，我可以再寄更多照片。~提供協助|Best regards, Chen~祝好，陳小姐~結尾署名",
+    ["寄照片時，哪一句清楚？", "Please see the floor sample photos attached.", "Find the photos yourself.", "The meeting starts at noon.", "明確指出附件是地板樣品照片。"],
+    ["想確認客戶有收到附件，怎麼寫？", "Please let me know if you get them.", "You must reply now.", "The curtains are green.", "用 Please let me know 禮貌請求確認。"],
+    ["寫 2–4 句，寄照片並請客戶確認收到。", "Dear Ms. Lin, Thank you for your email. Please see the floor sample photos attached. Please let me know if you get them.", "林小姐您好，謝謝您的來信。請參閱附件中的地板樣品照片。收到後請告訴我。"], true),
+  scene("meeting", "開會", "beginner", "你和客戶開短會，確認窗簾顏色。你要表達同意，也能請對方再說一次。",
+    "Good morning, everyone.~各位早安。~開場|Let's talk about the curtain color.~我們來談談窗簾顏色。~說明主題|I think blue is a good choice.~我覺得藍色是好選擇。~提出看法|I agree with you.~我同意您的看法。~表達同意|Could you say that again, please?~可以請您再說一次嗎？~聽不清楚時|Let's confirm the color today.~我們今天確認顏色吧。~確認下一步",
+    ["聽不清楚客戶的話，你怎麼說？", "Could you say that again, please?", "Speak better.", "The sample is in the car.", "禮貌請對方重複。"],
+    ["你同意客戶，哪一句直接而有禮？", "I agree with you.", "Of course I am right.", "The order is in June.", "I agree with you 清楚表達同意。"],
+    ["寫 2–4 句，開會並確認窗簾顏色。", "Good morning, everyone. Let's talk about the curtain color. I think blue is a good choice. Let's confirm the color today.", "各位早安。我們來談談窗簾顏色。我覺得藍色是好選擇。我們今天確認顏色吧。"]),
+  scene("quote", "報價與議價", "beginner", "客戶想買 100 卷壁紙，詢問單價。你要確認數量並有禮貌地談價格。",
+    "How many rolls do you need?~您需要多少卷？~詢問數量|We need 100 rolls.~我們需要 100 卷。~回答數量|The price is $20 per roll.~每卷價格是 20 美元。~說明單價|That is a little high for us.~這對我們來說稍微貴了一點。~禮貌回應價格|Can we talk about the price?~我們可以談談價格嗎？~提出討論|I will check and reply tomorrow.~我會確認後明天回覆。~確認回覆時間",
+    ["問客戶需要多少卷，哪一句合適？", "How many rolls do you need?", "Tell me the number right now.", "The curtains are ready.", "先問數量才能討論價格。"],
+    ["覺得報價稍高，怎麼禮貌回覆？", "That is a little high for us.", "Your price is terrible.", "I will call the driver.", "說明價格感受，避免批評對方。"],
+    ["寫 2–4 句，確認 100 卷壁紙與單價。", "We need 100 rolls of wallpaper. Is the price $20 per roll? I will check and reply tomorrow.", "我們需要 100 卷壁紙。單價是每卷 20 美元嗎？我會確認後明天回覆。"]),
+  scene("order", "訂單與交期跟進", "beginner", "客戶訂了 100 卷壁紙，想知道何時出貨。你要確認訂單並回報日期。",
+    "I received your order for 100 rolls.~我收到您 100 卷的訂單了。~確認訂單|Thank you for the order.~謝謝您的訂單。~表達感謝|When can you ship the wallpaper?~壁紙何時可以出貨？~詢問出貨日|We can ship it on June 12.~我們可以在 6 月 12 日出貨。~回報日期|I will send an update tomorrow.~我明天會提供進度。~提供更新|Please confirm you received this message.~收到這則訊息後請確認。~確認收到",
+    ["確認收到 100 卷訂單，哪一句清楚？", "I received your order for 100 rolls.", "I guess there is an order.", "The phone is on the table.", "明確說出收到的數量。"],
+    ["客戶問出貨日期，你怎麼回答？", "We can ship it on June 12.", "Just wait.", "I like blue curtains.", "直接回答可確認的日期。"],
+    ["寫 2–4 句，確認訂單與 6 月 12 日出貨。", "Thank you for the order for 100 rolls of wallpaper. We can ship it on June 12. I will send an update tomorrow.", "謝謝您訂購 100 卷壁紙。我們可以在 6 月 12 日出貨。我明天會提供進度。"]),
+  scene("complaint", "客訴與異常處理", "beginner", "客戶說一箱窗簾樣品破損。你要先道歉、確認狀況，再說明下一步。",
+    "I'm sorry to hear that.~聽到這個狀況，我很抱歉。~先表達歉意|Which box is damaged?~是哪一箱破損了？~確認範圍|Can you send me a photo?~可以請您寄照片給我嗎？~請求證據|Yes, I can send a photo.~好的，我可以寄照片。~回覆請求|I will check this today.~我今天會查清楚。~承諾查證|I will update you tomorrow.~我明天會向您回報。~說明下一步",
+    ["客戶說樣品破損，你先怎麼回？", "I'm sorry to hear that.", "You broke it yourself.", "Our meeting starts at ten.", "先承認客戶遇到的問題。"],
+    ["要確認破損情形，你怎麼問？", "Can you send me a photo?", "Send proof now.", "We have new wallpaper colors.", "禮貌請客戶提供照片以利查證。"],
+    ["寫 2–4 句，向客戶致歉並承諾查證。", "I'm sorry to hear that. Can you send me a photo of the damaged box? I will check this today and update you tomorrow.", "聽到這個狀況，我很抱歉。可以請您寄破損箱子的照片給我嗎？我今天會查清楚，明天向您回報。"]),
+  scene("greeting", "客戶寒暄", "intermediate", "你在展場接待窗簾採購客戶。介紹系列後，邀請對方約時間看樣品。",
+    "Welcome to our booth, Ms. Lin.~林小姐，歡迎來到我們的攤位。~展場開場|How has your visit been so far?~您目前參觀得如何？~自然寒暄|This curtain range comes in six colors.~這個窗簾系列有六種顏色。~介紹系列|Could you show me the lighter colors?~可以讓我看看較淺的顏色嗎？~提出需求|I'd be happy to show you the samples.~我很樂意給您看樣品。~回應需求|Could we arrange a short follow-up next week?~我們可以約下週簡短談談嗎？~約後續",
+    ["客戶剛到攤位，哪一句適合作開場？", "Welcome to our booth, Ms. Lin.", "You should have arrived earlier.", "The invoice is due next month.", "先歡迎客戶，再談產品。"],
+    ["想約下週再看樣品，怎麼問？", "Could we arrange a short follow-up next week?", "Meet me next week. No excuses.", "The blue curtain is on the left.", "用 Could we 提出清楚而有禮的邀約。"],
+    ["寫一封 40–80 字短 Email，介紹窗簾系列並邀請客戶下週看樣品。", "Dear Ms. Lin, It was a pleasure meeting you at our booth today. Our curtain range comes in six colors, including two lighter shades you asked about. I can bring those samples to your office next week. Would Tuesday afternoon work for a short follow-up? Best regards, Chen", "林小姐您好，今天很高興在攤位與您見面。我們的窗簾系列有六種顏色，包括您詢問的兩款淺色。我可以下週帶樣品到您的辦公室。星期二下午方便簡短談談嗎？祝好，陳小姐"]),
+  scene("phone", "電話", "intermediate", "客戶來電確認 200 平方公尺的地板與出貨日。你要核對數量、請對方重複，並在電話後書面確認。",
+    "Thanks for calling about the flooring order.~謝謝您來電詢問地板訂單。~接電話|May I confirm the quantity is 200 square meters?~我可以確認數量是 200 平方公尺嗎？~核對數量|Could you repeat the requested shipping date?~可以請您重複希望的出貨日嗎？~聽不清楚時|We would prefer June 18 if possible.~如果可以，我們希望 6 月 18 日出貨。~回覆日期|I'll check that date with production today.~我今天會向生產部確認那個日期。~承諾查證|I'll email you a written summary after this call.~電話後我會寄書面摘要給您。~確認後續",
+    ["你要核對訂購數量，哪一句最準確？", "May I confirm the quantity is 200 square meters?", "You must take 200 square meters.", "The curtain colors look nice.", "明確確認單位與數量。"],
+    ["沒聽清楚日期，怎麼請客戶再說一次？", "Could you repeat the requested shipping date?", "Speak properly this time.", "The sample photos are attached.", "請對方重複指定資訊，語氣有禮。"],
+    ["寫一封 40–80 字電話後確認信，涵蓋數量與待確認的出貨日。", "Dear Ms. Lin, Thank you for calling about the flooring order. I understand that you need 200 square meters and would prefer shipment on June 18. I will check that date with our production team today and email you the confirmed schedule tomorrow. Please let me know if I missed anything. Best regards, Chen", "林小姐您好，謝謝您來電詢問地板訂單。我了解您需要 200 平方公尺，並希望 6 月 18 日出貨。我今天會向生產部確認，明天寄出確認後的時程。如有遺漏，請告訴我。祝好，陳小姐"]),
+  scene("email", "商務 Email", "intermediate", "客戶詢問壁紙樣品。你要回覆可提供的顏色、寄出時間，並禮貌請對方確認地址。",
+    "Dear Ms. Lin, Thank you for your inquiry.~林小姐您好，謝謝您的詢問。~開信|We can send samples in three wallpaper colors.~我們可以寄出三種顏色的壁紙樣品。~說明可提供項目|The samples can leave our office on June 10.~樣品可在 6 月 10 日從辦公室寄出。~說明寄出日|Could you confirm the delivery address?~可以請您確認收件地址嗎？~請求資料|I'll share the tracking number once available.~追蹤號碼出來後，我會提供給您。~說明後續|Please let me know which color you prefer.~請告訴我您較喜歡哪個顏色。~促進回覆",
+    ["要客戶確認收件地址，哪一句最合適？", "Could you confirm the delivery address?", "Your address is probably wrong.", "We have a meeting at three.", "以 Could you 禮貌請求確認地址。"],
+    ["尚未取得追蹤號碼，怎麼寫才準確？", "I'll share the tracking number once available.", "I already sent a tracking number.", "The curtains are blue.", "明確說明取得後才會提供。"],
+    ["寫一封 40–80 字短 Email，回覆樣品詢問並確認地址。", "Dear Ms. Lin, Thank you for your inquiry about our wallpaper. We can send samples in three colors, and they can leave our office on June 10. Could you confirm the delivery address and tell me which color you prefer? I will share the tracking number once it is available. Best regards, Chen", "林小姐您好，謝謝您詢問壁紙。我們可以寄出三種顏色的樣品，6 月 10 日從辦公室寄出。可以請您確認收件地址，並告訴我偏好的顏色嗎？追蹤號碼出來後我會提供。祝好，陳小姐"], true),
+  scene("meeting", "開會", "intermediate", "客戶會議上討論戶外地板的顏色與交期。你提出不同看法，並確認誰負責下一步。",
+    "Let's confirm today's two decisions.~我們來確認今天要決定的兩件事。~會議開場|The darker flooring may suit the outdoor area better.~較深色的地板可能更適合戶外區域。~提出意見|I see your point, but could we compare both samples?~我了解您的看法，但可以比較兩款樣品嗎？~禮貌不同意|Yes, let's review them side by side.~好，我們並排看看。~回應提議|I'll confirm the shipping date with production.~我會向生產部確認出貨日。~認領行動|Could you choose the color by Friday?~可以請您在星期五前選定顏色嗎？~確認責任與期限",
+    ["想禮貌提出不同看法，哪一句合適？", "I see your point, but could we compare both samples?", "Your choice is bad.", "The invoice was sent yesterday.", "先承認對方觀點，再提出比較建議。"],
+    ["要確認客戶星期五前選色，怎麼說？", "Could you choose the color by Friday?", "Decide now or forget it.", "I will bring coffee tomorrow.", "明確指出行動與期限。"],
+    ["寫一封 40–80 字會後摘要，確認選色與出貨日兩項行動。", "Dear Ms. Lin, Thank you for today's meeting about the outdoor flooring. We agreed to compare the two color samples side by side. Could you choose the final color by Friday? I will check the shipping date with production and send you an update tomorrow. Please let me know if this summary misses anything. Best regards, Chen", "林小姐您好，謝謝您今天討論戶外地板。我們同意並排比較兩款顏色樣品。可以請您在星期五前選定顏色嗎？我會向生產部確認出貨日，明天提供進度。如有遺漏，請告訴我。祝好，陳小姐"]),
+  scene("quote", "報價與議價", "intermediate", "客戶詢問 100 卷壁紙能否降價。你說明每卷 20 美元的報價與有效期限，提出可討論的替代選項。",
+    "Our quotation is $20 per roll for 100 rolls.~100 卷的報價是每卷 20 美元。~說明報價|This quotation is valid until June 30.~這份報價有效至 6 月 30 日。~說明期限|Could you offer a lower price?~可以提供更低的價格嗎？~客戶議價|I understand your budget concern.~我了解您的預算考量。~回應關切|I can check the price for a simpler pattern.~我可以查詢較簡單花紋的價格。~提出替代方案|I'll send the revised option by Friday.~我會在星期五前寄出修改後的選項。~明確後續",
+    ["說明 100 卷單價，哪一句清楚？", "Our quotation is $20 per roll for 100 rolls.", "The price is what it is.", "The sample leaves on Tuesday.", "同時寫出單價與數量。"],
+    ["無法立即承諾降價，哪一句合適？", "I can check the price for a simpler pattern.", "No, and stop asking.", "The meeting room is upstairs.", "先提供可查證的替代選項，不直接承諾降價。"],
+    ["寫一封 40–80 字報價回信，說明單價、期限與替代選項。", "Dear Ms. Lin, Thank you for your interest in our wallpaper. Our quotation for 100 rolls is $20 per roll and is valid until June 30. I understand your budget concern. I can check the price for a simpler pattern and send you that option by Friday. Please let me know if you would like us to do so. Best regards, Chen", "林小姐您好，謝謝您對壁紙的興趣。100 卷的報價是每卷 20 美元，有效至 6 月 30 日。我了解您的預算考量。我可以查詢較簡單花紋的價格，並在星期五前寄給您。若您希望我們這樣做，請告訴我。祝好，陳小姐"]),
+  scene("order", "訂單與交期跟進", "intermediate", "客戶的 100 卷壁紙訂單原訂 6 月 12 日出貨，生產部通知會延至 6 月 14 日。你要及早告知、提出下一步。",
+    "I'm writing with an update on your 100-roll order.~來信更新您 100 卷訂單的進度。~主動通知|Production now expects shipment on June 14.~生產部目前預計 6 月 14 日出貨。~告知新日期|This is two days later than our June 12 plan.~這比原訂 6 月 12 日晚兩天。~說清差異|I understand this may affect your schedule.~我了解這可能影響您的安排。~承認影響|I'll confirm the final date with production tomorrow.~我明天會向生產部確認最後日期。~說明查證|I'll send the tracking number after shipment.~出貨後我會寄追蹤號碼。~說明後續",
+    ["交期從 6 月 12 日延至 6 月 14 日，哪一句清楚？", "Production now expects shipment on June 14.", "It will be late. Deal with it.", "The curtain samples are ready.", "直接說明目前預計的新日期。"],
+    ["還沒出貨，追蹤號碼該怎麼說？", "I'll send the tracking number after shipment.", "The tracking number was already sent.", "The wall color is light gray.", "出貨後才可能提供追蹤號碼。"],
+    ["寫一封 40–80 字交期更新信，說明原訂與新日期、後續確認。", "Dear Ms. Lin, I am writing with an update on your 100-roll wallpaper order. Production now expects shipment on June 14, two days later than our June 12 plan. I understand this may affect your schedule, and I am sorry for the change. I will confirm the final date tomorrow and share the tracking number after shipment. Best regards, Chen", "林小姐您好，來信更新您 100 卷壁紙訂單的進度。生產部目前預計 6 月 14 日出貨，比原訂 6 月 12 日晚兩天。我了解這可能影響您的安排，對變動感到抱歉。我明天會確認最後日期，出貨後提供追蹤號碼。祝好，陳小姐"]),
+  scene("complaint", "客訴與異常處理", "intermediate", "客戶說收到的窗簾樣品有色差，且有一件破損。你要確認批次與照片，提出查證及補救選項。",
+    "I'm sorry the curtain samples did not meet expectations.~很抱歉窗簾樣品沒有符合期待。~先承認問題|Could you send photos of the color difference and damage?~可以請您寄色差與破損的照片嗎？~確認證據|Please also share the label on the damaged item.~也請提供破損品上的標籤資訊。~確認批次|I'll compare these details with our sample records.~我會將這些資訊與樣品紀錄比對。~說明查證|If we made an error, we can send a replacement.~若是我們出錯，可以寄送替代品。~提出條件式補救|I'll update you by Friday after our review.~查核後我會在星期五前向您回報。~給出時限",
+    ["客戶反映色差與破損，你先怎麼回？", "I'm sorry the curtain samples did not meet expectations.", "That cannot be our fault.", "The flooring quote ends in June.", "先承認客戶反映的問題，不先推責。"],
+    ["還沒查明責任，怎麼提補救才準確？", "If we made an error, we can send a replacement.", "We will replace everything now without checking.", "Please choose a new wallpaper pattern.", "先查核，再提出有條件的補救。"],
+    ["寫一封 40–80 字客訴回信，請求照片與標籤，承諾星期五前回報。", "Dear Ms. Lin, I am sorry the curtain samples did not meet expectations. Could you send photos of the color difference and damage, along with the label on the damaged item? I will compare the details with our sample records. If we made an error, we can send a replacement. I will update you by Friday after our review. Best regards, Chen", "林小姐您好，很抱歉窗簾樣品沒有符合期待。可以請您寄色差與破損照片，以及破損品上的標籤資訊嗎？我會與樣品紀錄比對。若是我們出錯，可以寄送替代品。查核後我會在星期五前向您回報。祝好，陳小姐"]),
+];

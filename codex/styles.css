@@ -274,7 +274,33 @@ a { color: var(--brand); text-underline-offset: .17em; }
 .entry-feedback { min-height: 1.5em; margin: 6px 0; }
 .entry-feedback.is-correct { color: var(--ok); }
 .entry-feedback.is-incorrect { color: var(--warn); }
+.business-card { border-left: 4px solid var(--brand); }
+.business-levels, .business-advanced-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.business-levels .btn { flex: 1 1 180px; }
+.business-enter { width: 100%; }
+.business-page-header { margin: 18px 0 24px; }
+.business-page-header h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+.business-scene-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.business-scene-nav .btn { min-width: 0; text-align: left; }
+.business-scene-nav small { display: block; font-weight: 400; }
+.business-key-list { padding-left: 24px; }
+.business-key-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.business-key-list b, .business-key-list span { display: block; overflow-wrap: anywhere; }
+.business-key-list .muted { font-size: .85rem; }
+.business-sample { padding: 12px 16px; background: var(--bg); border-left: 3px solid var(--brand); }
+.business-task { padding: 12px 0; border-top: 1px solid var(--line); }
+.business-options { display: grid; gap: 8px; }
+.business-options .btn { text-align: left; overflow-wrap: anywhere; }
+.business-feedback { min-height: 1.5em; }
+.business-feedback.is-correct { color: var(--ok); }
+.business-feedback.is-incorrect { color: var(--warn); }
+.business-writing { margin-top: 20px; padding: 14px; border: 1px solid var(--line); }
+.business-writing summary { cursor: pointer; font-weight: 700; }
 @media (max-width: 520px) {
+  .business-levels { display: grid; }
+  .business-scene-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .business-scene-nav .btn { padding: 8px; font-size: .9rem; }
+  .business-advanced-links { display: grid; }
   .entry-levels { display: grid; grid-template-columns: 1fr; }
   .entry-levels .btn, .entry-tabs .btn { width: 100%; }
   .entry-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

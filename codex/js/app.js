@@ -33,6 +33,8 @@ import { loadSavedPhraseIds, meetingAction, renderMeetingKit } from "./meeting-v
 import { portfolioHtml } from "./portfolio-view.js";
 import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
 import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml } from "./entry-levels.js";
+import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
+import { BUSINESS_LEVEL_KEY, BUSINESS_PROGRESS_KEY, BUSINESS_LEVELS, businessHomeCard, businessPageHtml } from "./business-view.js";
 
 const EXAM_DATE = "2026-11-29";
 const MAX_PLAYS = 2;
@@ -485,9 +487,20 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["nav-entry-levels", "輕鬆起步"], ["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-meeting", "會議"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-industry", "行業"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
+const HOME_NAV = [["nav-entry-levels", "輕鬆起步"], ["nav-business", "商務"], ["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-meeting", "會議"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-industry", "行業"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
 let entryTab = "words";
+let businessSceneId = "greeting";
+function selectedBusinessLevel() {
+  const saved = store.get(BUSINESS_LEVEL_KEY, null);
+  return BUSINESS_LEVELS.includes(saved) ? saved : selectedEntryLevel();
+}
+function renderBusinessPage() {
+  stopTimer(); audio.stop();
+  app.classList.remove("home-focus");
+  app.innerHTML = businessPageHtml(selectedBusinessLevel(), businessSceneId, store.get(BUSINESS_PROGRESS_KEY, {}), esc);
+  window.scrollTo(0, 0);
+}
 function selectedEntryLevel() {
   try { const value = localStorage.getItem(ENTRY_LEVEL_KEY); return ["beginner", "intermediate", "advanced"].includes(value) ? value : "beginner"; }
   catch { return "beginner"; }
@@ -798,6 +811,7 @@ function renderHome() {
     ${homeNav(dueQuestions.length, focus)}
     ${entryLevelCard(esc, selectedEntryLevel())}
     ${selectedEntryLevel() === "advanced" ? "" : entryContentHtml(selectedEntryLevel(), entryTab, esc)}
+    ${businessHomeCard(selectedBusinessLevel())}
     ${focusBar(focus)}
     ${session ? resumeCard() : ''}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
@@ -2206,6 +2220,37 @@ app.addEventListener("click", (e) => {
   if (areaActions[d.action]) rememberArea(areaActions[d.action]);
   if (d.action === "home-jump" && d.target === "nav-review") rememberArea("review");
   switch (d.action) {
+    case "business-level": {
+      if (!BUSINESS_LEVELS.includes(d.level)) break;
+      store.set(BUSINESS_LEVEL_KEY, d.level);
+      businessSceneId = "greeting";
+      if (app.querySelector(".business-page-header")) renderBusinessPage();
+      else {
+        const card = app.querySelector("#nav-business");
+        if (card) card.outerHTML = businessHomeCard(d.level);
+      }
+      break;
+    }
+    case "business-open": renderBusinessPage(); break;
+    case "business-scene": businessSceneId = d.scene; renderBusinessPage(); break;
+    case "business-answer": {
+      const level = selectedBusinessLevel();
+      const scene = BUSINESS_SCENARIOS.find((item) => item.level === level && item.id === d.scene);
+      const task = scene?.tasks[Number(d.q)];
+      const feedback = t.closest(".business-task")?.querySelector(".business-feedback");
+      if (!task || !feedback) break;
+      const correct = Number(d.i) === task.answer;
+      feedback.textContent = `${correct ? "答對了。" : "再想想。"} ${task.why}`;
+      feedback.className = `business-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+      if (correct) {
+        const progress = store.get(BUSINESS_PROGRESS_KEY, {});
+        progress[`${level}:${scene.id}:${d.q}`] = true;
+        store.set(BUSINESS_PROGRESS_KEY, progress);
+        const label = app.querySelector(`[data-business-progress="${scene.id}"]`);
+        if (label) label.textContent = `已完成 ${scene.tasks.reduce((sum, _, qi) => sum + (progress[`${level}:${scene.id}:${qi}`] === true ? 1 : 0), 0)}/${scene.tasks.length}`;
+      }
+      break;
+    }
     case "entry-level": {
       if (!["beginner", "intermediate", "advanced"].includes(d.level)) break;
       try { localStorage.setItem(ENTRY_LEVEL_KEY, d.level); } catch { /* Keep the selector usable when storage is unavailable. */ }
