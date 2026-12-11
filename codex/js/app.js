@@ -825,28 +825,46 @@ function syncHomeNav() {
 window.addEventListener("scroll", () => { if (!navFrame) navFrame = requestAnimationFrame(syncHomeNav); }, { passive: true });
 
 // ---- 離線聽力 ----
+const KEY_OFFLINE_HINT = "toeic950.codex.offlineHint.v1";
 const offline = { entries: null, cached: 0, running: false, failed: 0, controller: null, error: "" };
+
+function offlineHint() {
+  const saved = store.get(KEY_OFFLINE_HINT, null);
+  return saved && typeof saved === "object" && Number.isFinite(saved.total) && Number.isFinite(saved.cached) ? saved : null;
+}
+function saveOfflineHint() {
+  if (!offline.entries?.length) return;
+  const bytes = offline.entries.reduce((sum, e) => sum + e.bytes, 0);
+  store.set(KEY_OFFLINE_HINT, { cached: offline.cached, total: offline.entries.length, bytes });
+}
+function offlineIsDone() {
+  if (offline.entries) return Boolean(offline.entries.length && offline.cached >= offline.entries.length && !offline.running);
+  const hint = offlineHint();
+  return Boolean(hint && hint.total > 0 && hint.cached >= hint.total);
+}
 
 function offlineCardHtml() {
   const head = `<p class="section-kicker">OFFLINE AUDIO</p><h2 id="offline-title">離線聽力</h2>`;
   if (typeof caches === "undefined") return head + `<p class="muted">這個瀏覽器目前不支援離線儲存（需要 https 網址）。</p>`;
   const entries = offline.entries;
-  if (!entries) return head + `<p class="muted">正在確認已下載的音檔…</p>`;
-  if (entries.length && offline.cached >= entries.length && !offline.running) return `<p class="offline-done"><b>離線聽力</b> · ${entries.length} 個音檔已存在這台裝置，沒有網路也能練聽力。</p>`;
-  const total = entries.length;
-  const bytes = entries.reduce((sum, e) => sum + e.bytes, 0);
-  const complete = total > 0 && offline.cached >= total;
-  const pct = total ? Math.round((offline.cached / total) * 100) : 0;
+  const hint = entries ? null : offlineHint();
+  if (!entries && !hint) return head + `<p class="muted">正在確認已下載的音檔…</p>`;
+  const total = entries ? entries.length : hint.total;
+  const cached = entries ? offline.cached : hint.cached;
+  const bytes = entries ? entries.reduce((sum, e) => sum + e.bytes, 0) : (hint.bytes || 0);
+  if (total && cached >= total && !offline.running) return `<p class="offline-done"><b>離線聽力</b> · ${total} 個音檔已存在這台裝置，沒有網路也能練聽力。</p>`;
+  const complete = total > 0 && cached >= total;
+  const pct = total ? Math.round((cached / total) * 100) : 0;
   const status = offline.running
-    ? `下載中：${offline.cached} / ${total} 個音檔${offline.failed ? `（${offline.failed} 個沒成功）` : ""}`
+    ? `下載中：${cached} / ${total} 個音檔${offline.failed ? `（${offline.failed} 個沒成功）` : ""}`
     : complete ? "全部音檔都已存在這台裝置，沒有網路也能做聽力。"
-    : `已下載 ${offline.cached} / ${total} 個音檔。沒下載的音檔需要網路才能播放。`;
+    : `已下載 ${cached} / ${total} 個音檔。沒下載的音檔需要網路才能播放。`;
   const button = offline.running
     ? `<button type="button" class="btn" data-action="offline-cancel">暫停下載</button>`
-    : complete || !total ? "" : `<button type="button" class="btn primary" data-action="offline-download">${offline.cached ? "繼續下載" : "下載聽力音檔"}（約 ${formatMB(bytes)}）</button>`;
+    : complete || !total ? "" : `<button type="button" class="btn primary" data-action="offline-download">${cached ? "繼續下載" : "下載聽力音檔"}（約 ${formatMB(bytes)}）</button>`;
   return head + `
     <p>${status}</p>
-    <progress aria-label="離線音檔下載進度" value="${offline.cached}" max="${total || 1}"></progress><span class="muted offline-pct"> ${pct}%</span>
+    <progress aria-label="離線音檔下載進度" value="${cached}" max="${total || 1}"></progress><span class="muted offline-pct"> ${pct}%</span>
     ${offline.error ? `<p class="muted">${esc(offline.error)}</p>` : ""}
     <div class="vocab-actions">${button}</div>
     ${complete || offline.running ? "" : `<p class="muted">建議連 Wi-Fi 時下載一次，只需要做一次；之後網站更新也不會被清掉。</p>`}`;
@@ -855,7 +873,7 @@ function paintOffline() {
   const el = document.getElementById("offline-card");
   if (!el) return;
   el.innerHTML = offlineCardHtml();
-  el.classList.toggle("is-done", Boolean(offline.entries?.length) && offline.cached >= offline.entries.length && !offline.running);
+  el.classList.toggle("is-done", offlineIsDone());
 }
 async function refreshOffline() {
   if (typeof caches === "undefined" || offline.running) return paintOffline();
@@ -864,6 +882,7 @@ async function refreshOffline() {
     offline.entries = audioEntries(manifest, LESSONS);
     offline.cached = await countCached(offline.entries.map((e) => e.url), caches);
     offline.error = "";
+    saveOfflineHint();
   } catch { offline.entries = offline.entries ?? []; offline.error = "讀不到音檔清單，請確認網路後重新整理。"; }
   paintOffline();
 }
@@ -884,6 +903,7 @@ async function startOfflineDownload() {
     if (result.failed && !result.aborted) offline.error = `有 ${result.failed} 個音檔沒下載成功，請確認網路後按「繼續下載」。`;
   } catch { offline.error = "下載中斷，已下載的會保留，可按「繼續下載」。"; }
   offline.running = false; offline.controller = null;
+  saveOfflineHint();
   paintOffline();
 }
 
@@ -1192,7 +1212,7 @@ function renderHome() {
     </section>
     </details>
 
-    <section class="card offline-card" id="offline-card" aria-labelledby="offline-title">${offlineCardHtml()}</section>
+    <section class="card offline-card${offlineIsDone() ? " is-done" : ""}" id="offline-card" aria-labelledby="offline-title">${offlineCardHtml()}</section>
 
 
     <section class="card">
