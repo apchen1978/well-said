@@ -813,7 +813,7 @@ function renderHome() {
     <header class="home-header">
       ${areaImage("hero")}
       <p class="home-eyebrow">BUSINESS ENGLISH <span aria-hidden="true">/</span> LISTENING &amp; READING</p>
-      <h1><span class="brand-gold">Well Said</span><span class="brand-sub">Biz English</span></h1>
+      <h1><span class="brand-gold">Well Said</span><span class="brand-sub">English for Life &amp; Work</span><span class="brand-sub-zh" lang="zh-Hant">從生活到職場的英文</span></h1>
       <p class="home-intro">跟 Paul 一起練商務英文：四種口音的聽力，加上商務文章閱讀。<span class="home-intro-more">每天一點點：聽懂、讀懂，再說得漂亮。</span></p>
       <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
     </header>
