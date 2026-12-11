@@ -1900,3 +1900,387 @@ progress.prog-part { width: 44px; height: 6px; accent-color: var(--ok); }
 @media (min-width: 641px) {
   #entry-content .entry-question, #entry-content details.entry-fold > summary, #entry-content .entry-phrase-list > li { scroll-margin-top: 76px; }
 }
+
+/* ===== Editorial Visual Polish (v162): unified typography, warm surfaces, framed art, light & dark harmony ===== */
+:root {
+  --bg: #f5f3ed;
+  --card: #fffefb;
+  --surface-soft: #f7f5ee;
+  --ink: #17272e;
+  --muted: #50636b;
+  --line: rgba(23, 39, 46, 0.10);
+  --line-strong: rgba(23, 39, 46, 0.17);
+  --brand: #184b5c;
+  --brand-ink: #ffffff;
+  --sel: #e6f0ef;
+  --gold-accent: #c59b40;
+  --gold-deep: #7a5c1c;
+  --gold-soft: rgba(197, 155, 64, 0.12);
+  --card-radius: 16px;
+  --card-shadow: 0 1px 2px rgba(20, 42, 49, 0.04), 0 10px 28px -18px rgba(20, 42, 49, 0.14);
+  --card-shadow-hover: 0 4px 12px rgba(20, 42, 49, 0.06), 0 18px 36px -18px rgba(20, 42, 49, 0.20);
+}
+
+/* Refined page canvas & editorial width rhythm */
+#app {
+  max-width: 920px;
+  padding: 28px 24px 24px;
+}
+
+/* Hero proportion, framing & quiet elegance (preserves subtitle text & order) */
+.home-header {
+  padding: 34px 0 30px;
+  margin-bottom: 22px;
+}
+.home-header::after {
+  background: linear-gradient(90deg, rgba(197, 155, 64, 0.85), rgba(197, 155, 64, 0.30) 50%, rgba(197, 155, 64, 0));
+}
+.home-eyebrow,
+.section-kicker {
+  color: var(--gold-deep);
+  letter-spacing: 0.18em;
+}
+.home-header .area-art {
+  width: min(42%, 344px);
+  border-radius: 14px;
+  border: 1px solid rgba(197, 155, 64, 0.30);
+  box-shadow: 0 14px 34px -18px rgba(23, 39, 46, 0.28);
+  margin: 2px 0 14px 28px;
+}
+.home-header h1 .brand-sub {
+  margin-top: 14px;
+  letter-spacing: 0.14em;
+}
+.home-header h1 .brand-sub-zh {
+  margin-top: 5px;
+  color: var(--muted);
+}
+.home-intro {
+  margin-top: 18px;
+  font-size: 1.03rem;
+  line-height: 1.74;
+  max-width: 36em;
+}
+.home-collab {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: 14px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--gold-accent);
+  font-size: 0.9rem;
+}
+.home-collab .linkish {
+  padding: 6px 6px;
+  font-weight: 600;
+}
+
+/* Unified card surfaces, typography hierarchy & watercolor art frames */
+.card,
+.activity-overview,
+.today-strip {
+  border-radius: var(--card-radius);
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+.card {
+  padding: 26px 28px;
+  margin: 18px 0;
+}
+.card h2 {
+  font-size: 1.38rem;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  margin: 4px 0 10px;
+}
+#nav-ult h2,
+#nav-sw h2,
+#nav-tone h2,
+#nav-meeting h2,
+#nav-industry h2,
+.entry-card h2,
+.business-card h2 {
+  font-size: 1.48rem;
+  line-height: 1.26;
+  margin: 4px 0 10px;
+}
+.card > p.muted {
+  line-height: 1.72;
+  max-width: 60ch;
+}
+.area-art,
+.entry-art,
+.business-scene-art {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px -14px rgba(23, 39, 46, 0.24);
+}
+.activity-overview {
+  padding: 18px 22px;
+  margin: 16px 0 18px;
+  gap: 18px;
+}
+.activity-ring {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+}
+.activity-title {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+.activity-detail {
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+/* Resume card & level guide refinement (preserves DOM, classes & first-paint placement) */
+.resume-card {
+  border-left: 4px solid var(--gold-accent);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--card) 44%);
+}
+.resume-line {
+  font-weight: 600;
+  color: var(--ink);
+}
+.level-guide {
+  border-left: 4px solid var(--ok);
+}
+.level-guide-summary {
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+.level-guide-item {
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.level-guide-item b {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.level-guide-item p {
+  margin-top: 6px;
+  line-height: 1.6;
+}
+.level-divider {
+  margin: 26px 0 10px;
+  padding-top: 14px;
+  letter-spacing: 0.02em;
+}
+
+/* Sticky pill nav refinement */
+.home-nav {
+  background: rgba(245, 243, 237, 0.90);
+  padding: 10px 2px;
+  margin: 0 0 18px;
+}
+.home-nav-item {
+  border-color: var(--line-strong);
+  background: rgba(255, 254, 251, 0.85);
+}
+
+/* Unified buttons & accessible focus rings */
+.btn {
+  min-height: 44px;
+  border-radius: 10px;
+  border-color: var(--line-strong);
+}
+.btn:focus-visible,
+.opt:focus-visible,
+.pal:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+a:focus-visible,
+.home-nav-item:focus-visible,
+.linkish:focus-visible {
+  outline: 3px solid var(--gold-deep);
+  outline-offset: 2px;
+}
+#nav-ult .btn.primary,
+#nav-sw .btn.primary,
+#nav-tone .btn.primary,
+#nav-meeting .btn.primary,
+#nav-industry .btn.primary {
+  border-width: 1.5px;
+  box-shadow: none;
+}
+#nav-ult .btn.primary:hover:not(:disabled),
+#nav-sw .btn.primary:hover:not(:disabled),
+#nav-tone .btn.primary:hover:not(:disabled),
+#nav-meeting .btn.primary:hover:not(:disabled),
+#nav-industry .btn.primary:hover:not(:disabled) {
+  background: var(--sel);
+  filter: none;
+  box-shadow: 0 4px 14px -8px rgba(23, 39, 46, 0.25);
+}
+
+/* Unit page polish: Business Everyday & Easy Start study readability */
+.business-page-header {
+  margin: 18px 0 22px;
+}
+.business-page-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.025em;
+  margin: 4px 0 8px;
+}
+.business-scene-nav {
+  gap: 10px;
+}
+.business-scene-nav .btn {
+  padding: 12px 14px;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+.business-lesson h2 {
+  font-size: 1.4rem;
+  margin: 4px 0 8px;
+}
+.business-lesson h3 {
+  margin: 22px 0 10px;
+  font-size: 1.04rem;
+  color: var(--brand);
+  letter-spacing: -0.01em;
+}
+.business-key-list li {
+  padding: 12px 0;
+}
+.business-key-list b {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  margin-bottom: 2px;
+}
+.business-sample {
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin: 12px 0 22px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  line-height: 1.75;
+}
+.business-sample p {
+  margin: 0 0 10px;
+}
+.business-sample p:last-child {
+  margin-bottom: 0;
+}
+.business-task {
+  padding: 16px 0;
+}
+.business-options {
+  gap: 10px;
+  margin-top: 10px;
+}
+.business-options .btn {
+  padding: 12px 16px;
+  line-height: 1.5;
+}
+.business-writing {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+.entry-content details.entry-fold {
+  border-top: 1px solid var(--line);
+  padding: 10px 0 6px;
+}
+.entry-content details.entry-fold:first-of-type {
+  border-top: 0;
+}
+.entry-content details.entry-fold > summary {
+  font-weight: 650;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+/* Dark mode harmony for v162 editorial tokens */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1317;
+    --card: #141d23;
+    --surface-soft: #19242c;
+    --ink: #edf3f6;
+    --muted: #a1b3bb;
+    --line: rgba(214, 232, 238, 0.12);
+    --line-strong: rgba(214, 232, 238, 0.20);
+    --brand: #63c9bd;
+    --brand-ink: #071618;
+    --sel: #1b2f35;
+    --gold-accent: #d8b552;
+    --gold-deep: #e6cb7e;
+    --gold-soft: rgba(216, 181, 82, 0.14);
+  }
+  .home-header .area-art {
+    border-color: rgba(216, 181, 82, 0.28);
+    box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.68);
+  }
+  .area-art,
+  .entry-art,
+  .business-scene-art {
+    border-color: rgba(214, 232, 238, 0.12);
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.60);
+  }
+  .home-nav {
+    background: rgba(13, 19, 23, 0.90);
+  }
+  .home-nav-item {
+    background: rgba(20, 29, 35, 0.88);
+  }
+  #nav-ult .btn.primary:hover:not(:disabled),
+  #nav-sw .btn.primary:hover:not(:disabled),
+  #nav-tone .btn.primary:hover:not(:disabled),
+  #nav-meeting .btn.primary:hover:not(:disabled),
+  #nav-industry .btn.primary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* Mobile 390px polish: clean proportions, zero horizontal overflow */
+@media (max-width: 640px) {
+  #app {
+    padding: 16px 14px 14px;
+  }
+  .home-header {
+    padding: 16px 0 20px;
+    margin-bottom: 14px;
+  }
+  .home-header .area-art {
+    float: none;
+    width: 100%;
+    max-height: 220px;
+    margin: 0 0 16px;
+  }
+  .card,
+  #nav-ult,
+  #nav-sw,
+  #nav-tone,
+  #nav-meeting,
+  #nav-industry,
+  .today-strip {
+    padding: 20px 18px;
+    border-radius: 14px;
+    margin: 14px 0;
+  }
+  .activity-overview {
+    padding: 16px 16px;
+    border-radius: 14px;
+  }
+  .card h2,
+  #nav-ult h2,
+  #nav-sw h2,
+  #nav-tone h2,
+  #nav-meeting h2,
+  #nav-industry h2,
+  .entry-card h2,
+  .business-card h2 {
+    font-size: 1.28rem;
+  }
+  .business-sample {
+    padding: 14px 14px;
+  }
+}
