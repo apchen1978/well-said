@@ -35,6 +35,7 @@ import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } 
 import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml } from "./entry-levels.js";
 import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
 import { BUSINESS_LEVEL_KEY, BUSINESS_PROGRESS_KEY, BUSINESS_LEVELS, businessHomeCard, businessPageHtml } from "./business-view.js";
+import { LEVEL_GUIDE_KEY, levelGuideHtml, levelDividerHtml, levelNoteHtml, applyLevelBadges } from "./level-guide.js";
 
 const EXAM_DATE = "2026-11-29";
 const MAX_PLAYS = 2;
@@ -499,6 +500,7 @@ function renderBusinessPage() {
   stopTimer(); audio.stop();
   app.classList.remove("home-focus");
   app.innerHTML = businessPageHtml(selectedBusinessLevel(), businessSceneId, store.get(BUSINESS_PROGRESS_KEY, {}), esc);
+  app.querySelector(".business-levels")?.insertAdjacentHTML("afterend", levelNoteHtml(selectedBusinessLevel()));
   window.scrollTo(0, 0);
 }
 function selectedEntryLevel() {
@@ -513,6 +515,14 @@ function renderEntrySelection() {
   if (level === "advanced") content?.remove();
   else if (content) content.outerHTML = entryContentHtml(level, entryTab, esc);
   else document.querySelector("#nav-entry-levels")?.insertAdjacentHTML("afterend", entryContentHtml(level, entryTab, esc));
+  // Business Everyday follows the Easy Start level until the visitor picks its level themselves (its own saved choice is never overwritten).
+  const business = document.querySelector("#nav-business");
+  if (business && !BUSINESS_LEVELS.includes(store.get(BUSINESS_LEVEL_KEY, null))) business.outerHTML = businessHomeCard(selectedBusinessLevel());
+  applyLevelBadges(app);
+}
+function levelGuideOpen() {
+  const saved = store.get(LEVEL_GUIDE_KEY, null);
+  return saved && typeof saved.open === "boolean" ? saved.open : true;
 }
 
 // 考前重點模式：收起文法、聽力小課程與分項練習。沒設定過時，考前 14 天內自動開啟；手動切換後以使用者的選擇為準。
@@ -809,11 +819,13 @@ function renderHome() {
     </header>
     ${activityOverview()}
     ${homeNav(dueQuestions.length, focus)}
+    ${levelGuideHtml(levelGuideOpen())}
     ${entryLevelCard(esc, selectedEntryLevel())}
     ${selectedEntryLevel() === "advanced" ? "" : entryContentHtml(selectedEntryLevel(), entryTab, esc)}
     ${businessHomeCard(selectedBusinessLevel())}
     ${focusBar(focus)}
     ${session ? resumeCard() : ''}
+    ${levelDividerHtml()}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
       ${areaImage("daily")}
       <p class="section-kicker">DAILY PICK · 今日精選</p>
@@ -1075,6 +1087,7 @@ function renderHome() {
 
   `;
   document.getElementById('speech-rate').value = String(audio.getRate());
+  applyLevelBadges(app);
   paintVocab();
   fillVoices();
   refreshOffline();
@@ -2228,7 +2241,20 @@ app.addEventListener("click", (e) => {
       else {
         const card = app.querySelector("#nav-business");
         if (card) card.outerHTML = businessHomeCard(d.level);
+        applyLevelBadges(app);
       }
+      break;
+    }
+    case "level-start": {
+      // "Not sure? Start here": the same as pressing Beginner in Easy Start, then show the Beginner content.
+      try { localStorage.setItem(ENTRY_LEVEL_KEY, "beginner"); } catch { /* Keep the button usable when storage is unavailable. */ }
+      entryTab = "words";
+      renderEntrySelection();
+      const target = document.querySelector("#entry-content") || document.querySelector("#nav-entry-levels");
+      const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      target?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      target?.querySelector("h2")?.setAttribute("tabindex", "-1");
+      target?.querySelector("h2")?.focus({ preventScroll: true });
       break;
     }
     case "business-open": renderBusinessPage(); break;
@@ -2553,6 +2579,10 @@ app.addEventListener("click", (e) => {
   }
 });
 
+// The level guide remembers whether the visitor folded it (toggle does not bubble, so listen in the capture phase).
+app.addEventListener("toggle", (e) => {
+  if (e.target?.id === "level-guide") store.set(LEVEL_GUIDE_KEY, { open: e.target.open });
+}, true);
 app.addEventListener("change", (e) => {
   if (e.target.dataset?.action === "preexam-tick") {
     const ticks = preExamTicks();
