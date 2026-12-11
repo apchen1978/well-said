@@ -10,7 +10,7 @@ export const ABOUT = {
 export const CREDENTIALS = [
   ["15 years in international sales, including mainland China channels and team management", "15 年國際業務經驗（含中國大陸通路與團隊管理）"],
   ["Accounting background, NCCU", "政大會計背景"],
-  ["TOEIC Gold Certificate (2019, score 955)", "多益金牌證書（2019，955 分）"],
+  ["TOEIC Gold Certificate (score 955, 2019)", "多益金牌證書（955 分，2019）"],
   ["Building with AI (AI-native)", "AI 原生建置經驗"]
 ];
 // 工作經歷：只列 Paul 親口給的職務，不寫公司名與年份（沒有依據就不加）。2026-12-03：拿掉「銀行國外部」（Paul 之後寫履歷不會放，避免矛盾），新增國際業務總監與行銷總監。
