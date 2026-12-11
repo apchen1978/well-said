@@ -1832,6 +1832,9 @@ body {
 @media (max-width: 640px) {
   .entry-art, .business-scene-art { float: none; width: 100%; max-height: 160px; margin: 0 0 16px; }
 }
+/* Keep the three level buttons on one row on wider screens: they start below the floated illustration instead of squeezing beside it. */
+@media (min-width: 641px) { .entry-card .entry-levels, .business-card .business-levels { clear: both; } }
+
 
 /* level guide */
 .level-guide { border-left: 4px solid var(--ok); }
