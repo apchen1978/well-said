@@ -1860,6 +1860,13 @@ body {
 .level-divider { margin: 22px 0 6px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font-size: .875rem; font-weight: 650; text-align: center; }
 .level-note { margin: 8px 0 0; font-size: .9375rem; }
 
+/* Subtitle refresh: "English for Life & Work" is longer than the old label, so ease the letter spacing; Chinese line beneath. */
+.home-header h1 .brand-sub { letter-spacing: .12em; line-height: 1.3; }
+.home-header h1 .brand-sub-zh { margin: 6px 0 0 42px; font-size: .95rem; font-weight: 600; letter-spacing: .18em; color: var(--muted); }
+@media (max-width: 640px) {
+  .home-header h1 .brand-sub { letter-spacing: .08em; }
+  .home-header h1 .brand-sub-zh { margin-left: 42px; font-size: .9rem; letter-spacing: .14em; }
+
 /* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */
 :root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
 .motion-ready .m-wait { opacity: 0; transform: translateY(10px); }
