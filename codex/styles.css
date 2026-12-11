@@ -1866,4 +1866,21 @@ body {
 @media (max-width: 640px) {
   .home-header h1 .brand-sub { letter-spacing: .08em; }
   .home-header h1 .brand-sub-zh { margin-left: 42px; font-size: .9rem; letter-spacing: .14em; }
+
+/* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */
+:root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
+.motion-ready .m-wait { opacity: 0; transform: translateY(10px); }
+.motion-ready .m-wait.is-in { opacity: 1; transform: none; transition: opacity .5s var(--m-ease) var(--d, 0ms), transform .5s var(--m-ease) var(--d, 0ms); }
+@keyframes m-pop { 0% { opacity: .35; transform: scale(1); } 55% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+.business-feedback.is-correct.m-pop, .entry-feedback.is-correct.m-pop { transform-origin: left center; animation: m-pop .4s var(--m-ease); }
+/* Only a real mouse lifts a card; a tap on a phone leaves no hover behind. */
+@media (hover: hover) and (pointer: fine) {
+  .entry-card:hover, .business-card:hover, .level-guide:hover, .ult-card:hover, .sw-card:hover, .industry-card:hover, .business-lesson:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+  .business-scene-nav .btn:hover:not(:disabled) { transform: translateY(-2px); }
+}
+@media (hover: none) { .btn:hover:not(:disabled) { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .m-wait, .motion-ready .m-wait.is-in { opacity: 1; transform: none; transition: none; }
+  .business-feedback.is-correct.m-pop, .entry-feedback.is-correct.m-pop { animation: none; }
+  .entry-card:hover, .business-card:hover, .level-guide:hover, .ult-card:hover, .sw-card:hover, .industry-card:hover, .business-lesson:hover, .business-scene-nav .btn:hover:not(:disabled) { transform: none; }
 }
