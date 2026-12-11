@@ -1834,3 +1834,28 @@ body {
 }
 /* Keep the three level buttons on one row on wider screens: they start below the floated illustration instead of squeezing beside it. */
 @media (min-width: 641px) { .entry-card .entry-levels, .business-card .business-levels { clear: both; } }
+
+
+/* level guide */
+.level-guide { border-left: 4px solid var(--ok); }
+.level-guide-summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
+.level-guide-summary::-webkit-details-marker { display: none; }
+.level-guide-summary::after { content: "▾"; margin-left: auto; padding-left: 12px; color: var(--muted); transition: transform .15s ease; }
+.level-guide:not([open]) .level-guide-summary::after { transform: rotate(-90deg); }
+.level-guide-closed-label { display: none; color: var(--muted); font-weight: 650; }
+.level-guide:not([open]) .level-guide-open-label { display: none; }
+.level-guide:not([open]) .level-guide-closed-label { display: inline; }
+.level-guide-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.level-guide-item { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.level-guide-item b span { color: var(--muted); font-weight: 600; }
+.level-guide-item p { margin: 4px 0 0; }
+.level-guide-en { font-size: .875rem; }
+.level-guide-start { width: 100%; margin-top: 12px; min-height: 48px; }
+.level-guide-start span { display: block; font-size: .8125rem; font-weight: 500; opacity: .85; }
+@media (max-width: 719px) { .level-guide-en { display: none; } .level-guide-item { padding: 8px 12px; } }
+@media (min-width: 720px) { .level-guide-list { grid-template-columns: repeat(3, 1fr); } .level-guide-start { width: auto; } }
+.level-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px solid currentColor; border-radius: 999px; font-size: .6875rem; font-weight: 700; letter-spacing: 0; vertical-align: middle; white-space: nowrap; }
+.level-badge-advanced { color: var(--warn); }
+.level-badge-all { color: var(--ok); }
+.level-divider { margin: 22px 0 6px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font-size: .875rem; font-weight: 650; text-align: center; }
+.level-note { margin: 8px 0 0; font-size: .9375rem; }
