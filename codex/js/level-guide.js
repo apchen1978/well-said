@@ -8,30 +8,30 @@ export const LEVEL_GUIDE = [
     id: "beginner",
     zh: "初級",
     en: "Beginner",
-    descZh: "剛開始或很久沒碰英文。從生活單字、簡單句子開始，看得懂「Hello, I'm Chen.」這樣的句子就可以。",
-    descEn: "New to English or returning after a long break. Start with everyday words and short sentences.",
+    descZh: "適合剛起步，或很多年沒碰英文的人。從生活單字和簡單句子開始。",
+    descEn: "For anyone just starting out or coming back after years away. Start with everyday words and short sentences.",
   },
   {
     id: "intermediate",
     zh: "中級",
     en: "Intermediate",
-    descZh: "看得懂簡單的英文 email 或訊息，想開始用在工作上。練習常用商務片語和短對話。",
-    descEn: "You can read a simple email or message and want to use English at work. Practise common business phrases and short dialogues.",
+    descZh: "適合看得懂、但還說不太出口的人。練習常用商務片語和短對話，慢慢說得出口。",
+    descEn: "For learners who understand more than they can say. Practise common business phrases and short dialogues.",
   },
   {
     id: "advanced",
     zh: "進階",
     en: "Advanced",
-    descZh: "已有多益約 700 分以上的程度，或常需要用英文處理商務信件、會議。直接練商務聽力、閱讀、說與寫。",
-    descEn: "Around TOEIC 700 or above, or you often handle business emails and meetings in English. Go straight to business listening, reading, speaking and writing.",
+    descZh: "Well Said 的商務英文，給需要在會議、郵件和客戶往來中真正用得上英文的上班族。",
+    descEn: "Well Said's business English, for professionals who need practical English in real meetings, emails and client conversations.",
   },
 ];
 
 // A shorter line for the Business Everyday page, shown under the level buttons.
 export const LEVEL_SHORT = {
-  beginner: { zh: "剛開始或很久沒碰英文：從生活單字、簡單句子開始。", en: "New or returning: start with everyday words and short sentences." },
-  intermediate: { zh: "看得懂簡單的英文 email，想用在工作上：練常用商務片語與短對話。", en: "You can read a simple email and want to use English at work: business phrases and short dialogues." },
-  advanced: { zh: "多益約 700 分以上，或常用英文處理信件、會議：直接練商務聽、讀、說、寫。", en: "Around TOEIC 700 or above, or English is part of your job: go straight to business listening, reading, speaking and writing." },
+  beginner: { zh: "適合剛起步，或很多年沒碰英文的人。", en: "For anyone just starting out or coming back after years away." },
+  intermediate: { zh: "適合看得懂、但還說不太出口的人。", en: "For learners who understand more than they can say." },
+  advanced: { zh: "商務英文：給需要在會議、郵件和客戶往來中真正用得上英文的上班族。", en: "Business English for professionals who need practical English in real work situations." },
 };
 
 export function levelGuideHtml(open = true) {
