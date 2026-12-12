@@ -491,7 +491,7 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["nav-entry-levels", "輕鬆起步"], ["nav-business", "商務"], ["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-meeting", "會議"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-industry", "行業"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
+const HOME_NAV = [["learn-start", "起步"], ["nav-ult", "精選"], ["business-path", "商務"], ["nav-practice", "聽力"], ["nav-industry", "字彙"], ["nav-grammar", "文法"], ["nav-phrases", "片語"], ["toeic", "TOEIC"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
 let entryTab = "words";
 let businessSceneId = "greeting";
@@ -516,6 +516,23 @@ function renderBusinessPage() {
 function selectedEntryLevel() {
   try { const value = localStorage.getItem(ENTRY_LEVEL_KEY); return ["beginner", "intermediate", "advanced"].includes(value) ? value : "beginner"; }
   catch { return "beginner"; }
+}
+function startLearning(level) {
+  if (!["beginner", "intermediate", "advanced"].includes(level)) return;
+  try { localStorage.setItem(ENTRY_LEVEL_KEY, level); } catch { /* Storage may be disabled. */ }
+  entryTab = "words";
+  renderEntrySelection();
+  if (level === "advanced") {
+    renderSpeakWrite(app, store, KEY_SW_DRAFTS);
+    return;
+  }
+  holdProgress();
+  openLastEntryLesson();
+  if (!app.querySelector("#entry-content .entry-fold[open]")) {
+    const first = app.querySelector("#entry-content .entry-fold");
+    if (first) first.open = true;
+  }
+  focusItem(app.querySelector("#entry-content"));
 }
 function renderEntrySelection() {
   const level = selectedEntryLevel();
@@ -614,6 +631,7 @@ function goToPosition(position) {
     if (selectedEntryLevel() !== arg) { try { localStorage.setItem(ENTRY_LEVEL_KEY, arg); } catch { /* storage unavailable */ } }
     entryTab = kind.slice(6);
     if (!app.querySelector("#nav-entry-levels")) renderHome();
+    document.getElementById("learn-start").open = true;
     renderEntrySelection();
     if (kind === "entry-phrases") focusItem(app.querySelectorAll("#entry-content .entry-phrase-list > li")[position.item] ?? app.querySelector("#entry-content"));
     else {
@@ -685,12 +703,16 @@ function partGuideBlock(p, seen) {
     <h3>最後提醒</h3><ul class="pg-remember">${p.remember.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
     <label class="pg-seen"><input type="checkbox" data-action="guide-tick" data-part="${p.part}"${seen[p.part] ? " checked" : ""}> 這個 Part 看過了</label></article>`;
 }
+// Keep the source notes intact while using plain labels in the guides.
+function guideText(text) {
+  return esc(text.replaceAll("，非官方", "").replaceAll("官方樣題", "公開樣題").replaceAll("官方題本", "練習題本"));
+}
 function renderPartGuide() {
   audio.stop();
   const seen = partGuideSeen();
   const done = PART_GUIDE.filter((p) => seen[p.part]).length;
   app.innerHTML = `<section class="card part-guide"><p class="section-kicker">BEFORE THE TEST · 7 PARTS</p><h1>7 個 Part 考前速查</h1>
-    <p class="muted">考前 30 分鐘看下面的「一頁總覽」；有 1 小時再往下看每個 Part 的 3 個經典題型。${esc(PART_GUIDE_NOTE)} 已看 <b data-guide-done>${done}</b> / ${PART_GUIDE.length}。</p>
+    <p class="muted">考前 30 分鐘看下面的「一頁總覽」；有 1 小時再往下看每個 Part 的 3 個經典題型。${guideText(PART_GUIDE_NOTE)} 已看 <b data-guide-done>${done}</b> / ${PART_GUIDE.length}。</p>
     <div class="pg-jump" role="navigation" aria-label="跳到 Part">${PART_GUIDE.map((p) => `<button type="button" class="btn small" data-action="guide-jump" data-target="pg-${p.part}">Part ${p.part}</button>`).join("")}</div>
     <article class="preexam-block"><p class="section-kicker">30 MIN</p><h2>一頁總覽</h2><ol class="pg-overview">${PART_GUIDE.map((p) => `<li><b>Part ${p.part} ${esc(p.name)}</b> <span class="muted">${esc(p.section)}・${esc(p.count)}</span><br>${esc(p.glance)}</li>`).join("")}</ol></article>
     ${PART_GUIDE.map((p) => partGuideBlock(p, seen)).join("")}
@@ -706,7 +728,7 @@ function renderPreExam() {
   const days = examDaysLeft();
   app.innerHTML = `<section class="card preexam-page"><p class="section-kicker">BEFORE THE TEST${days !== null && days >= 0 ? ` · ${days === 0 ? "今天考試" : `還有 ${days} 天`}` : ""}</p><h1>考前黃金 30–60 分鐘</h1>
     <p class="preexam-principle">${esc(PREEXAM_PRINCIPLE)}</p>
-    <p class="muted">整理自公開的備考建議與考生經驗，不是 ETS 官方規定，也不保證分數；實際規定以你的考試通知為準。已勾選 <b data-preexam-done>${done}</b> / ${total} 項。</p>
+    <p class="muted">整理自公開的備考建議與考生經驗，僅供練習參考；實際規定以你的考試通知為準。已勾選 <b data-preexam-done>${done}</b> / ${total} 項。</p>
     ${PREEXAM_BLOCKS.map((block) => `<article class="preexam-block"><p class="section-kicker">${esc(block.when)}</p><h2>${esc(block.title)}</h2><p class="muted">${esc(block.intro)}</p>
       <ul class="preexam-list">${block.items.map((item) => `<li><label><input type="checkbox" data-action="preexam-tick" data-id="${esc(item.id)}"${ticks[item.id] ? " checked" : ""}><span>${esc(item.text)}</span></label></li>`).join("")}</ul>
       ${block.id === "gate" ? `<h3>題感暖機（約 10 分鐘）</h3><div class="preexam-warmup">${PREEXAM_WARMUP.map((w) => `<button type="button" class="btn" data-action="${esc(w.action)}"><b>${esc(w.label)}</b><small>${esc(w.hint)}</small></button>`).join("")}</div>` : ""}
@@ -717,7 +739,7 @@ function renderPreExam() {
       <ul class="preexam-pace">${PREEXAM_PACE.rows.map((r) => `<li><b>${esc(r.label)}</b>　${esc(r.value)}</li>`).join("")}</ul><p class="muted">${esc(PREEXAM_PACE.note)}</p></article>
     <article class="preexam-block"><p class="section-kicker">IN THE ROOM</p><h2>考試中急救</h2>
       ${PREEXAM_RESCUE.map((r) => `<h3>${esc(r.title)}</h3><p>${esc(r.body)}</p>`).join("")}</article>
-    <p class="tips-sources">參考：${PREEXAM_SOURCES.map((source) => `<a href="${esc(source.href)}" target="_blank" rel="noopener noreferrer">${esc(source.name)}</a>`).join(" · ")}。個人整理，非官方，僅供練習參考。</p>
+    <p class="tips-sources">參考：${PREEXAM_SOURCES.map((source) => `<a href="${esc(source.href)}" target="_blank" rel="noopener noreferrer">${esc(source.name)}</a>`).join(" · ")}。個人整理，僅供練習參考。</p>
     <div class="row"><button type="button" class="btn" data-action="part-guide">7 個 Part 速查</button><button type="button" class="btn" data-action="tips">各 Part 完整答題技巧</button><button type="button" class="btn" data-action="preexam-reset">清除勾選</button><button type="button" class="btn primary" data-action="home">回首頁</button></div></section>`;
   window.scrollTo(0, 0);
 }
@@ -726,9 +748,7 @@ function phrasesSection() {
   return `<section class="card phrases-card" id="nav-phrases" aria-labelledby="phrases-title">
       <p class="vocabulary-eyebrow">PHRASES &amp; PARAPHRASE</p>
       <h2 id="phrases-title">片語・搭配詞・同義改寫</h2>
-      <div class="vocab-actions"><button type="button" class="btn primary" data-action="speed-start">快速反應 10 題</button><button type="button" class="btn" data-action="speed-start" data-mode="response">只練 Part 2 應答</button><button type="button" class="btn" data-action="speed-start" data-mode="pos">只練 Part 5 詞性</button></div>
-      <p class="muted">前面的 Part 練得快，時間才留得給 Part 7。快練混合搭配詞、同義改寫、Part 2 應答和 Part 5 詞性，每題限時 8–10 秒，練的是反應速度。</p>
-      <p class="muted">Part 5 的字彙題常考「固定搭配」，Part 3、4、7 的選項常把原文換個說法。這裡整理 ${COLLOCATIONS.length} 組搭配、${PARAPHRASES.length} 組同義改寫和 Email 常用句（本站原創整理，非官方字表）。</p>
+      <p class="muted">從 ${COLLOCATIONS.length} 組搭配詞、${PARAPHRASES.length} 組同義改寫和常用信件用語，學會用不同方式表達同一件事。</p>
       <details class="grammar-list"><summary>搭配詞 ${COLLOCATIONS.length} 組（含挖空自測）</summary>
         <p class="muted">把「動詞＋名詞」或「形容詞＋介系詞」當成一個單位記，不要拆開背。</p>
         <ul class="phrase-list">${COLLOCATIONS.map((item) => `<li><b lang="en">${esc(item[0])}</b> · ${esc(item[1])}<br><span lang="en">${esc(item[2])}</span> <span class="muted">${esc(item[3])}</span></li>`).join("")}</ul>
@@ -740,7 +760,7 @@ function phrasesSection() {
         <table class="phrase-table"><thead><tr><th>原文常見</th><th>選項可能換成</th><th>意思</th></tr></thead><tbody>${PARAPHRASES.map(([a, b, c]) => `<tr><td lang="en">${esc(a)}</td><td lang="en">${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}</tbody></table>
       </details>
       <details class="grammar-list"><summary>Email 常用句 ${EMAIL_PHRASES.length} 句</summary>
-        <p class="muted">Part 7 的信件題先抓寄信目的：第一段通常有。</p>
+        <p class="muted">讀信時，先從第一段找出對方寫信的目的。</p>
         <ul class="phrase-list">${EMAIL_PHRASES.map(([a, b]) => `<li><b lang="en">${esc(a)}</b><br><span class="muted">${esc(b)}</span></li>`).join("")}</ul>
       </details>
     </section>`;
@@ -752,8 +772,8 @@ function grammarSection() {
   const right = grammarRightTotal(progress);
   return `<section class="card grammar-card home-extra" id="nav-grammar" aria-labelledby="grammar-title">
       <p class="vocabulary-eyebrow">GRAMMAR</p>
-      <h2 id="grammar-title">常考文法</h2>
-      <p class="muted">Part 5、Part 6 最常出現的 ${GRAMMAR.length} 個文法考點：祈使句、建議要求後接原形、過去分詞、詞性、代名詞、時態、主被動等。每個主題有規則、陷阱、例句和小練習（共 ${quizCount} 題）。內容由本站整理與自寫。</p>
+      <h2 id="grammar-title">實用文法</h2>
+      <p class="muted">用中英例句學會時態、詞性和句子結構。共 ${GRAMMAR.length} 個主題，每個主題都有說明和小練習。</p>
       <p>已答對 <b data-grammar-total>${right}</b> / ${quizCount} 題</p>
       <progress aria-label="文法練習進度" data-grammar-bar value="${right}" max="${quizCount}"></progress>
       <div class="vocab-actions"><button type="button" class="btn primary" data-action="grammar-drill">練 5 題文法</button></div>
@@ -771,10 +791,10 @@ function grammarSection() {
 }
 
 // Section shortcuts: sticky bar on wide screens, bottom tab bar on phones. Text only, no icons.
-function examInfoFolds() {
+function examInfoFolds(photoCount) {
   return `
-    <details class="card fold"><summary><h2>官方樣題與練習方式</h2><span class="fold-hint">官方公開樣題連結</span></summary><p>先做一套練習，再從錯題解析找失分原因；閱讀可獨立練習。可選四套 200 題分段計時練習，或使用短題組；照片題目前有 ${photoCount} 題試做。</p><p><a href="https://www.ets.org/pdfs/toeic/toeic-listening-reading-sample-test.pdf" target="_blank" rel="noopener">ETS 官方公開樣題 PDF（含解答與聽力稿）</a> · <a href="https://toeic.com.tw/toeic/listening-reading/about/content/" target="_blank" rel="noopener">台灣官方題型與時間</a></p><p class="muted">官方內容於來源頁開啟；本機題庫與官方樣題分開。正式閱讀為 100 題、75 分鐘。</p></details>
-    <details class="card fold"><summary><h2>正式考試與素材庫</h2><span class="fold-hint">正式題數、時間與官方範例</span></summary><p>正式 Listening 100 題／約 45 分鐘；Reading 100 題／75 分鐘。實際作答約 2 小時，連基本資料及問卷約 2.5 小時。</p><details><summary>查看正式題數分配</summary><p>Part 1 照片 6 題 · Part 2 應答 25 題 · Part 3 對話 39 題 · Part 4 獨白 30 題。</p><p>Part 5 句子填空 30 題 · Part 6 段落填空 16 題 · Part 7 單篇 29 題、多篇 25 題。</p></details><p>台灣官方範例（在來源頁練習與核對答案）：</p><ul><li><a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample03.html" target="_blank" rel="noopener">Part 3 聽力對話</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample04.html" target="_blank" rel="noopener">Part 4 聽力獨白</a></li><li><a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample05.html" target="_blank" rel="noopener">Part 5 句子填空</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample06.html" target="_blank" rel="noopener">Part 6 段落填空</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample07_03.html" target="_blank" rel="noopener">Part 7 多篇閱讀</a></li></ul><p class="muted">新增挑戰 03：聽力 20 題＋閱讀 20 題；也可只選閱讀 03。做完可以依錯題與弱項，決定下一回要練聽力、閱讀或照片題。</p></details>
+    <details class="card fold"><summary><h2>公開樣題與練習方式</h2><span class="fold-hint">公開樣題連結</span></summary><p>先做一套練習，再從錯題解析找失分原因；閱讀可獨立練習。可選四套 200 題分段計時練習，或使用短題組；照片題目前有 ${photoCount} 題試做。</p><p><a href="https://www.ets.org/pdfs/toeic/toeic-listening-reading-sample-test.pdf" target="_blank" rel="noopener">ETS 公開樣題 PDF（含解答與聽力稿）</a> · <a href="https://toeic.com.tw/toeic/listening-reading/about/content/" target="_blank" rel="noopener">台灣公開題型與時間</a></p><p class="muted">公開內容於來源頁開啟；本機題庫與公開樣題分開。正式閱讀為 100 題、75 分鐘。</p></details>
+    <details class="card fold"><summary><h2>正式考試與素材庫</h2><span class="fold-hint">正式題數、時間與公開範例</span></summary><p>正式 Listening 100 題／約 45 分鐘；Reading 100 題／75 分鐘。實際作答約 2 小時，連基本資料及問卷約 2.5 小時。</p><details><summary>查看正式題數分配</summary><p>Part 1 照片 6 題 · Part 2 應答 25 題 · Part 3 對話 39 題 · Part 4 獨白 30 題。</p><p>Part 5 句子填空 30 題 · Part 6 段落填空 16 題 · Part 7 單篇 29 題、多篇 25 題。</p></details><p>台灣公開範例（在來源頁練習與核對答案）：</p><ul><li><a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample03.html" target="_blank" rel="noopener">Part 3 聽力對話</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample04.html" target="_blank" rel="noopener">Part 4 聽力獨白</a></li><li><a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample05.html" target="_blank" rel="noopener">Part 5 句子填空</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample06.html" target="_blank" rel="noopener">Part 6 段落填空</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample07_03.html" target="_blank" rel="noopener">Part 7 多篇閱讀</a></li></ul><p class="muted">新增挑戰 03：聽力 20 題＋閱讀 20 題；也可只選閱讀 03。做完可以依錯題與弱項，決定下一回要練聽力、閱讀或照片題。</p></details>
   `;
 }
 function examPrepBlocks() {
@@ -800,13 +820,13 @@ function examPrepBlocks() {
       <h3>練完怎麼複習</h3>
       <p>聽力錯題先重聽，再對照逐字稿，分辨是沒聽清、字彙不熟還是誤解；閱讀錯題回原文找證據，再看解析。把重複錯誤留在錯題清單。</p>
       <p class="notice"><b>正式考試規則：</b>聽力和閱讀各有規定作答時間；不能在其中一區作答或修改另一區的答案。</p>
-      <p class="tips-sources">參考：<a href="https://www.dcard.tw/f/english_tests/p/261823171" target="_blank" rel="noopener">Dcard 945 備考心得（2025）</a> · <a href="https://www.ptt.cc/bbs/TOEIC/M.1746338764.A.880.html" target="_blank" rel="noopener">PTT 990 考生心得（2025）</a> · <a href="https://www.toeic.com.tw/quick-links/faq/toeic-listening-reading/test-regulations/skip-section-prohibited" target="_blank" rel="noopener">台灣多益官方作答規定</a></p>
+      <p class="tips-sources">參考：<a href="https://www.dcard.tw/f/english_tests/p/261823171" target="_blank" rel="noopener">Dcard 945 備考心得（2025）</a> · <a href="https://www.ptt.cc/bbs/TOEIC/M.1746338764.A.880.html" target="_blank" rel="noopener">PTT 990 考生心得（2025）</a> · <a href="https://www.toeic.com.tw/quick-links/faq/toeic-listening-reading/test-regulations/skip-section-prohibited" target="_blank" rel="noopener">台灣多益公開作答規定</a></p>
     </details>
   `;
 }
 
 function homeNav(reviewCount, focus = false) {
-  return `<nav class="home-nav" aria-label="首頁快速跳轉">${HOME_NAV.filter(([id]) => !(focus && HOME_NAV_EXTRA.has(id))).map(([id, label], i) => `<button type="button" class="home-nav-item${i === 0 ? " is-active" : ""}" data-action="home-jump" data-target="${id}"><span class="nav-area-dot" aria-hidden="true"></span>${label}${id === "nav-review" && reviewCount ? `<span class="home-nav-count" aria-label="${reviewCount} 項待複習">${reviewCount > 99 ? "99+" : reviewCount}</span>` : ""}</button>`).join("")}</nav>`;
+  return `<nav class="home-nav" aria-label="首頁快速跳轉">${HOME_NAV.filter(([id]) => !(focus && HOME_NAV_EXTRA.has(id))).map(([id, label], i) => `<button type="button" class="home-nav-item${i === 0 ? " is-active" : ""}" data-action="home-jump" data-target="${id}"><span class="nav-area-dot" aria-hidden="true"></span>${label}${id === "toeic" && reviewCount ? `<span class="home-nav-count" aria-label="${reviewCount} 項待複習">${reviewCount > 99 ? "99+" : reviewCount}</span>` : ""}</button>`).join("")}</nav>`;
 }
 
 let navFrame = 0;
@@ -935,7 +955,9 @@ function activityOverview() {
     <p class="activity-note">最近 7 天 · 只記在這台裝置，累了就停。</p></div></section>`;
 }
 
-function renderHome() {
+function renderHome(keepGroups = false) {
+  // Keep expanded groups when a setting redraws the current home page.
+  const expanded = keepGroups ? [...app.querySelectorAll("details[open][id]")].map(el => el.id) : [];
   stopTimer();
   audio.stop();
   pauseOfficialPlayback();
@@ -962,64 +984,85 @@ function renderHome() {
       ${areaImage("hero")}
       <p class="home-eyebrow">BUSINESS ENGLISH <span aria-hidden="true">/</span> LISTENING &amp; READING</p>
       <h1><span class="brand-gold">Well Said</span><span class="brand-sub">English for Life &amp; Work</span><span class="brand-sub-zh" lang="zh-Hant">從生活到職場的英文</span></h1>
-      <p class="home-intro">跟 Paul 一起練商務英文：四種口音的聽力，加上商務文章閱讀。<span class="home-intro-more">每天一點點：聽懂、讀懂，再說得漂亮。</span></p>
-      <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
+      <p class="home-intro">想用英文聊生活、回信或開會？選個適合你的起點，從一句話開始。</p>
     </header>
     ${resumeCardHtml(progressNow(), progressCtx())}
-    ${activityOverview()}
+    <details id="learn-start">
+      <summary class="btn primary">開始學習 <span lang="en">Start learning</span></summary>
+      ${entryLevelCard(esc, selectedEntryLevel())}
+      ${selectedEntryLevel() === "advanced" ? "" : entryContentHtml(selectedEntryLevel(), entryTab, esc)}
+      ${levelGuideHtml(levelGuideOpen())}
+    </details>
     ${homeNav(dueQuestions.length, focus)}
-    ${levelGuideHtml(levelGuideOpen())}
-    ${entryLevelCard(esc, selectedEntryLevel())}
-    ${selectedEntryLevel() === "advanced" ? "" : entryContentHtml(selectedEntryLevel(), entryTab, esc)}
-    ${businessHomeCard(selectedBusinessLevel())}
-    ${focusBar(focus)}
-    ${session ? resumeCard() : ''}
     ${levelDividerHtml()}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
       ${areaImage("daily")}
       <p class="section-kicker">DAILY PICK · 今日精選</p>
       <h2 id="ult-title">今日精選 ${ultimateMinutes()} 分鐘</h2>
-      <p class="muted">聽美、英、加、澳四種口音，讀商務郵件、公告與文章，各挑最值得看的內容。中英對照：英文在上、中文在下，選一個答案立刻看到對錯與解析。不計分、不計時，累了就停。</p>
-      <button class="btn primary" data-action="ultimate">開始今日精選（約 ${ultimateMinutes()} 分鐘）</button>
+      <p class="muted">聽四種口音，讀郵件和公告。每段都有中英對照和解說，隨時可以停下來。</p>
+      <button class="btn primary" data-action="ultimate">開始今日精選</button>
     </section>
-
-
+    <header class="learning-group" id="business-path"><h2>商務英文 <span lang="en">Business English</span></h2><p>需要和客戶或同事用英文溝通？先學情境用語，再練說寫、開會和調整語氣。</p>
+      <div class="row">
+        <button class="btn small" data-action="home-jump" data-target="nav-business">01 商務日常</button>
+        <button class="btn small" data-action="home-jump" data-target="nav-sw">02 說與寫</button>
+        <button class="btn small" data-action="home-jump" data-target="nav-meeting">03 會議</button>
+        <button class="btn small" data-action="home-jump" data-target="nav-tone">04 語氣</button>
+      </div>
+    </header>
+    ${businessHomeCard(selectedBusinessLevel())}
     <section class="card sw-card" id="nav-sw" aria-labelledby="sw-title">
       ${areaImage("speak")}
-      <p class="section-kicker">SPEAK &amp; WRITE · 說與寫</p>
-      <h2 id="sw-title">商務說與寫：email、意見短文、口說錄音</h2>
-      <p class="muted">練真實的職場訊息：回覆客戶 email、寫意見短文、30–60 秒口說。有計時、錄音回放、參考範例（中英對照）和自評清單；草稿與錄音只留在這台裝置。</p>
+      <p class="section-kicker">02 · SPEAK &amp; WRITE</p>
+      <h2 id="sw-title">商務說與寫</h2>
+      <p class="muted">試著回覆客戶來信，或錄下自己的說法，再對照範例。草稿和錄音只留在這台裝置。</p>
       <button class="btn primary" data-action="sw-open">開始說與寫</button>
-    </section>
-
-    <section class="card tone-card" id="nav-tone" aria-labelledby="tone-title">
-      ${areaImage("tone")}
-      <p class="section-kicker">TONE CALIBRATION · 語氣光譜</p>
-      <h2 id="tone-title">Say It Better：外商職場高情商英文</h2>
-      <p class="muted">8 個真實跨國情境（催簽核、拒交期、會議反對、通報延誤、談範圍邊界）。對照「太直白／過度客套／Well Said 專業版」，練出不卑不亢的商務語氣，並一鍵複製關鍵句型。</p>
-      <button class="btn primary" data-action="tone-open">開始語氣光譜（8 情境）</button>
     </section>
 
     <section class="card mk-card" id="nav-meeting" aria-labelledby="mk-title">
       ${areaImage("meeting")}
-      <p class="section-kicker">MEETING SURVIVAL KIT · 5 分鐘會議急救包</p>
-      <h2 id="mk-title">跨國會議即時句庫 ＋ 我的常用句庫</h2>
-      <p class="muted">開英文 Teams / Zoom 前 3 分鐘速覽：涵蓋開場、禮貌插話、聽不懂求確認、爭取思考時間、委婉反對與會後收尾 24 句；支援一鍵朗讀、複製與星號收藏（本機離線保存）。</p>
+      <p class="section-kicker">03 · MEETING SURVIVAL KIT</p>
+      <h2 id="mk-title">會議急救包</h2>
+      <p class="muted">從開場、插話到確認意思，挑一句跟著念，或收藏下次開會要用的句子。</p>
       <div class="row">
         <button class="btn primary" data-action="mk-open">開啟會議急救包（24 句）</button>
         <button class="btn" data-action="mk-saved">★ 我的常用句庫（${loadSavedPhraseIds(store).size}）</button>
       </div>
     </section>
 
+    <section class="card tone-card" id="nav-tone" aria-labelledby="tone-title">
+      ${areaImage("tone")}
+      <p class="section-kicker">04 · TONE CALIBRATION</p>
+      <h2 id="tone-title">語氣光譜</h2>
+      <p class="muted">催進度、婉拒或表達不同意見時，比較三種說法，找到禮貌又清楚的語氣。</p>
+      <button class="btn primary" data-action="tone-open">開始語氣光譜（8 情境）</button>
+    </section>
+
+    <header class="learning-group home-extra"><h2>聽懂對話 <span lang="en">Listening</span></h2><p>跟不上英文對話時，先聽一小段，再對照逐字稿找出沒聽清楚的地方。</p></header>
+    <section class="card lesson-entry home-extra" id="nav-practice"><p class="section-kicker">LISTENING LESSONS</p><h2>聽力小課程</h2><p>聽美、英、加、澳四種口音，搭配中文概要和實用片語。</p><button class="btn primary" data-action="lessons">開始聽小課程</button></section>
+    <header class="learning-group"><h2>字彙與文法 <span lang="en">Words &amp; Grammar</span></h2><p>想把句子說得更自然？從工作常用詞、句型和片語中挑一個主題看例句。</p></header>
     <section class="card industry-card" id="nav-industry" aria-labelledby="industry-title">
       ${areaImage("industry")}
       <p class="section-kicker">INDUSTRY PACKS · 行業字彙包</p>
-      <h2 id="industry-title">四個行業的商務實戰搭配詞（${INDUSTRY_PACKS.reduce((sum, pack) => sum + pack.items.length, 0)} 筆）</h2>
+      <h2 id="industry-title">行業字彙包</h2>
       <p class="muted">貿易與出口、財會與風控、建材與居家裝飾、AI 與自動化工作，各 30 筆真實商務郵件例句；附中英對照與挖空自測。</p>
       <button class="btn primary" data-action="industry-open">開啟行業字彙包（${INDUSTRY_PACKS.length} 包）</button>
     </section>
-    ${EXAM_PREP_UI ? preExamCard() : ""}
+    ${grammarSection()}
+    ${phrasesSection()}
+    ${activityOverview()}
 
+    <details class="card fold more-details" id="toeic">
+      <summary><h2>TOEIC 練習區</h2><span class="fold-hint">完整模考、成績、錯題與考前準備</span></summary>
+      <div class="row">
+        <button class="btn" data-action="home-jump" data-target="nav-mock">閱讀完整模考</button>
+        <button class="btn" data-action="home-jump" data-target="nav-listening-mock">聽力完整模考</button>
+        <button class="btn" data-action="home-jump" data-target="nav-review">成績與錯題</button>
+        <button class="btn" data-action="home-jump" data-target="nav-more">分項快練</button>
+        <button class="btn" data-action="home-jump" data-target="nav-preexam">考前準備</button>
+      </div>
+    ${session ? resumeCard() : ''}
+    <div id="nav-review">
     ${todayStrip(dueQuestions.length, history)}
 
     ${EXAM_PREP_UI ? `<section class="card plan-card" id="plan-card" aria-labelledby="plan-title">${planCardInner()}</section>` : ""}
@@ -1031,7 +1074,7 @@ function renderHome() {
         <div class="stat"><b>${formatDuration(last.secUsed)}</b>耗時</div>
       </div></section>` : ""}
 
-    <section class="card" id="nav-review">
+    <section class="card">
       ${areaImage("review")}
       <h2>弱項追蹤與推薦</h2>
       ${weak.length ? weak.map((w) => `
@@ -1048,12 +1091,17 @@ function renderHome() {
       <div class="row">${[1,2,3,4,5,6,7].map((part) => { const count = dueQuestions.filter((q) => q.part === part).length; return count ? `<button class="btn small" data-action="review-wrong" data-part="${part}">Part ${part} · ${count} 題</button>` : ''; }).join('')}</div>
       ${wrongReasonSummary()}
     </section>
-
-    ${EXAM_PREP_UI ? examPrepBlocks() : ""}
-
-
+    ${history.length ? `<section class="card"><h2>作答紀錄</h2><table><thead><tr><th>日期</th><th>類型</th><th>正確率</th><th>耗時</th><th></th></tr></thead><tbody>
+      ${history.slice().reverse().slice(0, 15).map((h) => `<tr><td>${new Date(h.date).toLocaleString("zh-TW", { hour12: false })}</td><td>${h.mode === "diagnostic" ? "完整／混合" : h.mode === "review" ? "錯題複習" : h.mode === "reading" ? "閱讀專練" : h.mode === "listening" ? "聽力專練" : "弱項練習"}${sectionBadge(h.section)}${readingVariantBadge(h)}${h.peeked ? ' <span class="tag practice">練習成績</span>' : ''}</td><td>${Math.round((h.correct / h.total) * 100)}%</td><td>${formatDuration(h.secUsed)}</td><td><button class="btn small" data-action="view" data-id="${h.id}">檢視</button></td></tr>`).join("")}
+      </tbody></table></section>` : ""}
+    </div>
+    ${preExamCard()}
     <details class="card fold more-details" id="nav-more">
       <summary><h2>更多練習</h2><span class="fold-hint">聽力濃縮、圖表聽力、Part 5–7 分開練、閱讀快練</span></summary>
+    <section class="card"><h2>片語與文法快練</h2>
+      <div class="vocab-actions"><button type="button" class="btn primary" data-action="speed-start">快速反應 10 題</button><button type="button" class="btn" data-action="speed-start" data-mode="response">只練 Part 2 應答</button><button type="button" class="btn" data-action="speed-start" data-mode="pos">只練 Part 5 詞性</button></div>
+      <p class="muted">前面的 Part 練得快，時間才留得給 Part 7。快練混合搭配詞、同義改寫、Part 2 應答和 Part 5 詞性，每題限時 8–10 秒，練的是反應速度。</p>
+    </section>
     <section class="card listening-full-card mini-practice" id="nav-listen-top" aria-labelledby="listen-top-title">
       <p class="section-kicker">LISTENING · 最新聽力練習</p>
       <h2 id="listen-top-title">聽力：濃縮 40 題、圖表題、快練</h2>
@@ -1097,7 +1145,7 @@ function renderHome() {
         ${PART_SETS.map(([part, title, note, short, block]) => `<div class="reading-full-set"><div class="rf-info"><h3>${esc(title)}</h3><p class="muted">${esc(note)}</p>${listeningFullLast(history, short.id)}</div><div class="rf-actions"><button class="btn primary" data-action="start-form" data-form="${short.id}">${esc(short.label)}</button><button class="btn" data-action="start-form" data-form="${block.id}">${esc(block.label)}</button></div></div>`).join("")}
       </div>
       <div class="reading-full-sets">
-        <div class="reading-full-set"><div class="rf-info"><h3>Part 5＋6 限時衝刺 · 46 題</h3><p class="muted">18 分鐘 · 官方配速（Part 5 約 10 分、Part 6 約 8 分）· 把前面練快，留時間給 Part 7</p>${listeningFullLast(history, "part56-46")}</div><div class="rf-actions"><button class="btn primary" data-action="start-form" data-form="part56-46">開始限時衝刺</button></div></div>
+        <div class="reading-full-set"><div class="rf-info"><h3>Part 5＋6 限時衝刺 · 46 題</h3><p class="muted">18 分鐘 · 建議配速（Part 5 約 10 分、Part 6 約 8 分）· 把前面練快，留時間給 Part 7</p>${listeningFullLast(history, "part56-46")}</div><div class="rf-actions"><button class="btn primary" data-action="start-form" data-form="part56-46">開始限時衝刺</button></div></div>
       </div>
       <details class="card-more"><summary>配速與題型說明</summary>
         <p class="muted">正式配速參考：Part 5 約 10 分鐘 30 題、Part 6 約 8 分鐘 16 題、Part 7 約 52 分鐘 54 題。這只是參考，不是必須達到的標準。</p>
@@ -1129,39 +1177,6 @@ function renderHome() {
       </details>
     </section>
     </details>
-
-    ${phrasesSection()}
-
-    ${grammarSection()}
-
-    <section class="card lesson-entry home-extra" id="nav-practice"><p class="section-kicker">LISTENING LESSONS</p><h2>聽力小課程</h2><p>用職場情境練習聽力。先聽錄音，再看中文概要、英文逐字稿和實用片語。</p><button class="btn primary" data-action="lessons">開始聽小課程</button></section>
-    <section class="practice-grid home-extra" aria-label="Listening 聽力與 Reading 閱讀練習">
-      <article class="card practice-card listening-card">
-        <div class="section-label">LISTENING</div>
-        <h2>聽力練習</h2>
-        <p class="practice-count">${listeningQuestions} 題</p>
-        <p class="muted">集中練習聽力題組，逐組播放與作答。整套練習仍混合四種口音。</p>
-        <label for="listen-rate">錄音語速</label>
-        <select id="listen-rate" class="btn" data-action="listen-rate" aria-label="錄音語速">${[0.9, 1, 1.1].map((value) => `<option value="${value}" ${audio.getListenRate() === value ? "selected" : ""}>${value.toFixed(1)}×</option>`).join("")}</select>
-        <label for="accent-filter">口音練習</label>
-        <select id="accent-filter" class="btn" aria-label="聽力口音">${ACCENT_OPTIONS.map(([id, label]) => `<option value="${id}" ${accentFilter() === id ? "selected" : ""}>${label}</option>`).join("")}</select>
-        <button class="btn primary" data-action="start-section" data-section="listening" ${listeningQuestions ? "" : "disabled"}>開始聽力練習</button>
-        <button class="btn photo-entry" data-action="start-photo" ${session || !photoCount ? "disabled" : ""}>照片題試做（${photoCount} 題）</button>
-      </article>
-      <article class="card practice-card reading-card">
-        <div class="section-label">READING</div>
-        <h2>閱讀練習</h2>
-        <p class="practice-count">${readingQuestions} 題</p>
-        <p class="muted">直接進入純閱讀題，不會混入聽力。</p>
-        <button class="btn primary" data-action="start-section" data-section="reading">開始閱讀練習</button>
-      </article>
-    </section>
-
-
-
-
-    <details class="card fold more-details" id="nav-mock">
-      <summary><h2>整套練習</h2><span class="fold-hint">較長：快速整套、閱讀 75 分、聽力 45 分、四套 200 題</span></summary>
     <section class="card quick-card" ><p class="section-kicker">FULL SET</p><h2>快速整套</h2>
       <p>40 題或 60 題，正式模式；可選只考閱讀或聽力。<br>${quickExamTimeCopy()}</p>
       ${sectionChoiceControl("mock-section-quick")}
@@ -1174,10 +1189,11 @@ function renderHome() {
       <p class="muted">聽力依音檔連續播放，每題只播一次，沒有聽力倒數；整套練習聽完才進入閱讀。</p>
       <p class="muted">聽力音檔輪流使用美式、英式、加拿大與澳洲口音。作答後才看得到該題口音。</p>
       <p class="muted">真實節奏：每題只播一次，依真實節奏停頓。Part 1、Part 2 每題後約停 5 秒；Part 3、Part 4 會唸出題目，每題後約停 12 秒，有圖表的題目約停 18 秒。</p>
-      <p class="muted">依正式題型與時間近似縮小；對話和文章題組保留完整，因此各 Part 題數不是精確比例。每次從全部題庫隨機組題，依正式題型比例縮小；聽力四種口音平均，最近考過的題目會盡量避開。完成後可查看解析與非官方粗估。</p>
+      <p class="muted">依正式題型與時間近似縮小；對話和文章題組保留完整，因此各 Part 題數不是精確比例。每次從全部題庫隨機組題，依正式題型比例縮小；聽力四種口音平均，最近考過的題目會盡量避開。完成後可查看解析與練習估分。</p>
       <p class="muted">音檔是練習用的合成語音，存在這個網站裡，播放時不連到外部語音服務。不是真人錄音。</p>
       </details>
     </section>
+    <section id="nav-mock">
     <section class="card reading-full-card" aria-labelledby="reading-full-title">
       <div class="reading-full-head"><span class="reading-full-badge">75 MIN</span><p class="section-kicker">READING MOCK · 閱讀完整模擬</p></div>
       <h2 id="reading-full-title">閱讀 100 題 · 75 分鐘（共三組）</h2>
@@ -1210,11 +1226,32 @@ function renderHome() {
       <div class="row">${['a', 'b', 'c', 'd'].map((id) => `<button class="btn primary" data-action="start-form" data-form="form-${id}">開始第 ${id.toUpperCase()} 套</button>`).join('')}</div>
       <p class="muted">真實節奏：每題只播一次，依真實節奏停頓。</p>
     </section>
-    </details>
+    </section>
+    ${focusBar(focus)}
+    <section class="practice-grid home-extra" aria-label="Listening 聽力與 Reading 閱讀練習">
+      <article class="card practice-card listening-card">
+        <div class="section-label">LISTENING</div>
+        <h2>聽力練習</h2>
+        <p class="practice-count">${listeningQuestions} 題</p>
+        <p class="muted">集中練習聽力題組，逐組播放與作答。整套練習仍混合四種口音。</p>
+        <label for="listen-rate">錄音語速</label>
+        <select id="listen-rate" class="btn" data-action="listen-rate" aria-label="錄音語速">${[0.9, 1, 1.1].map((value) => `<option value="${value}" ${audio.getListenRate() === value ? "selected" : ""}>${value.toFixed(1)}×</option>`).join("")}</select>
+        <label for="accent-filter">口音練習</label>
+        <select id="accent-filter" class="btn" aria-label="聽力口音">${ACCENT_OPTIONS.map(([id, label]) => `<option value="${id}" ${accentFilter() === id ? "selected" : ""}>${label}</option>`).join("")}</select>
+        <button class="btn primary" data-action="start-section" data-section="listening" ${listeningQuestions ? "" : "disabled"}>開始聽力練習</button>
+        <button class="btn photo-entry" data-action="start-photo" ${session || !photoCount ? "disabled" : ""}>照片題試做（${photoCount} 題）</button>
+      </article>
+      <article class="card practice-card reading-card">
+        <div class="section-label">READING</div>
+        <h2>閱讀練習</h2>
+        <p class="practice-count">${readingQuestions} 題</p>
+        <p class="muted">直接進入純閱讀題，不會混入聽力。</p>
+        <button class="btn primary" data-action="start-section" data-section="reading">開始閱讀練習</button>
+      </article>
+    </section>
 
-    <section class="card offline-card${offlineIsDone() ? " is-done" : ""}" id="offline-card" aria-labelledby="offline-title">${offlineCardHtml()}</section>
-
-
+    ${examPrepBlocks()}
+    ${EXAM_PREP_UI ? examInfoFolds(photoCount) : ""}
     <section class="card">
       <h2>題庫說明與其他練習</h2>
       <p>題庫共 ${n} 題原創練習，題型與情境皆由本站自行編寫，僅供個人學習。 All questions are original and made for personal English practice. 題目附答案與解析；聽力文字稿預設收合，可自行展開，每段最多播放 ${MAX_PLAYS} 次。</p>
@@ -1225,16 +1262,16 @@ function renderHome() {
       </div>
       <div id="unsupported-message">${audio.supported() ? '' : unsupportedNotice()}</div>
     </section>
-
-    <p class="home-collab-note muted"><b>Paul × AI</b> 一起學習：Paul 決定方向與取捨，AI 一起腦力激盪、協助出題，並整理文法與題型，再由 Paul 實際練習、回饋、調整。</p>
+    </details>
+    <section class="card offline-card${offlineIsDone() ? " is-done" : ""}" id="offline-card" aria-labelledby="offline-title">${offlineCardHtml()}</section>
     <details class="card fold" id="voicecard"><summary><h2>聽力音色</h2><span class="fold-hint">試聽與語速設定</span></summary><p class="muted">先試聽，再開始。音色依此裝置與瀏覽器提供，清單優先排列較自然的候選音色。</p><label for="speech-rate">語速</label> <select class="btn" id="speech-rate"><option value="0.85">0.85× · 精聽</option><option value="1">1× · 正常</option><option value="1.1">1.1× · 挑戰</option></select><div id="voices" class="muted">載入語音中…</div></details>
-
-    ${EXAM_PREP_UI ? examInfoFolds() : ""}
-    ${history.length ? `<section class="card"><h2>作答紀錄</h2><table><thead><tr><th>日期</th><th>類型</th><th>正確率</th><th>耗時</th><th></th></tr></thead><tbody>
-      ${history.slice().reverse().slice(0, 15).map((h) => `<tr><td>${new Date(h.date).toLocaleString("zh-TW", { hour12: false })}</td><td>${h.mode === "diagnostic" ? "完整／混合" : h.mode === "review" ? "錯題複習" : h.mode === "reading" ? "閱讀專練" : h.mode === "listening" ? "聽力專練" : "弱項練習"}${sectionBadge(h.section)}${readingVariantBadge(h)}${h.peeked ? ' <span class="tag practice">練習成績</span>' : ''}</td><td>${Math.round((h.correct / h.total) * 100)}%</td><td>${formatDuration(h.secUsed)}</td><td><button class="btn small" data-action="view" data-id="${h.id}">檢視</button></td></tr>`).join("")}
-      </tbody></table></section>` : ""}
-
+      <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
+    <p class="home-collab-note muted"><b>Paul × AI</b> 一起學習：Paul 決定方向與取捨，AI 一起腦力激盪、協助出題，並整理文法與題型，再由 Paul 實際練習、回饋、調整。</p>
   `;
+  for (const id of expanded) {
+    const group = document.getElementById(id);
+    if (group?.tagName === "DETAILS") group.open = true;
+  }
   document.getElementById('speech-rate').value = String(audio.getRate());
   applyLevelBadges(app);
   afterEntryRender();
@@ -1658,9 +1695,9 @@ function partTipBlock(group) {
 
 function renderTips() {
   app.innerHTML = `<section class="card tips-page"><p class="section-kicker">BEFORE THE TEST</p><h1>考前技巧</h1><p class="muted">以下只整理可以對上公開說明的做法。它不會改測驗時間，也不能保證分數。</p>
-    ${TIP_SECTIONS.map((section) => `<article><h2>${esc(section.title)}</h2><p>${esc(section.short)}</p>
-      ${section.tips.map((tip) => `<h3>${esc(tip.title)}</h3><p>${esc(tip.body)}</p><p class="muted">為什麼：${esc(tip.why)}</p>`).join("")}
-      <p class="tips-sources">${section.personal ? "個人整理，非官方，僅供練習參考。" : `參考：${section.sources.map((source) => `<a href="${esc(source.href)}" target="_blank" rel="noopener">${esc(source.name)}</a>`).join(" · ")}`}</p>
+    ${TIP_SECTIONS.map((section) => `<article><h2>${guideText(section.title)}</h2><p>${esc(section.short)}</p>
+      ${section.tips.map((tip) => `<h3>${guideText(tip.title)}</h3><p>${esc(tip.body)}</p><p class="muted">為什麼：${guideText(tip.why)}</p>`).join("")}
+      <p class="tips-sources">${section.personal ? "個人整理，僅供練習參考。" : `參考：${section.sources.map((source) => `<a href="${esc(source.href)}" target="_blank" rel="noopener">${guideText(source.name)}</a>`).join(" · ")}`}</p>
     </article>`).join("")}
     <button type="button" class="btn" data-action="home">回首頁</button></section>`;
 }
@@ -1777,7 +1814,7 @@ function progressCard(questions, answers) {
         <details class="pause-review-explanation"><summary>查看答錯原因</summary><div class="explain">${q.explanation ? esc(q.explanation) : '此題尚未提供解析，可先依正確答案自行檢查。'}</div>${wrongReasonPicker(q.id)}</details></article>`;
     }).join('')}
   </section>` : `<section class="pause-review"><h2>本次錯題</h2><p class="muted">目前沒有已答錯的題目。未作答題目不列為錯題。</p></section>`;
-  return `<section class="card"><h2>目前作答表現</h2><p class="notice">僅依已答題推算，空白題不算錯。下列分數區間是練習參考，僅供練習參考；選題難度和樣本量會影響結果。ETS 每份試卷另行換算量尺分數，<a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf" target="_blank" rel="noopener">官方說明</a>。</p>
+  return `<section class="card"><h2>目前作答表現</h2><p class="notice">僅依已答題推算，空白題不算錯。下列分數區間是練習參考，僅供練習參考；選題難度和樣本量會影響結果。ETS 每份試卷另行換算量尺分數，<a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf" target="_blank" rel="noopener">公開說明</a>。</p>
     <p><b>總分粗估：</b>${total}<br><b>聽力粗估：</b>${range('listening')}<br><b>閱讀粗估：</b>${range('reading')}</p>
     ${Object.entries(labels).map(([key, label]) => { const v = progress.categories[key]; return `<div class="skillrow"><div>${label}</div><div>${v.n ? `${v.c}/${v.n}（${Math.round(v.c / v.n * 100)}%）` : '尚無已答題'}</div></div>`; }).join('')}
   </section>${wrongReview}`;
@@ -2215,7 +2252,7 @@ function renderResult(entry, showAll = false) {
 
     <section class="card"><h2>目標能力正答率</h2><p class="muted">依本次已作答題目呈現的練習統計，僅供練習參考。每項少於 5 題時，結果僅供參考。</p><div class="ability-list">${abilityReport}</div></section>
 
-    ${bandSummary ? `<section class="card"><h2>分數區間能力參考</h2><p class="muted">依本站非官方估分提供練習方向。以下為原創改寫的學習建議，不是 ETS 對個人的能力診斷。</p>${bandSummary}<p class="tips-sources">參考：<a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-score-descriptors.pdf" target="_blank" rel="noopener">ETS 聽力與閱讀分數描述</a> · <a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf" target="_blank" rel="noopener">ETS 應試者手冊：量尺分數與等化</a></p></section>` : ""}
+    ${bandSummary ? `<section class="card"><h2>分數區間能力參考</h2><p class="muted">依本站練習估分提供練習方向。以下為原創改寫的學習建議，不是 ETS 對個人的能力診斷。</p>${bandSummary}<p class="tips-sources">參考：<a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-score-descriptors.pdf" target="_blank" rel="noopener">ETS 聽力與閱讀分數描述</a> · <a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf" target="_blank" rel="noopener">ETS 應試者手冊：量尺分數與等化</a></p></section>` : ""}
 
     <section class="card"><h2>各題型表現</h2>
       ${skills.map(([k, v]) => `<div class="skillrow"><div>${esc(skillLabel(k))}</div><div>${v.c}/${v.t}</div><div class="bar ${v.c / v.t < 0.6 ? "weak" : ""}" style="grid-column:1 / -1"><i style="width:${(v.c / v.t) * 100}%"></i></div></div>`).join("")}
@@ -2397,18 +2434,9 @@ app.addEventListener("click", (e) => {
       }
       break;
     }
-    case "level-start": {
-      // "Not sure? Start here": the same as pressing Beginner in Easy Start, then show the Beginner content.
-      try { localStorage.setItem(ENTRY_LEVEL_KEY, "beginner"); } catch { /* Keep the button usable when storage is unavailable. */ }
-      entryTab = "words";
-      renderEntrySelection();
-      const target = document.querySelector("#entry-content") || document.querySelector("#nav-entry-levels");
-      const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      target?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-      target?.querySelector("h2")?.setAttribute("tabindex", "-1");
-      target?.querySelector("h2")?.focus({ preventScroll: true });
+    case "level-start":
+      startLearning("beginner");
       break;
-    }
     case "business-open": {
       if (selectedBusinessLevel() !== "advanced") businessSceneId = businessStartScene(selectedBusinessLevel());
       renderBusinessPage();
@@ -2437,13 +2465,9 @@ app.addEventListener("click", (e) => {
       }
       break;
     }
-    case "entry-level": {
-      if (!["beginner", "intermediate", "advanced"].includes(d.level)) break;
-      try { localStorage.setItem(ENTRY_LEVEL_KEY, d.level); } catch { /* Keep the selector usable when storage is unavailable. */ }
-      entryTab = "words";
-      renderEntrySelection();
+    case "entry-level":
+      startLearning(d.level);
       break;
-    }
     case "entry-tab": {
       if (!["words", "phrases", "grammar"].includes(d.tab)) break;
       entryTab = d.tab;
@@ -2577,7 +2601,7 @@ app.addEventListener("click", (e) => {
     }
     case "view": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id)); break;
     case "toggle-all": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id), d.all === "1"); break;
-    case "home": renderHome(); break;
+    case "home": renderHome(); window.scrollTo(0, 0); break;
     case "preexam-open": renderPreExam(); break;
     case "preexam-reset": store.set(KEY_PREEXAM, {}); renderPreExam(); break;
     case "start-warmup": {
@@ -2725,12 +2749,14 @@ app.addEventListener("click", (e) => {
     case "speed-replay": if (!speed.locked) speakSpeedPrompt(); break;
     case "speed-voice": if (!speed.locked) { store.set(KEY_SPEED_VOICE, d.on === "1"); audio.stop(); speed.token += 1; clearInterval(speed.timer); renderSpeedItem(); } break;
     case "speed-quit": speedStop(); renderHome(); break;
-    case "toggle-focus": { store.set(KEY_HOME_FOCUS, !homeFocus()); renderHome(); break; }
+    case "toggle-focus": { store.set(KEY_HOME_FOCUS, !homeFocus()); renderHome(true); break; }
     case "offline-download": startOfflineDownload(); break;
     case "offline-cancel": offline.controller?.abort(); break;
     case "home-jump": {
       const el = document.getElementById(d.target);
-      if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      if (el?.tagName === "DETAILS") el.open = true;
+      if (el?.closest("#toeic")) document.getElementById("toeic").open = true;
+      focusItem(el);
       break;
     }
     case "vocab-open": {
@@ -2771,6 +2797,7 @@ app.addEventListener("click", (e) => {
 
 // The level guide remembers whether the visitor folded it (toggle does not bubble, so listen in the capture phase).
 app.addEventListener("toggle", (e) => {
+  if (e.target?.id === "learn-start" && e.target.open && e.target.querySelector("summary") === document.activeElement) focusItem(e.target);
   if (e.target?.id === "level-guide") store.set(LEVEL_GUIDE_KEY, { open: e.target.open });
   const node = e.target;
   if (!node?.open || progressQuiet || !node.matches) return;
@@ -2795,10 +2822,10 @@ app.addEventListener("change", (e) => {
     app.querySelectorAll("[data-preexam-done]").forEach((el) => { el.textContent = done; });
     return;
   }
-  if (typeof e.target.name === "string" && e.target.name.startsWith("mock-section")) { store.set(KEY_MOCK_SECTION, selectMockSection(e.target.value)); renderHome(); return; }
+  if (typeof e.target.name === "string" && e.target.name.startsWith("mock-section")) { store.set(KEY_MOCK_SECTION, selectMockSection(e.target.value)); renderHome(true); return; }
   if (e.target.id === "paper-preview") { store.set(KEY_PAPER_PREVIEW, e.target.checked); const card = document.querySelector(".preview-card"); if (card) card.hidden = !e.target.checked; return; }
   if (e.target.id === "type-mode") { store.set(KEY_TYPE_MODE, normalizeTypeMode(e.target.value)); applyTypeMode(); return; }
-  if (e.target.id === "accent-filter") { store.set(KEY_ACCENT, e.target.value); renderHome(); return; }
+  if (e.target.id === "accent-filter") { store.set(KEY_ACCENT, e.target.value); renderHome(true); return; }
   if (e.target.dataset.action === "listen-rate") { audio.setListenRate(Number(e.target.value)); return; }
   if (e.target.id === 'speech-rate') audio.setRate(Number(e.target.value));
   const s = e.target.closest("select[data-voice]");

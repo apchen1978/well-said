@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -9,6 +10,6 @@ test("every shipped JavaScript file parses", () => {
   const files = readdirSync(dir).filter((name) => name.endsWith(".js"));
   assert.ok(files.includes("app.js") && files.includes("eve-study.js"));
   for (const name of files) {
-    assert.doesNotThrow(() => execFileSync(process.execPath, ["--check", new URL(name, dir).pathname.replace(/^\/([A-Za-z]:)/, "$1")], { stdio: "pipe" }), name);
+    assert.doesNotThrow(() => execFileSync(process.execPath, ["--check", fileURLToPath(new URL(name, dir))], { stdio: "pipe" }), name);
   }
 });

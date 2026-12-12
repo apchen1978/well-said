@@ -1,0 +1,84 @@
+import { score } from "../codex/js/scoring.js";
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { CHOICE_REVISION } from "../codex/js/choice-legacy.js";
+
+// Run the shipped bootstrap and delegated click handler in this isolated test file.
+// Only the browser surfaces used by home and the level selector need stand-ins.
+const bank = JSON.parse(readFileSync(new URL("../codex/data/questions.json", import.meta.url)));
+const group = bank.groups.find(g => g.section === "reading");
+const answers = { [group.questions[0].id]: (group.questions[0].answer + 1) % group.questions[0].options.length };
+const { bySkill, bySection } = score([{ ...group.questions[0], section: group.section }], answers);
+const attempt = { answers, choiceRevision: CHOICE_REVISION, groupIds: [group.id], mode: "reading" };
+const data = new Map([
+  ["toeic950.codex.entry-level.v1", "beginner"],
+  ["toeic950.codex.business-level.v1", JSON.stringify("intermediate")],
+  ["toeic950.codex.business-progress.v1", JSON.stringify({ "intermediate:greeting:0": true })],
+  ["toeic950.codex.history.v1", JSON.stringify([{ ...attempt, date: 1000, bySkill, bySection, correct: 0, total: group.questions.length, secUsed: 90 }])],
+  ["toeic950.codex.wrong-answers.v1", JSON.stringify({ [group.questions[0].id]: { stage: 0, dueAt: 1 } })],
+  ["toeic950.codex.session.v1", JSON.stringify({ ...attempt, bankVersion: bank.meta.version, cur: 0, pausedRemainingMs: 60000 })]
+]);
+const original = new Map(data);
+globalThis.localStorage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) };
+globalThis.location = { pathname: "/codex/" };
+globalThis.fetch = async url => ({ json: async () => url === "data/questions.json" ? bank : null });
+globalThis.window = { addEventListener() {}, removeEventListener() {}, scrollTo() {} };
+const handlers = {};
+const lesson = {};
+const content = { setAttribute() {}, matches: () => false, scrollIntoView() {}, focus() {}, remove() {} };
+const app = {
+  dataset: {}, classList: { toggle() {}, remove() {} },
+  addEventListener(name, fn) { handlers[name] = fn; },
+  querySelectorAll: () => [],
+  querySelector: selector => ({ "#entry-content": content, "#entry-content .entry-fold": lesson })[selector] ?? null
+};
+globalThis.document = {
+  images: [],
+  addEventListener() {}, querySelector: app.querySelector,
+  getElementById: id => ({ app, "speech-rate": {} })[id] ?? null
+};
+await import("../codex/js/app.js");
+await new Promise(resolve => setImmediate(resolve));
+const home = app.innerHTML;
+const click = dataset => handlers.click({ target: { closest: () => ({ dataset }) } });
+
+test("home renders every learning and TOEIC destination in its group", () => {
+  assert.match(home, /<summary[^>]*>開始學習/);
+  const [learning, exam] = home.split('<details class="card fold more-details" id="toeic">');
+  assert.ok(exam);
+  let previous = -1;
+  for (const name of ["entry-levels", "ult", "business", "sw", "meeting", "tone", "practice", "industry", "grammar", "phrases"]) {
+    const index = learning.indexOf('id="nav-' + name + '"');
+    assert.ok(index > previous, name);
+    previous = index;
+  }
+  for (const name of ["review", "more", "listen-top", "parts", "mini", "mock", "listening-mock", "preexam"]) {
+    assert.ok(exam.includes('id="nav-' + name + '"'), name);
+  }
+  for (const name of ["mock", "listening-mock"]) assert.ok(exam.includes('data-target="nav-' + name + '"'));
+  assert.doesNotMatch(learning, /最近成績|錯題複習|完整模考/);
+});
+
+test("main's JSON results, missed answers and paused session render intact", () => {
+  for (const text of ["最近成績", "<b>0%</b>", "接續上次測驗", "複習今天 1 題"]) assert.ok(home.includes(text), text);
+  for (const [key, value] of original) assert.equal(data.get(key), value, key);
+});
+
+test("level buttons open lessons and preserve the independent Business Everyday choice and tasks", () => {
+  for (const level of ["beginner", "intermediate", "advanced"]) {
+    assert.ok(home.includes('data-action="entry-level" data-level="' + level + '"'));
+    lesson.open = false;
+    click({ action: "entry-level", level });
+    assert.equal(data.get("toeic950.codex.entry-level.v1"), level);
+    if (level === "advanced") assert.match(app.innerHTML, /data-action="sw-item"/);
+    else {
+      assert.equal(lesson.open, true);
+      assert.ok(content.outerHTML.includes(level === "beginner" ? "初級 Beginner" : "中級 Intermediate"));
+    }
+  }
+  click({ action: "business-open" });
+  assert.match(app.innerHTML, /data-level="intermediate" aria-pressed="true"/);
+  assert.match(app.innerHTML, /已完成 1\/2/);
+  for (const [key, value] of original) if (key.includes(".business-")) assert.equal(data.get(key), value);
+});

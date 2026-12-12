@@ -7,7 +7,7 @@ const levelName = { beginner: "初級 Beginner", intermediate: "中級 Intermedi
 const selector = (level) => `<div class="business-levels" role="group" aria-label="選擇商務英文程度">${BUSINESS_LEVELS.map((id) => `<button type="button" class="btn${level === id ? " primary" : ""}" data-action="business-level" data-level="${id}" aria-pressed="${level === id}">${levelName[id]}</button>`).join("")}</div>`;
 
 export function businessHomeCard(level) {
-  return `<section class="card business-card" id="nav-business" aria-labelledby="business-title"><img class="entry-art" src="images/business-everyday-480.webp" srcset="images/business-everyday-480.webp 480w, images/business-everyday.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 300px" width="960" height="640" loading="lazy" decoding="async" alt=""><p class="section-kicker">BUSINESS EVERYDAY · 商務日常</p><h2 id="business-title">商務日常 · Business Everyday</h2><p class="muted">依情境練電話、Email、報價、訂單和客訴。從關鍵句開始，再完成出口業務的小任務。</p>${selector(level)}<button type="button" class="btn primary business-enter" data-action="business-open">進入商務日常</button></section>`;
+  return `<section class="card business-card" id="nav-business" aria-labelledby="business-title"><img class="entry-art" src="images/business-everyday-480.webp" srcset="images/business-everyday-480.webp 480w, images/business-everyday.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 300px" width="960" height="640" loading="lazy" decoding="async" alt=""><p class="section-kicker">01 · BUSINESS EVERYDAY</p><h2 id="business-title">商務日常 · Business Everyday</h2><p class="muted">依情境練電話、Email、報價、訂單和客訴。從關鍵句開始，再完成出口業務的小任務。</p>${selector(level)}<button type="button" class="btn primary business-enter" data-action="business-open">進入商務日常</button></section>`;
 }
 
 const sceneArt = {
