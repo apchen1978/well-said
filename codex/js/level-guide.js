@@ -43,7 +43,7 @@ export function levelGuideHtml(open = true) {
 }
 
 export function levelDividerHtml() {
-  return `<p class="level-divider" role="separator">以下是進階的商務英文內容 <span lang="en">· Advanced business English below</span></p>`;
+  return `<header class="learning-group"><h2>每天學一點 <span lang="en">Daily English</span></h2><p>只有幾分鐘也能學，今天先挑一段聽或一封信讀。</p></header>`;
 }
 
 export function levelNoteHtml(level) {

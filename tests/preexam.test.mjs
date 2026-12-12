@@ -41,27 +41,24 @@ test("there are ten traps covering listening, grammar and Part 7, plus pacing, r
   for (const source of PREEXAM_SOURCES) assert.match(source.href, /^https:\/\//);
 });
 
-test("the home page opens with the Daily Pick; exam-prep blocks are behind a flag and the long mocks are folded away (Paul, 2026-11-29)", () => {
-  assert.ok(app.includes('["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-meeting", "會議"], ["nav-review", "複習"], ["nav-more", "更多"]'));
-  assert.ok(app.includes('["nav-practice", "練習"], ["nav-mock", "整套"]];'));
-  assert.ok(app.includes("const EXAM_PREP_UI = false;"), "exam prep UI is switched off");
-  assert.ok(app.includes("EXAM_PREP_UI ? preExamCard()") && app.includes("EXAM_PREP_UI ? examPrepBlocks()") && app.includes("EXAM_PREP_UI ? examInfoFolds()"), "exam prep blocks are guarded by the flag");
-  const ult = app.indexOf('id="nav-ult"');
-  const today = app.indexOf("${todayStrip(");
-  const more = app.indexOf('id="nav-more"');
-  const mock = app.indexOf('id="nav-mock"');
-  assert.ok(ult > 0 && today > ult && more > today && mock > more, "order must be Daily Pick, today, more practice, then the mock fold");
+test("exam links and full mocks are inside the collapsed TOEIC group", () => {
+  const start = app.indexOf('id="toeic">');
+  const end = app.indexOf('id="offline-card"');
+  const exam = app.slice(start, end);
+  assert.ok(start > app.indexOf('id="nav-ult"') && end > start);
+  for (const section of ["nav-review", "nav-more", "nav-mock", "nav-listening-mock", "nav-parts", "nav-mini", "nav-listen-top"]) assert.ok(exam.includes('id="' + section + '"'), section);
+  for (const block of ["preExamCard()", "examPrepBlocks()", "todayStrip(", "resumeCard()"]) assert.ok(exam.includes(block), block);
   for (const action of ["preexam-open", "preexam-reset", "start-warmup", "preexam-tick"]) assert.ok(app.includes(action), action);
   assert.ok(app.includes('data-action="ultimate"') && app.includes("function renderUltimate"));
 });
 
-test("the visible home page no longer mentions the exam brand or exam-prep wording", () => {
+test("the teaching area no longer mentions the exam brand or exam-prep wording", () => {
   const page = readFileSync(new URL("../codex/index.html", import.meta.url), "utf8");
   const manifest = readFileSync(new URL("../codex/manifest.webmanifest", import.meta.url), "utf8");
   for (const text of [page, manifest]) assert.ok(!/TOEIC|多益|ETS/i.test(text), "no exam brand in the page shell or manifest");
   const start = app.indexOf('<header class="home-header">');
-  const end = app.indexOf(String.fromCharCode(10) + "function ", start);
+  const end = app.indexOf('id="toeic"', start);
   const home = app.slice(start, end);
   assert.ok(start > 0 && end > start);
-  assert.ok(!/TOEIC|多益|\bETS\b|備考|模考/.test(home), "home template has no exam brand or prep wording");
+  assert.ok(!/TOEIC|多益|\bETS\b|備考|模考/.test(home), "teaching template has no exam brand or prep wording");
 });

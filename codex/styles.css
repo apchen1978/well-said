@@ -2284,3 +2284,39 @@ a:focus-visible,
     padding: 14px 14px;
   }
 }
+
+/* Teaching-first home, using the existing watercolor palette. */
+#business-path, #learn-start, #entry-content, #toeic, #nav-review, #nav-mock { scroll-margin-top: 84px; }
+#learn-start { margin: 0 0 20px; }
+#learn-start > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+#learn-start > summary::-webkit-details-marker { display: none; }
+#learn-start > summary span { font-size: .95rem; font-weight: 500; }
+#learn-start > summary::after { content: "＋"; }
+#learn-start[open] > summary::after { content: "−"; }
+.learning-group { border-top: 1px solid var(--line-strong); margin: 36px 0 16px; padding-top: 20px; }
+.learning-group h2 { font-size: 1.42rem; margin: 0; }
+.learning-group h2 span { display: inline-block; font-size: .96rem; color: var(--muted); }
+.learning-group p { margin: 6px 0; line-height: 1.75; }
+#toeic > .row { margin: 14px 0; }
+#toeic .card { overflow-wrap: anywhere; }
+#toeic table { font-size: .9rem; }
+@media (max-width: 640px) {
+  .home-header .area-art { max-height: 156px; object-fit: cover; }
+  .home-nav { margin-bottom: 0; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .home-nav .home-nav-item[data-target="toeic"] { position: sticky; right: 0; background: var(--card); color: var(--ink); }
+  .entry-card .entry-art { max-height: 110px; object-fit: cover; }
+  .entry-card .entry-levels { display: grid; grid-template-columns: 1fr; }
+  .entry-card .entry-levels .btn { min-height: 48px; font-size: 1rem; }
+  .entry-card .entry-levels span { display: inline; margin-left: 6px; font-size: .91rem; }
+  #learn-start .muted, .home-header ~ section.card p.muted { font-size: 1rem; line-height: 1.75; }
+  #toeic > .card, #toeic > div > .card, #nav-mock > .card { padding: 12px; }
+  #toeic th, #toeic td { padding: 6px 3px; }
+}

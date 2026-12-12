@@ -16,11 +16,11 @@ test("the guide explains all three levels and offers a safe place to start", () 
   assert.doesNotMatch(levelGuideHtml(false), /<details[^>]* open/);
 });
 
-test("the guide sits after the home nav and before Easy Start, and the divider before Daily Pick", () => {
+test("Easy Start and the guide precede navigation and the daily learning group", () => {
   const nav = app.indexOf("${homeNav(dueQuestions.length, focus)}");
   const guide = app.indexOf("${levelGuideHtml(levelGuideOpen())}");
   const entry = app.indexOf("${entryLevelCard(esc, selectedEntryLevel())}");
-  assert.ok(nav > 0 && guide > nav && entry > guide);
+  assert.ok(nav > 0 && entry > 0 && guide > entry && nav > guide);
   const divider = app.indexOf("${levelDividerHtml()}");
   const daily = app.indexOf('id="nav-ult"');
   assert.ok(divider > entry && daily > divider);
@@ -46,7 +46,7 @@ test("the Business Everyday page shows a short line for the chosen level", () =>
 
 test("the new file is cached, versions moved up, and the other files were left alone", () => {
   assert.match(sw, /"js\/level-guide\.js"/);
-  assert.match(sw, /toeic950-codex-v162/);
+  assert.match(sw, /toeic950-codex-v163/);
 });
 
 test("level guide wording keeps to the site rules", () => {
