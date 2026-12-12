@@ -2320,3 +2320,14 @@ a:focus-visible,
   #toeic > .card, #toeic > div > .card, #nav-mock > .card { padding: 12px; }
   #toeic th, #toeic td { padding: 6px 3px; }
 }
+/* 2026-12-12: mobile first screen shows the level guide; resume note stays above the bottom bar */
+@media (max-width: 640px) {
+  .home-header { padding: 8px 0 12px; margin-bottom: 10px; }
+  .home-header .area-art { max-height: 150px; margin: 0 0 10px; }
+  .home-header .home-intro { margin-top: 6px; }
+  .resume-card { display: flex; flex-direction: column; }
+  .resume-card .resume-note { order: 1; margin: 0 0 12px; }
+  .resume-card .resume-actions { order: 2; }
+}
+/* The checking line is short; reserve the two lines the final status takes on phones so the card never grows. */
+@media (max-width: 640px) { .offline-card .offline-status { min-height: 3.3em; } }
