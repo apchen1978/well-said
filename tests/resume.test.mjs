@@ -140,3 +140,18 @@ test("old keys are only read, never rewritten: the new module touches just its o
   assert.doesNotMatch(resumeSource.replace(/\/\/.*$/gm, ""), /localStorage|store\.(set|del)|business-progress.v1|entry-level\.v1/);
   assert.match(app, /store\.set\(PROGRESS_KEY, recordAction\(progressNow\(\), action\)\)/);
 });
+
+test("offline card draws its full layout before the cache check, and never claims done from a saved hint", async () => {
+  const { readFileSync } = await import("node:fs");
+  const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
+  assert.doesNotMatch(app, /if \(!entries && !hint\) return head/);
+  assert.match(app, /function offlineIsDone\(\) \{\s*return Boolean\(offline\.entries\?\.length/);
+  assert.match(app, /const useHint = Boolean\(hint && !\(hint\.total > 0 && hint\.cached >= hint\.total\)\)/);
+});
+
+test("home eyebrow matches the Life & Work subtitle", async () => {
+  const { readFileSync } = await import("node:fs");
+  const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
+  assert.match(app, /class="home-eyebrow">ENGLISH FOR LIFE /);
+  assert.doesNotMatch(app, /BUSINESS ENGLISH <span aria-hidden="true">\/<\/span> LISTENING/);
+});

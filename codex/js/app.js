@@ -857,10 +857,9 @@ function saveOfflineHint() {
   const bytes = offline.entries.reduce((sum, e) => sum + e.bytes, 0);
   store.set(KEY_OFFLINE_HINT, { cached: offline.cached, total: offline.entries.length, bytes });
 }
+// Only a finished check of the real cache may call the audio "done"; the saved hint can be stale (cache cleared).
 function offlineIsDone() {
-  if (offline.entries) return Boolean(offline.entries.length && offline.cached >= offline.entries.length && !offline.running);
-  const hint = offlineHint();
-  return Boolean(hint && hint.total > 0 && hint.cached >= hint.total);
+  return Boolean(offline.entries?.length && offline.cached >= offline.entries.length && !offline.running);
 }
 
 function offlineCardHtml() {
@@ -868,23 +867,26 @@ function offlineCardHtml() {
   if (typeof caches === "undefined") return head + `<p class="muted">這個瀏覽器目前不支援離線儲存（需要 https 網址）。</p>`;
   const entries = offline.entries;
   const hint = entries ? null : offlineHint();
-  if (!entries && !hint) return head + `<p class="muted">正在確認已下載的音檔…</p>`;
-  const total = entries ? entries.length : hint.total;
-  const cached = entries ? offline.cached : hint.cached;
-  const bytes = entries ? entries.reduce((sum, e) => sum + e.bytes, 0) : (hint.bytes || 0);
+  // Before the cache has been checked, always draw the full "not downloaded" layout, so the card never grows later.
+  // A hint is only trusted for counts when it says "not done"; a "done" hint is shown as a neutral checking state.
+  const checking = !entries;
+  const useHint = Boolean(hint && !(hint.total > 0 && hint.cached >= hint.total));
+  const total = entries ? entries.length : useHint ? hint.total : 0;
+  const cached = entries ? offline.cached : useHint ? hint.cached : 0;
+  const bytes = entries ? entries.reduce((sum, e) => sum + e.bytes, 0) : (useHint ? hint.bytes || 0 : 0);
   if (total && cached >= total && !offline.running) return `<p class="offline-done"><b>離線聽力</b> · ${total} 個音檔已存在這台裝置，沒有網路也能練聽力。</p>`;
   const complete = total > 0 && cached >= total;
   const pct = total ? Math.round((cached / total) * 100) : 0;
-  const status = offline.running
+  const status = checking && !useHint ? "正在確認已下載的音檔…" : offline.running
     ? `下載中：${cached} / ${total} 個音檔${offline.failed ? `（${offline.failed} 個沒成功）` : ""}`
     : complete ? "全部音檔都已存在這台裝置，沒有網路也能做聽力。"
     : `已下載 ${cached} / ${total} 個音檔。沒下載的音檔需要網路才能播放。`;
   const button = offline.running
     ? `<button type="button" class="btn" data-action="offline-cancel">暫停下載</button>`
-    : complete || !total ? "" : `<button type="button" class="btn primary" data-action="offline-download">${cached ? "繼續下載" : "下載聽力音檔"}（約 ${formatMB(bytes)}）</button>`;
+    : !checking && (complete || !total) ? "" : `<button type="button" class="btn primary" data-action="offline-download"${checking ? " disabled" : ""}>${cached ? "繼續下載" : "下載聽力音檔"}${bytes ? `（約 ${formatMB(bytes)}）` : ""}</button>`;
   return head + `
-    <p>${status}</p>
-    <progress aria-label="離線音檔下載進度" value="${cached}" max="${total || 1}"></progress><span class="muted offline-pct"> ${pct}%</span>
+    <p class="offline-status">${status}</p>
+    <progress aria-label="離線音檔下載進度" value="${cached}" max="${total || 1}"></progress><span class="muted offline-pct"> ${checking && !useHint ? "—" : `${pct}%`}</span>
     ${offline.error ? `<p class="muted">${esc(offline.error)}</p>` : ""}
     <div class="vocab-actions">${button}</div>
     ${complete || offline.running ? "" : `<p class="muted">建議連 Wi-Fi 時下載一次，只需要做一次；之後網站更新也不會被清掉。</p>`}`;
@@ -982,7 +984,7 @@ function renderHome(keepGroups = false) {
   app.innerHTML = `
     <header class="home-header">
       ${areaImage("hero")}
-      <p class="home-eyebrow">BUSINESS ENGLISH <span aria-hidden="true">/</span> LISTENING &amp; READING</p>
+      <p class="home-eyebrow">ENGLISH FOR LIFE <span aria-hidden="true">&amp;</span> WORK</p>
       <h1><span class="brand-gold">Well Said</span><span class="brand-sub">English for Life &amp; Work</span><span class="brand-sub-zh" lang="zh-Hant">從生活到職場的英文</span></h1>
       <p class="home-intro">想用英文聊生活、回信或開會？選個適合你的起點，從一句話開始。</p>
     </header>
