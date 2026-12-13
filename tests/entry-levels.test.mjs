@@ -4,10 +4,22 @@ import { readFile } from "node:fs/promises";
 import { ENTRY_VOCABULARY } from "../codex/js/entry-vocab.js";
 import { ENTRY_PHRASES } from "../codex/js/entry-phrases.js";
 import { ENTRY_GRAMMAR } from "../codex/js/entry-grammar.js";
-import { ENTRY_LEVEL_KEY } from "../codex/js/entry-levels.js";
+import { ENTRY_LEVEL_KEY, entryWordQuestion } from "../codex/js/entry-levels.js";
 import { VOCABULARY } from "../codex/js/vocabulary.js";
 
 const levels = ["beginner", "intermediate"];
+const esc = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+test("every beginner word has a distinct three-choice recall question", () => {
+  for (const [groupIndex, group] of ENTRY_VOCABULARY.beginner.entries()) for (const [index, [word, meaning]] of group.words.entries()) {
+    const html = entryWordQuestion(groupIndex, index, esc);
+    assert.match(html, new RegExp(`data-index="${index}"`));
+    assert.ok(html.includes(esc(word)) && html.includes(esc(meaning)));
+    const choices = [...html.matchAll(/data-action="entry-word-answer"[^>]*>([^<]+)<\/button>/g)].map((m) => m[1]);
+    assert.equal(choices.length, 3);
+    assert.equal(new Set(choices).size, 3, `${group.category}: ${word}`);
+  }
+});
 const normalize = (value) => value.toLowerCase().replace(/['’]/g, "").replace(/[-/&]/g, " ").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
 function variants(value) {
   const base = normalize(value);
