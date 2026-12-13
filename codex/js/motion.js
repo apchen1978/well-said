@@ -17,17 +17,25 @@ export function initMotion(app) {
   reduced.addEventListener?.("change", () => { if (reduced.matches) stopMotion(app); });
 
   const seen = new WeakSet();
+  const reveal = (card, index = 0) => {
+    io.unobserve(card);
+    if (!card.classList.contains("m-wait")) return;
+    card.style.setProperty("--d", `${Math.min(index, MAX_STAGGER) * STAGGER_MS}ms`);
+    card.classList.add("is-in");
+    // Once it has landed, give the card back to its normal styles so hover and layout are untouched.
+    setTimeout(() => { card.classList.remove("m-wait", "is-in"); card.style.removeProperty("--d"); }, SETTLE_MS + index * STAGGER_MS);
+  };
+  let sweepTimer = 0;
+  const scheduleSweep = () => {
+    if (sweepTimer) clearTimeout(sweepTimer);
+    sweepTimer = setTimeout(() => {
+      app.querySelectorAll(".m-wait").forEach((card) => reveal(card, 0));
+    }, 350);
+  };
   const io = new IntersectionObserver((entries) => {
     const entering = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-    entering.forEach((entry, index) => {
-      const card = entry.target;
-      io.unobserve(card);
-      card.style.setProperty("--d", `${Math.min(index, MAX_STAGGER) * STAGGER_MS}ms`);
-      card.classList.add("is-in");
-      // Once it has landed, give the card back to its normal styles so hover and layout are untouched.
-      setTimeout(() => { card.classList.remove("m-wait", "is-in"); card.style.removeProperty("--d"); }, SETTLE_MS + index * STAGGER_MS);
-    });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    entering.forEach((entry, index) => reveal(entry.target, index));
+  }, { rootMargin: "320px 0px 320px 0px", threshold: 0 });
 
   const cardsOf = (nodes) => nodes.filter((node) => node.nodeType === 1 && node.matches?.(".card"));
 
@@ -38,27 +46,29 @@ export function initMotion(app) {
     // A real screen change replaces most of the cards; a level switch swaps a few cards in place and must not replay.
     const total = app.querySelectorAll(":scope > .card").length;
     if (added.length < 3 || added.length < total * 0.6) return;
-    const fold = window.innerHeight || 800;
+    const fold = (window.innerHeight || 800) + 220;
     for (const card of added) {
       if (seen.has(card)) continue;
       seen.add(card);
-      if (card.getBoundingClientRect().top < fold) continue; // already on the first screen: never hide it
+      if (card.getBoundingClientRect().top < fold) continue; // already near or on the first screen: never hide it
       card.classList.add("m-wait");
       io.observe(card);
     }
+    scheduleSweep();
   });
   watch.observe(app, { childList: true });
 
   // The very first render happened before this ran.
   const first = cardsOf([...app.children]);
   if (first.length >= 3) {
-    const fold = window.innerHeight || 800;
+    const fold = (window.innerHeight || 800) + 220;
     for (const card of first) {
       seen.add(card);
       if (card.getBoundingClientRect().top < fold) continue;
       card.classList.add("m-wait");
       io.observe(card);
     }
+    scheduleSweep();
   }
 
   // Correct answers: one short pop on the feedback line (wrong answers stay as plain text).
