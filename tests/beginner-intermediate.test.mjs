@@ -51,15 +51,19 @@ test("the grammar buttons carry the reason, and a wrong pick shows it without gi
   assert.match(app, /correct \? `答對了。\$\{task\.why\}`/);
 });
 
-test("beginner word examples have a Chinese line; the display adds it under the English sentence", () => {
-  const words = ENTRY_VOCABULARY.beginner.flatMap((group) => group.words);
-  assert.equal(words.length, 120);
-  for (const [word, , example, , exampleZh] of words) {
-    assert.match(exampleZh ?? "", /[一-鿿].*[。？！]$/, word);
-    assert.notEqual(exampleZh, example, word);
+test("every beginner and intermediate word example has a Chinese line shown under the English sentence", () => {
+  for (const level of ["beginner", "intermediate"]) {
+    const words = ENTRY_VOCABULARY[level].flatMap((group) => group.words);
+    assert.equal(words.length, 120, level);
+    for (const [word, , example, , exampleZh] of words) {
+      assert.match(exampleZh ?? "", /[一-鿿].*[。？！]$/, `${level}: ${word}`);
+      assert.notEqual(exampleZh, example, `${level}: ${word}`);
+    }
   }
-  const html = entryContentHtml("beginner", "words", esc);
-  assert.match(html, /My mother is at home\.<\/span><br><span class="muted">我媽媽在家。<\/span>/);
+  const beginner = entryContentHtml("beginner", "words", esc);
+  assert.match(beginner, /My mother is at home\.<\/span><br><span class="muted">我媽媽在家。<\/span>/);
+  const intermediate = entryContentHtml("intermediate", "words", esc);
+  assert.match(intermediate, /We booked a homestay near the station\.<\/span><br><span class="muted">我們在車站附近訂了一個寄宿家庭。<\/span>/);
 });
 
 test("a marked wrong option is styled only inside the practice option groups", () => {
