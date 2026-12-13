@@ -32,7 +32,7 @@ import { renderToneCalibration, toneAction, toneIndex } from "./tone-view.js";
 import { loadSavedPhraseIds, meetingAction, renderMeetingKit } from "./meeting-view.js";
 import { portfolioHtml } from "./portfolio-view.js";
 import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
-import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml } from "./entry-levels.js";
+import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml, entryWordQuestion } from "./entry-levels.js";
 import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
 import { BUSINESS_LEVEL_KEY, BUSINESS_PROGRESS_KEY, BUSINESS_LEVELS, businessHomeCard, businessPageHtml } from "./business-view.js";
 import { LEVEL_GUIDE_KEY, levelGuideHtml, levelDividerHtml, levelNoteHtml, applyLevelBadges } from "./level-guide.js";
@@ -2477,6 +2477,20 @@ app.addEventListener("click", (e) => {
       if (content) content.outerHTML = entryContentHtml(selectedEntryLevel(), entryTab, esc);
       afterEntryRender();
       openLastEntryLesson();
+      break;
+    }
+    case "entry-word-answer": {
+      const practice = t.closest(".entry-word-practice");
+      const feedback = practice?.querySelector(".entry-feedback");
+      if (!feedback) break;
+      const correct = Number(d.i) === Number(d.answer);
+      feedback.textContent = correct ? "答對了！讀一次例句，再試下一個。" : "再看一次上面的意思，然後重試。";
+      feedback.className = `entry-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+      break;
+    }
+    case "entry-word-next": {
+      const practice = t.closest(".entry-word-practice");
+      if (practice) practice.outerHTML = entryWordQuestion(Number(practice.dataset.group), Number(practice.dataset.index) + 1, esc);
       break;
     }
     case "entry-grammar-answer": {
