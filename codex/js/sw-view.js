@@ -21,10 +21,11 @@ function stopAll() {
 }
 
 const TRADE_HEAD = '<li class="sw-group"><h3>Trade English 貿易英文 <span class="muted">· 詢價、報價、付款、出貨、客訴</span></h3></li>';
+const GENERAL_HEAD = '<li class="sw-group sw-group-secondary"><h3>General Workplace <span class="muted">· 一般職場寫作與口說</span></h3></li>';
 function withTradeHead(items, render) {
   const general = items.filter((item) => item.group !== "trade").map(render).join("");
   const trade = items.filter((item) => item.group === "trade").map(render).join("");
-  return trade ? `${general}${TRADE_HEAD}${trade}` : general;
+  return trade ? `${TRADE_HEAD}${trade}${GENERAL_HEAD}${general}` : general;
 }
 
 export function swListHtml(drafts) {
@@ -34,7 +35,8 @@ export function swListHtml(drafts) {
     return `<li><button type="button" class="btn sw-item-btn" data-action="sw-item" data-id="${esc(item.id)}"><b>${esc(item.title)}</b><span class="zh-opt" lang="zh-Hant">${esc(item.titleZh)} · ${item.kind === "essay" ? "短文" : "email"} · 約 ${item.minutes} 分${badge}</span></button></li>`;
   });
   const speaking = withTradeHead(SW_SPEAKING, (item) => `<li><button type="button" class="btn sw-item-btn" data-action="sw-item" data-id="${esc(item.id)}"><b>${esc(item.title)}</b><span class="zh-opt" lang="zh-Hant">${esc(item.titleZh)} · 準備 ${item.prepSec} 秒、說 ${item.speakSec} 秒</span></button></li>`);
-  return `<section class="card"><p class="section-kicker">BUSINESS SPEAK &amp; WRITE · 說與寫</p><h1>商務說與寫</h1><p>${esc(SW_NOTE_EN)}</p><p class="zh-line" lang="zh-Hant">${esc(SW_NOTE_ZH)}</p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
+  return `<div class="page-head-row"><button type="button" class="btn small" data-action="home">← 回首頁</button></div>
+    <section class="card sw-header-card"><p class="section-kicker">02 · BUSINESS SPEAK &amp; WRITE</p><h1>商務說與寫</h1><p>${esc(SW_NOTE_EN)}</p><p class="zh-line" lang="zh-Hant">${esc(SW_NOTE_ZH)}</p></section>
     <section class="card"><h2>Writing 寫作 <span class="muted">· email 與意見短文</span></h2><ul class="sw-list">${writing}</ul></section>
     <section class="card"><h2>Speaking 口說 <span class="muted">· 計時與錄音</span></h2><ul class="sw-list">${speaking}</ul></section>`;
 }
@@ -53,7 +55,8 @@ export function swItemHtml(id, drafts) {
   const item = findSwItem(id);
   if (!item) return swListHtml(drafts);
   const tasks = item.tasks ? `<h3>Your points 要回應的重點</h3><ol>${item.tasks.map((en, i) => `<li>${esc(en)}<span class="zh-opt" lang="zh-Hant">${esc(item.tasksZh[i])}</span></li>`).join("")}</ol>` : "";
-  const header = `<section class="card"><p class="section-kicker">${esc(item.kind === "email" ? "WRITING · EMAIL" : item.kind === "essay" ? "WRITING · OPINION" : "SPEAKING")}</p><h1>${esc(item.title)}</h1><p class="zh-line" lang="zh-Hant">${esc(item.titleZh)}</p><div class="row"><button class="btn" data-action="sw-open">回列表</button><button class="btn" data-action="home">回首頁</button></div></section>`;
+  const header = `<div class="page-head-row"><button type="button" class="btn small" data-action="sw-open">← 回列表</button><button type="button" class="btn small" data-action="home">回首頁</button></div>
+    <section class="card"><p class="section-kicker">${esc(item.kind === "email" ? "WRITING · EMAIL" : item.kind === "essay" ? "WRITING · OPINION" : "SPEAKING")}</p><h1>${esc(item.title)}</h1><p class="zh-line" lang="zh-Hant">${esc(item.titleZh)}</p></section>`;
   const body = item.incoming
     ? `<section class="card"><div class="passage">${lines(item.incoming)}</div><div class="zh-passage" lang="zh-Hant"><p class="zh-label">中文翻譯</p><div class="passage zh-doc">${lines(item.incomingZh)}</div></div>${tasks}</section>
       <section class="card"><h3>Your answer 你的作答 <span class="muted" id="sw-count">0 字 · 目標 ${esc(item.words)} 字</span></h3>

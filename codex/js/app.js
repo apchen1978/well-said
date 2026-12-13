@@ -30,6 +30,8 @@ import { ZH } from "./eve-zh.js";
 import { renderSpeakWrite, renderSwItem, swAction } from "./sw-view.js";
 import { renderToneCalibration, toneAction, toneIndex } from "./tone-view.js";
 import { loadSavedPhraseIds, meetingAction, renderMeetingKit } from "./meeting-view.js";
+import { MEETING_GROUPS } from "./meeting-kit.js";
+import { TONE_SCENARIOS, TONE_LABELS } from "./tone-calibration.js";
 import { portfolioHtml } from "./portfolio-view.js";
 import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
 import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml, entryWordQuestion } from "./entry-levels.js";
@@ -511,6 +513,7 @@ function renderBusinessPage() {
     if (html) app.querySelector(".business-page-header")?.insertAdjacentHTML("afterend", html);
   }
   refreshMarks();
+  wakeImages(app);
   window.scrollTo(0, 0);
 }
 function selectedEntryLevel() {
@@ -930,8 +933,41 @@ async function startOfflineDownload() {
 }
 
 const HOME_AREAS = [["daily", "精選"], ["speak", "說與寫"], ["tone", "語氣"], ["meeting", "會議"], ["industry", "行業"], ["review", "複習"]];
+function wakeImages(root = app) {
+  root?.querySelectorAll?.("img").forEach((img) => {
+    if (!img.complete) img.loading = "eager";
+    img.decode?.().catch(() => {});
+  });
+}
 function areaImage(area) {
-  return `<img class="area-art" src="images/area-${area}-480.webp" srcset="images/area-${area}-480.webp 480w, images/area-${area}.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 340px" width="960" height="640" loading="lazy" decoding="async" alt="">`;
+  const eager = area !== "review";
+  return `<img class="area-art" src="images/area-${area}-480.webp" srcset="images/area-${area}-480.webp 480w, images/area-${area}.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 340px" width="960" height="640" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" alt="">`;
+}
+function meetingHomePreviewHtml() {
+  const phrase = MEETING_GROUPS[0]?.phrases?.[1];
+  if (!phrase) return "";
+  return `<div class="home-preview mk-preview" aria-label="會議金句試聽與複製">
+    <p class="home-preview-tag">TRY IT HERE · ${esc(phrase.cue)}</p>
+    <p class="home-preview-en" lang="en">${esc(phrase.en)}</p>
+    <p class="home-preview-zh" lang="zh-Hant">${esc(phrase.zh)}</p>
+    <div class="row home-preview-actions">
+      <button type="button" class="btn small" data-action="home-mk-speak">▶ 聽發音</button>
+      <button type="button" class="btn small" data-action="home-mk-copy">複製句子</button>
+      <span class="home-preview-status muted" role="status"></span>
+    </div>
+  </div>`;
+}
+function toneHomePreviewHtml() {
+  const scenario = TONE_SCENARIOS[0];
+  if (!scenario) return "";
+  return `<div class="home-preview tone-preview" data-tone-preview aria-label="語氣光譜即時試練">
+    <p class="home-preview-tag">TRY IT HERE · ${esc(scenario.titleZh)}</p>
+    <p class="home-preview-sit" lang="zh-Hant">${esc(scenario.situationZh)}</p>
+    <div class="home-tone-choices">
+      ${scenario.options.map((opt, idx) => `<button type="button" class="home-tone-btn" data-action="home-tone-pick" data-i="${idx}"><span class="home-tone-say" lang="en">${esc(opt.text)}</span></button>`).join("")}
+    </div>
+    <div class="home-tone-result" hidden aria-live="polite"></div>
+  </div>`;
 }
 function activityData() {
   const saved = store.get(KEY_HOME_ACTIVITY, {});
@@ -985,8 +1021,8 @@ function renderHome(keepGroups = false) {
     <header class="home-header">
       ${areaImage("hero")}
       <p class="home-eyebrow">ENGLISH FOR LIFE <span aria-hidden="true">&amp;</span> WORK</p>
-      <h1><span class="brand-gold">Well Said</span><span class="brand-sub">English for Life &amp; Work</span><span class="brand-sub-zh" lang="zh-Hant">從生活到職場的英文</span></h1>
-      <p class="home-intro">想用英文聊生活、回信或開會？選個適合你的起點，從一句話開始。</p>
+      <h1><span class="brand-gold">Well Said</span><span class="brand-sub">English for Life &amp; Work</span><span class="brand-sub-zh" lang="zh-Hant">跨國商務與貿易實戰英文</span></h1>
+      <p class="home-intro">想用英文跟海外客戶談條件、寫信或開會？挑一個商務情境，馬上開始練習。</p>
     </header>
     ${resumeCardHtml(progressNow(), progressCtx())}
     <details id="learn-start">
@@ -1026,6 +1062,7 @@ function renderHome(keepGroups = false) {
       <p class="section-kicker">03 · MEETING SURVIVAL KIT</p>
       <h2 id="mk-title">會議急救包</h2>
       <p class="muted">從開場、插話到確認意思，挑一句跟著念，或收藏下次開會要用的句子。</p>
+      ${meetingHomePreviewHtml()}
       <div class="row">
         <button class="btn primary" data-action="mk-open">開啟會議急救包（24 句）</button>
         <button class="btn" data-action="mk-saved">★ 我的常用句庫（${loadSavedPhraseIds(store).size}）</button>
@@ -1037,21 +1074,25 @@ function renderHome(keepGroups = false) {
       <p class="section-kicker">04 · TONE CALIBRATION</p>
       <h2 id="tone-title">語氣光譜</h2>
       <p class="muted">催進度、婉拒或表達不同意見時，比較三種說法，找到禮貌又清楚的語氣。</p>
-      <button class="btn primary" data-action="tone-open">開始語氣光譜（8 情境）</button>
+      ${toneHomePreviewHtml()}
+      <button class="btn primary" data-action="tone-open">開啟語氣光譜（8 情境）</button>
     </section>
 
-    <header class="learning-group home-extra"><h2>聽懂對話 <span lang="en">Listening</span></h2><p>跟不上英文對話時，先聽一小段，再對照逐字稿找出沒聽清楚的地方。</p></header>
-    <section class="card lesson-entry home-extra" id="nav-practice"><p class="section-kicker">LISTENING LESSONS</p><h2>聽力小課程</h2><p>聽美、英、加、澳四種口音，搭配中文概要和實用片語。</p><button class="btn primary" data-action="lessons">開始聽小課程</button></section>
-    <header class="learning-group"><h2>字彙與文法 <span lang="en">Words &amp; Grammar</span></h2><p>想把句子說得更自然？從工作常用詞、句型和片語中挑一個主題看例句。</p></header>
-    <section class="card industry-card" id="nav-industry" aria-labelledby="industry-title">
-      ${areaImage("industry")}
-      <p class="section-kicker">INDUSTRY PACKS · 行業字彙包</p>
-      <h2 id="industry-title">行業字彙包</h2>
-      <p class="muted">貿易與出口、財會與風控、建材與居家裝飾、AI 與自動化工作，各 30 筆真實商務郵件例句；附中英對照與挖空自測。</p>
-      <button class="btn primary" data-action="industry-open">開啟行業字彙包（${INDUSTRY_PACKS.length} 包）</button>
-    </section>
-    ${grammarSection()}
-    ${phrasesSection()}
+    <details class="card fold toolkit-fold" id="toolkit-fold">
+      <summary><h2>聽力、行業字彙包與文法工具箱</h2><span class="fold-hint">聽力小課程、4 大行業字彙包、文法速查、搭配詞</span></summary>
+      <header class="learning-group home-extra"><h2>聽懂對話 <span lang="en">Listening</span></h2><p>跟不上英文對話時，先聽一小段，再對照逐字稿找出沒聽清楚的地方。</p></header>
+      <section class="card lesson-entry home-extra" id="nav-practice"><p class="section-kicker">LISTENING LESSONS</p><h2>聽力小課程</h2><p>聽美、英、加、澳四種口音，搭配中文概要和實用片語。</p><button class="btn primary" data-action="lessons">開始聽小課程</button></section>
+      <header class="learning-group"><h2>字彙與文法 <span lang="en">Words &amp; Grammar</span></h2><p>想把句子說得更自然？從工作常用詞、句型和片語中挑一個主題看例句。</p></header>
+      <section class="card industry-card" id="nav-industry" aria-labelledby="industry-title">
+        ${areaImage("industry")}
+        <p class="section-kicker">INDUSTRY PACKS · 行業字彙包</p>
+        <h2 id="industry-title">行業字彙包</h2>
+        <p class="muted">貿易與出口、財會與風控、建材與居家裝飾、AI 與自動化工作，各 30 筆真實商務郵件例句；附中英對照與挖空自測。</p>
+        <button class="btn primary" data-action="industry-open">開啟行業字彙包（${INDUSTRY_PACKS.length} 包）</button>
+      </section>
+      ${grammarSection()}
+      ${phrasesSection()}
+    </details>
     ${activityOverview()}
 
     <details class="card fold more-details" id="toeic">
@@ -1277,6 +1318,7 @@ function renderHome(keepGroups = false) {
   document.getElementById('speech-rate').value = String(audio.getRate());
   applyLevelBadges(app);
   afterEntryRender();
+  wakeImages(app);
   paintVocab();
   fillVoices();
   refreshOffline();
@@ -2658,6 +2700,54 @@ app.addEventListener("click", (e) => {
     case "mk-open": stopTimer(); audio.stop(); renderMeetingKit(app, store, "all"); break;
     case "mk-saved": stopTimer(); audio.stop(); renderMeetingKit(app, store, "saved"); break;
     case "mk-tab": case "mk-star": case "mk-copy": case "mk-speak": meetingAction(app, store, d.action, d, t); break;
+    case "home-mk-speak": {
+      const phrase = MEETING_GROUPS[0]?.phrases?.[1];
+      const box = t.closest(".mk-preview");
+      const status = box?.querySelector(".home-preview-status");
+      if (!phrase) break;
+      audio.stop();
+      if (status) status.textContent = "播放中…";
+      audio.playScript([{ speaker: "N", text: phrase.en }], { locale: "en-US" }).then((ok) => {
+        if (status) status.textContent = ok ? "已播放。可跟著複誦一次。" : "目前無法播放語音，請確認裝置聲音或稍後重試。";
+      });
+      break;
+    }
+    case "home-mk-copy": {
+      const phrase = MEETING_GROUPS[0]?.phrases?.[1];
+      const status = t.closest(".mk-preview")?.querySelector(".home-preview-status");
+      if (!phrase) break;
+      navigator.clipboard?.writeText(phrase.en).catch(() => {});
+      const prev = t.textContent;
+      t.textContent = "已複製 ✓";
+      setTimeout(() => { if (t.isConnected) t.textContent = prev; }, 1600);
+      if (status) status.textContent = "已複製！可直接貼到會議備忘或信件。";
+      break;
+    }
+    case "home-tone-pick": {
+      const scenario = TONE_SCENARIOS[0];
+      const box = t.closest("[data-tone-preview]");
+      const idx = Number(d.i);
+      const picked = scenario?.options?.[idx];
+      if (!scenario || !box || !picked) break;
+      box.querySelectorAll(".home-tone-btn").forEach((btn, i) => {
+        const opt = scenario.options[i];
+        const toneMeta = TONE_LABELS[opt.tone] || { zh: opt.tone, en: opt.tone };
+        const isWellSaid = opt.tone === "wellSaid";
+        const isSelected = i === idx;
+        btn.classList.toggle("is-picked", isSelected);
+        btn.classList.toggle("is-best", isWellSaid);
+        btn.classList.toggle("is-miss", isSelected && !isWellSaid);
+        btn.innerHTML = `<span class="tone-badge tone-badge-${opt.tone}">${esc(toneMeta.zh)}</span><span class="home-tone-say" lang="en">${esc(opt.text)}</span>`;
+      });
+      const result = box.querySelector(".home-tone-result");
+      if (result) {
+        const prefix = picked.tone === "wellSaid" ? "✓ 這正是外商高階溝通的精準語氣：" : "💡 試試對比旁邊的 Well Said 專業版：";
+        result.hidden = false;
+        result.className = `home-tone-result ${picked.tone === "wellSaid" ? "is-best" : "is-info"}`;
+        result.innerHTML = `<p class="home-tone-verdict"><strong>${prefix}</strong>${esc(picked.verdictZh)}</p><p class="home-tone-takeaway">${esc(scenario.takeawayZh)}</p>`;
+      }
+      break;
+    }
     case "industry-open": renderIndustryPacks(); break;
     case "industry-pack": {
       const unit = `industry:${d.pack}`;
@@ -2775,7 +2865,10 @@ app.addEventListener("click", (e) => {
     case "home-jump": {
       const el = document.getElementById(d.target);
       if (el?.tagName === "DETAILS") el.open = true;
-      if (el?.closest("#toeic")) document.getElementById("toeic").open = true;
+      const toolkitFold = el?.closest?.("#toolkit-fold");
+      if (toolkitFold) { toolkitFold.open = true; wakeImages(toolkitFold); }
+      const toeicFold = el?.closest?.("#toeic");
+      if (toeicFold) { toeicFold.open = true; wakeImages(toeicFold); }
       focusItem(el);
       break;
     }
