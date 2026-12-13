@@ -2335,3 +2335,7 @@ a:focus-visible,
 }
 /* The checking line is short; reserve the two lines the final status takes on phones so the card never grows. */
 @media (max-width: 640px) { .offline-card .offline-status { min-height: 3.3em; } }
+
+/* wrong picks: the option stays visible but is marked, so the learner sees what was already tried */
+.entry-options .btn.is-wrong, .business-options .btn.is-wrong { border-color: var(--warn); color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+.entry-options .btn.is-wrong:hover:not(:disabled), .business-options .btn.is-wrong:hover:not(:disabled) { transform: none; }

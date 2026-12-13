@@ -1,5 +1,21 @@
-const topic = (id, title, rule, clues, examples, trap, quiz) => ({ id, title, rule, clues, examples, trap, quiz });
+const topic = (id, title, rule, clues, examples, trap, quiz) => ({ id, title, rule, clues, examples, trap, quiz: quiz.map((item, index) => ({ ...item, wrong: REASONS[id]?.[index] })) });
 const q = (text, options, answer, why) => ({ q: text, options, answer, why });
+// Why each wrong option is wrong, in the order of the options (null marks the right answer), so a wrong pick is explained.
+const REASONS = {
+  be: [[null, "is 用在 he / she / it 或單數名詞，不是 I。", "are 用在 you / we / they 或複數，不是 I。"], ["am 只跟 I 一起用。", null, "Mia 是一個人（單數），不用 are。"], ["am 只跟 I 一起用。", "We 不是單數，不用 is。", null]],
+  present: [["She 是第三人稱單數，動詞要加 s。", null, "drinking 是 -ing 形式，說習慣要用 drinks。"], [null, "They 是複數，動詞不加 s。", "living 不是完整的動詞形式，說習慣要用 live。"], ["The class 是單數（像 it），動詞要加 s。", null, "starting 少了 is，固定安排要用 starts。"]],
+  questions: [[null, "you 搭配 Do，不是 Does。", "have 是一般動詞，問句要用 Do，不是 Are。"], [null, "Does 已經帶了單數的 s，後面的動詞回原形，不要再加 s。", "Does 後面接動詞原形，不接 -ing。"], [null, "they 是複數，用 do 不用 does。", "study 是一般動詞，問句要用 do，不是 are。"]],
+  "present-progressive": [["am 只跟 I 一起用。", null, "He 是單數，要用 is，不是 are。"], ["are 後面要接 -ing，不是原形。", "are 後面要接 -ing，不是加 s。", null], [null, "I 搭配 am，不是 is。", "進行式要用 am / is / are，不能直接用 be。"]],
+  past: [["last night 是過去，要用過去式 opened。", null, "last night 是過去，不用現在式 opens。"], [null, "yesterday 是過去，要用過去式 played。", "yesterday 是過去，不能用現在式 plays。"], ["last week 是過去，要用 cleaned。", null, "last week 是過去，不用現在式 cleans。"]],
+  can: [["can 後面用原形，不加 s。", null, "can 後面直接接原形，不加 to。"], [null, "Are you help 不是完整的問句；請求用 Can。", "you 不搭配 Does，請求用 Can。"], [null, "can 不隨主詞加 s。", "can 本身就是助動詞，前面不加 are。"]],
+  future: [["will 後面用原形，不加 s。", null, "will 後面用原形，不用過去式。"], [null, "are 後面要接 going to 或 -ing；單獨的 arrive 要搭配 will。", "tomorrow 是未來，did 是過去。"], [null, "I 搭配 am going to，不是 is。", "I 搭配 am，不是 are。"], [null, "going to 後面用原形，不加 s。", "going to 後面用原形，不用過去式。"]],
+  "present-perfect": [["He 是單數，要用 has，不是 have。", null, "完成式用 has / have + 過去分詞，不用 is。"], ["have 後面要接過去分詞 sent，不是原形。", null, "have 後面要接過去分詞 sent，不是加 s。"], [null, "have 後面要接過去分詞 worked，不是原形。", "have 後面要接過去分詞 worked，不是加 s。"]],
+  comparatives: [["有 than 要用比較級 shorter，不是原級。", null, "shortest 是最高級；比較兩條路要用 shorter。"], ["the 後面接最高級 warmest，不是原級。", "warmer 是比較級，要搭配 than；the ... month 要用最高級。", null], [null, "有 than 要用比較級 lighter，不是最高級。", "有 than 要用比較級 lighter，不是原級。"]],
+  modals: [[null, "should 後面用原形，不加 s。", "should 後面用原形，不加 -ing。"], ["She 是單數，要用 has to，不是 have to。", null, "must 後面直接接原形，不能再加 to。"], [null, "must 後面用原形，不加 s。", "must 後面用原形，不用過去式。"]],
+  connectors: [[null, "so 後面接結果；the road was busy 是原因，要用 because。", "but 表示相反，這裡是原因，不是轉折。"], ["because 後面接原因；叫計程車是結果，要用 so。", null, "but 表示相反，這裡是因果，不是轉折。"], ["品質好不是價格高的原因，不用 because。", "品質好不是價格高的結果，不用 so。", null]],
+  if: [[null, "if 子句即使在說未來，也用現在式 arrives。", "arrived 是過去式，這裡說的是未來可能發生的事。"], ["結果句要用 will + 原形，表示未來的結果。", null, "stayed 是過去式，tomorrow 說的是未來。"], [null, "結果句要用 will + 原形，不是過去式。", "calling 少了 will，不是完整的動詞形式。"]],
+};
+
 export const ENTRY_GRAMMAR = {
   beginner: [
     topic("be", "Be 動詞：am / is / are", "用 be 動詞說明身分、狀態或位置。主詞不同，be 動詞也不同。", ["I 用 am；he / she / it 用 is。", "you / we / they 用 are。"], [["I am a student.", "我是一名學生。"], ["She is at home.", "她在家。"], ["They are happy.", "他們很開心。"]], "不要在 she 後面用 are。", [q("I ___ ready.", ["am", "is", "are"], 0, "I 搭配 am。"), q("Mia ___ my sister.", ["am", "is", "are"], 1, "單數人名搭配 is。"), q("We ___ in class.", ["am", "is", "are"], 2, "We 搭配 are。")]),

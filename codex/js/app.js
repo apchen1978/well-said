@@ -2455,8 +2455,10 @@ app.addEventListener("click", (e) => {
       const feedback = t.closest(".business-task")?.querySelector(".business-feedback");
       if (!task || !feedback) break;
       const correct = Number(d.i) === task.answer;
-      feedback.textContent = `${correct ? "答對了。" : "再想想。"} ${task.why}`;
+      const reason = task.wrong?.[Number(d.i)];
+      feedback.textContent = correct ? `答對了。${task.why}` : `再想想。${reason || task.why}`;
       feedback.className = `business-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+      if (!correct && reason) { t.classList.add("is-wrong"); t.setAttribute("aria-disabled", "true"); }
       recordProgress({ unit: businessUnitId(level), lesson: scene.id, item: Number(d.q), seen: true });
       if (correct) {
         const progress = store.get(BUSINESS_PROGRESS_KEY, {});
@@ -2497,8 +2499,10 @@ app.addEventListener("click", (e) => {
       const feedback = t.closest(".entry-question")?.querySelector(".entry-feedback");
       if (!feedback) break;
       const correct = Number(d.i) === Number(d.answer);
-      feedback.textContent = `${correct ? "答對了。" : "再試一次。"} ${d.why}`;
+      // A wrong pick is explained (why this option does not fit); the full rule shows once the learner gets it right.
+      feedback.textContent = correct ? `答對了。${d.why}` : `再試一次。${d.reason || d.why}`;
       feedback.className = `entry-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+      if (!correct && d.reason) { t.classList.add("is-wrong"); t.setAttribute("aria-disabled", "true"); }
       recordProgress({ unit: entryUnitId("grammar", selectedEntryLevel()), lesson: d.topic, item: Number(d.q), seen: true });
       break;
     }
