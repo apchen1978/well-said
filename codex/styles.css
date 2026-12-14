@@ -642,8 +642,8 @@ details.card-more > summary:hover, details.fold > summary:hover { opacity: .85; 
 body {
   background-color: var(--bg);
   background-image:
-    radial-gradient(52rem 28rem at 8% -4%, #fff1d9, transparent 64%),
-    radial-gradient(46rem 26rem at 92% 4%, #d5edff, transparent 74%);
+    radial-gradient(52rem 28rem at 8% -10rem, #fff1d9, transparent 64%),
+    radial-gradient(46rem 26rem at 92% 12rem, #d5edff, transparent 74%);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -882,8 +882,8 @@ body {
   }
   body {
     background-image:
-      radial-gradient(50rem 28rem at 10% -4%, rgba(212, 175, 55, 0.1), transparent 62%),
-      radial-gradient(46rem 26rem at 92% 4%, rgba(94, 196, 184, 0.08), transparent 62%);
+      radial-gradient(50rem 28rem at 10% -10rem, rgba(212, 175, 55, 0.1), transparent 62%),
+      radial-gradient(46rem 26rem at 92% 12rem, rgba(94, 196, 184, 0.08), transparent 62%);
   }
   .home-nav {
     background: rgba(12, 18, 22, 0.86);
@@ -2409,6 +2409,9 @@ a:focus-visible,
     padding: 14px 14px;
   }
 }
+
+/* Keep the footer below the fold until the teaching controls replace the shell. */
+#app:has(> noscript) { min-height: 100vh; min-height: 100svh; }
 
 /* Teaching-first home, using the existing watercolor palette. */
 #business-path, #learn-start, #entry-content, #toeic, #nav-review, #nav-mock { scroll-margin-top: 84px; }

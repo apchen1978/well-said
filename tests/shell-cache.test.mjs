@@ -6,12 +6,13 @@ const worker = readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8");
 const shell = [...worker.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 
 test("install precache is the app shell and data, not photos or speech files", () => {
-  assert.match(worker, /const CACHE = "toeic950-codex-v172"/);
-  assert.match(worker, /cache\.addAll\(SHELL\)/);
+  assert.match(worker, /const CACHE = "toeic950-codex-v173"/);
+  assert.match(worker, /const files = SHELL\.map\(.*cache: "no-cache"/);
+  assert.match(worker, /cache\.addAll\(files\)/);
   assert.doesNotMatch(worker, /manifest\.groups/);
   for (const file of [
     "index.html", "styles.css", "manifest.webmanifest",
-    "js/app.js", "js/business-scenarios.js", "js/business-view.js", "js/entry-levels.js", "js/entry-vocab.js", "js/entry-phrases.js", "js/entry-grammar.js", "js/vocabulary.js", "js/grammar.js", "js/vocab-picks.js", "js/preexam.js", "js/srs.js", "js/listening-lessons.js", "js/audio.js", "js/scoring.js", "js/skills.js", "js/timer.js", "js/quick-form.js", "js/official-listening.js", "js/mock-section.js", "js/graphic.js", "js/tips.js", "js/pace.js", "js/abilities.js", "js/choice-legacy.js",
+    "js/app.js", "js/business-scenarios.js", "js/business-view.js", "js/entry-levels.js", "js/entry-vocab.js", "js/entry-phrases.js", "js/entry-grammar.js", "js/vocabulary.js", "js/grammar.js", "js/vocab-picks.js", "js/preexam.js", "js/srs.js", "js/listening-lessons.js", "js/audio.js", "js/scoring.js", "js/skills.js", "js/timer.js", "js/quick-form.js", "js/official-listening.js", "js/listening-times.js", "js/mock-section.js", "js/graphic.js", "js/tips.js", "js/pace.js", "js/abilities.js", "js/choice-legacy.js",
     "js/reading-rotation.js", "js/industry-packs.js", "js/level-guide.js", "js/motion.js", "js/resume.js", "data/questions.json", "audio/manifest.json"
   ]) assert.ok(shell.includes(file), file);
   assert.equal(shell.some((item) => item.startsWith("images/")), false);
@@ -41,4 +42,13 @@ test("vocabulary lists vacancy once and the home page has no internal asset note
   const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
   assert.doesNotMatch(app, /官方題庫到貨/);
   assert.doesNotMatch(app, /素材核對/);
+});
+
+test("the first paint shows the home illustration and updates do not interrupt a lesson", () => {
+  const page = readFileSync(new URL("../codex/index.html", import.meta.url), "utf8");
+  assert.match(page, /class="brand-gold">Well Said/);
+  assert.match(page, /area-hero-480\.webp[^>]*fetchpriority="high"/);
+  assert.doesNotMatch(page, /載入中|location\.reload|confirm\(/);
+  assert.match(page, /registration\.update\(/);
+  assert.match(worker, /await cache\.addAll\(files\);\s+await self\.skipWaiting\(\)/);
 });

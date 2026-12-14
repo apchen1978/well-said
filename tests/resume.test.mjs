@@ -127,9 +127,9 @@ test("levels are kept apart and starting over keeps what was done", () => {
 
 test("the new file is cached and versioned, and the wording keeps to the site rules", () => {
   assert.match(sw, /"js\/resume\.js"/);
-  assert.match(sw, /toeic950-codex-v172/);
-  assert.match(html, /styles\.css\?v=134/);
-  assert.match(html, /js\/app\.js\?v=134/);
+  assert.match(sw, /toeic950-codex-v173/);
+  assert.match(html, /styles\.css\?v=135/);
+  assert.match(html, /js\/app\.js\?v=135/);
   const text = [resumeSource, resumeCardHtml(recordAction(emptyProgress(), { unit: "tone", item: 0, seen: true })), bannerText({ unit: "tone", lesson: "_", item: 2 })].join(" ");
   assert.doesNotMatch(text, /虛構|中間層|A2A|CDD/);
   assert.doesNotMatch(text, /聯絡 Paul|接案/);
@@ -151,7 +151,7 @@ test("offline card draws its full layout before the cache check, and never claim
 
 test("home eyebrow matches the Life & Work subtitle", async () => {
   const { readFileSync } = await import("node:fs");
-  const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../codex/index.html", import.meta.url), "utf8");
   assert.match(app, /class="home-eyebrow">ENGLISH FOR LIFE /);
   assert.doesNotMatch(app, /BUSINESS ENGLISH <span aria-hidden="true">\/<\/span> LISTENING/);
 });
