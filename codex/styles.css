@@ -290,7 +290,7 @@ a { color: var(--brand); text-underline-offset: .17em; }
 .business-key-list { padding-left: 24px; }
 .business-key-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .business-key-list b, .business-key-list span { display: block; overflow-wrap: anywhere; }
-.business-key-list .muted { font-size: .85rem; }
+.business-key-list .muted { font-size: .95rem; }
 .business-sample { padding: 12px 16px; background: var(--bg); border-left: 3px solid var(--brand); }
 .business-task { padding: 12px 0; border-top: 1px solid var(--line); }
 .business-options { display: grid; gap: 8px; }
@@ -2269,9 +2269,9 @@ a:focus-visible,
   padding: 12px 0;
 }
 .business-key-list b {
-  font-size: 1.02rem;
-  line-height: 1.5;
-  margin-bottom: 2px;
+  font-size: 1.18rem;
+  line-height: 1.6;
+  margin: 4px 0;
 }
 .business-sample {
   border-radius: 0 12px 12px 0;
@@ -2521,4 +2521,55 @@ a:focus-visible,
 @media (max-width: 640px) {
   .home-nav .home-nav-item { padding-inline: 7px; min-width: 44px; }
   .learning-group { margin-top: 26px; padding-top: 16px; }
+}
+
+/* Lesson text: English first, translation directly beneath, with a clear reading measure. */
+.business-sample[data-format="dialogue"] { padding: 0; background: none; border: 0; }
+.business-sample[data-format="dialogue"] p {
+  max-width: min(94%, 62ch);
+  padding: 14px 18px;
+  background: var(--surface-soft);
+  border-inline-start: 3px solid var(--brand);
+  border-radius: 0 14px 14px 0;
+}
+.business-sample[data-format="dialogue"] .speaker-chen {
+  margin-inline-start: auto;
+  border-color: var(--gold-deep);
+  background: color-mix(in srgb, var(--gold-deep) 8%, var(--card));
+}
+.business-sample b, .mk-item .mk-en, .lesson-card details p[lang="en"] {
+  font-size: 1.14rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.business-sample .muted, .mk-item .mk-zh, .sw-item-btn .zh-opt {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted);
+  font-weight: 400;
+}
+.business-key-list li::marker { font-family: Georgia, serif; color: var(--gold-deep); }
+.lesson-card details p, .sw-model p { max-width: 66ch; line-height: 1.8; }
+.lesson-card summary, .sw-model summary, .business-writing summary {
+  min-height: 44px;
+  padding-block: 10px;
+  line-height: 1.55;
+}
+.lesson-card details { padding-block: 4px; }
+.sw-item-btn { padding: 15px 18px; line-height: 1.6; }
+.sw-item-btn .zh-opt { display: block; margin-top: 4px; }
+.sw-text { padding: 16px; line-height: 1.75; }
+.sw-checklist label { display: block; min-height: 44px; cursor: pointer; }
+.entry-word-practice > p:first-child { text-align: center; color: var(--muted); }
+.entry-word-practice > p:first-child [lang="en"] {
+  display: block;
+  margin: 12px 0 6px;
+  font: 600 clamp(1.6rem, 5vw, 2.15rem)/1.25 Georgia, serif;
+  color: var(--brand);
+  overflow-wrap: anywhere;
+}
+.entry-word-practice .entry-options .btn, .mk-item-actions .btn, .lesson-card .btn { min-height: 46px; }
+:is(.business-writing, .sw-model, .lesson-card) summary:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
 }
