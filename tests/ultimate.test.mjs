@@ -58,7 +58,10 @@ test("every Ultimate Pick item exists and shows Chinese under its English (passa
 
 test("the home page shows one Ultimate Pick card and folds everything longer than 30 minutes", () => {
   const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
-  assert.equal(app.split('data-action="ultimate"').length - 1, 1, "exactly one Ultimate Pick start button");
+  assert.equal(app.split('id="nav-ult"').length - 1, 1, "one Ultimate Pick card");
+  const card = app.split('id="nav-ult"')[1].split("</section>")[0];
+  assert.equal(card.split('data-action="ultimate"').length - 1, 1, "one start button inside the card");
+  assert.equal(app.split('data-action="ultimate"').length - 1, 2, "only the card and time shortcut start the plan");
   assert.ok(!app.includes('data-form="mini-eve"') && !app.includes('data-form="mini-last"') && !app.includes('data-action="eve-study"'), "old long sprint buttons are gone from the home page");
   assert.ok(app.includes("case \"ultimate\": renderUltimate()"));
 });

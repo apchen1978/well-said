@@ -2467,3 +2467,47 @@ a:focus-visible,
 /* wrong picks: the option stays visible but is marked, so the learner sees what was already tried */
 .entry-options .btn.is-wrong, .business-options .btn.is-wrong { border-color: var(--warn); color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--warn) 55%, transparent); }
 .entry-options .btn.is-wrong:hover:not(:disabled), .business-options .btn.is-wrong:hover:not(:disabled) { transform: none; }
+
+/* First lesson and five-word groups */
+.first-scenario, .word-finish { padding: 16px; background: var(--surface-soft); border-left: 3px solid var(--brand); margin: 12px 0; }
+.first-scenario p { margin: 8px 0; line-height: 1.65; }
+.first-scenario p[lang=en] { font-size: 1.16rem; font-weight: 600; }
+.first-scenario .btn, .word-finish .btn { margin-top: 8px; min-height: 46px; }
+.word-steps, .entry-word-practice, .word-finish, #business-lesson { scroll-margin-top: 84px; }
+.word-steps .btn { flex: 1; padding-inline: 6px; }
+.word-steps .btn[aria-pressed=true] { color: var(--brand-ink); background: var(--brand); }
+#app > .mk-preview { padding: 18px; margin: 12px 0 22px; background: var(--card); border-top: 3px solid var(--brand); }
+.mk-preview .home-preview-actions .btn { min-height: 44px; }
+@media (max-width: 640px) {
+  .first-scenario .btn, .word-finish .btn { width: 100%; }
+  .mk-preview .home-preview-actions .btn { flex: 1 1 42%; }
+  .word-steps, .entry-word-practice, .word-finish { scroll-margin-top: 12px; }
+}
+.word-modes { margin-top: 8px; gap: 4px; }
+.word-modes .btn { flex: 1; font-size: .9rem; padding-inline: 2px; min-height: 44px; }
+.word-modes [aria-pressed=true] { border-color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.entry-fold[data-view="en"] .word-batch li :is(.word-meaning, .muted, .tag, br:last-of-type),
+.entry-fold[data-view="zh"] .word-batch li :is([lang="en"], .tag, br:first-of-type),
+.review-words:empty { display: none; }
+.word-review { border-inline-start: 3px solid var(--warn); padding-inline-start: 10px; }
+.review-words { font-weight: 600; }
+
+#daily-path, #daily-expression, .business-next { scroll-margin-top: 84px; }
+.study-time { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.study-time button {
+  font: inherit; font-size: .94rem; line-height: 1.55; color: var(--muted);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px;
+  cursor: pointer; padding: 12px 4px;
+}
+.study-time b { display: block; font-size: 1.1rem; color: var(--brand); }
+.study-time button:is(:hover, :focus-visible) { border-color: var(--brand); background: var(--surface-soft); }
+.short-instructions { margin: 8px 0; line-height: 1.75; color: var(--muted); }
+.business-next .row { margin: 12px 0; }
+.business-return { margin-bottom: 12px; }
+@media (max-width: 640px) {
+  #daily-path, #daily-expression, .business-next { scroll-margin-top: 12px; }
+  .study-time { gap: 6px; }
+  .study-time button { font-size: .875rem; }
+  .business-next > .btn + .btn { margin-top: 12px; }
+  .business-next .btn { width: 100%; min-height: 46px; }
+}

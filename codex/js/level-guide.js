@@ -43,7 +43,7 @@ export function levelGuideHtml(open = true) {
 }
 
 export function levelDividerHtml() {
-  return `<header class="learning-group"><h2>每天學一點 <span lang="en">Daily English</span></h2><p>只有幾分鐘也能學，今天先挑一段聽或一封信讀。</p></header>`;
+  return `<header class="learning-group" id="daily-path"><h2>每天學一點 <span lang="en">Daily English</span></h2><p>今天有多少時間？選一個練習，照自己的速度學。</p></header>`;
 }
 
 export function levelNoteHtml(level) {

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { SW_WRITING, SW_SPEAKING } from "../codex/js/speak-write.js";
-import { swListHtml, swItemHtml, findSwItem } from "../codex/js/sw-view.js";
+import { swListHtml, swItemHtml, findSwItem, swAction, stopAll } from "../codex/js/sw-view.js";
 
 const zh = /[一-鿿]/;
 const en = /[A-Za-z]/;
@@ -66,4 +66,33 @@ test("trade-English Speak & Write: 8 writing and 4 speaking items, grouped in th
   assert.equal(list.split("Trade English 貿易英文").length - 1, 2, "one heading under writing and one under speaking");
   assert.ok(swItemHtml("tw-rfq", {}).includes('id="sw-text"'));
   assert.ok(swItemHtml("ts-vessel-timetable", {}).includes("<table>"));
+});
+
+test("leaving a speaking exercise while permission is pending releases late audio", async () => {
+  const globals = ["document", "navigator", "MediaRecorder", "setInterval", "clearInterval"];
+  const original = Object.getOwnPropertyDescriptors(globalThis);
+  let tick, grant, stopped = 0, started = 0;
+  const permission = new Promise(resolve => { grant = resolve; });
+  try {
+    Object.defineProperty(globalThis, "navigator", { configurable: true,
+      value: { mediaDevices: { getUserMedia: () => permission } } });
+    globalThis.document = { getElementById: () => ({ isConnected: true }) };
+    globalThis.MediaRecorder = class { start() { started++; } };
+    globalThis.setInterval = callback => { tick = callback; return 1; };
+    globalThis.clearInterval = () => { tick = null; };
+    swAction("sw-speak", { prep: 1, speak: 30 });
+    tick();
+    stopAll();
+    grant({ getTracks: () => [{ stop() { stopped++; } }] });
+    await permission;
+    assert.equal(stopped, 1);
+    assert.equal(started, 0);
+    assert.equal(tick, null);
+  } finally {
+    stopAll();
+    for (const key of globals) {
+      if (original[key]) Object.defineProperty(globalThis, key, original[key]);
+      else delete globalThis[key];
+    }
+  }
 });
