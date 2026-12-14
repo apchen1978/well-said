@@ -601,10 +601,8 @@ details.card-more > summary:hover, details.fold > summary:hover { opacity: .85; 
 .home-header h1 { display: flex; flex-direction: column; align-items: flex-start; letter-spacing: -.03em; line-height: 1; }
 .home-header h1 .brand-gold { font: italic 700 clamp(2.9rem, 9vw, 4.8rem)/1.02 Georgia, 'Times New Roman', serif; letter-spacing: -.03em; color: #b8893a; padding: 0 .08em .04em 0; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .home-header h1 .brand-gold { background-image: linear-gradient(100deg, #8a6a1f 0%, #c9a24a 24%, #f2dc8f 48%, #c9a24a 68%, #8a6a1f 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  .home-header h1 .brand-gold { background-image: linear-gradient(100deg, #70541f, #a17a2e 50%, #75561b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 }
-.home-header h1 .brand-sub { display: flex; align-items: center; gap: 12px; margin-top: 16px; font: 600 clamp(.95rem, 2.6vw, 1.2rem)/1.2 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--brand); }
-.home-header h1 .brand-sub::before { content: ""; width: 30px; height: 1px; background: #c9a24a; }
 .home-intro { margin-top: 20px; font-size: 1.0625rem; max-width: 34em; }
 .home-collab { background: transparent; border-left: 2px solid #c9a24a; border-radius: 0; padding: 4px 0 4px 12px; }
 @media (prefers-color-scheme: dark) {
@@ -619,7 +617,6 @@ details.card-more > summary:hover, details.fold > summary:hover { opacity: .85; 
   .home-header { padding: 20px 0 20px; margin-bottom: 16px; }
   .home-eyebrow { margin-bottom: 10px; letter-spacing: .18em; }
   .home-header h1 .brand-gold { font-size: 3rem; }
-  .home-header h1 .brand-sub { margin-top: 12px; letter-spacing: .26em; font-size: .9rem; }
   .home-intro { margin-top: 14px; font-size: 1rem; }
 }
 
@@ -1810,8 +1807,6 @@ body {
 .industry-pack-card .btn { align-self: flex-start; }
 @media (max-width: 640px) { .industry-packs-grid { grid-template-columns: 1fr; } }
 .area-art { display: block; float: right; width: min(39%, 300px); height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 9px; margin: 0 0 14px 24px; }
-.nav-area-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--area, currentColor); vertical-align: middle; }
-.home-nav-item.is-active .nav-area-dot { background: currentColor; }
 .home-nav-item { min-height: 44px; }
 .activity-overview { display: flex; align-items: center; gap: 17px; padding: 16px 18px; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .activity-ring { flex: 0 0 62px; width: 62px; height: 62px; padding: 5px; border-radius: 50%; background: conic-gradient(var(--area-speak) var(--filled), var(--line) 0); }
@@ -1865,11 +1860,9 @@ body {
 .level-note { margin: 8px 0 0; font-size: .9375rem; }
 
 /* Subtitle refresh: "English for Life & Work" is longer than the old label, so ease the letter spacing; Chinese line beneath. */
-.home-header h1 .brand-sub { letter-spacing: .12em; line-height: 1.3; }
-.home-header h1 .brand-sub-zh { margin: 6px 0 0 42px; font-size: .95rem; font-weight: 600; letter-spacing: .18em; color: var(--muted); }
+.home-header h1 .brand-sub-zh { margin: 12px 0 0; font: 600 1.2rem/1.5 system-ui, sans-serif; letter-spacing: .065em; color: var(--muted); }
 @media (max-width: 640px) {
-  .home-header h1 .brand-sub { letter-spacing: .08em; }
-  .home-header h1 .brand-sub-zh { margin-left: 42px; font-size: .9rem; letter-spacing: .14em; }
+  .home-header h1 .brand-sub-zh { font-size: 1.07rem; letter-spacing: .06em; }
 }
 
 /* Portfolio return bar, Speak & Write group priority, warm paper image fallback, and homepage live previews */
@@ -2079,13 +2072,9 @@ progress.prog-part { width: 44px; height: 6px; accent-color: var(--ok); }
   box-shadow: 0 14px 34px -18px rgba(23, 39, 46, 0.28);
   margin: 2px 0 14px 28px;
 }
-.home-header h1 .brand-sub {
-  margin-top: 14px;
-  letter-spacing: 0.14em;
-}
 .home-header h1 .brand-sub-zh {
-  margin-top: 5px;
-  color: var(--muted);
+  margin-top: 10px;
+  color: var(--brand);
 }
 .home-intro {
   margin-top: 18px;
@@ -2443,7 +2432,7 @@ a:focus-visible,
 @media (max-width: 640px) {
   .home-header .area-art { max-height: 156px; object-fit: cover; }
   .home-nav { margin-bottom: 0; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
-  .home-nav .home-nav-item[data-target="toeic"] { position: sticky; right: 0; background: var(--card); color: var(--ink); }
+  .home-nav .home-nav-item[data-target="toeic"] { position: sticky; right: 0; background: var(--card); border-left: 1px solid var(--line); }
   .entry-card .entry-art { max-height: 110px; object-fit: cover; }
   .entry-card .entry-levels { display: grid; grid-template-columns: 1fr; }
   .entry-card .entry-levels .btn { min-height: 48px; font-size: 1rem; }
@@ -2455,6 +2444,7 @@ a:focus-visible,
 /* 2026-12-12: mobile first screen shows the level guide; resume note stays above the bottom bar */
 @media (max-width: 640px) {
   .home-header { padding: 8px 0 12px; margin-bottom: 10px; }
+  .home-eyebrow { margin: 15px 0 6px; }
   .home-header .area-art { max-height: 150px; margin: 0 0 10px; }
   .home-header .home-intro { margin-top: 6px; }
   .resume-card { display: flex; flex-direction: column; }
@@ -2499,7 +2489,7 @@ a:focus-visible,
   background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px;
   cursor: pointer; padding: 12px 4px;
 }
-.study-time b { display: block; font-size: 1.1rem; color: var(--brand); }
+.study-time b { display: block; font: 600 1.25rem/1.6 Georgia, system-ui, sans-serif; color: var(--brand); }
 .study-time button:is(:hover, :focus-visible) { border-color: var(--brand); background: var(--surface-soft); }
 .short-instructions { margin: 8px 0; line-height: 1.75; color: var(--muted); }
 .business-next .row { margin: 12px 0; }
@@ -2510,4 +2500,25 @@ a:focus-visible,
   .study-time button { font-size: .875rem; }
   .business-next > .btn + .btn { margin-top: 12px; }
   .business-next .btn { width: 100%; min-height: 46px; }
+}
+
+/* Quiet section navigation with a visible current tab in both colour schemes. */
+.home-nav { gap: 0; padding-inline: 0; }
+.home-nav .home-nav-item {
+  flex: 1 0 auto;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+.home-nav .home-nav-item:is(.is-active, :hover, :focus-visible) {
+  color: var(--brand);
+  box-shadow: inset 0 -3px var(--brand);
+}
+.home-nav .home-nav-item:focus-visible { outline-offset: -3px; }
+@media (max-width: 640px) {
+  .home-nav .home-nav-item { padding-inline: 7px; min-width: 44px; }
+  .learning-group { margin-top: 26px; padding-top: 16px; }
 }
