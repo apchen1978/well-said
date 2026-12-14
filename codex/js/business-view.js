@@ -21,11 +21,34 @@ const sceneArt = {
 };
 const sceneImage = (id, esc) => `<img class="business-scene-art" src="images/biz-scene-${id}-480.webp" srcset="images/biz-scene-${id}-480.webp 480w, images/biz-scene-${id}.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 260px" width="960" height="640" loading="lazy" decoding="async" alt="${esc(sceneArt[id].join(" · "))}">`;
 
+// Each related exercise opens an existing lesson, never a new copy of its content.
+const related = {
+  greeting: [["mk-tab", "open", "會議開場"], ["sw-item", "tw-sample-followup", "寫信跟進樣品"]],
+  phone: [["mk-tab", "clarify", "請對方再說一次"], ["sw-item", "ts-confirm-ship-date", "電話確認出貨日"]],
+  email: [["sw-item", "tw-sample-followup", "寄出樣品後的跟進信"], ["tone-open", "tc-nudge", "有禮貌地催回覆"]],
+  meeting: [["mk-tab", "pushback", "會議中委婉反對"], ["tone-open", "tc-disagree", "表達不同意見"]],
+  quote: [["sw-item", "tw-price-negotiation", "回覆殺價要求"], ["sw-item", "ts-price-or-lead-time", "口說練習，價格與交期"]],
+  order: [["sw-item", "tw-order-confirmation", "寫信確認訂單"], ["tone-open", "tc-delay", "提前通知交期延誤"]],
+  complaint: [["sw-item", "s-voicemail-solution", "口頭提出解決方案"], ["mk-tab", "buytime", "爭取查證時間"]]
+};
+
+function businessNext(active, scenes, esc) {
+  const next = scenes[scenes.indexOf(active) + 1];
+  const links = related[active.id] ?? [];
+  return `<section class="card business-next" aria-label="情境延伸練習">
+    <p class="section-kicker">NEXT STEP</p><h2>換個情境用用看</h2>
+    <div class="row">${links.map(([action, id, label]) =>
+      `<button type="button" class="btn" data-related="${esc(active.title)}" data-action="${action}" data-${action === "mk-tab" ? "tab" : "id"}="${id}">${label}</button>`).join("")}</div>
+    ${next ? `<button type="button" class="btn primary" data-action="business-scene" data-scene="${next.id}">下一課 · ${esc(next.title)} →</button>` : '<button type="button" class="btn primary" data-action="sw-open">繼續練商務說與寫</button>'}
+    <button type="button" class="btn" data-action="home">回首頁</button>
+  </section>`;
+}
+
 export function businessPageHtml(level, sceneId, progress, esc) {
   const home = `<header class="business-page-header"><button type="button" class="btn" data-action="home">← 回首頁</button><p class="section-kicker">BUSINESS EVERYDAY · 商務日常</p><h1>商務日常 · Business Everyday</h1><p class="muted">先讀情境與關鍵句，再完成兩個小任務。寫作練習可依參考範例自行檢查。</p>${selector(level)}</header>`;
   if (level === "advanced") return `${home}<section class="card business-advanced"><h2>進階 Advanced</h2><p>接著練現有的商務說寫、會議與語氣。</p><div class="business-advanced-links"><button type="button" class="btn primary" data-action="sw-open">商務說與寫 · Trade English</button><button type="button" class="btn" data-action="mk-open">會議急救包</button><button type="button" class="btn" data-action="tone-open">語氣光譜</button><button type="button" class="btn" data-action="industry-open">行業字彙包</button></div></section>`;
   const scenes = BUSINESS_SCENARIOS.filter((item) => item.level === level);
   const active = scenes.find((item) => item.id === sceneId) ?? scenes[0];
   const count = (item) => item.tasks.reduce((n, _, index) => n + (progress[`${level}:${item.id}:${index}`] === true ? 1 : 0), 0);
-  return `${home}<nav class="business-scene-nav" aria-label="商務情境">${scenes.map((item, index) => `<button type="button" class="btn${item.id === active.id ? " primary" : ""}" data-action="business-scene" data-scene="${item.id}" aria-current="${item.id === active.id ? "true" : "false"}"><span>${index + 1}. ${esc(item.title)}</span><small data-business-progress="${item.id}">已完成 ${count(item)}/${item.tasks.length}</small></button>`).join("")}</nav><section class="card business-lesson" id="business-lesson"><p class="section-kicker">${level === "beginner" ? "BEGINNER · 初級" : "INTERMEDIATE · 中級"}</p><h2>${esc(active.title)}</h2>${sceneImage(active.id, esc)}<p>${esc(active.intro)}</p><h3>先學這些句子</h3><ol class="business-key-list">${active.keys.map(([en, zh, when]) => `<li><span class="muted">${esc(when)}</span><b lang="en">${esc(en)}</b><span>${esc(zh)}</span></li>`).join("")}</ol><h3>${active.email ? "短 Email 範例" : "短對話範例"}</h3><div class="business-sample">${active.sample.map(([en, zh]) => `<p><b lang="en">${esc(en)}</b><br><span class="muted">${esc(zh)}</span></p>`).join("")}</div><h3>情境小任務</h3>${active.tasks.map((task, qi) => `<div class="business-task"><p><b>${qi + 1}.</b> ${esc(task.q)}</p><div class="business-options" role="group" aria-label="第 ${qi + 1} 題選項">${task.options.map((option, oi) => `<button type="button" class="btn" data-action="business-answer" data-scene="${active.id}" data-q="${qi}" data-i="${oi}">${String.fromCharCode(65 + oi)}. ${esc(option)}</button>`).join("")}</div><p class="business-feedback" role="status" aria-live="polite"></p></div>`).join("")}<details class="business-writing"><summary>選做：寫作小任務與參考範例</summary><p>${esc(active.writing.prompt)}</p><p><b>參考範例</b><br><span lang="en">${esc(active.writing.en)}</span><br><span class="muted">${esc(active.writing.zh)}</span></p><p><b>自評清單</b></p><ul>${active.writing.checks.map((check) => `<li>${esc(check)}</li>`).join("")}</ul></details></section>`;
+  return `${home}<nav class="business-scene-nav" aria-label="商務情境">${scenes.map((item, index) => `<button type="button" class="btn${item.id === active.id ? " primary" : ""}" data-action="business-scene" data-scene="${item.id}" aria-current="${item.id === active.id ? "true" : "false"}"><span>${index + 1}. ${esc(item.title)}</span><small data-business-progress="${item.id}">已完成 ${count(item)}/${item.tasks.length}</small></button>`).join("")}</nav><section class="card business-lesson" id="business-lesson"><p class="section-kicker">${level === "beginner" ? "BEGINNER · 初級" : "INTERMEDIATE · 中級"}</p><h2>${esc(active.title)}</h2>${sceneImage(active.id, esc)}<p>${esc(active.intro)}</p><h3>先學這些句子</h3><ol class="business-key-list">${active.keys.map(([en, zh, when]) => `<li><span class="muted">${esc(when)}</span><b lang="en">${esc(en)}</b><span>${esc(zh)}</span></li>`).join("")}</ol><h3>${active.email ? "短 Email 範例" : "短對話範例"}</h3><div class="business-sample">${active.sample.map(([en, zh]) => `<p><b lang="en">${esc(en)}</b><br><span class="muted">${esc(zh)}</span></p>`).join("")}</div><h3>情境小任務</h3>${active.tasks.map((task, qi) => `<div class="business-task"><p><b>${qi + 1}.</b> ${esc(task.q)}</p><div class="business-options" role="group" aria-label="第 ${qi + 1} 題選項">${task.options.map((option, oi) => `<button type="button" class="btn" data-action="business-answer" data-scene="${active.id}" data-q="${qi}" data-i="${oi}">${String.fromCharCode(65 + oi)}. ${esc(option)}</button>`).join("")}</div><p class="business-feedback" role="status" aria-live="polite"></p></div>`).join("")}<details class="business-writing"><summary>選做：寫作小任務與參考範例</summary><p>${esc(active.writing.prompt)}</p><p><b>參考範例</b><br><span lang="en">${esc(active.writing.en)}</span><br><span class="muted">${esc(active.writing.zh)}</span></p><p><b>自評清單</b></p><ul>${active.writing.checks.map((check) => `<li>${esc(check)}</li>`).join("")}</ul></details></section>${businessNext(active, scenes, esc)}`;
 }

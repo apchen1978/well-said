@@ -4,6 +4,10 @@ import { readFileSync } from "node:fs";
 import { BUSINESS_SCENARIOS } from "../codex/js/business-scenarios.js";
 import { BUSINESS_LEVEL_KEY, BUSINESS_PROGRESS_KEY, businessHomeCard, businessPageHtml } from "../codex/js/business-view.js";
 
+import { findSwItem } from "../codex/js/sw-view.js";
+import { MEETING_GROUPS } from "../codex/js/meeting-kit.js";
+import { TONE_SCENARIOS } from "../codex/js/tone-calibration.js";
+
 const ids = ["greeting", "phone", "email", "meeting", "quote", "order", "complaint"];
 const zh = /[一-鿿]/;
 const esc = (value) => String(value).replace(/[&<>\"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
@@ -68,4 +72,20 @@ test("home selector, advanced links, task progress, and new storage keys are wir
 test("new public content avoids banned language", () => {
   const content = JSON.stringify(BUSINESS_SCENARIOS) + readFileSync(new URL("../codex/js/business-view.js", import.meta.url), "utf8");
   assert.doesNotMatch(content, /虛構|中間層|\bA2A\b|\bCDD\b/);
+});
+
+test("both business levels link to existing practice and the next scene in order", () => {
+  for (const scene of BUSINESS_SCENARIOS) {
+    const html = businessPageHtml(scene.level, scene.id, {}, esc).split('class="card business-next"')[1];
+    const links = [...html.matchAll(/data-related="[^"]+" data-action="([^"]+)" data-(?:id|tab)="([^"]+)"/g)];
+    assert.equal(links.length, 2, scene.id);
+    for (const [, action, id] of links) {
+      const target = action === "sw-item" ? findSwItem(id)
+        : action === "mk-tab" ? MEETING_GROUPS.find(group => group.id === id)
+        : action === "tone-open" && TONE_SCENARIOS.find(item => item.id === id);
+      assert.ok(target, scene.id + " → " + id);
+    }
+    const next = ids[ids.indexOf(scene.id) + 1];
+    assert.ok(html.includes(next ? 'data-scene="' + next + '"' : 'data-action="sw-open"'));
+  }
 });

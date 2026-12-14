@@ -1,3 +1,4 @@
+import { findSwItem } from "../codex/js/sw-view.js";
 import { score } from "../codex/js/scoring.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -81,4 +82,14 @@ test("level buttons open lessons and preserve the independent Business Everyday 
   assert.match(app.innerHTML, /data-level="intermediate" aria-pressed="true"/);
   assert.match(app.innerHTML, /已完成 1\/2/);
   for (const [key, value] of original) if (key.includes(".business-")) assert.equal(data.get(key), value);
+});
+
+test("time shortcuts use the daily expression, a ten-minute email and the daily plan", () => {
+  const menu = home.match(/<nav class="study-time"[^>]*>(.*?)<\/nav>/s)[1];
+  assert.match(menu, /data-action="short-lesson"><b>3 分鐘/);
+  assert.ok(home.includes('id="daily-expression"'));
+  const item = findSwItem(menu.match(/data-action="sw-item" data-id="([^"]+)"/)[1]);
+  assert.equal(item.kind, "email");
+  assert.equal(item.minutes, 10);
+  assert.match(menu, /data-action="ultimate"><b>30 分鐘/);
 });

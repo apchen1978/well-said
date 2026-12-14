@@ -27,14 +27,15 @@ import { PACKS as INDUSTRY_PACKS } from "./industry-packs.js";
 import { audioEntries, countCached, downloadAll, formatMB } from "./offline.js";
 import { pickEveStudy, eveStudyMinutes, EVE_STUDY_NOTE, EVE_DAY_TIPS, pickReadingSkim } from "./eve-study.js";
 import { ZH } from "./eve-zh.js";
-import { renderSpeakWrite, renderSwItem, swAction } from "./sw-view.js";
+import { SW_WRITING } from "./speak-write.js";
+import { renderSpeakWrite, renderSwItem, swAction, stopAll as stopSpeakWrite } from "./sw-view.js";
 import { renderToneCalibration, toneAction, toneIndex } from "./tone-view.js";
-import { loadSavedPhraseIds, meetingAction, renderMeetingKit } from "./meeting-view.js";
-import { MEETING_GROUPS } from "./meeting-kit.js";
+import { loadSavedPhraseIds, toggleSavedPhrase, meetingAction, renderMeetingKit } from "./meeting-view.js";
+import { ALL_MEETING_PHRASES } from "./meeting-kit.js";
 import { TONE_SCENARIOS, TONE_LABELS } from "./tone-calibration.js";
 import { portfolioHtml } from "./portfolio-view.js";
 import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
-import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml, entryWordQuestion } from "./entry-levels.js";
+import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml, entryWordQuestion, WORD_BATCH } from "./entry-levels.js";
 import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
 import { BUSINESS_LEVEL_KEY, BUSINESS_PROGRESS_KEY, BUSINESS_LEVELS, businessHomeCard, businessPageHtml } from "./business-view.js";
 import { LEVEL_GUIDE_KEY, levelGuideHtml, levelDividerHtml, levelNoteHtml, applyLevelBadges } from "./level-guide.js";
@@ -493,11 +494,14 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["learn-start", "起步"], ["nav-ult", "精選"], ["business-path", "商務"], ["nav-practice", "聽力"], ["nav-industry", "字彙"], ["nav-grammar", "文法"], ["nav-phrases", "片語"], ["toeic", "TOEIC"]];
+const HOME_NAV = [["learn-start", "起步"], ["daily-path", "精選"], ["business-path", "商務"], ["nav-practice", "聽力"], ["nav-industry", "字彙"], ["nav-grammar", "文法"], ["nav-phrases", "片語"], ["toeic", "TOEIC"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
 let entryTab = "words";
 let businessSceneId = "greeting";
+// A guided lesson may differ from the learner's saved Business Everyday choice.
+let guidedBusinessLevel = null;
 function selectedBusinessLevel() {
+  if (guidedBusinessLevel) return guidedBusinessLevel;
   const saved = store.get(BUSINESS_LEVEL_KEY, null);
   return BUSINESS_LEVELS.includes(saved) ? saved : selectedEntryLevel();
 }
@@ -561,7 +565,6 @@ let progressQuiet = false;
 function holdProgress() { progressQuiet = true; setTimeout(() => { progressQuiet = false; }, 120); }
 function refreshMarks() { applyProgressMarks(app, progressNow(), progressCtx()); }
 function recordProgress(action) {
-  if (progressQuiet) return;
   store.set(PROGRESS_KEY, recordAction(progressNow(), action));
   refreshMarks();
 }
@@ -616,13 +619,35 @@ function unitBanner(unitId) {
   const html = bannerHtml(progressNow(), unitId);
   if (html) app.insertAdjacentHTML("afterbegin", html);
 }
-// Open the lesson the learner stopped on (used when they switch Easy Start tabs; nothing is scrolled or recorded).
+function wordLesson(fold) {
+  const unit = entryUnitId("words", selectedEntryLevel());
+  const lesson = getUnit(unit).lessons[Number(fold.dataset.group)];
+  return { unit, lesson: lesson.id, n: lesson.wordCount, seen: true };
+}
+
+function showWords(fold, index, save = true) {
+  const start = Math.floor(index / WORD_BATCH) * WORD_BATCH;
+  const batch = fold.querySelector(`.word-batch[data-start="${start}"]`);
+  if (!batch) return;
+  fold.querySelector(".word-finish")?.remove();
+  for (const block of fold.querySelectorAll(".word-batch")) block.hidden = block !== batch;
+  for (const btn of fold.querySelectorAll(".word-steps button")) btn.setAttribute("aria-pressed", String(Number(btn.dataset.index) === start));
+  const practice = batch.querySelector(".entry-word-practice");
+  if (practice) practice.outerHTML = entryWordQuestion(Number(fold.dataset.group), index, esc);
+  if (save) recordProgress({ ...wordLesson(fold), item: index });
+  return batch;
+}
+
 function openLastEntryLesson() {
   const position = unitPosition(progressNow(), entryUnitId(entryTab, selectedEntryLevel()));
   const desc = position && getUnit(position.unit);
   if (!desc || entryTab === "phrases") return;
   const fold = app.querySelectorAll("#entry-content details.entry-fold")[desc.lessons.findIndex((l) => l.id === position.lesson)];
-  if (fold) { holdProgress(); fold.open = true; }
+  if (fold) {
+    holdProgress();
+    fold.open = true;
+    if (entryTab === "words") showWords(fold, position.item, false);
+  }
 }
 function goToPosition(position) {
   const desc = position && getUnit(position.unit);
@@ -639,10 +664,16 @@ function goToPosition(position) {
     if (kind === "entry-phrases") focusItem(app.querySelectorAll("#entry-content .entry-phrase-list > li")[position.item] ?? app.querySelector("#entry-content"));
     else {
       const fold = app.querySelectorAll("#entry-content details.entry-fold")[index];
-      if (fold) { fold.open = true; focusItem(kind === "entry-grammar" ? (fold.querySelectorAll(".entry-question")[position.item] ?? fold.querySelector("summary")) : fold.querySelector("summary")); }
+      if (fold) {
+        fold.open = true;
+        if (kind === "entry-words") {
+          const batch = showWords(fold, position.item, false);
+          focusItem(position.item % WORD_BATCH ? batch.querySelector(".entry-word-practice") : fold.querySelector("summary"));
+        } else focusItem(fold.querySelectorAll(".entry-question")[position.item] ?? fold.querySelector("summary"));
+      }
     }
   } else if (kind === "business") {
-    if (selectedBusinessLevel() !== arg) store.set(BUSINESS_LEVEL_KEY, arg);
+    guidedBusinessLevel = arg;
     businessSceneId = position.lesson;
     renderBusinessPage();
     focusItem(app.querySelectorAll(".business-task")[position.item] ?? app.querySelector("#business-lesson"));
@@ -943,16 +974,34 @@ function areaImage(area) {
   const eager = area !== "review";
   return `<img class="area-art" src="images/area-${area}-480.webp" srcset="images/area-${area}-480.webp 480w, images/area-${area}.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 340px" width="960" height="640" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" alt="">`;
 }
+function dailyPick(items) {
+  return items[Math.floor(Date.parse(toISO()) / 86400000) % items.length];
+}
+
+function studyTimeHtml() {
+  const email = dailyPick(SW_WRITING.filter(item => item.kind === "email" && item.minutes === 10));
+  return `<nav class="study-time" aria-label="依時間選練習">
+    <button type="button" data-action="short-lesson"><b>3 分鐘</b>聽一句、說一句</button>
+    <button type="button" data-action="sw-item" data-id="${email.id}" title="${esc(email.titleZh)}"><b>10 分鐘</b>寫一封信</button>
+    <button type="button" data-action="ultimate"><b>${ultimateMinutes()} 分鐘</b>聽讀精選</button>
+  </nav>`;
+}
+
 function meetingHomePreviewHtml() {
-  const phrase = MEETING_GROUPS[0]?.phrases?.[1];
+  const phrase = dailyPick(ALL_MEETING_PHRASES);
   if (!phrase) return "";
-  return `<div class="home-preview mk-preview" aria-label="會議金句試聽與複製">
-    <p class="home-preview-tag">TRY IT HERE · ${esc(phrase.cue)}</p>
-    <p class="home-preview-en" lang="en">${esc(phrase.en)}</p>
+  const saved = loadSavedPhraseIds(store).has(phrase.id);
+  return `<div id="daily-expression" class="home-preview mk-preview" data-phrase-id="${esc(phrase.id)}" aria-label="會議金句試聽與複製">
+    <p class="home-preview-tag">今天學一句 · ${esc(phrase.groupZh)}</p>
+    <p class="short-instructions" hidden>先聽一次，再跟著念。遮住英文後，看著中文試說，最後核對原句。</p>
+    <p class="home-preview-en" lang="en" id="daily-en">${esc(phrase.en)}</p>
     <p class="home-preview-zh" lang="zh-Hant">${esc(phrase.zh)}</p>
     <div class="row home-preview-actions">
       <button type="button" class="btn small" data-action="home-mk-speak">▶ 聽發音</button>
+      <button type="button" class="btn small" data-action="daily-recall" aria-controls="daily-en" aria-expanded="true">遮住英文</button>
       <button type="button" class="btn small" data-action="home-mk-copy">複製句子</button>
+      <button type="button" class="btn small" data-action="home-star" aria-pressed="${saved}">${saved ? "★ 已收藏" : "☆ 收藏"}</button>
+      <button type="button" class="btn small" data-action="mk-tab" data-tab="${esc(phrase.groupId)}">看使用情境</button>
       <span class="home-preview-status muted" role="status"></span>
     </div>
   </div>`;
@@ -994,6 +1043,7 @@ function activityOverview() {
 }
 
 function renderHome(keepGroups = false) {
+  guidedBusinessLevel = null;
   // Keep expanded groups when a setting redraws the current home page.
   const expanded = keepGroups ? [...app.querySelectorAll("details[open][id]")].map(el => el.id) : [];
   stopTimer();
@@ -1021,8 +1071,8 @@ function renderHome(keepGroups = false) {
     <header class="home-header">
       ${areaImage("hero")}
       <p class="home-eyebrow">ENGLISH FOR LIFE <span aria-hidden="true">&amp;</span> WORK</p>
-      <h1><span class="brand-gold">Well Said</span><span class="brand-sub">English for Life &amp; Work</span><span class="brand-sub-zh" lang="zh-Hant">跨國商務與貿易實戰英文</span></h1>
-      <p class="home-intro">想用英文跟海外客戶談條件、寫信或開會？挑一個商務情境，馬上開始練習。</p>
+      <h1><span class="brand-gold">Well Said</span><span class="brand-sub">English for Life &amp; Work</span><span class="brand-sub-zh" lang="zh-Hant">把英文說得自然、清楚、得體</span></h1>
+      <p class="home-intro">從日常對話、工作郵件到跨國商務協商，選一個今天用得上的情境。</p>
     </header>
     ${resumeCardHtml(progressNow(), progressCtx())}
     <details id="learn-start">
@@ -1033,6 +1083,8 @@ function renderHome(keepGroups = false) {
     </details>
     ${homeNav(dueQuestions.length, focus)}
     ${levelDividerHtml()}
+    ${studyTimeHtml()}
+    ${meetingHomePreviewHtml()}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
       ${areaImage("daily")}
       <p class="section-kicker">DAILY PICK · 今日精選</p>
@@ -1062,7 +1114,6 @@ function renderHome(keepGroups = false) {
       <p class="section-kicker">03 · MEETING SURVIVAL KIT</p>
       <h2 id="mk-title">會議急救包</h2>
       <p class="muted">從開場、插話到確認意思，挑一句跟著念，或收藏下次開會要用的句子。</p>
-      ${meetingHomePreviewHtml()}
       <div class="row">
         <button class="btn primary" data-action="mk-open">開啟會議急救包（24 句）</button>
         <button class="btn" data-action="mk-saved">★ 我的常用句庫（${loadSavedPhraseIds(store).size}）</button>
@@ -2462,12 +2513,32 @@ app.addEventListener("click", (e) => {
   const t = e.target.closest("[data-action]");
   if (!t) return;
   const d = t.dataset;
-  const areaActions = { ultimate: "daily", "sw-open": "speak", "tone-open": "tone", "mk-open": "meeting", "mk-saved": "meeting", "industry-open": "industry", "industry-pack": "industry", "review-wrong": "review" };
+  const relatedTitle = d.related || app.querySelector('[data-action="back-to-business"]')?.dataset.title;
+  const areaActions = { "short-lesson": "daily", "sw-item": "speak", "mk-tab": "meeting", ultimate: "daily", "sw-open": "speak", "tone-open": "tone", "mk-open": "meeting", "mk-saved": "meeting", "industry-open": "industry", "industry-pack": "industry", "review-wrong": "review" };
   if (areaActions[d.action]) rememberArea(areaActions[d.action]);
   if (d.action === "home-jump" && d.target === "nav-review") rememberArea("review");
   switch (d.action) {
+    case "short-lesson": {
+      const card = document.getElementById("daily-expression");
+      card.querySelector(".short-instructions").hidden = false;
+      focusItem(card);
+      break;
+    }
+    case "daily-recall": {
+      const sentence = document.getElementById("daily-en");
+      sentence.hidden = !sentence.hidden;
+      t.textContent = sentence.hidden ? "核對原句" : "遮住英文";
+      t.setAttribute("aria-expanded", String(!sentence.hidden));
+      break;
+    }
+    case "back-to-business":
+      stopSpeakWrite();
+      renderBusinessPage();
+      focusItem(app.querySelector(".business-next"));
+      break;
     case "business-level": {
       if (!BUSINESS_LEVELS.includes(d.level)) break;
+      guidedBusinessLevel = null;
       store.set(BUSINESS_LEVEL_KEY, d.level);
       businessSceneId = d.level === "advanced" ? "greeting" : businessStartScene(d.level);
       if (app.querySelector(".business-page-header")) renderBusinessPage();
@@ -2480,6 +2551,13 @@ app.addEventListener("click", (e) => {
     }
     case "level-start":
       startLearning("beginner");
+      break;
+    case "first-scene":
+      guidedBusinessLevel = selectedEntryLevel();
+      businessSceneId = d.scene;
+      renderBusinessPage();
+      recordProgress({ unit: businessUnitId(guidedBusinessLevel), lesson: d.scene });
+      focusItem(app.querySelector("#business-lesson"));
       break;
     case "business-open": {
       if (selectedBusinessLevel() !== "advanced") businessSceneId = businessStartScene(selectedBusinessLevel());
@@ -2523,18 +2601,74 @@ app.addEventListener("click", (e) => {
       openLastEntryLesson();
       break;
     }
+    case "word-view": {
+      const list = t.closest(".entry-fold");
+      list.dataset.view = d.view;
+      for (const button of list.querySelectorAll("[data-view-mode]")) {
+        button.setAttribute("aria-pressed", String(button === t));
+      }
+      break;
+    }
+    case "word-start": {
+      const fold = app.querySelector(".entry-fold[open]") ?? app.querySelector(".entry-fold");
+      fold.open = true;
+      focusItem(fold.querySelector("summary"));
+      break;
+    }
+    case "word-group": {
+      const fold = t.closest(".entry-fold");
+      showWords(fold, Number(d.index));
+      focusItem(fold.querySelector(".word-steps"));
+      break;
+    }
     case "entry-word-answer": {
       const practice = t.closest(".entry-word-practice");
       const feedback = practice?.querySelector(".entry-feedback");
       if (!feedback) break;
       const correct = Number(d.i) === Number(d.answer);
+      const batch = practice.closest(".word-batch");
+      const index = Number(practice.dataset.index);
+      recordProgress({ ...wordLesson(practice.closest(".entry-fold")), item: index });
+      if (!correct) {
+        const word = batch.querySelectorAll("li")[index % WORD_BATCH];
+        word.classList.add("word-review");
+        const review = [...batch.querySelectorAll(".word-review b")].map(el => el.textContent);
+        batch.querySelector(".review-words").textContent = "這組再看一次 · " + review.join("、");
+      }
       feedback.textContent = correct ? "答對了！讀一次例句，再試下一個。" : "再看一次上面的意思，然後重試。";
       feedback.className = `entry-feedback ${correct ? "is-correct" : "is-incorrect"}`;
       break;
     }
     case "entry-word-next": {
+      const fold = t.closest(".entry-fold");
       const practice = t.closest(".entry-word-practice");
-      if (practice) practice.outerHTML = entryWordQuestion(Number(practice.dataset.group), Number(practice.dataset.index) + 1, esc);
+      const index = practice ? Number(practice.dataset.index) + 1 : Number(t.closest(".word-batch").dataset.start) + WORD_BATCH;
+      const info = wordLesson(fold);
+      if (index >= info.n) {
+        const next = fold.nextElementSibling;
+        const label = next ? `下一課 · ${esc(wordLesson(next).lesson)}` : "接著學生活片語";
+        if (!fold.querySelector(".word-finish")) fold.insertAdjacentHTML("beforeend", `<div class="word-finish"><p>試著挑一個剛學的單字，說一句和自己有關的話。</p>
+          <button class="btn primary" data-action="next-words">${label}</button>
+          <button class="btn" data-action="word-group" data-index="0">再看第一組</button></div>`);
+        focusItem(fold.querySelector(".word-finish"));
+      } else {
+        const batch = showWords(fold, index);
+        focusItem(index % WORD_BATCH ? batch.querySelector(".entry-word-practice") : fold.querySelector(".word-steps"));
+      }
+      break;
+    }
+    case "next-words": {
+      const fold = t.closest(".entry-fold");
+      const next = fold.nextElementSibling;
+      if (!next) {
+        app.querySelector('[data-tab="phrases"]').click();
+        focusItem(app.querySelector(".entry-tabs"));
+        break;
+      }
+      fold.open = false;
+      next.open = true;
+      showWords(next, 0);
+      focusItem(next.querySelector("summary"));
       break;
     }
     case "entry-grammar-answer": {
@@ -2663,7 +2797,7 @@ app.addEventListener("click", (e) => {
     }
     case "view": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id)); break;
     case "toggle-all": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id), d.all === "1"); break;
-    case "home": renderHome(); window.scrollTo(0, 0); break;
+    case "home": stopSpeakWrite(); renderHome(); window.scrollTo(0, 0); break;
     case "preexam-open": renderPreExam(); break;
     case "preexam-reset": store.set(KEY_PREEXAM, {}); renderPreExam(); break;
     case "start-warmup": {
@@ -2683,13 +2817,14 @@ app.addEventListener("click", (e) => {
     case "ultimate": renderUltimate(); resumeUltimate(); break;
     case "portfolio": stopTimer(); audio.stop(); app.innerHTML = portfolioHtml(); window.scrollTo(0, 0); break;
     case "sw-open": renderSpeakWrite(app, store, KEY_SW_DRAFTS); break;
-    case "sw-item": renderSwItem(app, store, KEY_SW_DRAFTS, d.id); recordProgress({ unit: `sw:${d.id}` }); refreshMarks(); break;
+    case "sw-item": audio.stop(); renderSwItem(app, store, KEY_SW_DRAFTS, d.id); recordProgress({ unit: `sw:${d.id}` }); refreshMarks(); break;
     case "sw-timer": case "sw-speak": case "sw-stop": swAction(d.action, d); break;
     case "tone-open": {
       stopTimer(); audio.stop();
       const here = unitPosition(progressNow(), "tone");
-      renderToneCalibration(app, true, here?.item ?? 0);
-      if (here) unitBanner("tone");
+      const linked = TONE_SCENARIOS.findIndex(item => item.id === d.id);
+      renderToneCalibration(app, true, linked >= 0 ? linked : here?.item ?? 0);
+      if (here && linked < 0) unitBanner("tone");
       recordProgress({ unit: "tone", item: toneIndex() });
       break;
     }
@@ -2700,8 +2835,19 @@ app.addEventListener("click", (e) => {
     case "mk-open": stopTimer(); audio.stop(); renderMeetingKit(app, store, "all"); break;
     case "mk-saved": stopTimer(); audio.stop(); renderMeetingKit(app, store, "saved"); break;
     case "mk-tab": case "mk-star": case "mk-copy": case "mk-speak": meetingAction(app, store, d.action, d, t); break;
+    case "home-star": {
+      const id = t.closest(".mk-preview").dataset.phraseId;
+      const saved = toggleSavedPhrase(store, id);
+      const status = t.closest(".mk-preview").querySelector(".home-preview-status");
+      status.textContent = saved.has(id) === (t.getAttribute("aria-pressed") === "true")
+        ? "無法儲存，請檢查瀏覽器的儲存權限。" : saved.has(id) ? "已加入我的常用句庫。" : "已取消收藏。";
+      t.setAttribute("aria-pressed", String(saved.has(id)));
+      t.textContent = saved.has(id) ? "★ 已收藏" : "☆ 收藏";
+      app.querySelector('[data-action="mk-saved"]').textContent = `★ 我的常用句庫（${saved.size}）`;
+      break;
+    }
     case "home-mk-speak": {
-      const phrase = MEETING_GROUPS[0]?.phrases?.[1];
+      const phrase = ALL_MEETING_PHRASES.find(p => p.id === t.closest(".mk-preview").dataset.phraseId);
       const box = t.closest(".mk-preview");
       const status = box?.querySelector(".home-preview-status");
       if (!phrase) break;
@@ -2713,14 +2859,13 @@ app.addEventListener("click", (e) => {
       break;
     }
     case "home-mk-copy": {
-      const phrase = MEETING_GROUPS[0]?.phrases?.[1];
+      const phrase = ALL_MEETING_PHRASES.find(p => p.id === t.closest(".mk-preview").dataset.phraseId);
       const status = t.closest(".mk-preview")?.querySelector(".home-preview-status");
       if (!phrase) break;
-      navigator.clipboard?.writeText(phrase.en).catch(() => {});
-      const prev = t.textContent;
-      t.textContent = "已複製 ✓";
-      setTimeout(() => { if (t.isConnected) t.textContent = prev; }, 1600);
-      if (status) status.textContent = "已複製！可直接貼到會議備忘或信件。";
+      const copy = navigator.clipboard?.writeText(phrase.en);
+      const retry = () => { if (status) status.textContent = "請長按或選取上方英文句子複製。"; };
+      if (!copy) retry();
+      else copy.then(() => { if (status) status.textContent = "已複製，可貼到會議備忘或信件。"; }, retry);
       break;
     }
     case "home-tone-pick": {
@@ -2906,6 +3051,11 @@ app.addEventListener("click", (e) => {
       break;
     }
   }
+  // Meeting tabs and tone answers redraw their page. Keep a way back to the source lesson.
+  if (relatedTitle && (d.related || d.action.startsWith("mk-") || d.action.startsWith("tone-")) &&
+      !app.querySelector('[data-action="back-to-business"]')) {
+    app.insertAdjacentHTML("afterbegin", `<button type="button" class="btn small business-return" data-action="back-to-business" data-title="${esc(relatedTitle)}">← 回到「${esc(relatedTitle)}」</button>`);
+  }
 });
 
 // The level guide remembers whether the visitor folded it (toggle does not bubble, so listen in the capture phase).
@@ -2919,7 +3069,11 @@ app.addEventListener("toggle", (e) => {
     const unit = entryUnitId(entryTab, selectedEntryLevel());
     const desc = getUnit(unit);
     const lesson = desc?.lessons[[...app.querySelectorAll("#entry-content details.entry-fold")].indexOf(node)];
-    if (lesson) recordProgress(entryTab === "words" ? { unit, lesson: lesson.id, item: 0, seen: true } : { unit, lesson: lesson.id });
+    if (lesson && entryTab === "words") {
+      const saved = progressNow().units[unit]?.lessons?.[lesson.id]?.last ?? 0;
+      if (saved > 0 && saved < lesson.wordCount) showWords(node, saved, false);
+      recordProgress({ unit, lesson: lesson.id, item: saved, seen: true });
+    } else if (lesson) recordProgress({ unit, lesson: lesson.id });
   } else if (node.matches("#entry-content details.entry-cloze")) {
     recordProgress({ unit: entryUnitId("phrases", selectedEntryLevel()), lesson: "_", item: [...app.querySelectorAll("#entry-content details.entry-cloze")].indexOf(node), seen: true });
   } else if (node.matches("details.phrase-quiz") && currentPackId) {

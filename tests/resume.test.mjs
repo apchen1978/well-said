@@ -127,9 +127,9 @@ test("levels are kept apart and starting over keeps what was done", () => {
 
 test("the new file is cached and versioned, and the wording keeps to the site rules", () => {
   assert.match(sw, /"js\/resume\.js"/);
-  assert.match(sw, /toeic950-codex-v167/);
-  assert.match(html, /styles\.css\?v=129/);
-  assert.match(html, /js\/app\.js\?v=129/);
+  assert.match(sw, /toeic950-codex-v168/);
+  assert.match(html, /styles\.css\?v=130/);
+  assert.match(html, /js\/app\.js\?v=130/);
   const text = [resumeSource, resumeCardHtml(recordAction(emptyProgress(), { unit: "tone", item: 0, seen: true })), bannerText({ unit: "tone", lesson: "_", item: 2 })].join(" ");
   assert.doesNotMatch(text, /虛構|中間層|A2A|CDD/);
   assert.doesNotMatch(text, /聯絡 Paul|接案/);
@@ -154,4 +154,20 @@ test("home eyebrow matches the Life & Work subtitle", async () => {
   const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
   assert.match(app, /class="home-eyebrow">ENGLISH FOR LIFE /);
   assert.doesNotMatch(app, /BUSINESS ENGLISH <span aria-hidden="true">\/<\/span> LISTENING/);
+});
+
+test("word positions survive reloads across five-word groups without inflating viewed lessons", () => {
+  const unit = entryUnitId("words", "beginner");
+  const lesson = ENTRY_VOCABULARY.beginner[0].category;
+  let progress = recordAction(emptyProgress(), { unit, lesson, item: 0, seen: true });
+  for (const item of [3, 5, 12, 14]) {
+    progress = recordAction(progress, { unit, lesson, item, seen: true, n: 15 });
+    const restored = normalizeProgress(JSON.parse(JSON.stringify(progress)));
+    assert.deepEqual(currentPosition(restored), { unit, lesson, item });
+    assert.equal(unitPosition(restored, unit).item, item);
+    assert.equal(unitStat(restored, unit).seen, 1);
+    assert.deepEqual(restored.units[unit].lessons[lesson].seen, [0]);
+    assert.ok(resumeCardHtml(restored).includes(`第 ${item + 1}/15 個單字`));
+  }
+  assert.equal(startPosition(unit).item, 0);
 });

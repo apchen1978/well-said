@@ -114,16 +114,21 @@ export function renderMeetingKit(app, store, tab) {
   window.scrollTo(0, 0);
 }
 
+export function toggleSavedPhrase(store, id) {
+  const saved = loadSavedPhraseIds(store);
+  if (saved.has(id)) saved.delete(id);
+  else saved.add(id);
+  savePhraseIds(store, saved);
+  return loadSavedPhraseIds(store);
+}
+
 export function meetingAction(app, store, action, data, btn) {
   if (action === "mk-tab") {
     renderMeetingKit(app, store, data.tab || "all");
     return;
   }
   if (action === "mk-star" && data.id) {
-    const saved = loadSavedPhraseIds(store);
-    if (saved.has(data.id)) saved.delete(data.id);
-    else saved.add(data.id);
-    savePhraseIds(store, saved);
+    toggleSavedPhrase(store, data.id);
     renderMeetingKit(app, store);
     return;
   }

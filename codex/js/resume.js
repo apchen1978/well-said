@@ -30,7 +30,7 @@ export function getUnit(unitId) {
   const [kind, arg] = String(unitId ?? "").split(":");
   if ((kind === "entry-words" || kind === "entry-phrases" || kind === "entry-grammar" || kind === "business") && !LEVEL_NAME[arg]) return null;
   if (kind === "entry-words") {
-    return { id: unitId, kind, area: "輕鬆起步", level: LEVEL_NAME[arg], label: "單字", noun: "課", lessons: ENTRY_VOCABULARY[arg].map((group) => ({ id: group.category, title: group.category, total: 1 })) };
+    return { id: unitId, kind, area: "輕鬆起步", level: LEVEL_NAME[arg], label: "單字", noun: "課", lessons: ENTRY_VOCABULARY[arg].map((group) => ({ id: group.category, title: group.category, total: 1, wordCount: group.words.length })) };
   }
   if (kind === "entry-phrases") {
     return { id: unitId, kind, area: "輕鬆起步", level: LEVEL_NAME[arg], label: "片語", noun: "個", lessons: [{ id: "_", title: null, total: ENTRY_PHRASES[arg].length }] };
@@ -116,7 +116,7 @@ function validPosition(progress, unitId, lessonId, item) {
   if (!desc || !lesson) return null;
   const record = lessonRecord(progress, unitId, lessonId);
   const total = lesson.total ?? (Number.isInteger(record?.n) && record.n > 0 ? record.n : 0);
-  return { unit: unitId, lesson: lessonId, item: clampItem(item, total) };
+  return { unit: unitId, lesson: lessonId, item: clampItem(item, lesson.wordCount ?? total) };
 }
 
 // The saved "last" position if it still exists; otherwise the most recent valid position of any unit; otherwise nothing.
@@ -177,8 +177,10 @@ export function recordAction(progress, action, now = Date.now()) {
   const lesson = desc.lessons.find((l) => l.id === lessonId);
   const total = lesson.total ?? (Number.isInteger(record.n) && record.n > 0 ? record.n : 0);
   if (Number.isInteger(action.item)) {
-    record.last = clampItem(action.item, total);
-    if (action.seen && !record.seen.includes(record.last)) { record.seen.push(record.last); record.seen.sort((a, b) => a - b); }
+    record.last = clampItem(action.item, lesson.wordCount ?? total);
+    // Word lists have a single viewed marker in v1. Their cursor can now move within the list.
+    const seenItem = lesson.wordCount ? 0 : record.last;
+    if (action.seen && !record.seen.includes(seenItem)) { record.seen.push(seenItem); record.seen.sort((a, b) => a - b); }
   }
   record.at = now;
   unit.lastLesson = lessonId;
@@ -196,7 +198,11 @@ export function describePosition(position, progress, ctx = {}) {
   const stat = lessonStat(progress, position.unit, position.lesson, ctx);
   const head = [desc.area, desc.level, desc.label].filter(Boolean).join(" · ");
   switch (desc.kind) {
-    case "entry-words": return `${head} · 第 ${lessonIndex + 1} 課「${lesson.title}」，已看 ${unitStat(progress, position.unit, ctx).seen}/${desc.lessons.length} 課`;
+    case "entry-words":
+      if (position.item > 0 || lessonRecord(progress, position.unit, lesson.id)?.n === lesson.wordCount) {
+        return `${head} · ${lesson.title} · 第 ${position.item + 1}/${lesson.wordCount} 個單字`;
+      }
+      return `${head} · 第 ${lessonIndex + 1} 課「${lesson.title}」，已看 ${unitStat(progress, position.unit, ctx).seen}/${desc.lessons.length} 課`;
     case "entry-phrases": return `${head} · 回想了 ${stat.seen}/${stat.total} 個`;
     case "entry-grammar": return `${head} · 第 ${lessonIndex + 1} 課「${lesson.title}」，做到 ${stat.seen}/${stat.total} 題`;
     case "business": return `${head} · 第 ${lessonIndex + 1} 課「${lesson.title}」，完成 ${stat.seen}/${stat.total} 個小任務`;
@@ -251,7 +257,13 @@ export function applyProgressMarks(root, progress, ctx = {}) {
     const folds = [...root.querySelectorAll("#entry-content details.entry-fold > summary")];
     const unitId = entryUnitId(entry.tab, entry.level);
     const desc = getUnit(unitId);
-    if (desc && (entry.tab === "words" || entry.tab === "grammar")) folds.forEach((summary, i) => { if (desc.lessons[i]) add(summary, lessonStat(progress, unitId, desc.lessons[i].id, ctx)); });
+    if (desc && (entry.tab === "words" || entry.tab === "grammar")) folds.forEach((summary, i) => {
+      const lesson = desc.lessons[i];
+      if (!lesson) return;
+      const stat = lessonStat(progress, unitId, lesson.id, ctx);
+      if (entry.tab === "grammar") add(summary, stat);
+      else if (stat.seen) summary.insertAdjacentHTML("beforeend", ' <small class="prog muted">已瀏覽</small>');
+    });
   }
   for (const button of root.querySelectorAll("[data-business-progress]")) {
     const level = ctx.businessLevel;

@@ -9,10 +9,11 @@ const wordCount = (text) => (String(text).trim().match(/\S+/g) ?? []).length;
 let timerHandle = 0;
 let recorder = null;
 let stream = null;
-let chunks = [];
+let recordingSession = 0;
 let lastUrl = "";
 
-function stopAll() {
+export function stopAll() {
+  recordingSession += 1;
   if (timerHandle) clearInterval(timerHandle);
   timerHandle = 0;
   try { if (recorder && recorder.state !== "inactive") recorder.stop(); } catch { /* already stopped */ }
@@ -118,6 +119,8 @@ export function swAction(action, d) {
     return;
   }
   if (action === "sw-speak") {
+    stopAll();
+    const session = recordingSession;
     const prep = Number(d.prep), speak = Number(d.speak);
     const playback = document.getElementById("sw-playback");
     if (playback) playback.innerHTML = "";
@@ -125,15 +128,22 @@ export function swAction(action, d) {
     const start = async () => {
       let canRecord = Boolean(navigator.mediaDevices?.getUserMedia) && typeof MediaRecorder !== "undefined";
       if (canRecord) {
-        try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { canRecord = false; }
+        // The permission prompt can outlive the lesson or a stop/restart.
+        let capture;
+        try { capture = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { canRecord = false; }
+        if (session !== recordingSession || !playback?.isConnected) {
+          capture?.getTracks().forEach(track => track.stop());
+          return;
+        }
+        if (capture) stream = capture;
       }
       if (canRecord) {
-        chunks = [];
+        const chunks = [];
         recorder = new MediaRecorder(stream);
         const mime = recorder.mimeType || "audio/webm";
         recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
         recorder.onstop = () => {
-          if (!chunks.length || !playback) return;
+          if (!chunks.length || !playback?.isConnected || recorder) return;
           if (lastUrl) URL.revokeObjectURL(lastUrl);
           lastUrl = URL.createObjectURL(new Blob(chunks, { type: mime }));
           playback.innerHTML = `<p class="muted">Play back and compare with the model 回放，和範例比一比：</p><audio controls src="${lastUrl}"></audio>`;
