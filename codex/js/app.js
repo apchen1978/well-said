@@ -1,3 +1,4 @@
+import { HOME_LISTENING_MINUTES } from "./listening-times.js";
 import * as audio from "./audio.js";
 import { VOCABULARY } from "./vocabulary.js";
 import { GRAMMAR } from "./grammar.js";
@@ -9,8 +10,8 @@ import { flatten, score, bestSectionAccuracy, estimateProgress, mergeSkillStats,
 import { sectionChoiceHtml, selectMockSection } from "./mock-section.js";
 import { SKILLS, skillLabel } from "./skills.js";
 import { remainingMs, pauseTimer, resumeTimer, elapsedSeconds, startTimedForm, startReading } from "./timer.js";
-import { assembleQuickForm, avoidedGroupIds, createRng, isActiveGroup, rememberQuickDraw } from "./quick-form.js";
-import { allowsReplay, buildOfficialSequence, isListeningFullForm, isOfficialForm, listenProgressLabel, meanListeningMinutes, playbackRateFor, progressForStep, sequenceSeconds } from "./official-listening.js";
+import { assembleQuickForm, avoidedGroupIds, isActiveGroup, rememberQuickDraw } from "./quick-form.js";
+import { allowsReplay, buildOfficialSequence, isListeningFullForm, isOfficialForm, listenProgressLabel, playbackRateFor, progressForStep, sequenceSeconds } from "./official-listening.js";
 import { graphicHtml } from "./graphic.js";
 import { paceHint, paceSummary } from "./pace.js";
 import { assembleReadingRotation, isReadingFullForm, originalReadingGroups } from "./reading-rotation.js";
@@ -269,6 +270,8 @@ const ACCENT_OPTIONS = [["all", "全部口音"], ["US", "美式 US"], ["UK", "�
 const ACCENT_LOCALE = { US: "en-US", UK: "en-GB", CA: "en-CA", AU: "en-AU" };
 
 const app = document.getElementById("app");
+// The HTML shell already paints this illustration and title before modules load.
+const homeHero = app.querySelector(".home-header")?.innerHTML ?? "";
 function accentFilter() {
   const value = store.get(KEY_ACCENT, "all");
   return ACCENT_OPTIONS.some(([id]) => id === value) ? value : "all";
@@ -330,11 +333,6 @@ function listeningFullMinutes(formId) {
 }
 function vocabLevelLabel(level) {
   return level === 900 ? "900 金色證書" : level === 850 ? "進階選讀" : level === 700 ? "常考單字" : "800 核心";
-}
-function vocabCounts() {
-  const counts = { 700: 0, 800: 0, 850: 0, 900: 0 };
-  for (const group of VOCABULARY) for (const item of group.words) counts[item[3]] += 1;
-  return counts;
 }
 function paintVocab() {
   const level = vocabLevel();
@@ -428,41 +426,64 @@ function migrateStoredChoices() {
   if (historyChanged) store.set(KEY_HISTORY, history);
 }
 
-async function init() {
-  try {
-    const res = await fetch("data/questions.json");
-    bank = await res.json();
-    for (const group of bank.groups) {
-      if (group.section === "listening" && group.part >= 1 && group.part <= 4) group.audio = `audio/${group.id}.mp3`;
-    }
-  } catch {
-    app.innerHTML = `<p class="notice">題庫載入失敗。請用 <code>node serve.mjs</code> 或 GitHub Pages 開啟，不要直接雙擊 index.html。</p>`;
-    return;
-  }
-  try { audioManifest = await loadAudioManifest(); } catch { audioManifest = null; }
-  session = store.get(KEY_SESSION, null);
-  if (session && session.bankVersion !== bank.meta.version) session = null;
-  migrateStoredChoices();
+function init() {
   const flashcardMigration = migrateFlashcardProgress(store.get(KEY_FLASHCARDS, {}));
   if (flashcardMigration.changed) store.set(KEY_FLASHCARDS, flashcardMigration.progress);
-  wrongQueue = store.get(KEY_WRONG_QUEUE, {});
   document.getElementById("open-tips")?.addEventListener("click", () => renderTips());
   if (!renderGalleryLesson()) renderHome();
   initMotion(app);
 }
 
+let practiceRequest;
+function preparePractice() {
+  if (bank) return Promise.resolve(true);
+  if (!practiceRequest) practiceRequest = loadPractice().finally(() => { practiceRequest = null; });
+  return practiceRequest;
+}
+
+async function loadPractice() {
+  try {
+    const res = await fetch("data/questions.json");
+    if (res.ok === false) throw new Error("questions");
+    const data = await res.json();
+    for (const group of data.groups) {
+      if (group.section === "listening" && group.part >= 1 && group.part <= 4) group.audio = `audio/${group.id}.mp3`;
+    }
+    bank = data;
+  } catch {
+    const pending = app.querySelector("#practice-pending, #skim-pending");
+    if (pending) pending.innerHTML = '練習資料暫時無法取得。 <button class="btn" data-action="retry-practice">重新連線</button>';
+    return false;
+  }
+  session = store.get(KEY_SESSION, null);
+  if (session && session.bankVersion !== bank.meta.version) session = null;
+  migrateStoredChoices();
+  wrongQueue = store.get(KEY_WRONG_QUEUE, {});
+
+  // Only fill the waiting panel. A learner may already have opened a lesson.
+  const skim = app.querySelector("#skim-pending");
+  if (skim) skim.outerHTML = readingSkimHtml();
+  const pending = app.querySelector("#practice-pending");
+  if (pending) {
+    const review = reviewQueue();
+    pending.outerHTML = practiceHtml(review, homeFocus());
+    app.querySelector('.home-nav [data-target="toeic"]')?.insertAdjacentHTML("beforeend", reviewBadge(review.dueQuestions.length));
+    applyLevelBadges(app);
+    paintVocab();
+  }
+  return true;
+}
+
 /* ---------- Home ---------- */
 function minutesLabel(minutes) { return Number.isInteger(minutes) ? `${minutes} 分鐘` : `${Math.floor(minutes)} 分 ${Math.round((minutes % 1) * 60)} 秒`; }
-function approxListeningMinutes(formId, samples = 1) {
-  if (!audioManifest?.groups) return null;
-  const randomFns = Array.from({ length: samples }, (_, index) => createRng(index + 1));
-  return Math.max(1, Math.round(meanListeningMinutes(bank, audioManifest, formId, randomFns)));
+function approxListeningMinutes(formId) {
+  return HOME_LISTENING_MINUTES[formId];
 }
 function quickExamTimeCopy() {
   const section = mockSectionChoice();
   if (section === "reading") return "只考閱讀：40 題 15 分鐘、60 題 22 分 30 秒。";
-  const quick40 = approxListeningMinutes("quick-40", 5);
-  const quick60 = approxListeningMinutes("quick-60", 5);
+  const quick40 = approxListeningMinutes("quick-40");
+  const quick60 = approxListeningMinutes("quick-60");
   if (section === "listening") {
     if (!quick40 || !quick60) return "只考聽力：長度依音檔，沒有閱讀。";
     return `只考聽力：40 題約 ${quick40} 分鐘（依音檔）、60 題約 ${quick60} 分鐘（依音檔）。`;
@@ -859,8 +880,11 @@ function examPrepBlocks() {
   `;
 }
 
+function reviewBadge(reviewCount) {
+  return reviewCount ? `<span class="home-nav-count" aria-label="${reviewCount} 項待複習">${reviewCount > 99 ? "99+" : reviewCount}</span>` : "";
+}
 function homeNav(reviewCount, focus = false) {
-  return `<nav class="home-nav" aria-label="首頁快速跳轉">${HOME_NAV.filter(([id]) => !(focus && HOME_NAV_EXTRA.has(id))).map(([id, label], i) => `<button type="button" class="home-nav-item${i === 0 ? " is-active" : ""}" data-action="home-jump" data-target="${id}">${label}${id === "toeic" && reviewCount ? `<span class="home-nav-count" aria-label="${reviewCount} 項待複習">${reviewCount > 99 ? "99+" : reviewCount}</span>` : ""}</button>`).join("")}</nav>`;
+  return `<nav class="home-nav" aria-label="首頁快速跳轉">${HOME_NAV.filter(([id]) => !(focus && HOME_NAV_EXTRA.has(id))).map(([id, label], i) => `<button type="button" class="home-nav-item${i === 0 ? " is-active" : ""}" data-action="home-jump" data-target="${id}">${label}${id === "toeic" ? reviewBadge(reviewCount) : ""}</button>`).join("")}</nav>`;
 }
 
 let navFrame = 0;
@@ -971,8 +995,7 @@ function wakeImages(root = app) {
   });
 }
 function areaImage(area) {
-  const eager = area !== "review";
-  return `<img class="area-art" src="images/area-${area}-480.webp" srcset="images/area-${area}-480.webp 480w, images/area-${area}.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 340px" width="960" height="640" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" alt="">`;
+  return `<img class="area-art" src="images/area-${area}-480.webp" srcset="images/area-${area}-480.webp 480w, images/area-${area}.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 340px" width="960" height="640" loading="lazy" decoding="async" alt="">`;
 }
 function dailyPick(items) {
   return items[Math.floor(Date.parse(toISO()) / 86400000) % items.length];
@@ -1049,31 +1072,13 @@ function renderHome(keepGroups = false) {
   stopTimer();
   audio.stop();
   pauseOfficialPlayback();
-  const vocab = vocabCounts();
-  const vocabTotal = vocab[700] + vocab[800] + vocab[850] + vocab[900];
-  const history = store.get(KEY_HISTORY, []);
-  const days = Math.ceil((new Date(`${EXAM_DATE}T00:00:00`) - new Date()) / 86400000);
-  const weak = weakest(mergeSkillStats(history), 3, 2);
-  const last = history[history.length - 1];
-  const n = flatten(bank).length;
-  const photoCount = bank.groups.filter((g) => g.section === "listening" && g.part === 1 && matchesAccent(g)).reduce((sum, g) => sum + g.questions.length, 0);
-  const listeningQuestions = flatten(bank, bank.groups.filter((g) => g.section === "listening" && matchesAccent(g)).map((g) => g.id)).length;
-  const readingQuestions = flatten(bank).filter((q) => q.section === "reading").length;
-  const queuedQuestions = flatten(bank).filter((q) => wrongQueue[q.id]);
-  const queueCount = queuedQuestions.length;
-  const dueQuestions = queuedQuestions.filter((q) => wrongAnswerDue(wrongQueue[q.id]));
-
-  planWeak = weak[0]?.skill ?? null;
+  const review = bank ? reviewQueue() : { dueQuestions: [] };
+  const { dueQuestions } = review;
   applyTypeMode();
   const focus = homeFocus();
   app.classList.toggle("home-focus", focus);
   app.innerHTML = `
-    <header class="home-header">
-      ${areaImage("hero")}
-      <p class="home-eyebrow">ENGLISH FOR LIFE <span aria-hidden="true">&amp;</span> WORK</p>
-      <h1><span class="brand-gold">Well Said</span><span class="brand-sub-zh" lang="zh-Hant">把英文說得自然、清楚、得體</span></h1>
-      <p class="home-intro">從日常對話、工作郵件到跨國商務協商，選一個今天用得上的情境。</p>
-    </header>
+    <header class="home-header">${homeHero}</header>
     ${resumeCardHtml(progressNow(), progressCtx())}
     <details id="learn-start">
       <summary class="btn primary">開始學習 <span lang="en">Start learning</span></summary>
@@ -1148,6 +1153,42 @@ function renderHome(keepGroups = false) {
 
     <details class="card fold more-details" id="toeic">
       <summary><h2>TOEIC 練習區</h2><span class="fold-hint">完整模考、成績、錯題與考前準備</span></summary>
+      ${bank ? practiceHtml(review, focus) : '<p id="practice-pending" role="status">正在準備練習資料…</p>'}
+    </details>
+    ${homeFooter()}
+  `;
+  for (const id of expanded) {
+    const group = document.getElementById(id);
+    if (group?.tagName === "DETAILS") group.open = true;
+  }
+  document.getElementById('speech-rate').value = String(audio.getRate());
+  applyLevelBadges(app);
+  afterEntryRender();
+  paintVocab();
+  fillVoices();
+  if (!bank) setTimeout(preparePractice, 0);
+  if (!offline.entries || offline.error) {
+    const check = () => { if (document.getElementById("offline-card")) refreshOffline(); };
+    if (window.requestIdleCallback) window.requestIdleCallback(check, { timeout: 1500 });
+    else setTimeout(check, 0);
+  }
+}
+
+function reviewQueue() {
+  const queued = flatten(bank).filter(q => wrongQueue[q.id]);
+  return { queueCount: queued.length, dueQuestions: queued.filter(q => wrongAnswerDue(wrongQueue[q.id])) };
+}
+
+function practiceHtml({ queueCount, dueQuestions }, focus) {
+  const history = store.get(KEY_HISTORY, []);
+  const weak = weakest(mergeSkillStats(history), 3, 2);
+  const last = history[history.length - 1];
+  const n = bank.groups.reduce((sum, g) => sum + g.questions.length, 0);
+  const photoCount = bank.groups.filter((g) => g.section === "listening" && g.part === 1 && matchesAccent(g)).reduce((sum, g) => sum + g.questions.length, 0);
+  const listeningQuestions = bank.groups.filter(g => g.section === "listening" && matchesAccent(g)).reduce((sum, g) => sum + g.questions.length, 0);
+  const readingQuestions = bank.groups.filter(g => g.section === "reading").reduce((sum, g) => sum + g.questions.length, 0);
+  planWeak = weak[0]?.skill ?? null;
+  return `
       <div class="row">
         <button class="btn" data-action="home-jump" data-target="nav-mock">閱讀完整模考</button>
         <button class="btn" data-action="home-jump" data-target="nav-listening-mock">聽力完整模考</button>
@@ -1204,7 +1245,7 @@ function renderHome(keepGroups = false) {
         <article class="mini-option mini-core" style="grid-column: 1 / -1" aria-labelledby="mini-core-title">
           <p class="mini-label">LISTENING · CORE 40 <span>Part 1–4</span></p>
           <h3 id="mini-core-title">聽力濃縮 40 題（做兩次）</h3>
-          <p class="mini-measure"><strong>40<span>題</span></strong><span>約 ${approxListeningMinutes("mini-core-1", 3) ?? 18} 分鐘</span></p>
+          <p class="mini-measure"><strong>40<span>題</span></strong><span>約 ${approxListeningMinutes("mini-core-1") ?? 18} 分鐘</span></p>
           <p class="mini-focus">照片 3 · 應答 10 · 對話 15 · 獨白 12，其中 4 組是圖表題</p>
           <p class="mini-detail">約為整份聽力的 40%，題型比例照真實聽力。每次重新抽題、避開最近做過的；建議先做 ①，隔一天再做 ②。每題只播一次，作答間隔與完整聽力模擬相同。</p>
           <div class="mini-last">${listeningFullLast(history, "mini-core-1")}</div>
@@ -1214,7 +1255,7 @@ function renderHome(keepGroups = false) {
         <article class="mini-option mini-graphic" style="grid-column: 1 / -1" aria-labelledby="mini-graphic-title">
           <p class="mini-label">LISTENING · LOOK AT THE GRAPHIC <span>Part 3–4</span></p>
           <h3 id="mini-graphic-title">圖表聽力專練</h3>
-          <p class="mini-measure"><strong>24<span>題</span></strong><span>約 ${approxListeningMinutes("mini-graphic-24", 3) ?? 10} 分鐘</span></p>
+          <p class="mini-measure"><strong>24<span>題</span></strong><span>約 ${approxListeningMinutes("mini-graphic-24") ?? 10} 分鐘</span></p>
           <p class="mini-focus">一邊看地圖、平面圖、表格或圖表，一邊聽對話與獨白</p>
           <p class="mini-detail">對話 4 組 · 獨白 4 組，每組一題要對照圖表。<br>答案常是圖上有、但話裡沒念出來的那個詞，先掃一眼圖上的標籤再聽。每題只播一次。</p>
           <div class="mini-last">${listeningFullLast(history, "mini-graphic-24")}</div>
@@ -1223,7 +1264,7 @@ function renderHome(keepGroups = false) {
         <article class="mini-option" style="grid-column: 1 / -1" aria-labelledby="mini-listen-title">
           <p class="mini-label">LISTENING <span>Part 1–4</span></p>
           <h3 id="mini-listen-title">快速聽力</h3>
-          <p class="mini-measure"><strong>15<span>題</span></strong><span>約 ${approxListeningMinutes("mini-listen-15", 5) ?? 6} 分鐘</span></p>
+          <p class="mini-measure"><strong>15<span>題</span></strong><span>約 ${approxListeningMinutes("mini-listen-15") ?? 6} 分鐘</span></p>
           <p class="mini-focus">練抓關鍵資訊與即時理解</p>
           <p class="mini-detail">照片 1 · 應答 5 · 對話 6 · 獨白 3<br>每題只播一次，包含圖表理解。</p>
           <div class="mini-last">${listeningFullLast(history, "mini-listen-15")}</div>
@@ -1356,23 +1397,16 @@ function renderHome(keepGroups = false) {
       </div>
       <div id="unsupported-message">${audio.supported() ? '' : unsupportedNotice()}</div>
     </section>
-    </details>
+  `;
+}
+
+function homeFooter() {
+  return `
     <section class="card offline-card${offlineIsDone() ? " is-done" : ""}" id="offline-card" aria-labelledby="offline-title">${offlineCardHtml()}</section>
     <details class="card fold" id="voicecard"><summary><h2>聽力音色</h2><span class="fold-hint">試聽與語速設定</span></summary><p class="muted">先試聽，再開始。音色依此裝置與瀏覽器提供，清單優先排列較自然的候選音色。</p><label for="speech-rate">語速</label> <select class="btn" id="speech-rate"><option value="0.85">0.85× · 精聽</option><option value="1">1× · 正常</option><option value="1.1">1.1× · 挑戰</option></select><div id="voices" class="muted">載入語音中…</div></details>
       <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
     <p class="home-collab-note muted"><b>Paul × AI</b> 一起學習：Paul 決定方向與取捨，AI 一起腦力激盪、協助出題，並整理文法與題型，再由 Paul 實際練習、回饋、調整。</p>
   `;
-  for (const id of expanded) {
-    const group = document.getElementById(id);
-    if (group?.tagName === "DETAILS") group.open = true;
-  }
-  document.getElementById('speech-rate').value = String(audio.getRate());
-  applyLevelBadges(app);
-  afterEntryRender();
-  wakeImages(app);
-  paintVocab();
-  fillVoices();
-  refreshOffline();
 }
 
 function flashSetup() {
@@ -1425,7 +1459,7 @@ function renderEveStudy() {
   window.scrollTo(0, 0);
 }
 function evePick(d) {
-  const q = flatten(bank).find((item) => item.id === d.q) ?? LESSONS.flatMap((lesson) => lesson.questions ?? []).find((item) => item.id === d.q);
+  const q = (bank && flatten(bank).find((item) => item.id === d.q)) ?? LESSONS.flatMap((lesson) => lesson.questions ?? []).find((item) => item.id === d.q);
   const box = document.querySelector(`.eve-q[data-q="${CSS.escape(d.q)}"]`);
   if (!q || !box || box.dataset.done) return;
   box.dataset.done = "1";
@@ -1512,7 +1546,8 @@ function listeningCard(lesson, index, fromGallery = false) {
 function renderLessons(jumpToSkim = false) {
   stopTimer(); audio.stop();
   app.innerHTML = `<section class="card"><p class="section-kicker">LISTENING LESSONS</p><h1>聽力小課程</h1><p>先聽錄音，再展開概要與逐字稿。錄音可重播；內容為本站原創，使用合成語音。共 ${LESSONS.length} 段，美式、英式、澳洲、加拿大口音都有。</p><label class="muted"><input type="checkbox" id="lesson-auto" checked> 播完自動接著播下一段（適合在車上連續聽）</label><p><button type="button" class="btn small" data-action="skim-jump">跳到最下面：Part 5、6、7 快速過一遍 ↓</button></p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
-    ${LESSONS.map((lesson, index) => listeningCard(lesson, index)).join('')}${readingSkimHtml()}`;
+    ${LESSONS.map((lesson, index) => listeningCard(lesson, index)).join('')}${bank ? readingSkimHtml() : '<p id="skim-pending" role="status">正在準備閱讀練習…</p>'}`;
+  if (!bank) setTimeout(preparePractice, 0);
   const lessonAudios = [...app.querySelectorAll("audio[data-lesson-audio]")];
   lessonAudios.forEach((el, i) => el.addEventListener("ended", () => {
     const next = lessonAudios[i + 1];
@@ -2538,10 +2573,33 @@ function renderIndustryPack(packId) {
 }
 
 /* ---------- Events ---------- */
-app.addEventListener("click", (e) => {
+app.addEventListener("click", async (e) => {
   const t = e.target.closest("[data-action]");
   if (!t) return;
   const d = t.dataset;
+  if (d.action === "retry-practice") {
+    t.disabled = true;
+    await preparePractice();
+    return;
+  }
+  const resumePractice = (d.action === "resume-go" || d.action === "resume-restart") &&
+    (d.unit ?? currentPosition(progressNow())?.unit) === "ultimate";
+  if (!bank && (resumePractice || ["ultimate", "eve-study", "reading-skim", "skim-jump"].includes(d.action))) {
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    status.textContent = "正在準備課程…";
+    t.after(status);
+    t.disabled = true;
+    const ready = await preparePractice();
+    t.disabled = false;
+    if (!t.isConnected) return;
+    if (!ready) {
+      status.textContent = "請確認連線後再試一次。";
+      t.addEventListener("click", () => status.remove(), { once: true });
+      return;
+    }
+    status.remove();
+  }
   const relatedTitle = d.related || app.querySelector('[data-action="back-to-business"]')?.dataset.title;
   const areaActions = { "short-lesson": "daily", "sw-item": "speak", "mk-tab": "meeting", ultimate: "daily", "sw-open": "speak", "tone-open": "tone", "mk-open": "meeting", "mk-saved": "meeting", "industry-open": "industry", "industry-pack": "industry", "review-wrong": "review" };
   if (areaActions[d.action]) rememberArea(areaActions[d.action]);

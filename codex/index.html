@@ -11,19 +11,38 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Well Said">
-  <link rel="stylesheet" href="styles.css?v=134">
+  <link rel="stylesheet" href="styles.css?v=135">
 </head>
 <body>
   <nav class="portfolio-bar" aria-label="作品集導覽">
     <a class="portfolio-back" href="https://paulstradecraft.com/#portfolio">← 回 Paul's Tradecraft 作品集</a>
     <span class="portfolio-kicker">WELL SAID · 商務英語實戰站</span>
   </nav>
-  <div id="app" aria-live="polite"><p class="loading">載入中…</p></div>
+  <div id="app" aria-live="polite">
+    <header class="home-header">
+      <img class="area-art" src="images/area-hero-480.webp" srcset="images/area-hero-480.webp 480w, images/area-hero.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 340px" width="960" height="640" fetchpriority="high" alt="">
+      <p class="home-eyebrow">ENGLISH FOR LIFE <span aria-hidden="true">&amp;</span> WORK</p>
+      <h1><span class="brand-gold">Well Said</span><span class="brand-sub-zh" lang="zh-Hant">把英文說得自然、清楚、得體</span></h1>
+      <p class="home-intro">從日常對話、工作郵件到跨國商務協商，選一個今天用得上的情境。</p>
+    </header>
+    <noscript>請開啟 JavaScript 以使用互動課程。</noscript>
+  </div>
   <footer class="disclaimer"><p>本站內容皆為原創的英語練習，僅供個人學習使用。 All material here is original and made for personal English practice.</p></footer>
-  <script type="module" src="js/app.js?v=134"></script>
+  <script type="module" src="js/app.js?v=135"></script>
   <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+      // Refresh the offline shell quietly. Never reload a live lesson or timed exam.
+      window.addEventListener("load", async () => {
+        try {
+          const registration = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+          let checked = Date.now();
+          document.addEventListener("visibilitychange", () => {
+            if (document.hidden || Date.now() - checked < 60 * 60 * 1000) return;
+            checked = Date.now();
+            registration.update().catch(() => {});
+          });
+        } catch { /* Online lessons still work without offline storage. */ }
+      });
     }
   </script>
 </body>

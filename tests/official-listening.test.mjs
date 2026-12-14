@@ -1,3 +1,4 @@
+import { HOME_LISTENING_MINUTES } from "../codex/js/listening-times.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -146,4 +147,18 @@ test("legacy quick sessions and history still open from their saved group ids", 
     assert.equal(allowsReplay(entry), true);
     assert.equal(entry.official, undefined);
   }
+});
+
+test("homepage listening estimates match the original seeded draws and recorded audio", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../codex/audio/manifest.json", import.meta.url), "utf8"));
+  const samples = {
+    "mini-core-1": 3, "mini-graphic-24": 3, "mini-listen-15": 5, "quick-40": 5, "quick-60": 5,
+    "form-a": 1, "form-b": 1, "form-c": 1, "form-d": 1, "listen-full-1": 1, "listen-full-2": 1
+  };
+  const expected = {};
+  for (const [id, count] of Object.entries(samples)) {
+    const randomFns = Array.from({ length: count }, (_, index) => createRng(index + 1));
+    expected[id] = Math.max(1, Math.round(meanListeningMinutes(bank, manifest, id, randomFns)));
+  }
+  assert.deepEqual(HOME_LISTENING_MINUTES, expected);
 });

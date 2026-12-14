@@ -23,16 +23,23 @@ const data = new Map([
 const original = new Map(data);
 globalThis.localStorage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) };
 globalThis.location = { pathname: "/codex/" };
-globalThis.fetch = async url => ({ json: async () => url === "data/questions.json" ? bank : null });
+let releaseBank;
+const bankReady = new Promise(resolve => { releaseBank = resolve; });
+globalThis.fetch = async url => ({ json: async () => url === "data/questions.json" ? bankReady : null });
 globalThis.window = { addEventListener() {}, removeEventListener() {}, scrollTo() {} };
 const handlers = {};
 const lesson = {};
 const content = { setAttribute() {}, matches: () => false, scrollIntoView() {}, focus() {}, remove() {} };
+const pending = {
+  set outerHTML(html) {
+    app.innerHTML = app.innerHTML.replace(/<p id="practice-pending"[^>]*>.*?<\/p>/, () => html);
+  }
+};
 const app = {
   dataset: {}, classList: { toggle() {}, remove() {} },
   addEventListener(name, fn) { handlers[name] = fn; },
   querySelectorAll: () => [],
-  querySelector: selector => ({ "#entry-content": content, "#entry-content .entry-fold": lesson })[selector] ?? null
+  querySelector: selector => ({ "#practice-pending": app.innerHTML?.includes('id="practice-pending"') ? pending : null, "#entry-content": content, "#entry-content .entry-fold": lesson })[selector] ?? null
 };
 globalThis.document = {
   images: [],
@@ -40,9 +47,20 @@ globalThis.document = {
   getElementById: id => ({ app, "speech-rate": {} })[id] ?? null
 };
 await import("../codex/js/app.js");
-await new Promise(resolve => setImmediate(resolve));
+const firstPaint = app.innerHTML;
+releaseBank(bank);
+await new Promise(resolve => setTimeout(resolve, 0));
 const home = app.innerHTML;
 const click = dataset => handlers.click({ target: { closest: () => ({ dataset }) } });
+
+test("teaching is ready while the bank is pending and practice fills in without replacing it", () => {
+  assert.match(firstPaint, /id="learn-start"/);
+  assert.match(firstPaint, /id="nav-business"/);
+  assert.match(firstPaint, /id="practice-pending"/);
+  assert.doesNotMatch(firstPaint, /id="nav-mock"/);
+  assert.doesNotMatch(home, /id="practice-pending"/);
+  assert.equal(home.split('id="toeic"')[0], firstPaint.split('id="toeic"')[0]);
+});
 
 test("home renders every learning and TOEIC destination in its group", () => {
   assert.match(home, /<summary[^>]*>開始學習/);
