@@ -93,3 +93,26 @@ test("time shortcuts use the daily expression, a ten-minute email and the daily 
   assert.equal(item.minutes, 10);
   assert.match(menu, /data-action="ultimate"><b>30 分鐘/);
 });
+
+test("gallery routes reuse a single listening lesson and keep existing progress", async () => {
+  const before = new Map(data);
+  const stops = [
+    ["alishan-tea-table", "train-platform-change", "zh"],
+    ["bay-area-cable-car", "traffic-report", "en"],
+    ["shanghai-slowly", "restaurant-special", "zh"]
+  ];
+  for (const [slug, id, lang] of stops) {
+    location.hash = "#gallery/" + slug + "/" + lang;
+    await import("../codex/js/app.js?test=" + slug);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(app.innerHTML.match(/data-lesson-audio=/g)?.length, 1);
+    assert.ok(app.innerHTML.includes('data-lesson-audio="' + id + '"'));
+    assert.ok(app.innerHTML.includes("https://paulstradecraft.com/gallery/?lang=" + lang + "#" + slug));
+  }
+  location.hash = "#gallery/unknown/en";
+  await import("../codex/js/app.js?test=unknown");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.ok(app.innerHTML.includes('id="learn-start"'));
+  assert.deepEqual(data, before);
+  location.hash = "";
+});

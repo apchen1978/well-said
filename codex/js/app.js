@@ -447,7 +447,7 @@ async function init() {
   if (flashcardMigration.changed) store.set(KEY_FLASHCARDS, flashcardMigration.progress);
   wrongQueue = store.get(KEY_WRONG_QUEUE, {});
   document.getElementById("open-tips")?.addEventListener("click", () => renderTips());
-  renderHome();
+  if (!renderGalleryLesson()) renderHome();
   initMotion(app);
 }
 
@@ -1480,10 +1480,39 @@ function renderUltimate() {
   window.scrollTo(0, 0);
 }
 let currentPackId = null;
+const galleryLessons = [
+  { slug: "alishan-tea-table", title: "阿里山・雲海茶席", lesson: "train-platform-change", cue: "出發看山景前，練習聽懂車站廣播裡的月台變更。" },
+  { slug: "bay-area-cable-car", title: "灣區・纜車與坡道", lesson: "traffic-report", cue: "從畫中的街道出發，聽聽路況廣播建議怎麼改道。" },
+  { slug: "shanghai-slowly", title: "上海・慢板", lesson: "restaurant-special", cue: "看完咖啡廳的街景，聽一段餐廳語音，留意供餐時間和訂位方式。" }
+];
+
+function galleryLink(stop, lang) {
+  return `<a class="btn" href="https://paulstradecraft.com/gallery/?lang=${lang}#${stop.slug}">看畫聽曲 · ${stop.title} ↗</a>`;
+}
+
+function renderGalleryLesson() {
+  const route = /^#gallery\/([a-z-]+)\/(zh|en)$/.exec(location.hash);
+  if (!route) return false;
+  const stop = galleryLessons.find(item => item.slug === route[1]);
+  const index = LESSONS.findIndex(lesson => lesson.id === stop?.lesson);
+  if (!stop || index < 0) return false;
+  app.innerHTML = `<header class="card"><p class="section-kicker">WELL SAID · 一日四景</p>
+    <h1>${stop.title}</h1><p>${stop.cue}</p><p class="muted">英文聽力練習 · 合成語音</p>
+    <div class="row">${galleryLink(stop, route[2])}<button class="btn" data-action="home">回首頁</button></div>
+    </header>${listeningCard(LESSONS[index], index, true)}
+    <button class="btn" data-action="lessons">全部聽力小課程</button>`;
+  return true;
+}
+
+function listeningCard(lesson, index, fromGallery = false) {
+  const stop = galleryLessons.find(item => item.lesson === lesson.id);
+  return `<article class="card lesson-card"><p class="section-kicker">LESSON ${index + 1} · ${esc(lesson.accent)}</p><h2>${esc(lesson.title)}</h2>${lesson.image ? `<img class="question-image" src="${esc(lesson.image)}" alt="Part 1 練習照片">` : ""}<audio controls preload="none" src="${esc(lesson.audio)}" data-lesson-audio="${esc(lesson.id)}">此瀏覽器無法播放音檔。</audio><div class="row"><button class="btn small" data-action="lesson-retry" data-lesson="${esc(lesson.id)}">重新載入並播放</button><span class="muted lesson-status" role="status"></span></div><details><summary>查看中文概要</summary><p>${esc(lesson.summary)}</p></details><details><summary>查看英文逐字稿</summary><p lang="en" style="white-space: pre-line">${esc(lesson.transcript)}</p></details>${lesson.transcriptZh ? `<details><summary>查看中文逐字稿</summary><p lang="zh-Hant" style="white-space: pre-line">${esc(lesson.transcriptZh)}</p></details>` : ""}<details><summary>實用片語</summary><ul>${lesson.phrases.map(([phrase, meaning]) => `<li><b lang="en">${esc(phrase)}</b> · ${esc(meaning)}</li>`).join('')}</ul></details>${lessonQuizHtml(lesson)}${stop && !fromGallery ? galleryLink(stop, "zh") : ""}</article>`;
+}
+
 function renderLessons(jumpToSkim = false) {
   stopTimer(); audio.stop();
   app.innerHTML = `<section class="card"><p class="section-kicker">LISTENING LESSONS</p><h1>聽力小課程</h1><p>先聽錄音，再展開概要與逐字稿。錄音可重播；內容為本站原創，使用合成語音。共 ${LESSONS.length} 段，美式、英式、澳洲、加拿大口音都有。</p><label class="muted"><input type="checkbox" id="lesson-auto" checked> 播完自動接著播下一段（適合在車上連續聽）</label><p><button type="button" class="btn small" data-action="skim-jump">跳到最下面：Part 5、6、7 快速過一遍 ↓</button></p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
-    ${LESSONS.map((lesson, index) => `<article class="card lesson-card"><p class="section-kicker">LESSON ${index + 1} · ${esc(lesson.accent)}</p><h2>${esc(lesson.title)}</h2>${lesson.image ? `<img class="question-image" src="${esc(lesson.image)}" alt="Part 1 練習照片">` : ""}<audio controls preload="none" src="${esc(lesson.audio)}" data-lesson-audio="${esc(lesson.id)}">此瀏覽器無法播放音檔。</audio><div class="row"><button class="btn small" data-action="lesson-retry" data-lesson="${esc(lesson.id)}">重新載入並播放</button><span class="muted lesson-status" role="status"></span></div><details><summary>查看中文概要</summary><p>${esc(lesson.summary)}</p></details><details><summary>查看英文逐字稿</summary><p lang="en" style="white-space: pre-line">${esc(lesson.transcript)}</p></details>${lesson.transcriptZh ? `<details><summary>查看中文逐字稿</summary><p lang="zh-Hant" style="white-space: pre-line">${esc(lesson.transcriptZh)}</p></details>` : ""}<details><summary>實用片語</summary><ul>${lesson.phrases.map(([phrase, meaning]) => `<li><b lang="en">${esc(phrase)}</b> · ${esc(meaning)}</li>`).join('')}</ul></details>${lessonQuizHtml(lesson)}</article>`).join('')}${readingSkimHtml()}`;
+    ${LESSONS.map((lesson, index) => listeningCard(lesson, index)).join('')}${readingSkimHtml()}`;
   const lessonAudios = [...app.querySelectorAll("audio[data-lesson-audio]")];
   lessonAudios.forEach((el, i) => el.addEventListener("ended", () => {
     const next = lessonAudios[i + 1];
@@ -2517,6 +2546,9 @@ app.addEventListener("click", (e) => {
   const areaActions = { "short-lesson": "daily", "sw-item": "speak", "mk-tab": "meeting", ultimate: "daily", "sw-open": "speak", "tone-open": "tone", "mk-open": "meeting", "mk-saved": "meeting", "industry-open": "industry", "industry-pack": "industry", "review-wrong": "review" };
   if (areaActions[d.action]) rememberArea(areaActions[d.action]);
   if (d.action === "home-jump" && d.target === "nav-review") rememberArea("review");
+  if ((d.action === "home" || d.action === "lessons") && location.hash?.startsWith("#gallery/")) {
+    window.history.replaceState(null, "", location.pathname + location.search);
+  }
   switch (d.action) {
     case "short-lesson": {
       const card = document.getElementById("daily-expression");
