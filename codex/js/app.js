@@ -1217,16 +1217,10 @@ function practiceHtml({ queueCount, dueQuestions }, focus) {
   const readingQuestions = bank.groups.filter(g => g.section === "reading").reduce((sum, g) => sum + g.questions.length, 0);
   planWeak = weak[0]?.skill ?? null;
   return `
-      <div class="row">
-        <button class="btn" data-action="home-jump" data-target="nav-mock">閱讀完整模考</button>
-        <button class="btn" data-action="home-jump" data-target="nav-listening-mock">聽力完整模考</button>
-        <button class="btn" data-action="home-jump" data-target="nav-review">成績與錯題</button>
-        <button class="btn" data-action="home-jump" data-target="nav-more">分項快練</button>
-        <button class="btn" data-action="home-jump" data-target="nav-preexam">考前準備</button>
-      </div>
     ${session ? resumeCard() : ''}
-    <div id="nav-review">
     ${todayStrip(dueQuestions.length, history)}
+    <p class="toeic-groups-lead muted">下面分成五組，點標題展開；一次只看一組就好。</p>
+    <details class="card fold toeic-group" id="nav-review"><summary><h2>成績與錯題</h2><span class="fold-hint">${last ? `最近 ${Math.round((last.correct / last.total) * 100)}% · ` : ""}錯題 ${queueCount} 題 · 弱項與作答紀錄</span></summary>
 
     ${EXAM_PREP_UI ? `<section class="card plan-card" id="plan-card" aria-labelledby="plan-title">${planCardInner()}</section>` : ""}
 
@@ -1257,10 +1251,11 @@ function practiceHtml({ queueCount, dueQuestions }, focus) {
     ${history.length ? `<section class="card"><h2>作答紀錄</h2><table><thead><tr><th>日期</th><th>類型</th><th>正確率</th><th>耗時</th><th></th></tr></thead><tbody>
       ${history.slice().reverse().slice(0, 15).map((h) => `<tr><td>${new Date(h.date).toLocaleString("zh-TW", { hour12: false })}</td><td>${h.mode === "diagnostic" ? "完整／混合" : h.mode === "review" ? "錯題複習" : h.mode === "reading" ? "閱讀專練" : h.mode === "listening" ? "聽力專練" : "弱項練習"}${sectionBadge(h.section)}${readingVariantBadge(h)}${h.peeked ? ' <span class="tag practice">練習成績</span>' : ''}</td><td>${Math.round((h.correct / h.total) * 100)}%</td><td>${formatDuration(h.secUsed)}</td><td><button class="btn small" data-action="view" data-id="${h.id}">檢視</button></td></tr>`).join("")}
       </tbody></table></section>` : ""}
-    </div>
+    </details>
+    <details class="card fold toeic-group" id="toeic-prep"><summary><h2>考前準備</h2><span class="fold-hint">考前 30 分鐘流程、7 個 Part 速查</span></summary>
     ${preExamCard()}
-    <details class="card fold more-details" id="nav-more">
-      <summary><h2>更多練習</h2><span class="fold-hint">聽力濃縮、圖表聽力、Part 5–7 分開練、閱讀快練</span></summary>
+    </details>
+    <details class="card fold toeic-group" id="nav-more"><summary><h2>分項快練</h2><span class="fold-hint">聽力濃縮、圖表聽力、Part 5–7 分開練、閱讀快練</span></summary>
     <section class="card"><h2>片語與文法快練</h2>
       <div class="vocab-actions"><button type="button" class="btn primary" data-action="speed-start">快速反應 10 題</button><button type="button" class="btn" data-action="speed-start" data-mode="response">只練 Part 2 應答</button><button type="button" class="btn" data-action="speed-start" data-mode="pos">只練 Part 5 詞性</button></div>
       <p class="muted">前面的 Part 練得快，時間才留得給 Part 7。快練混合搭配詞、同義改寫、Part 2 應答和 Part 5 詞性，每題限時 8–10 秒，練的是反應速度。</p>
@@ -1340,6 +1335,7 @@ function practiceHtml({ queueCount, dueQuestions }, focus) {
       </details>
     </section>
     </details>
+    <details class="card fold toeic-group" id="toeic-mocks"><summary><h2>完整模考</h2><span class="fold-hint">快速整套 40／60 題、閱讀 100 題、聽力 100 題、四套 200 題</span></summary>
     <section class="card quick-card" ><p class="section-kicker">FULL SET</p><h2>快速整套</h2>
       <p>40 題或 60 題，正式模式；可選只考閱讀或聽力。<br>${quickExamTimeCopy()}</p>
       ${sectionChoiceControl("mock-section-quick")}
@@ -1390,6 +1386,8 @@ function practiceHtml({ queueCount, dueQuestions }, focus) {
       <p class="muted">真實節奏：每題只播一次，依真實節奏停頓。</p>
     </section>
     </section>
+    </details>
+    <details class="card fold toeic-group" id="toeic-more"><summary><h2>聽讀題庫與技巧</h2><span class="fold-hint">依口音、語速練聽力，純閱讀，答題技巧，題庫說明</span></summary>
     ${focusBar(focus)}
     <section class="practice-grid home-extra" aria-label="Listening 聽力與 Reading 閱讀練習">
       <article class="card practice-card listening-card">
@@ -1425,6 +1423,7 @@ function practiceHtml({ queueCount, dueQuestions }, focus) {
       </div>
       <div id="unsupported-message">${audio.supported() ? '' : unsupportedNotice()}</div>
     </section>
+    </details>
   `;
 }
 
@@ -3135,11 +3134,10 @@ app.addEventListener("click", async (e) => {
     case "offline-cancel": offline.controller?.abort(); break;
     case "home-jump": {
       const el = document.getElementById(d.target);
-      if (el?.tagName === "DETAILS") el.open = true;
-      const toolkitFold = el?.closest?.("#toolkit-fold");
-      if (toolkitFold) { toolkitFold.open = true; wakeImages(toolkitFold); }
-      const toeicFold = el?.closest?.("#toeic");
-      if (toeicFold) { toeicFold.open = true; wakeImages(toeicFold); }
+      // Open the target and every fold around it (the TOEIC area has folds inside a fold).
+      for (let fold = el?.closest?.("details"); fold; fold = fold.parentElement?.closest?.("details")) {
+        if (!fold.open) { fold.open = true; wakeImages(fold); }
+      }
       focusItem(el);
       break;
     }

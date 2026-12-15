@@ -2121,6 +2121,20 @@ button.cx-today-card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px
 @media (max-width: 520px) { .cx-goal-week { order: 3; width: 100%; justify-content: space-between; } }
 .cx-goal-note { margin: 6px 0 10px; color: var(--muted); font-size: .92rem; }
 .cx-goal-note b { color: var(--cx-ink); }
+/* TOEIC area (2026-12-16): one overview strip, then five folded groups. */
+.toeic-groups-lead { margin: 14px 2px 8px; font-size: .9rem; }
+details.toeic-group { margin: 10px 0; }
+details.toeic-group > summary { padding: 2px 0; }
+details.toeic-group[open] { padding-bottom: 6px; }
+details.toeic-group > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; }
+details.toeic-group > summary h2 { grid-column: 1; grid-row: 1; }
+details.toeic-group > summary::after { grid-column: 2; grid-row: 1; margin-left: 0; }
+details.toeic-group > summary .fold-hint { grid-column: 1 / -1; }
+details.toeic-group:not([open]) { padding-top: 14px; padding-bottom: 14px; }
+@media (max-width: 640px) {
+  #toeic .today-start { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #toeic .today-start .btn { font-size: .86rem; padding: 8px 10px; }
+}
 .cx-hub-list { display: grid; gap: 14px; margin-top: 18px; }
 @media (min-width: 760px) { .cx-hub-list { grid-template-columns: 1fr 1fr; } }
 .cx-hub-track { padding: 18px; border-radius: 18px; border: 1px solid var(--cx-rule); background: var(--cx-paper); display: grid; gap: 12px; box-shadow: 0 1px 0 rgba(16, 24, 40, .03); }

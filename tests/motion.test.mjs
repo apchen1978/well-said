@@ -47,9 +47,9 @@ test("no external animation library or CDN, and the new file is wired in and cac
   assert.match(app, /import \{ initMotion \} from "\.\/motion\.js"/);
   assert.match(app, /initMotion\(app\)/);
   assert.match(sw, /"js\/motion\.js"/);
-  assert.match(sw, /toeic950-codex-v181/);
-  assert.match(html, /styles\.css\?v=143/);
-  assert.match(html, /js\/app\.js\?v=143/);
+  assert.match(sw, /toeic950-codex-v182/);
+  assert.match(html, /styles\.css\?v=144/);
+  assert.match(html, /js\/app\.js\?v=144/);
 });
 
 test("a wrong answer gets no animation", () => {
