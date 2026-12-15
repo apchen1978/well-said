@@ -9,7 +9,7 @@ const SHELL = [
   "index.html",
   "styles.css",
   "manifest.webmanifest",
-  "js/app.js", "js/course.js", "js/course-view.js", "js/course-srs.js", "js/business-scenarios.js", "js/business-view.js",
+  "js/app.js", "js/course.js", "js/course-view.js", "js/course-srs.js", "js/grammar-why.js", "js/business-scenarios.js", "js/business-view.js",
   "js/entry-levels.js",
   "js/level-guide.js",
   "js/motion.js",

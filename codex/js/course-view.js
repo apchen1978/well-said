@@ -8,6 +8,7 @@ import {
 import {
   itemKey, loadSrs, saveSrs, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, clozeParts, REVIEW_SIZE,
 } from "./course-srs.js";
+import { GRAMMAR_WRONG } from "./grammar-why.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
 const canSpeak = () => { try { return audio.supported(); } catch { return false; } };
@@ -491,7 +492,7 @@ export function courseAction(t, d, app) {
       st.phase = "quiz"; st.i = 0; st.answers = [];
       st.results = [];
       st.quiz = st.lesson.kind === "grammar"
-        ? st.lesson.topic.quiz.map((q) => ({ prompt: q.q, options: q.options, answer: q.answer, why: q.why, whyWrong: q.wrong }))
+        ? st.lesson.topic.quiz.map((q, qi) => ({ prompt: q.q, options: q.options, answer: q.answer, why: q.why, whyWrong: q.wrong ?? GRAMMAR_WRONG[st.lesson.topic.id]?.[qi] }))
         : buildCardQuiz(st.lesson, st.track.id);
       renderLesson(); break;
     case "course-answer":
