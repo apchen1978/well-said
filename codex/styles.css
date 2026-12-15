@@ -1886,6 +1886,14 @@ body {
   padding: 6px 0;
 }
 .portfolio-back:hover { color: var(--ink); text-decoration: underline; }
+.portfolio-practice {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 650;
+  padding: 6px 0;
+  white-space: nowrap;
+}
+.portfolio-practice:hover { color: var(--ink); text-decoration: underline; }
 .portfolio-kicker {
   color: var(--muted);
   font-size: .74rem;
