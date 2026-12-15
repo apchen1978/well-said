@@ -62,9 +62,9 @@ test("card wording for each kind of unit", () => {
   assert.equal(currentPosition(p), null);
 });
 
-test("the card sits after the header and before 今天已開啟, and is built into the first paint", () => {
-  const header = app.indexOf("</header>\n    ${resumeCardHtml(progressNow(), progressCtx())}") >= 0 || app.includes("</header>\r\n    ${resumeCardHtml(progressNow(), progressCtx())}");
-  assert.ok(header, "resume card directly after the header");
+test("the card sits right after the course dashboard and before 今天已開啟, and is built into the first paint", () => {
+  const after = /<\/header>\r?\n    \$\{courseHomeHtml\(\)\}\r?\n    \$\{resumeCardHtml\(progressNow\(\), progressCtx\(\)\)\}/.test(app);
+  assert.ok(after, "resume card directly after the course dashboard");
   assert.ok(app.indexOf("${resumeCardHtml(progressNow(), progressCtx())}") < app.indexOf("${activityOverview()}"));
   assert.doesNotMatch(app, /insertAdjacentHTML\([^)]*resumeCardHtml/);
 });
@@ -127,9 +127,9 @@ test("levels are kept apart and starting over keeps what was done", () => {
 
 test("the new file is cached and versioned, and the wording keeps to the site rules", () => {
   assert.match(sw, /"js\/resume\.js"/);
-  assert.match(sw, /toeic950-codex-v178/);
-  assert.match(html, /styles\.css\?v=140/);
-  assert.match(html, /js\/app\.js\?v=140/);
+  assert.match(sw, /toeic950-codex-v179/);
+  assert.match(html, /styles\.css\?v=141/);
+  assert.match(html, /js\/app\.js\?v=141/);
   const text = [resumeSource, resumeCardHtml(recordAction(emptyProgress(), { unit: "tone", item: 0, seen: true })), bannerText({ unit: "tone", lesson: "_", item: 2 })].join(" ");
   assert.doesNotMatch(text, /虛構|中間層|A2A|CDD/);
   assert.doesNotMatch(text, /聯絡 Paul|接案/);

@@ -93,12 +93,27 @@ export function courseHomeHtml() {
     </a>`;
   }).join("");
   return `<section class="card cx-home" id="nav-course" aria-labelledby="cx-home-title">
-    <p class="cx-eyebrow">CURRICULUM · 課程</p>
-    <h2 id="cx-home-title" class="cx-h2">四條學習路線，一課一課往上走</h2>
-    <p class="cx-lead">單字、片語、文法、閱讀各自分級、分單元；每課 3–10 分鐘，學完就小測，進度留在這台裝置。</p>
+    <p class="cx-eyebrow">TODAY · 今天</p>
+    <h2 id="cx-home-title" class="cx-h2">今天從這裡開始</h2>
+    ${todayHtml(progress, srs)}
+    <h3 class="cx-home-sub">四條學習路線 <span class="cx-muted">單字、片語、文法、閱讀各自分級；每課 3–10 分鐘，學完就小測</span></h3>
     <div class="cx-track-grid">${cards}</div>
     <a class="cx-link" href="#learn" data-action="course-hub">看完整課程地圖 →</a>
   </section>`;
+}
+
+// Home "today" row: where you left off, and what is due for review across tracks.
+export function todayHtml(progress = loadProgress(), srs = loadSrs()) {
+  const last = progress.last && trackById(progress.last.track) ? progress.last : null;
+  const resume = last
+    ? `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/${esc(last.track)}/${esc(last.lesson)}"><span class="cx-eyebrow">繼續上次</span><b>${esc(last.title ?? "")}</b><small>${esc(trackById(last.track).title)}${last.level ? ` · ${esc(last.level)}` : ""}</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`
+    : `<button type="button" class="cx-today-card cx-today-go" data-action="course-open" data-track="vocab"><span class="cx-eyebrow">第一課</span><b>從單字開始</b><small>每課 3–10 分鐘，先學再小測</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`;
+  const due = [...SRS_TRACKS].map((id) => [id, dueKeys(srs, id).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+  const total = due.reduce((sum, [, n]) => sum + n, 0);
+  const review = total
+    ? `<button type="button" class="cx-today-card cx-today-review" data-action="course-go" data-hash="#learn/${due[0][0]}/review"><span class="cx-eyebrow">今日複習</span><b>${total} 個到期</b><small>${due.map(([id, n]) => `${esc(trackById(id).title)} ${n}`).join(" · ")}</small><span class="cx-today-arrow" aria-hidden="true">↻</span></button>`
+    : `<div class="cx-today-card cx-today-idle"><span class="cx-eyebrow">今日複習</span><b>今天沒有到期的字</b><small>學完新課，答過的字和片語會自動排進複習</small></div>`;
+  return `<div class="cx-today">${resume}${review}</div>`;
 }
 
 // ---------- routing ----------
@@ -242,7 +257,8 @@ function grammarStrip(track) {
   const { starred, done } = ruleCardLessons(levelsFor(track.id));
   const n = starred.length + done.length;
   return `<div class="cx-practice"><button type="button" class="cx-practice-card" data-action="course-go" data-hash="#learn/grammar/cards" ${n ? "" : "disabled"}>
-    <span class="cx-practice-icon" aria-hidden="true">▤</span><span><b>文法重點小卡</b><small>${n ? `${n} 張小卡${starred.length ? `，收藏 ${starred.length} 張` : ""}，一次翻完重點` : "上完一課，規則就會收成一張小卡"}</small></span><span class="cx-practice-n">${n}</span></button></div>`;
+    <span class="cx-practice-icon" aria-hidden="true">▤</span><span><b>文法重點小卡</b><small>${n ? `${n} 張小卡${starred.length ? `，收藏 ${starred.length} 張` : ""}，一次翻完重點` : "上完一課，規則就會收成一張小卡"}</small></span><span class="cx-practice-n">${n}</span></button>
+    <button type="button" class="cx-ref-link" data-action="grammar-ref">文法速查 · 5 題快練 →</button></div>`;
 }
 
 function practiceStrip(track) {
@@ -258,6 +274,7 @@ function practiceStrip(track) {
     <button type="button" class="cx-practice-card" data-action="course-go" data-hash="#learn/${track.id}/saved" ${saved ? "" : "disabled"}>
       <span class="cx-practice-icon" aria-hidden="true">★</span><span><b>我的生字本</b><small>${saved ? `收藏了 ${saved} 個${noun}，集中再練` : `在字卡上按「☆ 收藏」，想留的${noun}會放在這裡`}</small></span><span class="cx-practice-n">${saved}</span></button>
     <p class="cx-practice-note">已熟記 ${learned} 個${noun}（連續答對三次以上）</p>
+    ${track.id === "phrase" ? `<button type="button" class="cx-ref-link" data-action="phrases-ref">搭配詞・同義改寫・Email 常用句速查 →</button>` : ""}
   </div>`;
 }
 

@@ -85,8 +85,8 @@ test("home exposes the level selector, preserves the advanced destination, and u
   assert.match(app, /entryLevelCard\(esc, selectedEntryLevel\(\)\)/);
   assert.match(app, /localStorage\.setItem\(ENTRY_LEVEL_KEY/);
   assert.match(ui, /data-level="advanced"/);
-  assert.match(ui, /href="#nav-phrases"/);
-  assert.match(ui, /href="#nav-grammar"/);
+  assert.match(ui, /data-action="phrases-ref"/);
+  assert.match(ui, /data-action="grammar-ref"/);
   assert.equal(ENTRY_LEVEL_KEY, "toeic950.codex.entry-level.v1");
   assert.doesNotMatch(app, /toeic950\.codex\.entry-level\.v1/);
 });
