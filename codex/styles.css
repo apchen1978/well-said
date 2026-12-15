@@ -2254,6 +2254,24 @@ body {
 .cx-blank.is-right { color: var(--ok); border-color: var(--ok); }
 .cx-blank.is-wrong { color: var(--bad); border-color: var(--bad); }
 
+/* curriculum · grammar rule cards */
+.cx-rule-grid { display: grid; gap: 12px; margin-bottom: 18px; }
+@media (min-width: 720px) { .cx-rule-grid { grid-template-columns: 1fr 1fr; } }
+.cx-cards-h { margin-top: 18px; }
+.cx-cards-h span { font-style: normal; font-size: .8em; color: var(--muted); }
+.cx-rule-mini { text-align: left; padding: 18px; border-radius: 16px; border: 1px solid var(--cx-rule); border-top: 4px solid var(--cx-accent); background: var(--cx-paper); display: grid; gap: 8px; }
+.cx-rule-mini .cx-eyebrow { margin: 0; }
+.cx-rule-mini-title { font: 600 1.15rem var(--cx-serif); margin: 0; }
+.cx-rule-mini-rule { margin: 0; line-height: 1.65; }
+.cx-rule-mini .cx-clues { font-size: .9rem; color: var(--muted); }
+.cx-rule-mini-ex { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--cx-soft); font: 1rem/1.5 var(--cx-serif); }
+.cx-rule-mini-ex .cx-zh { display: block; font-family: inherit; margin-top: 2px; }
+.cx-rule-mini-trap { margin: 0; font-size: .9rem; }
+.cx-rule-mini-trap b { color: var(--warn); margin-right: 6px; }
+.cx-rule-mini-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; }
+.cx-rule-mini-foot .cx-link { margin: 0; }
+.cx-done-card { text-align: left; margin: 18px 0 4px; }
+
 /* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */
 :root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
 .motion-ready .m-wait { opacity: 0; transform: translateY(10px); }
