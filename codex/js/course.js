@@ -8,6 +8,7 @@ import { ENTRY_PHRASES } from "./entry-phrases.js";
 import { COLLOCATIONS, PARAPHRASES, EMAIL_PHRASES } from "./phrases.js";
 import { ENTRY_GRAMMAR } from "./entry-grammar.js";
 import { GRAMMAR } from "./grammar.js";
+import { articleMetrics } from "./course-glossary.js";
 
 export const PROGRESS_KEY = "wellsaid.course.v1";
 
@@ -124,9 +125,10 @@ export function readingLevels(groups) {
   const rest = p7.filter((g) => !/^g-trade-/.test(g.id));
   const byDocs = (test) => rest.filter((g) => test(g.passage.docs.length));
   const lesson = (g, level, unit, i) => ({
-    id: `reading.${level}.${unit}.${i + 1}`, kind: "reading", groupId: g.id,
+    id: `reading.${g.id}`, kind: "reading", groupId: g.id,
     title: readingTitle(g), titleEn: g.passage.docs.map((d) => d.label).join(" + "),
     minutes: Math.max(4, Math.round(g.questions.length * 1.5 + g.passage.docs.length)), questions: g.questions.length,
+    metrics: articleMetrics(g),
   });
   const genreUnits = (level, list) => {
     const map = new Map();
@@ -135,6 +137,8 @@ export function readingLevels(groups) {
       if (!map.has(genre.id)) map.set(genre.id, { genre, items: [] });
       map.get(genre.id).items.push(g);
     }
+    // inside a unit, easiest articles first (level, then length)
+    for (const entry of map.values()) entry.items.sort((x, y) => { const a = articleMetrics(x), b = articleMetrics(y); return a.level - b.level || a.words - b.words; });
     const order = [...GENRES.map(([id]) => id), "other"];
     return [...map.values()].sort((a, b) => order.indexOf(a.genre.id) - order.indexOf(b.genre.id)).map(({ genre, items }, gi) => ({
       id: `reading.${level}.${genre.id}`, no: pad(gi + 1), title: genre.zh, titleEn: genre.en,
