@@ -38,6 +38,7 @@ import { portfolioHtml } from "./portfolio-view.js";
 import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
 import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml, entryWordQuestion, WORD_BATCH } from "./entry-levels.js";
 import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
+import { courseHomeHtml, renderCourseRoute, courseAction, isCourseHash } from "./course-view.js";
 import { BUSINESS_LEVEL_KEY, BUSINESS_PROGRESS_KEY, BUSINESS_LEVELS, businessHomeCard, businessPageHtml } from "./business-view.js";
 import { LEVEL_GUIDE_KEY, levelGuideHtml, levelDividerHtml, levelNoteHtml, applyLevelBadges } from "./level-guide.js";
 import { initMotion } from "./motion.js";
@@ -430,8 +431,13 @@ function init() {
   const flashcardMigration = migrateFlashcardProgress(store.get(KEY_FLASHCARDS, {}));
   if (flashcardMigration.changed) store.set(KEY_FLASHCARDS, flashcardMigration.progress);
   document.getElementById("open-tips")?.addEventListener("click", () => renderTips());
-  if (!renderGalleryLesson()) renderHome();
+  if (!renderCourseRoute(app) && !renderGalleryLesson()) renderHome();
   initMotion(app);
+  // Back / forward between course pages and home.
+  window.addEventListener("popstate", () => {
+    if (isCourseHash()) renderCourseRoute(app);
+    else if (app.querySelector(".cx-page")) renderHome();
+  });
 }
 
 let practiceRequest;
@@ -515,7 +521,7 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["learn-start", "起步"], ["daily-path", "精選"], ["business-path", "商務"], ["nav-practice", "聽力"], ["nav-industry", "字彙"], ["nav-grammar", "文法"], ["nav-phrases", "片語"], ["toeic", "TOEIC"]];
+const HOME_NAV = [["learn-start", "起步"], ["nav-course", "課程"], ["daily-path", "精選"], ["business-path", "商務"], ["nav-practice", "聽力"], ["nav-industry", "字彙"], ["nav-grammar", "文法"], ["nav-phrases", "片語"], ["toeic", "TOEIC"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
 let entryTab = "words";
 let businessSceneId = "greeting";
@@ -1086,6 +1092,7 @@ function renderHome(keepGroups = false) {
       ${selectedEntryLevel() === "advanced" ? "" : entryContentHtml(selectedEntryLevel(), entryTab, esc)}
       ${levelGuideHtml(levelGuideOpen())}
     </details>
+    ${courseHomeHtml()}
     ${homeNav(dueQuestions.length, focus)}
     ${levelDividerHtml()}
     ${studyTimeHtml()}
@@ -2577,6 +2584,12 @@ app.addEventListener("click", async (e) => {
   const t = e.target.closest("[data-action]");
   if (!t) return;
   const d = t.dataset;
+  if (d.action?.startsWith("course-")) {
+    e.preventDefault();
+    if (d.action === "course-home") { window.history.pushState(null, "", location.pathname + location.search); renderHome(); window.scrollTo(0, 0); return; }
+    courseAction(t, d, app);
+    return;
+  }
   if (d.action === "retry-practice") {
     t.disabled = true;
     await preparePractice();
