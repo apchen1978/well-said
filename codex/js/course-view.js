@@ -10,6 +10,7 @@ import {
 } from "./course-srs.js";
 import { GRAMMAR_WRONG } from "./grammar-why.js";
 import { segment, keyWords, articleMetrics } from "./course-glossary.js";
+import { READING_SUMMARY } from "./reading-summaries.js";
 import { PLACEMENT_TRACKS, buildPlacement, placementResult, loadPlacement, savePlacement } from "./course-placement.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal } from "./course-goal.js";
 
@@ -633,7 +634,7 @@ function readingSummaryHtml(st) {
   const words = keyWords(group.passage.docs.map((d) => d.text), 8);
   const m = articleMetrics(group);
   return `<div class="cx-summary">
-    ${main ? `<h3 class="cx-h3">這篇在說什麼</h3><p class="cx-summary-main" lang="en">${esc(main.explanation)}</p>` : `<h3 class="cx-h3">讀完這篇</h3>`}
+    ${main ? `<h3 class="cx-h3">這篇在說什麼</h3><p class="cx-summary-main" lang="en">${esc(main.explanation)}</p>` : READING_SUMMARY[group.id] ? `<h3 class="cx-h3">這篇在說什麼</h3><p class="cx-summary-main cx-summary-zh">${esc(READING_SUMMARY[group.id])}</p>` : `<h3 class="cx-h3">讀完這篇</h3>`}
     <p class="cx-muted">${levelDots(m.level)} ${m.label} · 約 ${m.words} 字 · ${group.passage.docs.length} 份文件</p>
     ${words.length ? `<h3 class="cx-h3">本篇關鍵字</h3><ul class="cx-keywords">${words.map((e) => {
       const key = itemKey(e.track, e.term); const on = loadSaved().includes(key);
