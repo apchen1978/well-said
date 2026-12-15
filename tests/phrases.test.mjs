@@ -27,6 +27,6 @@ test("paraphrase and email lists are complete pairs", () => {
 
 test("phrases card stays visible in focus mode and is cached by the service worker", () => {
   assert.match(app, /class="card phrases-card" id="nav-phrases"/);
-  assert.match(app, /\$\{phrasesSection\(\)\}/);
+  assert.match(app, /case "phrases-ref": renderReference\("phrases"\)/);
   assert.match(worker, /"js\/phrases\.js"/);
 });

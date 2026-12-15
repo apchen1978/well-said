@@ -112,6 +112,20 @@ function grammarDrillPick(count = 5, random = Math.random) {
   const done = shuffle(GRAMMAR_QUIZ.filter(({ item }) => progress[item.q] === true));
   return [...open, ...done].slice(0, count);
 }
+// Reference pages for the old home cards: reached from the course tracks and the toolkit.
+function renderReference(kind) {
+  audio.stop();
+  app.classList.remove("home-focus");
+  const grammar = kind === "grammar";
+  app.innerHTML = `<section class="ref-page">
+    <div class="row ref-top"><button type="button" class="btn small" data-action="course-open" data-track="${grammar ? "grammar" : "phrase"}">← 回${grammar ? "文法" : "片語"}課程</button><button type="button" class="btn small" data-action="home">回首頁</button></div>
+    ${grammar ? grammarSection() : phrasesSection()}
+  </section>`;
+  const list = app.querySelector(".grammar-list");
+  if (list && !grammar) list.open = true;
+  window.scrollTo(0, 0);
+}
+
 function renderGrammarDrill() {
   audio.stop();
   const picked = grammarDrillPick();
@@ -521,8 +535,9 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["learn-start", "起步"], ["nav-course", "課程"], ["daily-path", "精選"], ["business-path", "商務"], ["nav-practice", "聽力"], ["nav-industry", "字彙"], ["nav-grammar", "文法"], ["nav-phrases", "片語"], ["toeic", "TOEIC"]];
-const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
+// Words, phrases and grammar live in the course now; the old reference cards open as their own pages.
+const HOME_NAV = [["nav-course", "課程"], ["daily-path", "精選"], ["business-path", "商務"], ["toolkit-fold", "聽力・字彙包"], ["toeic", "TOEIC"]];
+const HOME_NAV_EXTRA = new Set(["nav-practice"]);
 let entryTab = "words";
 let businessSceneId = "greeting";
 // A guided lesson may differ from the learner's saved Business Everyday choice.
@@ -686,6 +701,8 @@ function goToPosition(position) {
     if (selectedEntryLevel() !== arg) { try { localStorage.setItem(ENTRY_LEVEL_KEY, arg); } catch { /* storage unavailable */ } }
     entryTab = kind.slice(6);
     if (!app.querySelector("#nav-entry-levels")) renderHome();
+    const toolkit = document.getElementById("toolkit-fold");
+    if (toolkit) toolkit.open = true;
     document.getElementById("learn-start").open = true;
     renderEntrySelection();
     if (kind === "entry-phrases") focusItem(app.querySelectorAll("#entry-content .entry-phrase-list > li")[position.item] ?? app.querySelector("#entry-content"));
@@ -1085,14 +1102,8 @@ function renderHome(keepGroups = false) {
   app.classList.toggle("home-focus", focus);
   app.innerHTML = `
     <header class="home-header">${homeHero}</header>
-    ${resumeCardHtml(progressNow(), progressCtx())}
-    <details id="learn-start">
-      <summary class="btn primary">開始學習 <span lang="en">Start learning</span></summary>
-      ${entryLevelCard(esc, selectedEntryLevel())}
-      ${selectedEntryLevel() === "advanced" ? "" : entryContentHtml(selectedEntryLevel(), entryTab, esc)}
-      ${levelGuideHtml(levelGuideOpen())}
-    </details>
     ${courseHomeHtml()}
+    ${resumeCardHtml(progressNow(), progressCtx())}
     ${homeNav(dueQuestions.length, focus)}
     ${levelDividerHtml()}
     ${studyTimeHtml()}
@@ -1142,7 +1153,7 @@ function renderHome(keepGroups = false) {
     </section>
 
     <details class="card fold toolkit-fold" id="toolkit-fold">
-      <summary><h2>聽力、行業字彙包與文法工具箱</h2><span class="fold-hint">聽力小課程、4 大行業字彙包、文法速查、搭配詞</span></summary>
+      <summary><h2>聽力、行業字彙包與速查</h2><span class="fold-hint">聽力小課程、4 大行業字彙包、依程度速學、文法與片語速查</span></summary>
       <header class="learning-group home-extra"><h2>聽懂對話 <span lang="en">Listening</span></h2><p>跟不上英文對話時，先聽一小段，再對照逐字稿找出沒聽清楚的地方。</p></header>
       <section class="card lesson-entry home-extra" id="nav-practice"><p class="section-kicker">LISTENING LESSONS</p><h2>聽力小課程</h2><p>聽美、英、加、澳四種口音，搭配中文概要和實用片語。</p><button class="btn primary" data-action="lessons">開始聽小課程</button></section>
       <header class="learning-group"><h2>字彙與文法 <span lang="en">Words &amp; Grammar</span></h2><p>想把句子說得更自然？從工作常用詞、句型和片語中挑一個主題看例句。</p></header>
@@ -1153,8 +1164,18 @@ function renderHome(keepGroups = false) {
         <p class="muted">貿易與出口、財會與風控、建材與居家裝飾、AI 與自動化工作，各 30 筆真實商務郵件例句；附中英對照與挖空自測。</p>
         <button class="btn primary" data-action="industry-open">開啟行業字彙包（${INDUSTRY_PACKS.length} 包）</button>
       </section>
-      ${grammarSection()}
-      ${phrasesSection()}
+      <details id="learn-start">
+        <summary class="btn">依程度速學 <span>初級・中級・進階的單字、片語、文法</span></summary>
+        ${entryLevelCard(esc, selectedEntryLevel())}
+        ${selectedEntryLevel() === "advanced" ? "" : entryContentHtml(selectedEntryLevel(), entryTab, esc)}
+        ${levelGuideHtml(levelGuideOpen())}
+      </details>
+      <section class="card ref-card" id="nav-reference" aria-labelledby="ref-title">
+        <p class="section-kicker">REFERENCE · 速查</p>
+        <h2 id="ref-title">文法與片語速查</h2>
+        <p class="muted">系統學習請走上方課程；這裡是查表和快練：${GRAMMAR.length} 個文法主題、${COLLOCATIONS.length} 組搭配詞、${PARAPHRASES.length} 組同義改寫、${EMAIL_PHRASES.length} 句 Email 常用句。</p>
+        <div class="row"><button type="button" class="btn" data-action="grammar-ref">文法速查</button><button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button><button type="button" class="btn" data-action="phrases-ref">片語速查</button></div>
+      </section>
     </details>
     ${activityOverview()}
 
@@ -3082,6 +3103,8 @@ app.addEventListener("click", async (e) => {
       break;
     }
     case "grammar-drill": renderGrammarDrill(); break;
+    case "grammar-ref": renderReference("grammar"); break;
+    case "phrases-ref": renderReference("phrases"); break;
     case "flash-quick": {
       // Ten new picks on top of whatever was already introduced today, plus any picks that are due.
       const progress = store.get(KEY_FLASHCARDS, {});

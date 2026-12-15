@@ -63,11 +63,12 @@ test("teaching is ready while the bank is pending and practice fills in without 
 });
 
 test("home renders every learning and TOEIC destination in its group", () => {
-  assert.match(home, /<summary[^>]*>開始學習/);
+  assert.match(home, /<summary[^>]*>依程度速學/);
+  assert.ok(home.indexOf('id="nav-course"') < home.indexOf('id="nav-ult"'), "course dashboard leads the home page");
   const [learning, exam] = home.split('<details class="card fold more-details" id="toeic">');
   assert.ok(exam);
   let previous = -1;
-  for (const name of ["entry-levels", "ult", "business", "sw", "meeting", "tone", "practice", "industry", "grammar", "phrases"]) {
+  for (const name of ["course", "ult", "business", "sw", "meeting", "tone", "practice", "industry", "entry-levels", "reference"]) {
     const index = learning.indexOf('id="nav-' + name + '"');
     assert.ok(index > previous, name);
     previous = index;

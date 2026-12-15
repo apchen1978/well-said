@@ -46,10 +46,11 @@ test("the subjunctive topic covers the base-form rule the learner asked for", ()
   assert.ok(text.includes("be submitted"));
 });
 
-test("grammar section is on the home page with a nav pill and a working answer handler", () => {
+test("grammar reference opens from the home toolkit and the course, with a working answer handler", () => {
   assert.match(app, /import \{ GRAMMAR \} from "\.\/grammar\.js"/);
-  assert.match(app, /\["nav-grammar", "文法"\]/);
-  assert.match(app, /\$\{grammarSection\(\)\}/);
+  assert.match(app, /case "grammar-ref": renderReference\("grammar"\)/);
+  assert.match(app, /id="nav-reference"/);
+  assert.match(app, /grammar \? grammarSection\(\) : phrasesSection\(\)/);
   assert.match(app, /case "grammar-answer":/);
   assert.match(app, /id="nav-grammar"/);
   assert.match(app, /case "grammar-drill": renderGrammarDrill\(\)/);

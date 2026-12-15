@@ -25,7 +25,7 @@ export function entryLevelCard(esc, selected = "beginner") {
     <button class="btn ${selected === "beginner" ? "primary" : ""}" data-action="entry-level" data-level="beginner" aria-pressed="${selected === "beginner"}">我剛開始 <span>Beginner</span></button>
     <button class="btn ${selected === "intermediate" ? "primary" : ""}" data-action="entry-level" data-level="intermediate" aria-pressed="${selected === "intermediate"}">我有基礎 <span>Intermediate</span></button>
     <button class="btn ${selected === "advanced" ? "primary" : ""}" data-action="entry-level" data-level="advanced" aria-pressed="${selected === "advanced"}">我想更進階 <span>Advanced</span></button>
-  </div>${selected === "advanced" ? `<p class="entry-advanced-links"><a class="btn" href="#nav-phrases">進階片語</a><a class="btn" href="#nav-grammar">進階文法</a><button class="btn" type="button" data-action="flash-setup">進階單字閃卡</button></p>` : ""}</section>`;
+  </div>${selected === "advanced" ? `<p class="entry-advanced-links"><button class="btn" type="button" data-action="phrases-ref">進階片語</button><button class="btn" type="button" data-action="grammar-ref">進階文法</button><button class="btn" type="button" data-action="flash-setup">進階單字閃卡</button></p>` : ""}</section>`;
 }
 function firstScenario(level, esc) {
   const beginner = level === "beginner";
