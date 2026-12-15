@@ -2247,6 +2247,13 @@ body {
 .cx-missed .cx-save { min-height: 36px; padding: 6px 12px; font-size: .82rem; flex: none; }
 .cx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* curriculum · phrase questions: situation and cloze */
+.cx-situation-label { margin: 0 0 4px; font-size: .78rem; letter-spacing: .12em; color: var(--cx-accent); font-weight: 700; }
+.cx-cloze { font: 1.35rem/1.7 var(--cx-serif); margin: 4px 0 8px; }
+.cx-blank { display: inline-block; min-width: 4.5em; padding: 0 .3em; border-bottom: 2px solid var(--cx-accent); color: var(--cx-accent); text-align: center; font-weight: 600; }
+.cx-blank.is-right { color: var(--ok); border-color: var(--ok); }
+.cx-blank.is-wrong { color: var(--bad); border-color: var(--bad); }
+
 /* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */
 :root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
 .motion-ready .m-wait { opacity: 0; transform: translateY(10px); }

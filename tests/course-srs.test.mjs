@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { itemKey, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, INTERVAL_DAYS, MAX_BOX } from "../codex/js/course-srs.js";
+import { itemKey, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, clozeParts, INTERVAL_DAYS, MAX_BOX } from "../codex/js/course-srs.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
@@ -56,7 +56,11 @@ test("spelling ignores case, spacing and end punctuation but not letters", () =>
 
 test("vocabulary mixes meaning, listening and spelling; phrases never ask for spelling", () => {
   assert.deepEqual([0, 1, 2, 3].map((i) => questionKind("vocab", i, "invoice")), ["meaning", "listen", "spell", "meaning"]);
-  assert.deepEqual([0, 1, 2].map((i) => questionKind("phrase", i, "meet a deadline")), ["meaning", "listen", "meaning"]);
+  const colloc = { term: "meet a deadline", meaning: "趕上期限", example: "We worked late to meet the deadline.", key: "meet" };
+  assert.deepEqual([0, 1, 2, 3].map((i) => questionKind("phrase", i, colloc.term, true, colloc)), ["say", "cloze", "listen", "meaning"]);
+  assert.deepEqual([0, 1].map((i) => questionKind("phrase", i, "postpone", true, { term: "postpone", note: "push back", meaning: "延後" })), ["meaning", "alt"]);
+  assert.equal(questionKind("phrase", 1, "x", true, { term: "x", example: "no key here", key: "zzz" }), "say", "cloze needs the key inside the example");
+  assert.equal(questionKind("phrase", 2, colloc.term, false, colloc), "say", "no speech on a phrase → situation question");
   assert.equal(questionKind("vocab", 2, "chain of command"), "meaning", "multi-word terms are not spelled");
   assert.equal(questionKind("vocab", 1, "invoice", false), "meaning", "no speech → no listening question");
 });
@@ -68,4 +72,13 @@ test("the lesson view wires review, word list, listening and spelling", () => {
   assert.match(view, /lessonId === "review" \|\| lessonId === "saved"/);
   assert.match(view, /recordAnswer\(srs, q\.key/);
   assert.ok(sw.includes('"js/course-srs.js"'));
+});
+
+test("cloze keeps the sentence's own capitalisation and every collocation and everyday phrase has a usable blank", async () => {
+  assert.deepEqual(clozeParts({ key: "make a list", example: "Let's make a list before shopping." }), { before: "Let's ", answer: "make a list", after: " before shopping." });
+  assert.equal(clozeParts({ key: "hello", example: "Hello, Anna!" }).answer, "Hello");
+  const { trackLevels, allLessons } = await import("../codex/js/course.js");
+  for (const lesson of allLessons(trackLevels("phrase"))) {
+    for (const item of lesson.items) if (item.key) assert.ok(clozeParts(item), `${item.term} has its key in the example`);
+  }
 });

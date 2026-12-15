@@ -56,12 +56,25 @@ export function normalizeSpelling(text) {
 }
 export const spellingMatches = (typed, term) => normalizeSpelling(typed) === normalizeSpelling(term.replace(/\.\.\.|…/g, ""));
 
-// Which kind of question a card item gets in a lesson. Vocabulary mixes meaning, listening and spelling;
-// phrases use meaning and listening (spelling a whole phrase is a different skill).
-export function questionKind(trackId, index, term, canSpeak = true) {
-  const kinds = trackId === "vocab" ? ["meaning", "listen", "spell"] : ["meaning", "listen"];
+// Which kind of question a card item gets in a lesson.
+// Vocabulary: pick the meaning, listen and pick the word, spell it from the Chinese.
+// Phrases: say it for a situation (Chinese → English), put it back into its sentence (cloze), listen, meaning.
+// Paraphrases (items with an alternative) alternate meaning and "closest alternative".
+export function questionKind(trackId, index, term, canSpeak = true, item = null) {
+  let kinds = ["meaning", "listen", "spell"];
+  if (trackId === "phrase") kinds = item?.note ? ["meaning", "alt"] : item && !item.example ? ["say", "meaning"] : ["say", "cloze", "listen", "meaning"];
   let kind = kinds[index % kinds.length];
-  if (kind === "listen" && !canSpeak) kind = "meaning";
+  if (kind === "listen" && !canSpeak) kind = trackId === "phrase" ? "say" : "meaning";
   if (kind === "spell" && (/\s|\.\.\.|…/.test(term.trim()) || term.length > 16)) kind = "meaning";
+  if (kind === "cloze" && !clozeParts(item)) kind = "say";
   return kind;
+}
+
+// Split an example around its key words for a cloze question; null when the key is not in the sentence.
+export function clozeParts(item) {
+  const key = item?.key, example = item?.example;
+  if (!key || !example) return null;
+  const at = example.toLowerCase().indexOf(key.toLowerCase());
+  if (at < 0) return null;
+  return { before: example.slice(0, at), answer: example.slice(at, at + key.length), after: example.slice(at + key.length) };
 }
