@@ -10,6 +10,7 @@ import {
 } from "./course-srs.js";
 import { GRAMMAR_WRONG } from "./grammar-why.js";
 import { segment, keyWords, articleMetrics } from "./course-glossary.js";
+import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal } from "./course-goal.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
 const canSpeak = () => { try { return audio.supported(); } catch { return false; } };
@@ -113,7 +114,7 @@ export function todayHtml(progress = loadProgress(), srs = loadSrs()) {
   const review = total
     ? `<button type="button" class="cx-today-card cx-today-review" data-action="course-go" data-hash="#learn/${due[0][0]}/review"><span class="cx-eyebrow">今日複習</span><b>${total} 個到期</b><small>${due.map(([id, n]) => `${esc(trackById(id).title)} ${n}`).join(" · ")}</small><span class="cx-today-arrow" aria-hidden="true">↻</span></button>`
     : `<div class="cx-today-card cx-today-idle"><span class="cx-eyebrow">今日複習</span><b>今天沒有到期的字</b><small>學完新課，答過的字和片語會自動排進複習</small></div>`;
-  return `<div class="cx-today">${resume}${review}</div>`;
+  return `<div class="cx-today">${resume}${review}</div>${goalHtml()}`;
 }
 
 // ---------- routing ----------
@@ -285,7 +286,7 @@ function startLesson(app, track, levels, lesson) {
     progress.last = { track: track.id, lesson: lesson.id, title: lesson.title, level: lesson.level.label };
     saveProgress(progress);
   }
-  lessonState = { app, track, levels, lesson, phase: "learn", i: 0, answers: [], results: [], quiz: null, zh: false };
+  lessonState = { app, track, levels, lesson, phase: "learn", i: 0, answers: [], results: [], quiz: null, zh: false, startedAt: Date.now(), timed: false };
   if (lesson.kind === "reading") lessonState.phase = "read";
   if (lesson.practice) { lessonState.phase = "quiz"; lessonState.quiz = buildCardQuiz(lesson, track.id); }
   renderLesson();
@@ -532,6 +533,12 @@ function renderDone() {
     markDone(progress, st.lesson.id, score);
     saveProgress(progress);
   }
+  // Count the real time once per run of the lesson (the done screen can redraw).
+  if (!st.timed) {
+    st.timed = true;
+    const estimate = st.lesson.minutes ?? Math.max(2, Math.ceil((st.quiz?.length ?? 6) / 2));
+    saveDaily(addMinutes(loadDaily(), lessonMinutes(st.startedAt, Date.now(), estimate)));
+  }
   const next = st.lesson.practice ? null : nextLesson(st.levels, st.lesson.id);
   const missed = st.quiz ? st.quiz.map((q, i) => ({ q, i })).filter(({ q, i }) => !rightAt(q, i)) : [];
   const stars = score >= 0.9 ? 3 : score >= 0.6 ? 2 : 1;
@@ -543,6 +550,7 @@ function renderDone() {
       <div class="cx-stars" aria-label="${stars} 顆星">${[1, 2, 3].map((s) => `<span class="${s <= stars ? "on" : ""}">★</span>`).join("")}</div>
       <h2 class="cx-h2">${score >= 0.9 ? "很穩，這一課完成了" : score >= 0.6 ? "完成了，再複習幾個就更穩" : "完成了，建議把錯的再看一次"}</h2>
       ${total ? `<p class="cx-score"><b>${right}</b> / ${total} 題答對</p>` : ""}
+      ${goalNoteHtml()}
       ${srsNote}
       ${missed.length ? `<div class="cx-missed"><h3 class="cx-h3">這幾題再看一次</h3><ul>${missed.map(missedRow).join("")}</ul></div>` : ""}
       ${st.lesson.kind === "reading" ? readingSummaryHtml(st) : ""}
@@ -578,6 +586,16 @@ export function courseAction(t, d, app) {
     case "course-hub": go("#learn"); return true;
     case "course-open": go(`#learn/${d.track}`); return true;
     case "course-go": go(d.hash); return true;
+    case "course-goal": {
+      const daily = loadDaily();
+      daily.goal = nextGoal(daily.goal);
+      saveDaily(daily);
+      t.closest?.("[data-goal]")?.insertAdjacentHTML("afterend", goalHtml(daily));
+      const old = t.closest?.("[data-goal]");
+      old?.nextElementSibling?.querySelector(".cx-goal-set")?.focus();
+      old?.remove();
+      return true;
+    }
     case "course-home":
       history.pushState(null, "", location.pathname + location.search);
       return false; // let the app render its home
