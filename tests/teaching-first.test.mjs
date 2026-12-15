@@ -76,7 +76,7 @@ test("home renders every learning and TOEIC destination in its group", () => {
   for (const name of ["review", "more", "listen-top", "parts", "mini", "mock", "listening-mock", "preexam"]) {
     assert.ok(exam.includes('id="nav-' + name + '"'), name);
   }
-  for (const name of ["mock", "listening-mock"]) assert.ok(exam.includes('data-target="nav-' + name + '"'));
+  for (const id of ["nav-review", "toeic-prep", "nav-more", "toeic-mocks", "toeic-more"]) assert.ok(exam.includes('class="card fold toeic-group" id="' + id + '"'), id);
   assert.doesNotMatch(learning, /最近成績|錯題複習|完整模考/);
 });
 
