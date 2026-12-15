@@ -10,6 +10,7 @@ import {
 } from "./course-srs.js";
 import { GRAMMAR_WRONG } from "./grammar-why.js";
 import { segment, keyWords, articleMetrics } from "./course-glossary.js";
+import { PLACEMENT_TRACKS, buildPlacement, placementResult, loadPlacement, savePlacement } from "./course-placement.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal } from "./course-goal.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
@@ -36,6 +37,7 @@ const LEVEL_PREF = "wellsaid.course.level.v1";
 let readingGroups = null;
 let readingLoad = null;
 let lessonState = null;
+let placementState = null;
 
 const trackById = (id) => TRACKS.find((track) => track.id === id) ?? null;
 
@@ -108,7 +110,7 @@ export function todayHtml(progress = loadProgress(), srs = loadSrs()) {
   const last = progress.last && trackById(progress.last.track) ? progress.last : null;
   const resume = last
     ? `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/${esc(last.track)}/${esc(last.lesson)}"><span class="cx-eyebrow">繼續上次</span><b>${esc(last.title ?? "")}</b><small>${esc(trackById(last.track).title)}${last.level ? ` · ${esc(last.level)}` : ""}</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`
-    : `<button type="button" class="cx-today-card cx-today-go" data-action="course-open" data-track="vocab"><span class="cx-eyebrow">第一課</span><b>從單字開始</b><small>每課 3–10 分鐘，先學再小測</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`;
+    : `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/vocab/placement"><span class="cx-eyebrow">第一步 · 2 分鐘</span><b>單字程度測驗</b><small>12 題，找出該從哪一級開始；也可以直接進課程</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`;
   const due = [...SRS_TRACKS].map((id) => [id, dueKeys(srs, id).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   const total = due.reduce((sum, [, n]) => sum + n, 0);
   const review = total
@@ -138,6 +140,7 @@ export function renderCourseRoute(app) {
   if (!lessonId) { renderTrack(app, track); return true; }
   const levels = levelsFor(trackId);
   if (trackId === "grammar" && lessonId === "cards") { renderRuleCards(app, track); return true; }
+  if (lessonId === "placement" && PLACEMENT_TRACKS.has(trackId)) { startPlacement(app, track, levels); return true; }
   if (SRS_TRACKS.has(trackId) && (lessonId === "review" || lessonId === "saved")) {
     const practice = practiceLesson(track, levels, lessonId);
     if (!practice.items.length) { renderTrack(app, track); return true; }
@@ -179,6 +182,65 @@ function renderHub(app) {
   </section>`;
 }
 
+// ---------- placement ----------
+function placementCard(track, levels, progress) {
+  if (!PLACEMENT_TRACKS.has(track.id)) return "";
+  const saved = loadPlacement()[track.id];
+  const label = (id) => levels.find((l) => l.id === id)?.label ?? id;
+  if (saved) {
+    return `<p class="cx-place-line">程度測驗建議：<b>${esc(label(saved.level))}</b>${saved.allPassed ? "（三級都答得不錯）" : ""} · <a href="#learn/${track.id}/placement" data-action="course-go" data-hash="#learn/${track.id}/placement">重新測一次</a></p>`;
+  }
+  const started = allLessons(levels).some((lesson) => progress[lesson.id]?.done);
+  if (started) return `<p class="cx-place-line">不確定自己在哪一級？<a href="#learn/${track.id}/placement" data-action="course-go" data-hash="#learn/${track.id}/placement">做 2 分鐘程度測驗</a></p>`;
+  const n = track.id === "vocab" ? 12 : 9;
+  return `<button type="button" class="cx-place-card" data-action="course-go" data-hash="#learn/${track.id}/placement"><span class="cx-practice-icon" aria-hidden="true">◎</span><span><b>不知道從哪一級開始？</b><small>${n} 題、約 2 分鐘，測完直接帶你到建議的程度</small></span><span class="cx-today-arrow" aria-hidden="true">→</span></button>`;
+}
+
+function startPlacement(app, track, levels) {
+  audio.stop();
+  placementState = { app, track, levels, questions: buildPlacement(track.id, levels), answers: [], result: null };
+  renderPlacement();
+}
+
+function renderPlacement() {
+  const st = placementState;
+  const { track, questions, answers } = st;
+  const i = answers.length;
+  const head = `<section class="cx-page cx-lesson-page cx-${track.color}">${crumbs([["課程地圖", "#learn"], [track.title, `#learn/${track.id}`], ["程度測驗", null]])}
+    <header class="cx-lesson-head"><div><p class="cx-eyebrow">PLACEMENT · ${esc(track.titleEn.toUpperCase())}</p><h1 class="cx-h1 cx-h1-sm">${esc(track.title)}程度測驗</h1></div>
+      <button type="button" class="cx-icon-btn" data-action="course-open" data-track="${track.id}" aria-label="離開測驗">✕</button></header>`;
+  if (i < questions.length) {
+    const q = questions[i];
+    const pct = Math.round((i / questions.length) * 100);
+    const prompt = track.id === "vocab"
+      ? `<p class="cx-count">這個字是什麼意思？</p><h2 class="cx-prompt" lang="en">${esc(q.prompt)}${q.pos ? ` <span class="cx-pos">${esc(q.pos)}</span>` : ""}</h2>`
+      : `<p class="cx-count">選出最適合填入空格的答案</p><h2 class="cx-prompt cx-prompt-sm" lang="en">${esc(q.prompt)}</h2>`;
+    const options = q.options.map((opt, oi) => `<button type="button" class="cx-option" data-action="course-place-pick" data-index="${oi}"><span class="cx-option-key">${"ABCD"[oi]}</span><span ${track.id === "grammar" ? 'lang="en"' : ""}>${esc(opt)}</span></button>`).join("");
+    st.app.innerHTML = `${head}
+      <div class="cx-steps"><span class="cx-step-label">第 ${i + 1} / ${questions.length} 題</span><span class="cx-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span></div>
+      <article class="cx-question cx-place-q">${prompt}<div class="cx-options">${options}</div>
+        <button type="button" class="cx-btn cx-ghost cx-place-skip" data-action="course-place-pick" data-index="-1">不知道，下一題</button></article>
+      <p class="cx-footnote">不會就按「不知道」，不用猜；這樣建議會比較準。測驗不計分、不記錯題。</p>
+    </section>`;
+    return;
+  }
+  st.result ??= placementResult(questions, answers, st.levels);
+  const r = st.result;
+  const label = st.levels.find((l) => l.id === r.level)?.label ?? r.level;
+  const rows = r.bands.map((b) => `<li class="${b.id === r.level ? "is-pick" : ""}"><span>${esc(b.label)}</span>${bar(b.right, b.total)}<small>${b.right} / ${b.total}</small></li>`).join("");
+  st.app.innerHTML = `${head}
+    <article class="cx-done cx-place-done">
+      <p class="cx-eyebrow">建議起點</p>
+      <h2 class="cx-h2">從「${esc(label)}」開始</h2>
+      <p class="cx-muted">${r.allPassed ? (track.id === "vocab" ? "三級都答得不錯，從進階開始；也可以去「產業」看各行業用語。" : "三級都答得不錯，從進階開始，練職場書面英文最常錯的規則。") : r.level === r.bands[0]?.id ? "從最基礎的開始最穩；每課很短，熟了就會往上走。" : "前面的程度答得穩，這一級開始有不熟的，正好從這裡學。"}</p>
+      <ul class="cx-place-bands">${rows}</ul>
+      <p class="cx-footnote">這是 ${questions.length} 題的粗略估計，不是考試分數；覺得太簡單或太難，隨時可以在課程頁換程度。</p>
+      <div class="cx-done-actions"><button type="button" class="cx-btn cx-primary" data-action="course-place-start" data-track="${track.id}" data-level="${r.level}">從${esc(label)}開始 →</button>
+        <button type="button" class="cx-btn cx-ghost" data-action="course-open" data-track="${track.id}">先看看${esc(track.title)}課程</button></div>
+    </article>
+  </section>`;
+}
+
 // ---------- track ----------
 function renderTrack(app, track, levelId = null) {
   const progress = loadProgress();
@@ -207,6 +269,7 @@ function renderTrack(app, track, levelId = null) {
   }).join("");
   app.innerHTML = `<section class="cx-page cx-${track.color}">${crumbs([["課程地圖", "#learn"], [track.title, null]])}
     <header class="cx-track-hero"><span class="cx-track-icon cx-lg">${icon[track.id]}</span><div><p class="cx-eyebrow">${esc(track.titleEn.toUpperCase())}</p><h1 class="cx-h1">${esc(track.title)}</h1><p class="cx-lead">${esc(track.tagline)}</p></div></header>
+    ${placementCard(track, levels, progress)}
     <div class="cx-tabs" role="tablist" aria-label="程度">${tabs}</div>
     <div class="cx-level-head"><div><h2 class="cx-h2">${esc(level.label)} <span lang="en">${esc(level.labelEn)}</span></h2><p class="cx-muted">${esc(level.blurb)}</p></div>
       <div class="cx-level-ring">${ring(stats.done, stats.total, 56)}<span><b>${stats.done}</b> / ${stats.total} 課</span></div></div>
@@ -599,6 +662,18 @@ export function courseAction(t, d, app) {
     case "course-home":
       history.pushState(null, "", location.pathname + location.search);
       return false; // let the app render its home
+    case "course-place-pick": {
+      if (!placementState) return true;
+      placementState.answers.push(Number(d.index));
+      renderPlacement();
+      if (placementState.answers.length === placementState.questions.length) savePlacement(placementState.track.id, placementState.result);
+      placementState.app.querySelector(".cx-lesson-head")?.scrollIntoView({ block: "start" });
+      return true;
+    }
+    case "course-place-start":
+      rememberLevel(d.track, d.level);
+      go(`#learn/${d.track}`);
+      return true;
     case "course-level": {
       rememberLevel(d.track, d.level);
       renderTrack(app, trackById(d.track), d.level);

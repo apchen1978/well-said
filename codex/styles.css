@@ -2121,6 +2121,19 @@ button.cx-today-card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px
 @media (max-width: 520px) { .cx-goal-week { order: 3; width: 100%; justify-content: space-between; } }
 .cx-goal-note { margin: 6px 0 10px; color: var(--muted); font-size: .92rem; }
 .cx-goal-note b { color: var(--cx-ink); }
+/* Placement check (2026-12-16). */
+.cx-place-card { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; width: 100%; margin: 4px 0 16px; padding: 14px 44px 14px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--cx-accent) 40%, var(--cx-rule)); background: linear-gradient(120deg, var(--cx-soft), var(--cx-paper)); color: var(--cx-ink); font: inherit; text-align: left; cursor: pointer; }
+.cx-place-card b { display: block; font: 600 1rem var(--cx-serif); }
+.cx-place-card small { color: var(--muted); font-size: .86rem; }
+.cx-place-card .cx-today-arrow { color: var(--cx-accent); }
+.cx-place-line { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+.cx-place-line b { color: var(--cx-ink); }
+.cx-place-line a { color: var(--cx-accent); }
+.cx-place-skip { display: block; width: 100%; margin-top: 10px; }
+.cx-place-bands { display: grid; gap: 10px; margin: 18px auto; padding: 0; max-width: 360px; list-style: none; text-align: left; }
+.cx-place-bands li { display: grid; grid-template-columns: 3.5em 1fr auto; gap: 10px; align-items: center; }
+.cx-place-bands li.is-pick span:first-child { font-weight: 700; color: var(--cx-accent); }
+.cx-place-bands small { color: var(--muted); }
 /* TOEIC area (2026-12-16): one overview strip, then five folded groups. */
 .toeic-groups-lead { margin: 14px 2px 8px; font-size: .9rem; }
 details.toeic-group { margin: 10px 0; }
