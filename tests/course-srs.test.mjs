@@ -1,0 +1,71 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { itemKey, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, INTERVAL_DAYS, MAX_BOX } from "../codex/js/course-srs.js";
+
+const DAY = 24 * 60 * 60 * 1000;
+const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
+
+test("a right answer climbs a box and spaces the next review; a wrong one comes back tomorrow", () => {
+  const srs = {};
+  const key = itemKey("vocab", "Colleague");
+  assert.equal(key, "vocab:colleague");
+  const t0 = Date.UTC(2026, 11, 16);
+  let e = recordAnswer(srs, key, true, t0);
+  assert.equal(e.box, 1);
+  assert.equal(e.due, t0 + INTERVAL_DAYS[1] * DAY);
+  e = recordAnswer(srs, key, true, t0);
+  assert.equal(e.box, 2);
+  assert.equal(e.due, t0 + INTERVAL_DAYS[2] * DAY);
+  for (let i = 0; i < 10; i++) e = recordAnswer(srs, key, true, t0);
+  assert.equal(e.box, MAX_BOX);
+  e = recordAnswer(srs, key, false, t0);
+  assert.equal(e.box, 1);
+  assert.equal(e.due, t0 + DAY);
+  assert.equal(e.wrong, 1);
+});
+
+test("due keys are per track, only when due, hardest first", () => {
+  const srs = {};
+  const t0 = Date.UTC(2026, 11, 16);
+  recordAnswer(srs, "vocab:a", false, t0);
+  recordAnswer(srs, "vocab:b", true, t0); recordAnswer(srs, "vocab:b", true, t0);
+  recordAnswer(srs, "phrase:c", false, t0);
+  assert.deepEqual(dueKeys(srs, "vocab", t0), []);
+  assert.deepEqual(dueKeys(srs, "vocab", t0 + 3 * DAY), ["vocab:a", "vocab:b"]);
+  assert.deepEqual(dueKeys(srs, "phrase", t0 + 3 * DAY), ["phrase:c"]);
+  for (let i = 0; i < 3; i++) recordAnswer(srs, "vocab:b", true, t0);
+  assert.equal(learnedCount(srs, "vocab"), 1);
+});
+
+test("the word list toggles and filters by track", () => {
+  const storage = memory();
+  assert.equal(toggleSaved("vocab:a", storage), true);
+  assert.equal(toggleSaved("phrase:b", storage), true);
+  assert.deepEqual(savedKeys("vocab", storage), ["vocab:a"]);
+  assert.equal(toggleSaved("vocab:a", storage), false);
+  assert.deepEqual(loadSaved(storage), ["phrase:b"]);
+});
+
+test("spelling ignores case, spacing and end punctuation but not letters", () => {
+  assert.ok(spellingMatches("  Colleague ", "colleague"));
+  assert.ok(spellingMatches("i'm fine", "I’m fine."));
+  assert.ok(!spellingMatches("colegue", "colleague"));
+  assert.ok(!spellingMatches("", "colleague"));
+});
+
+test("vocabulary mixes meaning, listening and spelling; phrases never ask for spelling", () => {
+  assert.deepEqual([0, 1, 2, 3].map((i) => questionKind("vocab", i, "invoice")), ["meaning", "listen", "spell", "meaning"]);
+  assert.deepEqual([0, 1, 2].map((i) => questionKind("phrase", i, "meet a deadline")), ["meaning", "listen", "meaning"]);
+  assert.equal(questionKind("vocab", 2, "chain of command"), "meaning", "multi-word terms are not spelled");
+  assert.equal(questionKind("vocab", 1, "invoice", false), "meaning", "no speech → no listening question");
+});
+
+test("the lesson view wires review, word list, listening and spelling", () => {
+  const view = readFileSync(new URL("../codex/js/course-view.js", import.meta.url), "utf8");
+  const sw = readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8");
+  for (const action of ["course-save", "course-spell-check", "course-spell-skip"]) assert.ok(view.includes(`"${action}"`), action);
+  assert.match(view, /lessonId === "review" \|\| lessonId === "saved"/);
+  assert.match(view, /recordAnswer\(srs, q\.key/);
+  assert.ok(sw.includes('"js/course-srs.js"'));
+});

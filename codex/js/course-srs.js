@@ -1,0 +1,67 @@
+// course-srs.js: spaced review and the personal word list for the curriculum's word and phrase cards.
+// A Leitner-style box per item: a right answer moves it up a box and spaces the next review further out;
+// a wrong answer sends it back to box 1 (review tomorrow). Everything stays in this browser.
+export const SRS_KEY = "wellsaid.course.srs.v1";
+export const SAVED_KEY = "wellsaid.course.saved.v1";
+export const INTERVAL_DAYS = [0, 1, 3, 7, 14, 30]; // box 1..5 → days until the next review
+export const MAX_BOX = INTERVAL_DAYS.length - 1;
+export const REVIEW_SIZE = 12;
+
+const DAY = 24 * 60 * 60 * 1000;
+export const itemKey = (trackId, term) => `${trackId}:${String(term).trim().toLowerCase()}`;
+
+function read(key, fallback, storage) {
+  try { return JSON.parse(storage?.getItem(key) ?? "null") ?? fallback; } catch { return fallback; }
+}
+function write(key, value, storage) {
+  try { storage?.setItem(key, JSON.stringify(value)); } catch { /* private mode: optional */ }
+}
+
+export const loadSrs = (storage = globalThis.localStorage) => read(SRS_KEY, {}, storage);
+export const saveSrs = (srs, storage = globalThis.localStorage) => write(SRS_KEY, srs, storage);
+
+// Record one answer. Returns the updated entry.
+export function recordAnswer(srs, key, correct, now = Date.now()) {
+  const before = srs[key] ?? { box: 0, seen: 0, wrong: 0 };
+  const box = correct ? Math.min(MAX_BOX, Math.max(1, before.box + 1)) : 1;
+  const days = correct ? INTERVAL_DAYS[box] : 1;
+  srs[key] = { box, seen: before.seen + 1, wrong: before.wrong + (correct ? 0 : 1), due: now + days * DAY, last: now };
+  return srs[key];
+}
+
+export function dueKeys(srs, trackId, now = Date.now()) {
+  return Object.entries(srs)
+    .filter(([key, entry]) => key.startsWith(`${trackId}:`) && entry.due <= now)
+    .sort((a, b) => a[1].box - b[1].box || a[1].due - b[1].due)
+    .map(([key]) => key);
+}
+
+export function learnedCount(srs, trackId) {
+  return Object.entries(srs).filter(([key, entry]) => key.startsWith(`${trackId}:`) && entry.box >= 3).length;
+}
+
+export const loadSaved = (storage = globalThis.localStorage) => read(SAVED_KEY, [], storage);
+export function toggleSaved(key, storage = globalThis.localStorage) {
+  const saved = loadSaved(storage);
+  const i = saved.indexOf(key);
+  if (i >= 0) saved.splice(i, 1); else saved.unshift(key);
+  write(SAVED_KEY, saved, storage);
+  return i < 0;
+}
+export const savedKeys = (trackId, storage = globalThis.localStorage) => loadSaved(storage).filter((key) => key.startsWith(`${trackId}:`));
+
+// Spelling check: case, spacing and trailing punctuation do not matter.
+export function normalizeSpelling(text) {
+  return String(text ?? "").toLowerCase().replace(/[’']/g, "'").replace(/[.!?,;:…]+$/g, "").replace(/\s+/g, " ").trim();
+}
+export const spellingMatches = (typed, term) => normalizeSpelling(typed) === normalizeSpelling(term.replace(/\.\.\.|…/g, ""));
+
+// Which kind of question a card item gets in a lesson. Vocabulary mixes meaning, listening and spelling;
+// phrases use meaning and listening (spelling a whole phrase is a different skill).
+export function questionKind(trackId, index, term, canSpeak = true) {
+  const kinds = trackId === "vocab" ? ["meaning", "listen", "spell"] : ["meaning", "listen"];
+  let kind = kinds[index % kinds.length];
+  if (kind === "listen" && !canSpeak) kind = "meaning";
+  if (kind === "spell" && (/\s|\.\.\.|…/.test(term.trim()) || term.length > 16)) kind = "meaning";
+  return kind;
+}
