@@ -8,8 +8,8 @@ const { todayHtml, courseHomeHtml } = await import("../codex/js/course-view.js")
 
 test("home today row invites a first lesson and shows no fake review when nothing is stored", () => {
   const html = todayHtml({}, {});
-  assert.match(html, /data-action="course-open" data-track="vocab"/);
-  assert.match(html, /從單字開始/);
+  assert.match(html, /data-hash="#learn\/vocab\/placement"/);
+  assert.match(html, /單字程度測驗/);
   assert.match(html, /今天沒有到期的字/);
   assert.doesNotMatch(html, /data-hash="#learn\/[a-z]+\/review"/);
 });
