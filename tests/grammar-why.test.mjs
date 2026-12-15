@@ -14,3 +14,12 @@ test("every wrong option of every advanced grammar question has its own reason; 
     });
   }
 });
+
+test("grammar lessons collect rule cards: a cards page, a save button and the card on the result screen", async () => {
+  const { readFileSync } = await import("node:fs");
+  const view = readFileSync(new URL("../codex/js/course-view.js", import.meta.url), "utf8");
+  assert.match(view, /trackId === "grammar" && lessonId === "cards"/);
+  assert.match(view, /function ruleCardHtml\(lesson/);
+  assert.match(view, /這一課的重點小卡/);
+  assert.match(view, /GRAMMAR_WRONG\[st\.lesson\.topic\.id\]/);
+});

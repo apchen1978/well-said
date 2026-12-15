@@ -120,6 +120,7 @@ export function renderCourseRoute(app) {
   }
   if (!lessonId) { renderTrack(app, track); return true; }
   const levels = levelsFor(trackId);
+  if (trackId === "grammar" && lessonId === "cards") { renderRuleCards(app, track); return true; }
   if (SRS_TRACKS.has(trackId) && (lessonId === "review" || lessonId === "saved")) {
     const practice = practiceLesson(track, levels, lessonId);
     if (!practice.items.length) { renderTrack(app, track); return true; }
@@ -193,9 +194,54 @@ function renderTrack(app, track, levelId = null) {
     <div class="cx-level-head"><div><h2 class="cx-h2">${esc(level.label)} <span lang="en">${esc(level.labelEn)}</span></h2><p class="cx-muted">${esc(level.blurb)}</p></div>
       <div class="cx-level-ring">${ring(stats.done, stats.total, 56)}<span><b>${stats.done}</b> / ${stats.total} 課</span></div></div>
     ${nextUp ? `<button type="button" class="cx-continue" data-action="course-go" data-hash="#learn/${track.id}/${nextUp.id}"><span><small>下一課</small><b>${esc(nextUp.title)}</b></span><span class="cx-btn cx-primary" aria-hidden="true">開始 →</span></button>` : `<p class="cx-complete-note">這個程度的課都完成了，可以挑一課再練，或往下一個程度。</p>`}
-    ${SRS_TRACKS.has(track.id) ? practiceStrip(track) : ""}
+    ${SRS_TRACKS.has(track.id) ? practiceStrip(track) : track.id === "grammar" ? grammarStrip(track) : ""}
     <div class="cx-units">${units}</div>
   </section>`;
+}
+
+// Grammar rule cards: a compact summary of each rule, collected from finished or saved lessons.
+const ruleKey = (lessonId) => `grammar:${lessonId}`;
+function ruleSaveButton(lessonId) {
+  const key = ruleKey(lessonId);
+  const on = loadSaved().includes(key);
+  return `<button type="button" class="cx-btn cx-ghost cx-save" data-action="course-save" data-key="${esc(key)}" aria-pressed="${on}">${on ? "★ 已收藏" : "☆ 收藏小卡"}</button>`;
+}
+function ruleCardHtml(lesson, { save = true } = {}) {
+  const t = lesson.topic;
+  const example = t.examples?.[0];
+  return `<article class="cx-rule-mini">
+    <p class="cx-eyebrow">${esc(lesson.level.label)} · ${esc(lesson.unit.title)}</p>
+    <h3 class="cx-rule-mini-title">${esc(t.title)}</h3>
+    <p class="cx-rule-mini-rule">${esc(t.rule)}</p>
+    ${t.clues?.length ? `<ul class="cx-clues">${t.clues.slice(0, 2).map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+    ${example ? `<p class="cx-rule-mini-ex" lang="en">${esc(example[0])}${example[1] ? `<span class="cx-zh" lang="zh-Hant">${esc(example[1])}</span>` : ""}</p>` : ""}
+    ${t.trap ? `<p class="cx-rule-mini-trap"><b>陷阱</b> ${esc(t.trap)}</p>` : ""}
+    ${save ? `<div class="cx-rule-mini-foot">${ruleSaveButton(lesson.id)}<a class="cx-link" href="#learn/grammar/${esc(lesson.id)}" data-action="course-go" data-hash="#learn/grammar/${esc(lesson.id)}">再上一次 →</a></div>` : ""}
+  </article>`;
+}
+function ruleCardLessons(levels) {
+  const progress = loadProgress();
+  const saved = new Set(loadSaved());
+  const lessons = allLessons(levels);
+  const starred = lessons.filter((l) => saved.has(ruleKey(l.id)));
+  const done = lessons.filter((l) => progress[l.id]?.done && !saved.has(ruleKey(l.id)));
+  return { starred, done };
+}
+function renderRuleCards(app, track) {
+  const levels = levelsFor(track.id);
+  const { starred, done } = ruleCardLessons(levels);
+  const section = (title, list) => list.length ? `<h2 class="cx-h2 cx-cards-h">${title} <span>${list.length}</span></h2><div class="cx-rule-grid">${list.map((l) => ruleCardHtml(l)).join("")}</div>` : "";
+  app.innerHTML = `<section class="cx-page cx-${track.color}">${crumbs([["課程地圖", "#learn"], [track.title, `#learn/${track.id}`], ["重點小卡", null]])}
+    <header class="cx-hero"><p class="cx-eyebrow">GRAMMAR CARDS</p><h1 class="cx-h1">文法重點小卡</h1>
+      <p class="cx-lead">每上完一課，那條規則就會收成一張小卡：規則、怎麼判斷、一句例句、常見陷阱。考前或開會前翻一遍就夠。</p></header>
+    ${starred.length || done.length ? section("收藏的小卡", starred) + section("上過的課", done) : `<p class="cx-complete-note">還沒有小卡。上完任何一課文法，這裡就會出現第一張。</p>`}
+  </section>`;
+}
+function grammarStrip(track) {
+  const { starred, done } = ruleCardLessons(levelsFor(track.id));
+  const n = starred.length + done.length;
+  return `<div class="cx-practice"><button type="button" class="cx-practice-card" data-action="course-go" data-hash="#learn/grammar/cards" ${n ? "" : "disabled"}>
+    <span class="cx-practice-icon" aria-hidden="true">▤</span><span><b>文法重點小卡</b><small>${n ? `${n} 張小卡${starred.length ? `，收藏 ${starred.length} 張` : ""}，一次翻完重點` : "上完一課，規則就會收成一張小卡"}</small></span><span class="cx-practice-n">${n}</span></button></div>`;
 }
 
 function practiceStrip(track) {
@@ -380,6 +426,7 @@ function renderGrammar() {
         ${t.clues?.length ? `<h3 class="cx-h3">怎麼判斷</h3><ul class="cx-clues">${t.clues.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
         ${t.examples?.length ? `<h3 class="cx-h3">例句</h3><div class="cx-examples">${t.examples.map(([en, zh]) => `<blockquote class="cx-example"><p lang="en">${esc(en)}</p>${zh ? `<p class="cx-zh">${esc(zh)}</p>` : ""}<button type="button" class="cx-mini" data-action="course-say" data-text="${esc(en)}" aria-label="播放例句">▶</button></blockquote>`).join("")}</div>` : ""}
         ${t.trap ? `<div class="cx-trap"><b>常見陷阱</b><p>${esc(t.trap)}</p></div>` : ""}
+        <div class="cx-audio">${ruleSaveButton(st.lesson.id)}</div>
       </article>
       <div class="cx-nav"><span></span>${quizLen ? `<button type="button" class="cx-btn cx-primary" data-action="course-quiz">看懂了，做 ${quizLen} 題確認 →</button>` : `<button type="button" class="cx-btn cx-primary" data-action="course-finish">完成這一課 →</button>`}</div>`;
     st.app.innerHTML = lessonFrame(inner, { step: "① 重點", total: quizLen + 1, done: 1 });
@@ -451,6 +498,7 @@ function renderDone() {
       ${total ? `<p class="cx-score"><b>${right}</b> / ${total} 題答對</p>` : ""}
       ${srsNote}
       ${missed.length ? `<div class="cx-missed"><h3 class="cx-h3">這幾題再看一次</h3><ul>${missed.map(missedRow).join("")}</ul></div>` : ""}
+      ${st.lesson.kind === "grammar" ? `<div class="cx-done-card"><h3 class="cx-h3">這一課的重點小卡</h3>${ruleCardHtml(st.lesson)}<p class="cx-muted">收在「文法重點小卡」裡，隨時可以翻。</p></div>` : ""}
       <div class="cx-done-actions">${next ? `<button type="button" class="cx-btn cx-primary" data-action="course-go" data-hash="#learn/${st.track.id}/${next.id}">下一課：${esc(next.title)} →</button>` : ""}
         <button type="button" class="cx-btn" data-action="course-retry">再練一次</button>
         <button type="button" class="cx-btn cx-ghost" data-action="course-go" data-hash="#learn/${st.track.id}">回${esc(st.track.title)}課程</button></div>
