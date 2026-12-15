@@ -2272,6 +2272,38 @@ body {
 .cx-rule-mini-foot .cx-link { margin: 0; }
 .cx-done-card { text-align: left; margin: 18px 0 4px; }
 
+.cx-continue > span:first-child { min-width: 0; }
+.cx-continue .cx-btn { flex: none; white-space: nowrap; }
+/* curriculum · reading: glossary words, word sheet, article level, summary */
+.cx-gw { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; border-bottom: 1.5px dotted color-mix(in srgb, var(--cx-accent) 70%, transparent); border-radius: 0; line-height: inherit; text-align: inherit; }
+.cx-gw:hover, .cx-gw.is-on { background: var(--cx-soft); border-bottom-style: solid; }
+.cx-gw:focus-visible { outline: 2px solid var(--cx-accent); outline-offset: 1px; }
+.cx-gw-hint { color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
+.cx-sheet { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); z-index: 40; padding: 16px 18px; border-radius: 18px; background: var(--cx-paper); border: 1px solid var(--cx-rule); box-shadow: 0 24px 60px -18px rgba(16, 24, 40, .45); animation: cx-sheet .22s ease both; }
+@keyframes cx-sheet { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .cx-sheet { animation: none; } }
+body:has(.home-nav) .cx-sheet { bottom: 84px; }
+.cx-sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.cx-sheet-term { font: 600 1.6rem/1.15 var(--cx-serif); }
+.cx-sheet-meaning { margin: 8px 0 4px; font-size: 1.1rem; font-weight: 600; }
+.cx-sheet-example { margin: 0; color: var(--muted); font: .98rem/1.55 var(--cx-serif); }
+.cx-sheet .cx-audio { margin-top: 10px; }
+.cx-sheet-note { margin: 8px 0 0; color: var(--muted); font-size: .76rem; }
+.cx-article-meta { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
+.cx-article-meta b { color: var(--cx-accent); font-size: .82rem; }
+.cx-dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+.cx-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--cx-rule); }
+.cx-dots i.on { background: var(--cx-accent); }
+.cx-summary { text-align: left; margin: 18px 0 4px; padding: 16px; border-radius: 16px; border: 1px solid var(--cx-rule); background: var(--cx-paper); }
+.cx-summary .cx-h3:first-child { margin-top: 0; }
+.cx-summary-main { margin: 0 0 8px; font: 1.05rem/1.65 var(--cx-serif); }
+.cx-keywords { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cx-keywords li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--cx-rule); }
+.cx-keywords li span { display: grid; gap: 1px; }
+.cx-keywords b { font: 600 1.02rem var(--cx-serif); }
+.cx-keywords small { color: var(--muted); }
+.cx-keywords .cx-save { min-height: 36px; padding: 6px 12px; font-size: .82rem; flex: none; }
+
 /* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */
 :root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
 .motion-ready .m-wait { opacity: 0; transform: translateY(10px); }

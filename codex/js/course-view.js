@@ -9,6 +9,7 @@ import {
   itemKey, loadSrs, saveSrs, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, clozeParts, REVIEW_SIZE,
 } from "./course-srs.js";
 import { GRAMMAR_WRONG } from "./grammar-why.js";
+import { segment, keyWords, articleMetrics } from "./course-glossary.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
 const canSpeak = () => { try { return audio.supported(); } catch { return false; } };
@@ -179,7 +180,7 @@ function renderTrack(app, track, levelId = null) {
     const lessons = unit.lessons.map((lesson, i) => {
       const p = progress[lesson.id];
       const state = p?.done ? "done" : lesson === nextUp ? "next" : "";
-      const meta = [lesson.kind === "reading" ? `${lesson.questions} 題` : lesson.kind === "grammar" ? `${lesson.topic.quiz?.length ?? 0} 題` : `${lesson.items.length} 個`, `約 ${lesson.minutes} 分鐘`, p?.done ? `最佳 ${Math.round(p.score * 100)}%` : ""].filter(Boolean).join(" · ");
+      const meta = [lesson.kind === "reading" ? `${lesson.metrics?.label ?? ""} · 約 ${lesson.metrics?.words ?? "?"} 字 · ${lesson.questions} 題` : lesson.kind === "grammar" ? `${lesson.topic.quiz?.length ?? 0} 題` : `${lesson.items.length} 個`, `約 ${lesson.minutes} 分鐘`, p?.done ? `最佳 ${Math.round(p.score * 100)}%` : ""].filter(Boolean).join(" · ");
       return `<li><a class="cx-lesson ${state ? `is-${state}` : ""}" href="#learn/${track.id}/${lesson.id}" data-action="course-go" data-hash="#learn/${track.id}/${lesson.id}">
         <span class="cx-lesson-no" aria-hidden="true">${p?.done ? "✓" : i + 1}</span>
         <span class="cx-lesson-text"><b>${esc(lesson.title)}</b>${lesson.titleEn ? `<small lang="en">${esc(lesson.titleEn)}</small>` : ""}<small>${esc(meta)}</small></span>
@@ -436,16 +437,43 @@ function renderGrammar() {
   renderDone();
 }
 
-function passageHtml(text) {
+// Workplace words and phrases from the app's own lists become tappable (first time each appears in an article).
+function markWords(text, seen) {
+  if (!seen) return esc(text);
+  return segment(text).map((seg) => {
+    const e = seg.entry;
+    if (!e || !(e.level >= 800 || seg.text.includes(" ")) || seen.has(e.term)) return esc(seg.text);
+    seen.add(e.term);
+    return `<button type="button" class="cx-gw" data-action="course-word" data-term="${esc(e.term)}">${esc(seg.text)}</button>`;
+  }).join("");
+}
+
+function passageHtml(text, seen = null) {
   return String(text).split(/\n{2,}/).map((block) => {
     const rows = block.split("\n").map((line) => line.split("|").map((cell) => cell.trim()));
     const width = rows[0].length;
     if (rows.length >= 2 && width >= 2 && rows.every((row) => row.length === width)) {
       const body = rows.slice(1).filter((row) => !row.every((cell) => /^:?-+:?$/.test(cell)));
-      return `<div class="cx-table" tabindex="0" role="region" aria-label="文件表格"><table><thead><tr>${rows[0].map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      return `<div class="cx-table" tabindex="0" role="region" aria-label="文件表格"><table><thead><tr>${rows[0].map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((c) => `<td>${markWords(c, seen)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
-    return `<p>${block.split("\n").map(esc).join("<br>")}</p>`;
+    return `<p>${block.split("\n").map((line) => markWords(line, seen)).join("<br>")}</p>`;
   }).join("");
+}
+
+const levelDots = (n) => `<span class="cx-dots" aria-label="難度 ${n} / 3">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+
+// Bottom sheet for a tapped word: meaning, example, pronunciation, save.
+function wordSheetHtml(entry) {
+  const track = entry.track;
+  const key = itemKey(track, entry.term);
+  const on = loadSaved().includes(key);
+  return `<div class="cx-sheet" role="dialog" aria-label="單字：${esc(entry.term)}">
+    <div class="cx-sheet-head"><div><b class="cx-sheet-term" lang="en">${esc(entry.term)}</b>${entry.pos ? ` <span class="cx-pos">${esc(entry.pos)}</span>` : ""}</div><button type="button" class="cx-icon-btn" data-action="course-word-close" aria-label="關閉">✕</button></div>
+    <p class="cx-sheet-meaning">${esc(entry.meaning)}</p>
+    ${entry.example ? `<p class="cx-sheet-example" lang="en">${esc(entry.example)}</p>` : ""}
+    <div class="cx-audio"><button type="button" class="cx-btn cx-ghost cx-sm" data-action="course-say" data-text="${esc(entry.term)}">▶ 發音</button><button type="button" class="cx-btn cx-ghost cx-sm cx-save" data-action="course-save" data-key="${esc(key)}" aria-pressed="${on}">${on ? "★ 已收藏" : "☆ 收藏"}</button></div>
+    <p class="cx-sheet-note">收藏的字會進${track === "vocab" ? "單字" : "片語"}的「我的生字本」。</p>
+  </div>`;
 }
 
 function renderReading() {
@@ -455,7 +483,9 @@ function renderReading() {
   if (st.phase === "done") return renderDone();
   const zh = ZH.groups?.[group.id];
   st.quiz ??= group.questions.map((q) => ({ prompt: q.prompt, options: q.options, answer: q.answer, why: q.explanation, zh: ZH.questions?.[q.id]?.p ? `題目中文：${ZH.questions[q.id].p}` : "" }));
-  const docs = group.passage.docs.map((doc, di) => `<article class="cx-doc"><p class="cx-doc-label">${di + 1} · ${esc(doc.label)}</p><div class="cx-doc-text" lang="en">${passageHtml(doc.text)}</div>${st.zh && zh?.docs?.[di] ? `<div class="cx-doc-zh">${passageHtml(zh.docs[di])}</div>` : ""}</article>`).join("");
+  const seen = new Set();
+  const m = articleMetrics(group);
+  const docs = group.passage.docs.map((doc, di) => `<article class="cx-doc"><p class="cx-doc-label">${di + 1} · ${esc(doc.label)}</p><div class="cx-doc-text" lang="en">${passageHtml(doc.text, seen)}</div>${st.zh && zh?.docs?.[di] ? `<div class="cx-doc-zh">${passageHtml(zh.docs[di])}</div>` : ""}</article>`).join("");
   const q = st.quiz[st.i];
   const picked = st.answers[st.i];
   const answered = picked !== undefined;
@@ -465,13 +495,13 @@ function renderReading() {
   }).join("");
   const right = answered && picked === q.answer;
   const inner = `<div class="cx-reader">
-      <div class="cx-passage"><div class="cx-passage-bar"><span class="cx-eyebrow">${group.passage.docs.length} 份文件</span><span class="cx-bar-actions">${zh ? `<button type="button" class="cx-btn cx-ghost cx-sm" data-action="course-zh" aria-pressed="${st.zh}">${st.zh ? "隱藏中文" : "中文對照"}</button>` : ""}<button type="button" class="cx-btn cx-ghost cx-sm cx-jump" data-action="course-jump">看題目 ↓</button></span></div>${docs}</div>
+      <div class="cx-passage"><div class="cx-passage-bar"><span class="cx-article-meta">${levelDots(m.level)}<b>${m.label}</b><span>${group.passage.docs.length} 份文件 · 約 ${m.words} 字 · 讀約 ${m.readMinutes} 分鐘</span></span><span class="cx-bar-actions">${zh ? `<button type="button" class="cx-btn cx-ghost cx-sm" data-action="course-zh" aria-pressed="${st.zh}">${st.zh ? "隱藏中文" : "中文對照"}</button>` : ""}<button type="button" class="cx-btn cx-ghost cx-sm cx-jump" data-action="course-jump">看題目 ↓</button></span></div>${docs}</div>
       <div class="cx-qpanel"><article class="cx-question"><p class="cx-count">第 ${st.i + 1} 題，共 ${st.quiz.length} 題</p><h2 class="cx-prompt cx-prompt-sm" lang="en">${esc(q.prompt)}</h2>
         <div class="cx-options">${options}</div>
         ${answered ? `<div class="cx-feedback ${right ? "is-right" : "is-wrong"}" role="status"><b>${right ? "答對了" : `正確答案是 ${"ABCD"[q.answer]}`}</b><p lang="en">${esc(q.why)}</p>${st.zh && q.zh ? `<p class="cx-zh">${esc(q.zh)}</p>` : ""}</div>` : ""}</article>
         <div class="cx-nav"><button type="button" class="cx-btn" data-action="course-prev-q" ${st.i === 0 ? "disabled" : ""}>← 上一題</button>${answered ? `<button type="button" class="cx-btn cx-primary" data-action="course-next-q">${st.i < st.quiz.length - 1 ? "下一題 →" : "看結果 →"}</button>` : ""}</div></div>
     </div>`;
-  st.app.innerHTML = lessonFrame(inner, { step: `閱讀與作答 · ${st.i + 1}/${st.quiz.length}`, total: st.quiz.length, done: st.answers.filter((a) => a !== undefined).length });
+  st.app.innerHTML = lessonFrame(inner + `<p class="cx-gw-hint">畫虛線的是職場常用字或片語，點一下看意思。</p>`, { step: `閱讀與作答 · ${st.i + 1}/${st.quiz.length}`, total: st.quiz.length, done: st.answers.filter((a) => a !== undefined).length });
 }
 
 function renderDone() {
@@ -498,12 +528,30 @@ function renderDone() {
       ${total ? `<p class="cx-score"><b>${right}</b> / ${total} 題答對</p>` : ""}
       ${srsNote}
       ${missed.length ? `<div class="cx-missed"><h3 class="cx-h3">這幾題再看一次</h3><ul>${missed.map(missedRow).join("")}</ul></div>` : ""}
+      ${st.lesson.kind === "reading" ? readingSummaryHtml(st) : ""}
       ${st.lesson.kind === "grammar" ? `<div class="cx-done-card"><h3 class="cx-h3">這一課的重點小卡</h3>${ruleCardHtml(st.lesson)}<p class="cx-muted">收在「文法重點小卡」裡，隨時可以翻。</p></div>` : ""}
       <div class="cx-done-actions">${next ? `<button type="button" class="cx-btn cx-primary" data-action="course-go" data-hash="#learn/${st.track.id}/${next.id}">下一課：${esc(next.title)} →</button>` : ""}
         <button type="button" class="cx-btn" data-action="course-retry">再練一次</button>
         <button type="button" class="cx-btn cx-ghost" data-action="course-go" data-hash="#learn/${st.track.id}">回${esc(st.track.title)}課程</button></div>
     </article>`;
   st.app.innerHTML = lessonFrame(inner, { step: "③ 完成", total: 1, done: 1 });
+}
+
+function readingSummaryHtml(st) {
+  const group = readingGroups?.find((g) => g.id === st.lesson.groupId);
+  if (!group) return "";
+  // Only a main-purpose explanation works as a one-line summary; test-prep notes ("正解…【考點】") do not.
+  const main = group.questions.find((q) => q.questionType === "main-purpose" && q.explanation && !/[【正解]/.test(q.explanation));
+  const words = keyWords(group.passage.docs.map((d) => d.text), 8);
+  const m = articleMetrics(group);
+  return `<div class="cx-summary">
+    ${main ? `<h3 class="cx-h3">這篇在說什麼</h3><p class="cx-summary-main" lang="en">${esc(main.explanation)}</p>` : `<h3 class="cx-h3">讀完這篇</h3>`}
+    <p class="cx-muted">${levelDots(m.level)} ${m.label} · 約 ${m.words} 字 · ${group.passage.docs.length} 份文件</p>
+    ${words.length ? `<h3 class="cx-h3">本篇關鍵字</h3><ul class="cx-keywords">${words.map((e) => {
+      const key = itemKey(e.track, e.term); const on = loadSaved().includes(key);
+      return `<li><span><b lang="en">${esc(e.term)}</b><small>${esc(e.meaning)}</small></span><button type="button" class="cx-btn cx-ghost cx-save" data-action="course-save" data-key="${esc(key)}" aria-pressed="${on}">${on ? "★ 已收藏" : "☆ 收藏"}</button></li>`;
+    }).join("")}</ul>` : ""}
+  </div>`;
 }
 
 // ---------- actions ----------
@@ -525,6 +573,20 @@ export function courseAction(t, d, app) {
     case "course-say":
       audio.stop();
       audio.playScript([{ speaker: "N", text: d.text }], { locale: "en-US" });
+      return true;
+    case "course-word": {
+      const seg = segment(d.term).find((x) => x.entry);
+      const entry = seg?.entry;
+      if (!entry) return true;
+      app.querySelector(".cx-sheet")?.remove();
+      app.querySelector(".cx-lesson-page")?.insertAdjacentHTML("beforeend", wordSheetHtml(entry));
+      for (const w of app.querySelectorAll(".cx-gw.is-on")) w.classList.remove("is-on");
+      t.classList.add("is-on");
+      return true;
+    }
+    case "course-word-close":
+      app.querySelector(".cx-sheet")?.remove();
+      for (const w of app.querySelectorAll(".cx-gw.is-on")) w.classList.remove("is-on");
       return true;
     case "course-save": {
       const on = toggleSaved(d.key);
