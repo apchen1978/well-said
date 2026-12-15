@@ -6,7 +6,7 @@ import {
   TRACKS, trackLevels, findLesson, nextLesson, allLessons, loadProgress, saveProgress, markDone, levelStats, trackStats,
 } from "./course.js";
 import {
-  itemKey, loadSrs, saveSrs, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, REVIEW_SIZE,
+  itemKey, loadSrs, saveSrs, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, clozeParts, REVIEW_SIZE,
 } from "./course-srs.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
@@ -242,18 +242,25 @@ function shuffle(list, seed) {
 function buildCardQuiz(lesson, trackId) {
   const all = lesson.level.units.flatMap((u) => u.lessons.flatMap((l) => l.items ?? []));
   const speak = canSpeak();
+  const pick = (values, answer, seed) => {
+    const others = shuffle([...new Set(values.filter((v) => v && v !== answer))], seed).slice(0, 3);
+    const options = shuffle([answer, ...others], seed + 5);
+    return { options, answer: options.indexOf(answer) };
+  };
   return lesson.items.map((item, qi) => {
-    const kind = questionKind(trackId, qi, item.term, speak);
+    const kind = questionKind(trackId, qi, item.term, speak, item);
     const base = { kind, item, key: itemKey(trackId, item.term), why: item.example ? `例句：${item.example}` : "", sub: item.pos };
     if (kind === "spell") return { ...base, prompt: item.meaning, answer: item.term };
-    if (kind === "listen") {
-      const others = shuffle([...new Set(all.map((x) => x.term).filter((t) => t !== item.term))], qi + 11).slice(0, 3);
-      const options = shuffle([item.term, ...others], qi + 3);
-      return { ...base, prompt: "", options, answer: options.indexOf(item.term) };
+    if (kind === "listen") return { ...base, prompt: "", ...pick(all.map((x) => x.term), item.term, qi + 11) };
+    if (kind === "say") return { ...base, prompt: item.meaning, sub: "", ...pick(all.map((x) => x.term), item.term, qi + 13) };
+    if (kind === "alt") return { ...base, prompt: item.term, sub: "", ...pick(all.map((x) => x.note), item.note, qi + 17) };
+    if (kind === "cloze") {
+      const parts = clozeParts(item);
+      const words = (k) => k.trim().split(/\s+/).length;
+      const same = all.filter((x) => x.key && Math.abs(words(x.key) - words(item.key)) <= 1).map((x) => x.key.toLowerCase());
+      return { ...base, prompt: "", cloze: parts, sub: item.exampleZh, why: `完整句子：${item.example}`, ...pick(same, parts.answer.toLowerCase(), qi + 19) };
     }
-    const others = shuffle([...new Set(all.map((x) => x.meaning).filter((m) => m !== item.meaning))], qi + 7).slice(0, 3);
-    const options = shuffle([item.meaning, ...others], qi + lesson.items.length);
-    return { ...base, prompt: item.term, options, answer: options.indexOf(item.meaning) };
+    return { ...base, prompt: item.term, ...pick(all.map((x) => x.meaning), item.meaning, qi + 7) };
   });
 }
 
@@ -313,7 +320,7 @@ function renderCards() {
   renderDone();
 }
 
-const KIND_LABEL = { meaning: "選出這個英文的意思", listen: "聽發音，選出你聽到的字", spell: "看中文，拼出英文", grammar: "選出正確的答案" };
+const KIND_LABEL = { meaning: "選出這個英文的意思", listen: "聽發音，選出你聽到的說法", spell: "看中文，拼出英文", say: "情境：這時候該怎麼說？", cloze: "把缺的字放回句子裡", alt: "選出意思最接近的說法", grammar: "選出正確的答案" };
 
 function renderQuestion(stepLabel, totalSteps, offset) {
   const st = lessonState;
@@ -335,15 +342,19 @@ function renderQuestion(stepLabel, totalSteps, offset) {
   } else {
     const head = kind === "listen"
       ? `<div class="cx-listen"><button type="button" class="cx-listen-btn" data-action="course-say" data-text="${esc(q.item.term.replace(/\.\.\.|…/g, ""))}" aria-label="播放發音"><span aria-hidden="true">▶</span></button><span class="cx-muted">按下播放，可以重複聽</span></div>`
-      : `<h2 class="cx-prompt" lang="en">${esc(q.prompt)}</h2>${q.sub ? `<span class="cx-pos">${esc(q.sub)}</span>` : ""}`;
+      : kind === "say"
+        ? `<p class="cx-situation-label">你想表達</p><h2 class="cx-prompt cx-prompt-zh">${esc(q.prompt)}</h2>`
+        : kind === "cloze"
+          ? `<p class="cx-cloze" lang="en">${esc(q.cloze.before)}<span class="cx-blank ${answered ? (right ? "is-right" : "is-wrong") : ""}">${answered ? esc(q.cloze.answer) : "&nbsp;"}</span>${esc(q.cloze.after)}</p>${q.sub ? `<p class="cx-zh">${esc(q.sub)}</p>` : ""}`
+          : `<h2 class="cx-prompt" lang="en">${esc(q.prompt)}</h2>${q.sub ? `<span class="cx-pos">${esc(q.sub)}</span>` : ""}`;
     const options = q.options.map((opt, oi) => {
       const cls = !answered ? "" : oi === q.answer ? "is-right" : oi === r.picked ? "is-wrong" : "is-dim";
-      return `<button type="button" class="cx-option ${cls}" data-action="course-answer" data-index="${oi}" ${answered ? "disabled" : ""}><span class="cx-option-key">${"ABCD"[oi]}</span><span ${kind === "listen" ? 'lang="en"' : ""}>${esc(opt)}</span>${answered && oi === q.answer ? `<span class="cx-mark" aria-label="正確答案">✓</span>` : ""}${answered && oi === r.picked && oi !== q.answer ? `<span class="cx-mark" aria-label="你的答案">✗</span>` : ""}</button>`;
+      return `<button type="button" class="cx-option ${cls}" data-action="course-answer" data-index="${oi}" ${answered ? "disabled" : ""}><span class="cx-option-key">${"ABCD"[oi]}</span><span ${kind !== "meaning" && kind !== "grammar" ? 'lang="en"' : ""}>${esc(opt)}</span>${answered && oi === q.answer ? `<span class="cx-mark" aria-label="正確答案">✓</span>` : ""}${answered && oi === r.picked && oi !== q.answer ? `<span class="cx-mark" aria-label="你的答案">✗</span>` : ""}</button>`;
     }).join("");
     body = `${head}<div class="cx-options">${options}</div>`;
   }
   const reveal = q.item ? `<p class="cx-reveal"><b lang="en">${esc(q.item.term)}</b> <span>${esc(q.item.meaning)}</span></p>` : "";
-  const feedback = answered ? `<div class="cx-feedback ${right ? "is-right" : "is-wrong"}" role="status"><b>${right ? "答對了" : "再看一次"}</b>${(kind === "spell" || kind === "listen") ? reveal : ""}${q.whyWrong && !right && q.whyWrong[r.picked] ? `<p>${esc(q.whyWrong[r.picked])}</p>` : ""}${q.why ? `<p>${esc(q.why)}</p>` : ""}${q.item ? `<div class="cx-feedback-actions">${saveButton(st.track.id, q.item.term)}</div>` : ""}</div>` : "";
+  const feedback = answered ? `<div class="cx-feedback ${right ? "is-right" : "is-wrong"}" role="status"><b>${right ? "答對了" : "再看一次"}</b>${q.item && kind !== "meaning" ? reveal : ""}${q.whyWrong && !right && q.whyWrong[r.picked] ? `<p>${esc(q.whyWrong[r.picked])}</p>` : ""}${q.why ? `<p>${esc(q.why)}</p>` : ""}${q.item ? `<div class="cx-feedback-actions">${saveButton(st.track.id, q.item.term)}</div>` : ""}</div>` : "";
   const inner = `<article class="cx-question">
       <p class="cx-count">${esc(KIND_LABEL[kind])} · ${st.i + 1} / ${st.quiz.length}</p>
       ${body}${feedback}

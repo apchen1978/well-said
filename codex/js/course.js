@@ -29,8 +29,8 @@ const pad = (n) => String(n).padStart(2, "0");
 const entryWord = ([term, meaning, example, pos, exampleZh]) => ({ term, pos, meaning, example, exampleZh });
 const toeicWord = ([term, meaning, example, , pos]) => ({ term, pos, meaning, example, exampleZh: "" });
 const packWord = ([term, meaning, example, exampleZh]) => ({ term, pos: "", meaning, example, exampleZh });
-const entryPhrase = ([term, meaning, example, exampleZh]) => ({ term, pos: "", meaning, example, exampleZh });
-const collocation = ([term, meaning, example, exampleZh]) => ({ term, pos: "", meaning, example, exampleZh });
+const entryPhrase = ([term, meaning, example, exampleZh, key]) => ({ term, pos: "", meaning, example, exampleZh, key });
+const collocation = ([term, meaning, example, exampleZh, key]) => ({ term, pos: "", meaning, example, exampleZh, key });
 const paraphrase = ([term, alternative, meaning]) => ({ term, pos: "", meaning, example: "", exampleZh: "", note: alternative });
 const emailPhrase = ([term, meaning]) => ({ term, pos: "", meaning, example: "", exampleZh: "" });
 
