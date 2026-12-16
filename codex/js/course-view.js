@@ -526,7 +526,7 @@ function markWords(text, seen) {
     const e = seg.entry;
     if (!e || !(e.level >= 800 || seg.text.includes(" ")) || seen.has(e.term)) return esc(seg.text);
     seen.add(e.term);
-    return `<button type="button" class="cx-gw" data-action="course-word" data-term="${esc(e.term)}">${esc(seg.text)}</button>`;
+    return `<button type="button" class="cx-gw" data-action="course-word" data-term="${esc(e.term)}"${e.sense ? ` data-meaning="${esc(e.meaning)}"` : ""}>${esc(seg.text)}</button>`;
   }).join("");
 }
 
@@ -687,7 +687,8 @@ export function courseAction(t, d, app) {
       return true;
     case "course-word": {
       const seg = segment(d.term).find((x) => x.entry);
-      const entry = seg?.entry;
+      // The article may use the word in another sense than its card: show that meaning, without the card's example.
+      const entry = seg?.entry && d.meaning ? { ...seg.entry, meaning: d.meaning, example: "" } : seg?.entry;
       if (!entry) return true;
       app.querySelector(".cx-sheet")?.remove();
       app.querySelector(".cx-lesson-page")?.insertAdjacentHTML("beforeend", wordSheetHtml(entry));
