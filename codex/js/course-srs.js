@@ -48,6 +48,20 @@ export function toggleSaved(key, storage = globalThis.localStorage) {
   write(SAVED_KEY, saved, storage);
   return i < 0;
 }
+// Words saved from an article keep the meaning they had there (e.g. reference = 參考資料, not the card's 推薦人).
+export const SENSE_KEY = "wellsaid.course.saved-sense.v1";
+export const loadSenses = (storage = globalThis.localStorage) => read(SENSE_KEY, {}, storage);
+export function setSense(key, meaning, storage = globalThis.localStorage) {
+  const senses = loadSenses(storage);
+  if (meaning) senses[key] = meaning; else delete senses[key];
+  write(SENSE_KEY, senses, storage);
+  return senses;
+}
+// A card item as it should be practised: with the saved article meaning, and without the card's example (written for the other sense).
+export function withSense(item, key, senses) {
+  const meaning = senses?.[key];
+  return meaning && meaning !== item.meaning ? { ...item, meaning, example: "", exampleZh: "", articleSense: true } : item;
+}
 export const savedKeys = (trackId, storage = globalThis.localStorage) => loadSaved(storage).filter((key) => key.startsWith(`${trackId}:`));
 
 // Spelling check: case, spacing and trailing punctuation do not matter.

@@ -96,5 +96,5 @@ test("words take the meaning that fits the sentence, not just the card's first m
 test("the tap-a-word sheet shows the meaning picked for the article", () => {
   const view = readFileSync(new URL("../codex/js/course-view.js", import.meta.url), "utf8");
   assert.match(view, /e\.sense \? ` data-meaning="\$\{esc\(e\.meaning\)\}"` : ""/);
-  assert.match(view, /d\.meaning \? \{ \.\.\.seg\.entry, meaning: d\.meaning, example: "" \}/);
+  assert.match(view, /d\.meaning \? \{ \.\.\.seg\.entry, meaning: d\.meaning, example: "", sense: true \}/);
 });
