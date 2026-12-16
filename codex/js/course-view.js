@@ -6,7 +6,7 @@ import {
   TRACKS, trackLevels, findLesson, nextLesson, allLessons, loadProgress, saveProgress, markDone, levelStats, trackStats,
 } from "./course.js";
 import {
-  itemKey, loadSrs, saveSrs, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, clozeParts, REVIEW_SIZE,
+  itemKey, loadSrs, saveSrs, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, clozeParts, REVIEW_SIZE, loadSenses, setSense, withSense,
 } from "./course-srs.js";
 import { GRAMMAR_WRONG } from "./grammar-why.js";
 import { segment, keyWords, articleMetrics } from "./course-glossary.js";
@@ -26,7 +26,8 @@ function itemIndex(levels, trackId) {
 function practiceLesson(track, levels, mode) {
   const index = itemIndex(levels, track.id);
   const keys = mode === "review" ? dueKeys(loadSrs(), track.id) : savedKeys(track.id);
-  const picked = keys.map((key) => index.get(key)).filter(Boolean).slice(0, mode === "review" ? REVIEW_SIZE : 30);
+  const senses = loadSenses();
+  const picked = keys.map((key) => index.get(key) && { ...index.get(key), item: withSense(index.get(key).item, key, senses) }).filter(Boolean).slice(0, mode === "review" ? REVIEW_SIZE : 30);
   const title = mode === "review" ? "今日複習" : "我的生字本";
   const unit = { no: mode === "review" ? "RV" : "★", title: mode === "review" ? "間隔複習" : "收藏的字", titleEn: "" };
   const level = { label: track.title, units: levels.flatMap((l) => l.units) };
@@ -437,6 +438,7 @@ function renderCards() {
         <h2 class="cx-term" lang="en">${esc(item.term)}</h2>
         ${item.pos ? `<span class="cx-pos">${esc(item.pos)}</span>` : ""}
         <p class="cx-meaning">${esc(item.meaning)}</p>
+        ${item.articleSense ? `<p class="cx-note"><span>在文章裡收藏的意思</span></p>` : ""}
         ${item.note ? `<p class="cx-note"><span>也可以說</span> <b lang="en">${esc(item.note)}</b></p>` : ""}
         ${item.example ? `<blockquote class="cx-example"><p lang="en">${esc(item.example)}</p>${item.exampleZh ? `<p class="cx-zh">${esc(item.exampleZh)}</p>` : ""}</blockquote>` : ""}
         ${speakButtons(item)}
@@ -553,7 +555,7 @@ function wordSheetHtml(entry) {
     <div class="cx-sheet-head"><div><b class="cx-sheet-term" lang="en">${esc(entry.term)}</b>${entry.pos ? ` <span class="cx-pos">${esc(entry.pos)}</span>` : ""}</div><button type="button" class="cx-icon-btn" data-action="course-word-close" aria-label="關閉">✕</button></div>
     <p class="cx-sheet-meaning">${esc(entry.meaning)}</p>
     ${entry.example ? `<p class="cx-sheet-example" lang="en">${esc(entry.example)}</p>` : ""}
-    <div class="cx-audio"><button type="button" class="cx-btn cx-ghost cx-sm" data-action="course-say" data-text="${esc(entry.term)}">▶ 發音</button><button type="button" class="cx-btn cx-ghost cx-sm cx-save" data-action="course-save" data-key="${esc(key)}" aria-pressed="${on}">${on ? "★ 已收藏" : "☆ 收藏"}</button></div>
+    <div class="cx-audio"><button type="button" class="cx-btn cx-ghost cx-sm" data-action="course-say" data-text="${esc(entry.term)}">▶ 發音</button><button type="button" class="cx-btn cx-ghost cx-sm cx-save" data-action="course-save" data-key="${esc(key)}"${entry.sense ? ` data-meaning="${esc(entry.meaning)}"` : ""} aria-pressed="${on}">${on ? "★ 已收藏" : "☆ 收藏"}</button></div>
     <p class="cx-sheet-note">收藏的字會進${track === "vocab" ? "單字" : "片語"}的「我的生字本」。</p>
   </div>`;
 }
@@ -638,7 +640,7 @@ function readingSummaryHtml(st) {
     <p class="cx-muted">${levelDots(m.level)} ${m.label} · 約 ${m.words} 字 · ${group.passage.docs.length} 份文件</p>
     ${words.length ? `<h3 class="cx-h3">本篇關鍵字</h3><ul class="cx-keywords">${words.map((e) => {
       const key = itemKey(e.track, e.term); const on = loadSaved().includes(key);
-      return `<li><span><b lang="en">${esc(e.term)}</b><small>${esc(e.meaning)}</small></span><button type="button" class="cx-btn cx-ghost cx-save" data-action="course-save" data-key="${esc(key)}" aria-pressed="${on}">${on ? "★ 已收藏" : "☆ 收藏"}</button></li>`;
+      return `<li><span><b lang="en">${esc(e.term)}</b><small>${esc(e.meaning)}</small></span><button type="button" class="cx-btn cx-ghost cx-save" data-action="course-save" data-key="${esc(key)}"${e.sense ? ` data-meaning="${esc(e.meaning)}"` : ""} aria-pressed="${on}">${on ? "★ 已收藏" : "☆ 收藏"}</button></li>`;
     }).join("")}</ul>` : ""}
   </div>`;
 }
@@ -688,7 +690,7 @@ export function courseAction(t, d, app) {
     case "course-word": {
       const seg = segment(d.term).find((x) => x.entry);
       // The article may use the word in another sense than its card: show that meaning, without the card's example.
-      const entry = seg?.entry && d.meaning ? { ...seg.entry, meaning: d.meaning, example: "" } : seg?.entry;
+      const entry = seg?.entry && d.meaning ? { ...seg.entry, meaning: d.meaning, example: "", sense: true } : seg?.entry;
       if (!entry) return true;
       app.querySelector(".cx-sheet")?.remove();
       app.querySelector(".cx-lesson-page")?.insertAdjacentHTML("beforeend", wordSheetHtml(entry));
@@ -702,6 +704,9 @@ export function courseAction(t, d, app) {
       return true;
     case "course-save": {
       const on = toggleSaved(d.key);
+      // Saved from an article where the word means something else than its card: remember that meaning.
+      if (on && d.meaning) setSense(d.key, d.meaning);
+      else if (!on) setSense(d.key, null);
       for (const b of app.querySelectorAll(`[data-action="course-save"][data-key="${CSS.escape(d.key)}"]`)) { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "★ 已收藏" : "☆ 收藏"; }
       return true;
     }

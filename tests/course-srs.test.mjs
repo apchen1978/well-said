@@ -82,3 +82,22 @@ test("cloze keeps the sentence's own capitalisation and every collocation and ev
     for (const item of lesson.items) if (item.key) assert.ok(clozeParts(item), `${item.term} has its key in the example`);
   }
 });
+
+test("a word saved from an article keeps that article's meaning in review and the word list", async () => {
+  const { setSense, loadSenses, withSense, SENSE_KEY } = await import("../codex/js/course-srs.js");
+  const m = new Map(); const s = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) };
+  setSense("vocab:reference", "參考；參考資料", s);
+  assert.deepEqual(loadSenses(s), { "vocab:reference": "參考；參考資料" });
+  const card = { term: "reference", meaning: "推薦人；推薦資料", example: "She asked her manager for a reference.", exampleZh: "她請主管寫推薦信。", pos: "n." };
+  assert.deepEqual(withSense(card, "vocab:reference", loadSenses(s)), { ...card, meaning: "參考；參考資料", example: "", exampleZh: "", articleSense: true });
+  assert.equal(withSense(card, "vocab:invoice", loadSenses(s)), card, "other words are untouched");
+  setSense("vocab:reference", null, s);
+  assert.deepEqual(loadSenses(s), {});
+  s.setItem(SENSE_KEY, "{bad");
+  assert.deepEqual(loadSenses(s), {});
+  const view = readFileSync(new URL("../codex/js/course-view.js", import.meta.url), "utf8");
+  assert.match(view, /if \(on && d\.meaning\) setSense\(d\.key, d\.meaning\);\s*else if \(!on\) setSense\(d\.key, null\);/);
+  assert.match(view, /item: withSense\(index\.get\(key\)\.item, key, senses\)/);
+  assert.match(view, /e\.sense \? ` data-meaning="\$\{esc\(e\.meaning\)\}"` : ""\} aria-pressed/);
+  assert.match(view, /entry\.sense \? ` data-meaning="\$\{esc\(entry\.meaning\)\}"` : ""\} aria-pressed/);
+});
