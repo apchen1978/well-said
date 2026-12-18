@@ -1900,6 +1900,38 @@ body {
   font-weight: 700;
   letter-spacing: .1em;
 }
+/* Share is outside the app view, so it stays available in lessons. */
+.portfolio-actions { display: flex; align-items: center; gap: 10px; }
+.portfolio-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.portfolio-share[hidden], .share-status:empty { display: none; }
+.portfolio-share:focus-visible { outline: 3px solid #b98731; outline-offset: 2px; }
+.share-status { max-width: 820px; margin: 6px auto 0; padding: 0 18px; color: var(--ink); font-size: .84rem; }
+.share-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 32px));
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+}
+.share-dialog::backdrop { background: #10141e80; }
+.share-dialog h2 { margin-top: 0; }
+.share-dialog input { box-sizing: border-box; display: block; width: 100%; margin: 10px 0 14px; padding: 9px; font-size: 1rem; }
 @media (max-width: 520px) {
   .portfolio-bar { padding: 10px 14px 0; }
   .portfolio-kicker { display: none; }
