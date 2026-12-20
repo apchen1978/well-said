@@ -101,3 +101,19 @@ test("a word saved from an article keeps that article's meaning in review and th
   assert.match(view, /e\.sense \? ` data-meaning="\$\{esc\(e\.meaning\)\}"` : ""\} aria-pressed/);
   assert.match(view, /entry\.sense \? ` data-meaning="\$\{esc\(entry\.meaning\)\}"` : ""\} aria-pressed/);
 });
+
+test("grammar questions join the review only when missed, then space out like cards", async () => {
+  const { grammarKey, recordGrammar, dueKeys } = await import("../codex/js/course-srs.js");
+  const srs = {};
+  const now = Date.UTC(2026, 11, 21);
+  const day = 24 * 60 * 60 * 1000;
+  const a = grammarKey("grammar.beginner.1.1", 0), b = grammarKey("grammar.beginner.1.1", 1);
+  assert.equal(recordGrammar(srs, a, true, now), null);
+  assert.equal(srs[a], undefined);
+  recordGrammar(srs, b, false, now);
+  assert.equal(srs[b].box, 1);
+  assert.deepEqual(dueKeys(srs, "grammar", now + day), [b]);
+  recordGrammar(srs, b, true, now + day);
+  assert.equal(srs[b].box, 2);
+  assert.deepEqual(dueKeys(srs, "grammar", now + 2 * day), []);
+});

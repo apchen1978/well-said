@@ -2352,6 +2352,8 @@ details.toeic-group:not([open]) { padding-top: 14px; padding-bottom: 14px; }
 .cx-reveal b { font: 600 1.25rem var(--cx-serif); margin-right: 8px; }
 .cx-feedback-actions { margin-top: 10px; }
 .cx-srs-note { margin: 6px auto 0; max-width: 42ch; color: var(--muted); font-size: .9rem; }
+.cx-rule-hint { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--cx-paper) 70%, transparent); font-size: .92rem; }
+.cx-rule-hint b { margin-right: 6px; }
 .cx-missed li { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .cx-missed-text { display: grid; gap: 2px; }
 .cx-missed .cx-save { min-height: 36px; padding: 6px 12px; font-size: .82rem; flex: none; }

@@ -92,3 +92,12 @@ export function clozeParts(item) {
   if (at < 0) return null;
   return { before: example.slice(0, at), answer: example.slice(at, at + key.length), after: example.slice(at + key.length) };
 }
+
+// Grammar questions join the review only once they are missed: a key per lesson question,
+// e.g. "grammar:grammar.beginner.1.2#3". A miss puts it in box 1 (back tomorrow); once it is in
+// the review, right answers space it out like any card.
+export const grammarKey = (lessonId, qi) => `grammar:${lessonId}#${qi}`;
+export function recordGrammar(srs, key, correct, now = Date.now()) {
+  if (correct && !srs[key]) return null;
+  return recordAnswer(srs, key, correct, now);
+}

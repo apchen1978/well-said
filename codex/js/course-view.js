@@ -6,7 +6,7 @@ import {
   TRACKS, trackLevels, findLesson, nextLesson, allLessons, loadProgress, saveProgress, markDone, levelStats, trackStats,
 } from "./course.js";
 import {
-  itemKey, loadSrs, saveSrs, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, clozeParts, REVIEW_SIZE, loadSenses, setSense, withSense,
+  itemKey, loadSrs, saveSrs, recordAnswer, dueKeys, learnedCount, loadSaved, toggleSaved, savedKeys, spellingMatches, questionKind, clozeParts, REVIEW_SIZE, loadSenses, setSense, withSense, grammarKey, recordGrammar,
 } from "./course-srs.js";
 import { GRAMMAR_WRONG } from "./grammar-why.js";
 import { segment, keyWords, articleMetrics } from "./course-glossary.js";
@@ -15,6 +15,8 @@ import { PLACEMENT_TRACKS, buildPlacement, placementResult, loadPlacement, saveP
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal } from "./course-goal.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
+// Tracks with a "今日複習": the card tracks, plus grammar (only questions you missed).
+const REVIEW_TRACKS = new Set([...SRS_TRACKS, "grammar"]);
 const canSpeak = () => { try { return audio.supported(); } catch { return false; } };
 
 // term key → item, across every level of a card track (for review sessions and the word list).
@@ -32,6 +34,19 @@ function practiceLesson(track, levels, mode) {
   const unit = { no: mode === "review" ? "RV" : "★", title: mode === "review" ? "間隔複習" : "收藏的字", titleEn: "" };
   const level = { label: track.title, units: levels.flatMap((l) => l.units) };
   return { id: mode, kind: "cards", practice: mode, title, titleEn: "", items: picked.map((p) => p.item), level, unit, minutes: Math.max(3, picked.length) };
+}
+
+// One grammar question as a quiz item; key ties it to the review.
+function grammarQuestion(lesson, qi) {
+  const q = lesson.topic.quiz[qi];
+  return { prompt: q.q, options: q.options, answer: q.answer, why: q.why, whyWrong: q.wrong ?? GRAMMAR_WRONG[lesson.topic.id]?.[qi], key: grammarKey(lesson.id, qi), missOnly: true, rule: lesson.topic.rule, topic: lesson.topic.title };
+}
+function grammarReviewLesson(track, levels) {
+  const byKey = new Map();
+  for (const lesson of allLessons(levels)) (lesson.topic?.quiz ?? []).forEach((_, qi) => byKey.set(grammarKey(lesson.id, qi), [lesson, qi]));
+  const quiz = dueKeys(loadSrs(), track.id).map((key) => byKey.get(key)).filter(Boolean).slice(0, REVIEW_SIZE).map(([lesson, qi]) => grammarQuestion(lesson, qi));
+  const level = { label: track.title, units: [] };
+  return { id: "review", kind: "grammar-review", practice: "review", title: "今日複習", titleEn: "", quiz, level, unit: { no: "RV", title: "答錯過的文法題", titleEn: "" }, minutes: Math.max(3, quiz.length) };
 }
 
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -94,7 +109,7 @@ export function courseHomeHtml() {
     return `<a class="cx-track-card cx-${track.color}" href="#learn/${track.id}" data-action="course-open" data-track="${track.id}">
       <span class="cx-track-icon">${icon[track.id]}</span>
       <span class="cx-track-text"><b>${esc(track.title)}</b><small>${esc(track.titleEn)}</small></span>
-      <span class="cx-track-meta">${esc(meta)}${stats && stats.done ? ` · 完成 ${stats.done}` : ""}${SRS_TRACKS.has(track.id) && dueKeys(srs, track.id).length ? ` · <b class="cx-due">待複習 ${dueKeys(srs, track.id).length}</b>` : ""}</span>
+      <span class="cx-track-meta">${esc(meta)}${stats && stats.done ? ` · 完成 ${stats.done}` : ""}${REVIEW_TRACKS.has(track.id) && dueKeys(srs, track.id).length ? ` · <b class="cx-due">待複習 ${dueKeys(srs, track.id).length}</b>` : ""}</span>
     </a>`;
   }).join("");
   return `<section class="card cx-home" id="nav-course" aria-labelledby="cx-home-title">
@@ -113,7 +128,7 @@ export function todayHtml(progress = loadProgress(), srs = loadSrs()) {
   const resume = last
     ? `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/${esc(last.track)}/${esc(last.lesson)}"><span class="cx-eyebrow">繼續上次</span><b>${esc(last.title ?? "")}</b><small>${esc(trackById(last.track).title)}${last.level ? ` · ${esc(last.level)}` : ""}</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`
     : `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/vocab/placement"><span class="cx-eyebrow">第一步 · 2 分鐘</span><b>單字程度測驗</b><small>12 題，找出該從哪一級開始；也可以直接進課程</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`;
-  const due = [...SRS_TRACKS].map((id) => [id, dueKeys(srs, id).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+  const due = [...REVIEW_TRACKS].map((id) => [id, dueKeys(srs, id).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   const total = due.reduce((sum, [, n]) => sum + n, 0);
   const review = total
     ? `<button type="button" class="cx-today-card cx-today-review" data-action="course-go" data-hash="#learn/${due[0][0]}/review"><span class="cx-eyebrow">今日複習</span><b>${total} 個到期</b><small>${due.map(([id, n]) => `${esc(trackById(id).title)} ${n}`).join(" · ")}</small><span class="cx-today-arrow" aria-hidden="true">↻</span></button>`
@@ -143,6 +158,12 @@ export function renderCourseRoute(app) {
   const levels = levelsFor(trackId);
   if (trackId === "grammar" && lessonId === "cards") { renderRuleCards(app, track); return true; }
   if (lessonId === "placement" && PLACEMENT_TRACKS.has(trackId)) { startPlacement(app, track, levels); return true; }
+  if (trackId === "grammar" && lessonId === "review") {
+    const practice = grammarReviewLesson(track, levels);
+    if (!practice.quiz.length) { renderTrack(app, track); return true; }
+    startLesson(app, track, levels, practice);
+    return true;
+  }
   if (SRS_TRACKS.has(trackId) && (lessonId === "review" || lessonId === "saved")) {
     const practice = practiceLesson(track, levels, lessonId);
     if (!practice.items.length) { renderTrack(app, track); return true; }
@@ -170,7 +191,7 @@ function renderHub(app) {
     return `<article class="cx-hub-track cx-${track.color}">
       <div class="cx-hub-head"><span class="cx-track-icon">${icon[track.id]}</span><div><h2>${esc(track.title)} <span lang="en">${esc(track.titleEn)}</span></h2><p>${esc(track.tagline)}</p></div>
       ${stats ? `<div class="cx-hub-ring">${ring(stats.done, stats.total, 56)}<span><b>${Math.round((stats.done / stats.total) * 100)}%</b></span></div>` : ""}</div>
-      <div class="cx-chips">${levelChips}${SRS_TRACKS.has(track.id) && dueKeys(loadSrs(), track.id).length ? `<span class="cx-chip cx-chip-due">↻ 待複習 ${dueKeys(loadSrs(), track.id).length}</span>` : ""}</div>
+      <div class="cx-chips">${levelChips}${REVIEW_TRACKS.has(track.id) && dueKeys(loadSrs(), track.id).length ? `<span class="cx-chip cx-chip-due">↻ 待複習 ${dueKeys(loadSrs(), track.id).length}</span>` : ""}</div>
       <div class="cx-hub-foot"><span class="cx-muted">${stats ? `${stats.units} 個單元 · ${stats.total} 課${stats.done ? ` · 已完成 ${stats.done}` : ""}` : "依篇數分級，依文件類型分單元"}</span><button type="button" class="cx-btn cx-primary" data-action="course-open" data-track="${track.id}">進入${esc(track.title)}</button></div>
     </article>`;
   }).join("");
@@ -322,7 +343,12 @@ function renderRuleCards(app, track) {
 function grammarStrip(track) {
   const { starred, done } = ruleCardLessons(levelsFor(track.id));
   const n = starred.length + done.length;
-  return `<div class="cx-practice"><button type="button" class="cx-practice-card" data-action="course-go" data-hash="#learn/grammar/cards" ${n ? "" : "disabled"}>
+  const srs = loadSrs();
+  const due = dueKeys(srs, track.id).length;
+  const soon = dueKeys(srs, track.id, Date.now() + 24 * 60 * 60 * 1000).length - due;
+  return `<div class="cx-practice"><button type="button" class="cx-practice-card" data-action="course-go" data-hash="#learn/grammar/review" ${due ? "" : "disabled"}>
+    <span class="cx-practice-icon" aria-hidden="true">↻</span><span><b>今日複習</b><small>${due ? `${Math.min(due, REVIEW_SIZE)} 題答錯過的文法題到期，再確認一次` : soon ? `明天會有 ${soon} 題回來複習` : "做題答錯的文法題，會排進這裡再練"}</small></span><span class="cx-practice-n">${due}</span></button>
+    <button type="button" class="cx-practice-card" data-action="course-go" data-hash="#learn/grammar/cards" ${n ? "" : "disabled"}>
     <span class="cx-practice-icon" aria-hidden="true">▤</span><span><b>文法重點小卡</b><small>${n ? `${n} 張小卡${starred.length ? `，收藏 ${starred.length} 張` : ""}，一次翻完重點` : "上完一課，規則就會收成一張小卡"}</small></span><span class="cx-practice-n">${n}</span></button>
     <button type="button" class="cx-ref-link" data-action="grammar-ref">文法速查 · 5 題快練 →</button></div>`;
 }
@@ -353,7 +379,7 @@ function startLesson(app, track, levels, lesson) {
   }
   lessonState = { app, track, levels, lesson, phase: "learn", i: 0, answers: [], results: [], quiz: null, zh: false, startedAt: Date.now(), timed: false };
   if (lesson.kind === "reading") lessonState.phase = "read";
-  if (lesson.practice) { lessonState.phase = "quiz"; lessonState.quiz = buildCardQuiz(lesson, track.id); }
+  if (lesson.practice) { lessonState.phase = "quiz"; lessonState.quiz = lesson.quiz ?? buildCardQuiz(lesson, track.id); }
   renderLesson();
 }
 
@@ -424,6 +450,7 @@ function renderLesson() {
   const { lesson } = st;
   if (lesson.kind === "cards") return renderCards();
   if (lesson.kind === "grammar") return renderGrammar();
+  if (lesson.kind === "grammar-review") return st.phase === "quiz" ? renderQuestion("複習", st.quiz.length, 0) : renderDone();
   return renderReading();
 }
 
@@ -486,7 +513,7 @@ function renderQuestion(stepLabel, totalSteps, offset) {
     body = `${head}<div class="cx-options">${options}</div>`;
   }
   const reveal = q.item ? `<p class="cx-reveal"><b lang="en">${esc(q.item.term)}</b> <span>${esc(q.item.meaning)}</span></p>` : "";
-  const feedback = answered ? `<div class="cx-feedback ${right ? "is-right" : "is-wrong"}" role="status"><b>${right ? "答對了" : "再看一次"}</b>${q.item && kind !== "meaning" ? reveal : ""}${q.whyWrong && !right && q.whyWrong[r.picked] ? `<p>${esc(q.whyWrong[r.picked])}</p>` : ""}${q.why ? `<p>${esc(q.why)}</p>` : ""}${q.item ? `<div class="cx-feedback-actions">${saveButton(st.track.id, q.item.term)}</div>` : ""}</div>` : "";
+  const feedback = answered ? `<div class="cx-feedback ${right ? "is-right" : "is-wrong"}" role="status"><b>${right ? "答對了" : "再看一次"}</b>${q.item && kind !== "meaning" ? reveal : ""}${q.whyWrong && !right && q.whyWrong[r.picked] ? `<p>${esc(q.whyWrong[r.picked])}</p>` : ""}${q.why ? `<p>${esc(q.why)}</p>` : ""}${q.rule && st.lesson.practice ? `<p class="cx-rule-hint"><b>${esc(q.topic)}</b> ${esc(q.rule)}</p>` : ""}${q.item ? `<div class="cx-feedback-actions">${saveButton(st.track.id, q.item.term)}</div>` : ""}</div>` : "";
   const inner = `<article class="cx-question">
       <p class="cx-count">${esc(KIND_LABEL[kind])} · ${st.i + 1} / ${st.quiz.length}</p>
       ${body}${feedback}
@@ -608,7 +635,8 @@ function renderDone() {
   const next = st.lesson.practice ? null : nextLesson(st.levels, st.lesson.id);
   const missed = st.quiz ? st.quiz.map((q, i) => ({ q, i })).filter(({ q, i }) => !rightAt(q, i)) : [];
   const stars = score >= 0.9 ? 3 : score >= 0.6 ? 2 : 1;
-  const srsNote = SRS_TRACKS.has(st.track.id) && st.quiz ? `<p class="cx-srs-note">${missed.length ? `答錯的 ${missed.length} 個明天會再出現在「今日複習」；` : ""}答對的會隔幾天再複習一次，越熟間隔越長。</p>` : "";
+  const grammarNote = st.track.id === "grammar" && st.quiz?.length ? `<p class="cx-srs-note">${missed.length ? `答錯的 ${missed.length} 題明天會出現在文法的「今日複習」。` : st.lesson.practice ? "這輪都答對了，下次會隔久一點再確認。" : "全部答對，這課的題目不用排進複習。"}</p>` : "";
+  const srsNote = grammarNote || (SRS_TRACKS.has(st.track.id) && st.quiz ? `<p class="cx-srs-note">${missed.length ? `答錯的 ${missed.length} 個明天會再出現在「今日複習」；` : ""}答對的會隔幾天再複習一次，越熟間隔越長。</p>` : "");
   const missedRow = ({ q }) => q.item
     ? `<li><span class="cx-missed-text"><b lang="en">${esc(q.item.term)}</b><span>${esc(q.item.meaning)}</span></span>${saveButton(st.track.id, q.item.term)}</li>`
     : `<li><span class="cx-missed-text"><b lang="en">${esc(q.prompt)}</b><span>${esc(q.options[q.answer])}</span></span></li>`;
@@ -719,7 +747,7 @@ export function courseAction(t, d, app) {
       st.phase = "quiz"; st.i = 0; st.answers = [];
       st.results = [];
       st.quiz = st.lesson.kind === "grammar"
-        ? st.lesson.topic.quiz.map((q, qi) => ({ prompt: q.q, options: q.options, answer: q.answer, why: q.why, whyWrong: q.wrong ?? GRAMMAR_WRONG[st.lesson.topic.id]?.[qi] }))
+        ? st.lesson.topic.quiz.map((_, qi) => grammarQuestion(st.lesson, qi))
         : buildCardQuiz(st.lesson, st.track.id);
       renderLesson(); break;
     case "course-answer":
@@ -729,7 +757,7 @@ export function courseAction(t, d, app) {
         const picked = Number(d.index);
         const q = st.quiz[st.i];
         st.results[st.i] = { picked };
-        if (q.key) { const srs = loadSrs(); recordAnswer(srs, q.key, picked === q.answer); saveSrs(srs); }
+        if (q.key) { const srs = loadSrs(); (q.missOnly ? recordGrammar : recordAnswer)(srs, q.key, picked === q.answer); saveSrs(srs); }
         renderLesson();
       }
       break;
