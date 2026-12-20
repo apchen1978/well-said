@@ -82,6 +82,7 @@ export function goalHtml(daily = loadDaily(), now = Date.now()) {
   return `<div class="cx-goal${met ? " is-met" : ""}" data-goal>
     <div class="cx-goal-now">${ring(today, daily.goal)}<span class="cx-goal-text"><b>${met ? "今日目標達成" : `今天 ${shown} / ${daily.goal} 分鐘`}</b><small>${met ? `已學 ${shown} 分鐘 · ` : ""}${streakText}</small></span></div>
     <ol class="cx-goal-week" aria-label="最近 7 天：實心是達成目標，半實心是有學">${days}</ol>
+    <a class="cx-goal-recap" href="#learn/recap" data-action="course-go" data-hash="#learn/recap">本週回顧 →</a>
     <button type="button" class="cx-goal-set" data-action="course-goal" aria-label="每日目標 ${daily.goal} 分鐘，點一下換成 ${nextGoal(daily.goal)} 分鐘">目標 ${daily.goal} 分 ↻</button>
   </div>`;
 }

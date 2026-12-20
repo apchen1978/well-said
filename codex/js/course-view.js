@@ -12,7 +12,9 @@ import { GRAMMAR_WRONG } from "./grammar-why.js";
 import { segment, keyWords, articleMetrics } from "./course-glossary.js";
 import { READING_SUMMARY } from "./reading-summaries.js";
 import { PLACEMENT_TRACKS, buildPlacement, placementResult, loadPlacement, savePlacement } from "./course-placement.js";
-import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal } from "./course-goal.js";
+import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal, minutesOn, streak } from "./course-goal.js";
+import { weekRecap, recapHtml, rangeLabel, saveRecapImage } from "./course-recap.js";
+import { mgReason, mgHtml, animateMg } from "./course-mg.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
 // Tracks with a "今日複習": the card tracks, plus grammar (only questions you missed).
@@ -39,7 +41,7 @@ function practiceLesson(track, levels, mode) {
 // One grammar question as a quiz item; key ties it to the review.
 function grammarQuestion(lesson, qi) {
   const q = lesson.topic.quiz[qi];
-  return { prompt: q.q, options: q.options, answer: q.answer, why: q.why, whyWrong: q.wrong ?? GRAMMAR_WRONG[lesson.topic.id]?.[qi], key: grammarKey(lesson.id, qi), missOnly: true, rule: lesson.topic.rule, topic: lesson.topic.title };
+  return { prompt: q.q, options: q.options, answer: q.answer, why: q.why, whyWrong: q.wrong ?? GRAMMAR_WRONG[lesson.topic.id]?.[qi], key: lesson.kind === "grammar" ? grammarKey(lesson.id, qi) : null, missOnly: true, rule: lesson.topic.rule, topic: lesson.topic.title, zh: q.zh };
 }
 function grammarReviewLesson(track, levels) {
   const byKey = new Map();
@@ -89,6 +91,7 @@ const icon = {
   vocab: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 9h5M9 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   phrase: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 12h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   grammar: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l5.5-14h3L19 19M7.6 13.5h8.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  biz: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
   reading: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.8v13c3.5-.3 6 .2 8 1.7 2-1.5 4.5-2 8-1.7v-13c-3.5-.3-6 .2-8 1.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13" stroke="currentColor" stroke-width="1.6"/></svg>`,
 };
 
@@ -116,7 +119,7 @@ export function courseHomeHtml() {
     <p class="cx-eyebrow">TODAY · 今天</p>
     <h2 id="cx-home-title" class="cx-h2">今天從這裡開始</h2>
     ${todayHtml(progress, srs)}
-    <h3 class="cx-home-sub">四條學習路線 <span class="cx-muted">單字、片語、文法、閱讀各自分級；每課 3–10 分鐘，學完就小測</span></h3>
+    <h3 class="cx-home-sub">五條學習路線 <span class="cx-muted">單字、片語、文法、閱讀、商務情境各自分級；每課 3–10 分鐘，學完就小測</span></h3>
     <div class="cx-track-grid">${cards}</div>
     <a class="cx-link" href="#learn" data-action="course-hub">看完整課程地圖 →</a>
   </section>`;
@@ -145,6 +148,7 @@ export function renderCourseRoute(app) {
   audio.stop();
   const [, trackId, lessonId] = m;
   if (!trackId) { renderHub(app); return true; }
+  if (trackId === "recap") { renderRecap(app); return true; }
   const track = trackById(trackId);
   if (!track) { renderHub(app); return true; }
   if (trackId === "reading" && !readingGroups) {
@@ -198,7 +202,7 @@ function renderHub(app) {
   const resume = last && trackById(last.track) ? `<button type="button" class="cx-resume" data-action="course-go" data-hash="#learn/${esc(last.track)}/${esc(last.lesson)}"><span class="cx-eyebrow">繼續上次</span><b>${esc(last.title ?? "")}</b><span class="cx-muted">${esc(trackById(last.track).title)} · ${esc(last.level ?? "")}</span><span class="cx-resume-go" aria-hidden="true">→</span></button>` : "";
   app.innerHTML = `<section class="cx-page">${crumbs([["課程地圖", null]])}
     <header class="cx-hero"><p class="cx-eyebrow">WELL SAID CURRICULUM</p><h1 class="cx-h1">課程地圖</h1>
-      <p class="cx-lead">四條路線各自從初級到進階。每一課都是「先學、再練、立刻知道對錯」，學完的課會打勾。</p></header>
+      <p class="cx-lead">五條路線各自分級，從入門到進階。每一課都是「先學、再練、立刻知道對錯」，學完的課會打勾。</p></header>
     ${resume}
     <div class="cx-hub-list">${rows}</div>
     <p class="cx-footnote">內容皆為原創練習；進度只存在這台裝置的瀏覽器。</p>
@@ -281,7 +285,7 @@ function renderTrack(app, track, levelId = null) {
     const lessons = unit.lessons.map((lesson, i) => {
       const p = progress[lesson.id];
       const state = p?.done ? "done" : lesson === nextUp ? "next" : "";
-      const meta = [lesson.kind === "reading" ? `${lesson.metrics?.label ?? ""} · 約 ${lesson.metrics?.words ?? "?"} 字 · ${lesson.questions} 題` : lesson.kind === "grammar" ? `${lesson.topic.quiz?.length ?? 0} 題` : `${lesson.items.length} 個`, `約 ${lesson.minutes} 分鐘`, p?.done ? `最佳 ${Math.round(p.score * 100)}%` : ""].filter(Boolean).join(" · ");
+      const meta = [lesson.kind === "reading" ? `${lesson.metrics?.label ?? ""} · 約 ${lesson.metrics?.words ?? "?"} 字 · ${lesson.questions} 題` : lesson.kind === "grammar" || lesson.kind === "scenario" ? `${lesson.topic.quiz?.length ?? 0} 題` : `${lesson.items.length} 個`, `約 ${lesson.minutes} 分鐘`, p?.done ? `最佳 ${Math.round(p.score * 100)}%` : ""].filter(Boolean).join(" · ");
       return `<li><a class="cx-lesson ${state ? `is-${state}` : ""}" href="#learn/${track.id}/${lesson.id}" data-action="course-go" data-hash="#learn/${track.id}/${lesson.id}">
         <span class="cx-lesson-no" aria-hidden="true">${p?.done ? "✓" : i + 1}</span>
         <span class="cx-lesson-text"><b>${esc(lesson.title)}</b>${lesson.titleEn ? `<small lang="en">${esc(lesson.titleEn)}</small>` : ""}<small>${esc(meta)}</small></span>
@@ -297,7 +301,7 @@ function renderTrack(app, track, levelId = null) {
     <div class="cx-level-head"><div><h2 class="cx-h2">${esc(level.label)} <span lang="en">${esc(level.labelEn)}</span></h2><p class="cx-muted">${esc(level.blurb)}</p></div>
       <div class="cx-level-ring">${ring(stats.done, stats.total, 56)}<span><b>${stats.done}</b> / ${stats.total} 課</span></div></div>
     ${nextUp ? `<button type="button" class="cx-continue" data-action="course-go" data-hash="#learn/${track.id}/${nextUp.id}"><span><small>下一課</small><b>${esc(nextUp.title)}</b></span><span class="cx-btn cx-primary" aria-hidden="true">開始 →</span></button>` : `<p class="cx-complete-note">這個程度的課都完成了，可以挑一課再練，或往下一個程度。</p>`}
-    ${SRS_TRACKS.has(track.id) ? practiceStrip(track) : track.id === "grammar" ? grammarStrip(track) : ""}
+    ${SRS_TRACKS.has(track.id) ? practiceStrip(track) : track.id === "grammar" ? grammarStrip(track) : track.id === "biz" ? bizStrip() : ""}
     <div class="cx-units">${units}</div>
   </section>`;
 }
@@ -353,6 +357,14 @@ function grammarStrip(track) {
     <button type="button" class="cx-ref-link" data-action="grammar-ref">文法速查 · 5 題快練 →</button></div>`;
 }
 
+// Business: the full tools stay one tap away (writing and speaking practice, the meeting phrasebook, the tone page).
+function bizStrip() {
+  return `<div class="cx-biz-links"><span class="cx-muted">完整工具</span>
+    <button type="button" class="cx-ref-link" data-action="sw-open">商務說與寫：寫 Email、錄音練口說 →</button>
+    <button type="button" class="cx-ref-link" data-action="mk-open">會議急救包・我的句庫 →</button>
+    <button type="button" class="cx-ref-link" data-action="tone-open">語氣光譜：8 個情境 →</button></div>`;
+}
+
 function practiceStrip(track) {
   const srs = loadSrs();
   const due = dueKeys(srs, track.id).length;
@@ -406,7 +418,7 @@ function buildCardQuiz(lesson, trackId) {
   };
   return lesson.items.map((item, qi) => {
     const kind = questionKind(trackId, qi, item.term, speak, item);
-    const base = { kind, item, key: itemKey(trackId, item.term), why: item.example ? `例句：${item.example}` : "", sub: item.pos };
+    const base = { kind, item, key: SRS_TRACKS.has(trackId) ? itemKey(trackId, item.term) : null, why: item.example ? `例句：${item.example}` : "", sub: item.pos };
     if (kind === "spell") return { ...base, prompt: item.meaning, answer: item.term };
     if (kind === "listen") return { ...base, prompt: "", ...pick(all.map((x) => x.term), item.term, qi + 11) };
     if (kind === "say") return { ...base, prompt: item.meaning, sub: "", ...pick(all.map((x) => x.term), item.term, qi + 13) };
@@ -449,7 +461,7 @@ function renderLesson() {
   const st = lessonState;
   const { lesson } = st;
   if (lesson.kind === "cards") return renderCards();
-  if (lesson.kind === "grammar") return renderGrammar();
+  if (lesson.kind === "grammar" || lesson.kind === "scenario") return renderGrammar();
   if (lesson.kind === "grammar-review") return st.phase === "quiz" ? renderQuestion("複習", st.quiz.length, 0) : renderDone();
   return renderReading();
 }
@@ -505,10 +517,10 @@ function renderQuestion(stepLabel, totalSteps, offset) {
         ? `<p class="cx-situation-label">你想表達</p><h2 class="cx-prompt cx-prompt-zh">${esc(q.prompt)}</h2>`
         : kind === "cloze"
           ? `<p class="cx-cloze" lang="en">${esc(q.cloze.before)}<span class="cx-blank ${answered ? (right ? "is-right" : "is-wrong") : ""}">${answered ? esc(q.cloze.answer) : "&nbsp;"}</span>${esc(q.cloze.after)}</p>${q.sub ? `<p class="cx-zh">${esc(q.sub)}</p>` : ""}`
-          : `<h2 class="cx-prompt" lang="en">${esc(q.prompt)}</h2>${q.sub ? `<span class="cx-pos">${esc(q.sub)}</span>` : ""}`;
+          : `<h2 class="cx-prompt${q.zh ? " cx-prompt-zh" : ""}" lang="${q.zh ? "zh-Hant" : "en"}">${esc(q.prompt)}</h2>${q.sub ? `<span class="cx-pos">${esc(q.sub)}</span>` : ""}`;
     const options = q.options.map((opt, oi) => {
       const cls = !answered ? "" : oi === q.answer ? "is-right" : oi === r.picked ? "is-wrong" : "is-dim";
-      return `<button type="button" class="cx-option ${cls}" data-action="course-answer" data-index="${oi}" ${answered ? "disabled" : ""}><span class="cx-option-key">${"ABCD"[oi]}</span><span ${kind !== "meaning" && kind !== "grammar" ? 'lang="en"' : ""}>${esc(opt)}</span>${answered && oi === q.answer ? `<span class="cx-mark" aria-label="正確答案">✓</span>` : ""}${answered && oi === r.picked && oi !== q.answer ? `<span class="cx-mark" aria-label="你的答案">✗</span>` : ""}</button>`;
+      return `<button type="button" class="cx-option ${cls}" data-action="course-answer" data-index="${oi}" ${answered ? "disabled" : ""}><span class="cx-option-key">${"ABCD"[oi]}</span><span ${(kind !== "meaning" && kind !== "grammar") || q.zh ? 'lang="en"' : ""}>${esc(opt)}</span>${answered && oi === q.answer ? `<span class="cx-mark" aria-label="正確答案">✓</span>` : ""}${answered && oi === r.picked && oi !== q.answer ? `<span class="cx-mark" aria-label="你的答案">✗</span>` : ""}</button>`;
     }).join("");
     body = `${head}<div class="cx-options">${options}</div>`;
   }
@@ -532,15 +544,16 @@ function renderGrammar() {
   const st = lessonState;
   const t = st.lesson.topic;
   const quizLen = t.quiz?.length ?? 0;
+  const L = t.labels ?? {};
   if (st.phase === "learn") {
     const inner = `<article class="cx-rule-card">
-        <p class="cx-eyebrow">規則</p><p class="cx-rule">${esc(t.rule)}</p>
-        ${t.clues?.length ? `<h3 class="cx-h3">怎麼判斷</h3><ul class="cx-clues">${t.clues.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
-        ${t.examples?.length ? `<h3 class="cx-h3">例句</h3><div class="cx-examples">${t.examples.map(([en, zh]) => `<blockquote class="cx-example"><p lang="en">${esc(en)}</p>${zh ? `<p class="cx-zh">${esc(zh)}</p>` : ""}<button type="button" class="cx-mini" data-action="course-say" data-text="${esc(en)}" aria-label="播放例句">▶</button></blockquote>`).join("")}</div>` : ""}
-        ${t.trap ? `<div class="cx-trap"><b>常見陷阱</b><p>${esc(t.trap)}</p></div>` : ""}
-        <div class="cx-audio">${ruleSaveButton(st.lesson.id)}</div>
+        <p class="cx-eyebrow">${esc(L.rule ?? "規則")}</p><p class="cx-rule">${esc(t.rule)}</p>
+        ${t.clues?.length ? `<h3 class="cx-h3">${esc(L.clues ?? "怎麼判斷")}</h3><ul class="cx-clues">${t.clues.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+        ${t.examples?.length ? `<h3 class="cx-h3">${esc(L.examples ?? "例句")}</h3><div class="cx-examples">${t.examples.map(([en, zh]) => `<blockquote class="cx-example"><p lang="en">${esc(en)}</p>${zh ? `<p class="cx-zh">${esc(zh)}</p>` : ""}<button type="button" class="cx-mini" data-action="course-say" data-text="${esc(en)}" aria-label="播放例句">▶</button></blockquote>`).join("")}</div>` : ""}
+        ${t.trap ? `<div class="cx-trap"><b>${esc(L.trap ?? "常見陷阱")}</b><p>${esc(t.trap)}</p></div>` : ""}
+        ${st.lesson.kind === "grammar" ? `<div class="cx-audio">${ruleSaveButton(st.lesson.id)}</div>` : ""}
       </article>
-      <div class="cx-nav"><span></span>${quizLen ? `<button type="button" class="cx-btn cx-primary" data-action="course-quiz">看懂了，做 ${quizLen} 題確認 →</button>` : `<button type="button" class="cx-btn cx-primary" data-action="course-finish">完成這一課 →</button>`}</div>`;
+      <div class="cx-nav"><span></span>${quizLen ? `<button type="button" class="cx-btn cx-primary" data-action="course-quiz">${esc(L.start ?? `看懂了，做 ${quizLen} 題確認 →`)}</button>` : `<button type="button" class="cx-btn cx-primary" data-action="course-finish">完成這一課 →</button>`}</div>`;
     st.app.innerHTML = lessonFrame(inner, { step: "① 重點", total: quizLen + 1, done: 1 });
     return;
   }
@@ -630,7 +643,10 @@ function renderDone() {
   if (!st.timed) {
     st.timed = true;
     const estimate = st.lesson.minutes ?? Math.max(2, Math.ceil((st.quiz?.length ?? 6) / 2));
-    saveDaily(addMinutes(loadDaily(), lessonMinutes(st.startedAt, Date.now(), estimate)));
+    const daily = loadDaily();
+    const before = minutesOn(daily, Date.now());
+    saveDaily(addMinutes(daily, lessonMinutes(st.startedAt, Date.now(), estimate)));
+    st.mg = mgReason({ before, after: minutesOn(daily, Date.now()), goal: daily.goal, streakCount: streak(daily).count });
   }
   const next = st.lesson.practice ? null : nextLesson(st.levels, st.lesson.id);
   const missed = st.quiz ? st.quiz.map((q, i) => ({ q, i })).filter(({ q, i }) => !rightAt(q, i)) : [];
@@ -645,6 +661,7 @@ function renderDone() {
       <h2 class="cx-h2">${score >= 0.9 ? "很穩，這一課完成了" : score >= 0.6 ? "完成了，再複習幾個就更穩" : "完成了，建議把錯的再看一次"}</h2>
       ${total ? `<p class="cx-score"><b>${right}</b> / ${total} 題答對</p>` : ""}
       ${goalNoteHtml()}
+      ${mgHtml(st.mg)}
       ${srsNote}
       ${missed.length ? `<div class="cx-missed"><h3 class="cx-h3">這幾題再看一次</h3><ul>${missed.map(missedRow).join("")}</ul></div>` : ""}
       ${st.lesson.kind === "reading" ? readingSummaryHtml(st) : ""}
@@ -654,6 +671,19 @@ function renderDone() {
         <button type="button" class="cx-btn cx-ghost" data-action="course-go" data-hash="#learn/${st.track.id}">回${esc(st.track.title)}課程</button></div>
     </article>`;
   st.app.innerHTML = lessonFrame(inner, { step: "③ 完成", total: 1, done: 1 });
+  animateMg(st.app);
+}
+
+// ---------- weekly recap ----------
+function renderRecap(app) {
+  const r = weekRecap(loadDaily(), loadProgress(), loadSrs());
+  app.innerHTML = `<section class="cx-page cx-violet">${crumbs([["課程地圖", "#learn"], ["本週回顧", null]])}
+    ${recapHtml(r, { label: `最近 7 天 · ${rangeLabel(r)}` })}
+    <div class="cx-done-actions"><button type="button" class="cx-btn cx-primary" data-action="course-recap-save" ${r.activeDays ? "" : "disabled"}>存成圖片</button>
+      <button type="button" class="cx-btn cx-ghost" data-action="course-go" data-hash="#learn">回課程地圖</button></div>
+    <p class="cx-muted cx-recap-status" role="status"></p>
+    <p class="cx-footnote">數字來自這台裝置記錄的學習時間與作答，不會上傳。</p>
+  </section>`;
 }
 
 function readingSummaryHtml(st) {
@@ -678,6 +708,15 @@ export function courseAction(t, d, app) {
   const st = lessonState;
   switch (d.action) {
     case "course-hub": go("#learn"); return true;
+    case "course-recap-save": {
+      t.disabled = true;
+      saveRecapImage(weekRecap(loadDaily(), loadProgress(), loadSrs())).then((how) => {
+        t.disabled = false;
+        const note = app.querySelector(".cx-recap-status");
+        if (note) note.textContent = how === "downloaded" ? "圖片已下載。" : how === "shared" ? "已開啟分享。" : how === "failed" ? "這個瀏覽器存不了圖片，可以直接截圖。" : "";
+      });
+      return true;
+    }
     case "course-open": go(`#learn/${d.track}`); return true;
     case "course-go": go(d.hash); return true;
     case "course-goal": {
@@ -746,7 +785,7 @@ export function courseAction(t, d, app) {
     case "course-quiz":
       st.phase = "quiz"; st.i = 0; st.answers = [];
       st.results = [];
-      st.quiz = st.lesson.kind === "grammar"
+      st.quiz = st.lesson.kind === "grammar" || st.lesson.kind === "scenario"
         ? st.lesson.topic.quiz.map((_, qi) => grammarQuestion(st.lesson, qi))
         : buildCardQuiz(st.lesson, st.track.id);
       renderLesson(); break;
@@ -768,7 +807,7 @@ export function courseAction(t, d, app) {
         if (!text.trim()) { st.app.querySelector("#cx-spell-input")?.focus(); break; }
         const correct = spellingMatches(text, q.answer);
         st.results[st.i] = { text, correct };
-        const srs = loadSrs(); recordAnswer(srs, q.key, correct); saveSrs(srs);
+        if (q.key) { const srs = loadSrs(); recordAnswer(srs, q.key, correct); saveSrs(srs); }
         renderLesson();
       }
       break;
@@ -776,7 +815,7 @@ export function courseAction(t, d, app) {
       if (st.results[st.i] === undefined) {
         const q = st.quiz[st.i];
         st.results[st.i] = { text: "", correct: false };
-        const srs = loadSrs(); recordAnswer(srs, q.key, false); saveSrs(srs);
+        if (q.key) { const srs = loadSrs(); recordAnswer(srs, q.key, false); saveSrs(srs); }
         renderLesson();
       }
       break;
