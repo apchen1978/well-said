@@ -5,8 +5,8 @@ import { TRACKS, trackLevels, allLessons, findLesson, nextLesson, readingLevels,
 
 const bank = JSON.parse(readFileSync(new URL("../codex/data/questions.json", import.meta.url), "utf8"));
 
-test("the curriculum has four tracks, each with levels, units and lessons", () => {
-  assert.deepEqual(TRACKS.map((t) => t.id), ["vocab", "phrase", "grammar", "reading"]);
+test("the curriculum has five tracks, each with levels, units and lessons", () => {
+  assert.deepEqual(TRACKS.map((t) => t.id), ["vocab", "phrase", "grammar", "reading", "biz"]);
   for (const track of TRACKS) {
     const levels = trackLevels(track.id, bank.groups);
     assert.ok(levels.length >= 3, `${track.id} has at least three levels`);

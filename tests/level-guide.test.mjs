@@ -48,7 +48,7 @@ test("the Business Everyday page shows a short line for the chosen level", () =>
 
 test("the new file is cached, versions moved up, and the other files were left alone", () => {
   assert.match(sw, /"js\/level-guide\.js"/);
-  assert.match(sw, /toeic950-codex-v188/);
+  assert.match(sw, /toeic950-codex-v189/);
 });
 
 test("level guide wording keeps to the site rules", () => {

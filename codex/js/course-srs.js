@@ -76,7 +76,7 @@ export const spellingMatches = (typed, term) => normalizeSpelling(typed) === nor
 // Paraphrases (items with an alternative) alternate meaning and "closest alternative".
 export function questionKind(trackId, index, term, canSpeak = true, item = null) {
   let kinds = ["meaning", "listen", "spell"];
-  if (trackId === "phrase") kinds = item?.note ? ["meaning", "alt"] : item && !item.example ? ["say", "meaning"] : ["say", "cloze", "listen", "meaning"];
+  if (trackId === "phrase" || trackId === "biz") kinds = item?.note ? ["meaning", "alt"] : item && !item.example ? ["say", "meaning"] : ["say", "cloze", "listen", "meaning"];
   let kind = kinds[index % kinds.length];
   if (kind === "listen" && !canSpeak) kind = trackId === "phrase" ? "say" : "meaning";
   if (kind === "spell" && (/\s|\.\.\.|…/.test(term.trim()) || term.length > 16)) kind = "meaning";

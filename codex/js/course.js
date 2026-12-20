@@ -1,4 +1,4 @@
-// course.js: the structured curriculum. Four tracks (vocabulary, phrases, grammar, reading),
+// course.js: the structured curriculum. Five tracks (vocabulary, phrases, grammar, reading, business),
 // each split into levels, units and short lessons, built from the existing original content.
 // Data only; course-view.js renders it. Progress stays in this browser (localStorage).
 import { ENTRY_VOCABULARY } from "./entry-vocab.js";
@@ -9,6 +9,9 @@ import { COLLOCATIONS, PARAPHRASES, EMAIL_PHRASES } from "./phrases.js";
 import { ENTRY_GRAMMAR } from "./entry-grammar.js";
 import { GRAMMAR } from "./grammar.js";
 import { articleMetrics } from "./course-glossary.js";
+import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
+import { MEETING_GROUPS } from "./meeting-kit.js";
+import { TONE_SCENARIOS } from "./tone-calibration.js";
 
 export const PROGRESS_KEY = "wellsaid.course.v1";
 
@@ -92,6 +95,57 @@ function grammarLevels() {
   ];
 }
 
+// Business: the workplace content (scenarios, meeting phrases, tone) as one track with lessons.
+// Scenario and tone lessons use the grammar lesson shape (a "topic": what to read first, then questions);
+// meeting phrases are card lessons.
+function scenarioTopic(sc) {
+  return {
+    id: `biz-${sc.level}-${sc.id}`, title: sc.title,
+    labels: { rule: "情境", examples: "這幾句會用到", trap: "寫寫看" },
+    rule: sc.intro,
+    examples: sc.keys.map(([en, zh, use]) => [en, use ? `${zh}（${use}）` : zh]),
+    trap: `${sc.writing.prompt} 參考：${sc.writing.en}`,
+    quiz: sc.tasks.map((t) => ({ q: t.q, options: t.options, answer: t.answer, why: t.why, wrong: t.wrong, zh: true })),
+  };
+}
+function toneTopic(tc) {
+  const order = tc.options;
+  return {
+    id: tc.id, title: tc.titleZh,
+    labels: { rule: "情境", clues: "這一課要練", start: "選出最好的說法 →" },
+    rule: tc.situationZh,
+    clues: [`${tc.tag} · ${tc.titleEn}`, "三種說法：太直白、太客套，和剛好的專業版。先自己判斷，再看說明。"],
+    quiz: [{ q: "哪一句最適合這個情境？", options: order.map((o) => o.text), answer: order.findIndex((o) => o.tone === "wellSaid"), why: tc.takeawayZh, wrong: order.map((o) => (o.tone === "wellSaid" ? null : o.verdictZh)), zh: true }],
+  };
+}
+function businessLevels() {
+  const scenarioUnits = (level) => {
+    const list = BUSINESS_SCENARIOS.filter((sc) => sc.level === level);
+    const names = [["見面、電話與郵件", "Meeting, calls & email"], ["報價、訂單與客訴", "Quotes, orders & complaints"]];
+    return [list.slice(0, 4), list.slice(4)].filter((g) => g.length).map((group, gi) => ({
+      id: `biz.${level}.${gi + 1}`, no: pad(gi + 1), title: names[gi][0], titleEn: names[gi][1],
+      lessons: group.map((sc) => ({ id: `biz.${level}.${sc.id}`, kind: "scenario", title: sc.title, titleEn: "", topic: scenarioTopic(sc), minutes: 5 })),
+    }));
+  };
+  const meetingUnits = chunk(MEETING_GROUPS, 3).map((groups, ui) => ({
+    id: `biz.meeting.${ui + 1}`, no: pad(ui + 1), title: ui ? "推進與收尾" : "開場與討論", titleEn: ui ? "Moving on & wrapping up" : "Opening & discussion",
+    lessons: groups.map((g) => ({
+      id: `biz.meeting.${g.id}`, kind: "cards", title: g.labelZh, titleEn: g.labelEn, minutes: 4,
+      items: g.phrases.map((p) => ({ term: p.en, pos: p.cue, meaning: p.zh, example: "", exampleZh: "" })),
+    })),
+  }));
+  const toneUnits = chunk(TONE_SCENARIOS, 4).map((list, ui) => ({
+    id: `biz.tone.${ui + 1}`, no: pad(ui + 1), title: ui ? "語氣練習 2" : "語氣練習 1", titleEn: `Say it better ${ui + 1}`,
+    lessons: list.map((tc) => ({ id: `biz.tone.${tc.id}`, kind: "scenario", title: tc.titleZh, titleEn: tc.titleEn, topic: toneTopic(tc), minutes: 3 })),
+  }));
+  return [
+    { id: "basic", label: "情境入門", labelEn: "Scenarios", blurb: "寒暄、電話、郵件到報價、訂單、客訴：先看會用到的句子，再選出最得體的說法。", units: scenarioUnits("beginner") },
+    { id: "more", label: "情境進階", labelEn: "More scenarios", blurb: "同樣七個情境，換成更完整、更專業的說法。", units: scenarioUnits("intermediate") },
+    { id: "meeting", label: "會議", labelEn: "Meetings", blurb: "跨國會議最常用的 24 句：開場、轉場、推進到收尾。", units: meetingUnits },
+    { id: "tone", label: "語氣", labelEn: "Tone", blurb: "同一件事三種說法：太直白、太客套，和剛好的專業版。", units: toneUnits },
+  ];
+}
+
 // Reading: levels by passage structure, units by the kind of document.
 const GENRES = [
   ["email", "電子郵件與信件", "Emails & letters", /mail|letter|reply|message from/i],
@@ -158,11 +212,12 @@ export const TRACKS = [
   { id: "phrase", title: "片語", titleEn: "Phrases", tagline: "把字組成會說的句子：常用說法、搭配詞與改寫。", color: "teal" },
   { id: "grammar", title: "文法", titleEn: "Grammar", tagline: "一課一個規則：重點、例句、陷阱，再做題確認。", color: "violet" },
   { id: "reading", title: "閱讀", titleEn: "Reading", tagline: "郵件、公告、報導到三篇對照，練出讀懂商務文件的節奏。", color: "amber" },
+  { id: "biz", title: "商務情境", titleEn: "Business", tagline: "寒暄、報價、開會到語氣拿捏：把學過的英文用在真實的工作場合。", color: "rose" },
 ];
 
 let cachedLevels = null;
 export function trackLevels(trackId, readingGroups = null) {
-  cachedLevels ??= { vocab: vocabularyLevels(), phrase: phraseLevels(), grammar: grammarLevels() };
+  cachedLevels ??= { vocab: vocabularyLevels(), phrase: phraseLevels(), grammar: grammarLevels(), biz: businessLevels() };
   if (trackId === "reading") return readingGroups ? readingLevels(readingGroups) : [];
   return cachedLevels[trackId] ?? [];
 }
