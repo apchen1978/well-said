@@ -1,0 +1,70 @@
+export const buyers = [
+  ["David Miller","Purchasing Director","New York","想控制進貨成本，會直接追問你憑什麼比別人貴。","We like your curtain samples, but we have a lower offer. Can you take 10% off your price?","樣品我們喜歡，但另一家報價更低。你們能降價 10% 嗎？","What would justify paying more for your curtains?","你們的窗簾為什麼值得多付這筆錢？"],
+  ["Charlotte Bennett","Category Manager","London","看重系列定位，希望你解釋價差和陳列價值。","The collection looks promising. Could you bring the price down by 10% to fit our range?","這個系列很有潛力。能降價 10% 以符合我們的價格帶嗎？","What makes this collection worth the extra shelf space?","為什麼值得為這個系列多留陳列空間？"],
+  ["Markus Weber","Procurement Manager","Frankfurt","要能向採購團隊交代規格、品質和文件。","I need to justify this quote internally. Can you offer a 10% reduction?","我需要向內部說明這份報價。可以降價 10% 嗎？","Which specifications can you document for our review?","你能提供哪些規格文件供我們審查？"],
+  ["Yuki Tanaka","Import Manager","Tokyo","在意批次穩定性，願意先談試單再看長期合作。","We’d like to start with a trial order. Would you consider a 10% discount?","我們想先試單，你們願意考慮九折嗎？","How would we check consistency on a repeat order?","再下單時，我們怎麼核對品質是否一致？"],
+  ["Omar Hassan","Managing Director","Dubai","會拿後續採購量交換首單條件，注意哪些量已確認。","If we discuss a longer partnership, could you give us 10% off the first order?","如果談長期合作，首單能給我們九折嗎？","What would you need from me to review a volume discount?","你需要我提供什麼，才能評估數量折扣？"],
+  ["Sophie Clarke","Retail Buyer","Sydney","需要趕上陳列檔期，會追問到貨時間與款式組合。","I like the samples, but the launch budget is tight. Is there room for a 10% cut?","我喜歡樣品，但上市預算很緊。可以降 10% 嗎？","How could we simplify the range without missing the launch?","如何縮減系列，又不錯過上市檔期？"]
+];
+export const phases=["確認價差","釐清規格","交換條件","守住權限","確認下一步"];
+export const samples=[
+  "Could we check whether both quotes cover the same fabric and freight terms?",
+  "Could you share the specifications so we can compare the two offers fairly?",
+  "If you can confirm the initial order volume, I can ask our team to review the price.",
+  "Any change to the price or shipping schedule would need approval from our team.",
+  "Could you send the final quantities? I’ll check with our team and follow up by email."
+];
+export const hints=[
+  "先接住對方的預算壓力，再問兩份報價有沒有包含同樣的規格與運費。",
+  "挑一項可以核對的差異。想想布料成分、是否加襯或貿易條件。",
+  "用 If you can… 提出交換條件，把試單和預估全年採購量分開。",
+  "說清楚你能做的是提交審核，交期也要另查。",
+  "用一句話交代誰提供數量、誰回覆，以及用什麼方式確認。"
+];
+export const guide={
+  compare:["先問報價基準，避免直接接受對方的價格前提。","Are both quotes based on the same specifications?","核對規格或運費是否一致。","Could we compare the two offers on the same basis?","We need to compare like for like before discussing price."],
+  volume:["用 if 引出客人能交換的條件。","If you confirm the volume, I can request a price review.","請買方先確認首批訂量。","Would you be able to confirm the initial volume?","We need a confirmed order quantity before reviewing the price."],
+  payment:["用 could 表示可以爭取，保留核准空間。","If we could shorten the payment term, I could request a price review.","帳期變短可以換取重新評估，不能自動換到折扣。","Would you consider a shorter payment term so I could revisit the price with our team?","We would need shorter payment terms before considering a revised price."],
+  delivery:["用 check 或 confirm 區分查詢和保證。","I need to check the shipping schedule before confirming a date.","區分出貨日與到貨日，先取得可行的排程。","May I check the schedule before I confirm a shipping date?","I can’t commit to a shipping date without checking the schedule."],
+  approval:["把能做的動作與還沒核准的結果分開。","I can take this to management, but I can’t approve a discount today.","保留核准權，同時給買方明確下一步。","Could I take this back to our team for review?","Any discount requires approval. I can submit a request today."],
+  close:["用主詞與動詞說明誰要做什麼。","Once you send the figures, I’ll review them with my team and follow up.","約定一個回覆節點，別把回覆時間說成出貨承諾。","Would it work if I followed up after our review?","Please send the final quantities so we can complete the review."]
+};
+export function topic(s,i){
+  if(/payment|credit|帳期|付款|賬期/i.test(s))return "payment";
+  if(/ship|schedule|delivery|交期|到貨|出貨/i.test(s))return "delivery";
+  if(/volume|quantit|units|數量|訂量|采购量|採購量/i.test(s))return "volume";
+  if(/approv|management|discount|cannot|can’t|can't|核准|折扣|降價|主管/i.test(s))return "approval";
+  if(/compar|spec|freight|fabric|規格|比較|運費/i.test(s))return "compare";
+  return ["compare","compare","volume","approval","close"][i];
+}
+export function risk(s){
+  const text=s.toLowerCase().replaceAll("’","'");
+  return /\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|shall|are able to|confirm)\s+(?:give|offer|lower|reduce|take|match|cut|ship|deliver|guarantee|promise|confirm (?:the )?(?:discount|date))|\b(?:guaranteed|you can have|you get|you'll get|deal!|we agree|consider it done)\b|^(?:yes|sure|ok(?:ay)?)[.! ]*$/i.test(text);
+}
+export function coach(s,i){
+  const goal=topic(s,i);
+  const [language,phrase,commercial]=guide[goal];
+  const correction=/better than them\b/i.test(s)?'比較的是兩款產品。把 “better than them” 改成 “better than theirs”，再說明依據。':
+    /\bgive you \d+% discount/i.test(s)?'discount 是可數名詞。這裡說 “give you a 10% discount”。':
+    /\b(can|could|would) you please kindly/i.test(s)?"please 和 kindly 留一個就好，問句會更自然。":
+    /\b(can't|cannot|no way)\b/i.test(s)?"拒絕後補上一個你能做的動作，例如 I can check…，讓對話持續。":language;
+  if(risk(s))return [correction,"I can request a review, but I can’t commit to a change yet.","買家可能把你的話當成正式承諾。下一句先澄清「可爭取」與「已核准」的差別。","先澄清權限，再談條件"];
+  if(/better|quality/i.test(s)&&!/spec|test|sample|compar/i.test(s))return [correction,"I can’t offer a 10% discount, but could we compare the fabric specifications first?","只說品質好，買家很難向內部交代價差。先問對方用哪項規格比較，不要編造測試結果。","補一項可核對的依據"];
+  return [correction,phrase,commercial,hints[Math.min(4,i+1)]];
+}
+export function nextBuyer(s,i,b){
+  if(i===4 && risk(s))return ["I’ll hold off on a decision until you confirm those terms in writing.","在你書面確認這些條件之前，我會暫緩決定。"];
+  if(risk(s))return ["Before I pass that on, is this approved or still subject to review?","在我轉告團隊之前，這已經核准了，還是仍待確認？"];
+  if(i===4)return ["Thank you. I’ll wait for written confirmation before making a decision.","謝謝。在做決定之前，我會等書面確認。"];
+  if(i===3)return ["What exactly will you check, and how will you get back to me?","你會確認哪些項目？要怎麼回覆我？"];
+  if(i===2)return ["If we adjust the terms, can you still guarantee the original shipping date?","如果調整條件，你還能保證原出貨日嗎？"];
+  if(i===1)return ["What would you need from us to reconsider the unit price?","重新討論單價前，你需要我們提供什麼？"];
+  if(/quality|better/i.test(s))return ["Every supplier says that. What exactly would I be paying more for?","每家供應商都這樣說。我多付的錢究竟買到什麼？"];
+  if(topic(s,i)==="payment")return ["Are you asking us to pay sooner? How would that affect the price review?","你的意思是要提早付款？這會如何影響價格審核？"];
+  if(topic(s,i)==="volume")return ["Would you base the review on our first order or our annual forecast?","你會依首單數量還是全年預估量評估？"];
+  if(/spec|freight|compare|fabric/i.test(s))return ["I don’t have the full breakdown. Which details would you need to compare?","我沒有完整明細，你需要哪些資料來比較？"];
+  return buyers[b].slice(6);
+}
+export function safeText(text){
+  return !/@|https?:\/\/|(?:\d[\s()+.-]*){8}|(?:sk-|AIza)[\w-]{10,}|(?:USD|NT\$|\$|€|￥|AED)\s*\d/i.test(text);
+}

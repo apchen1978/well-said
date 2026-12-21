@@ -59,7 +59,8 @@ export function swItemHtml(id, drafts) {
   const header = `<div class="page-head-row"><button type="button" class="btn small" data-action="sw-open">← 回列表</button><button type="button" class="btn small" data-action="home">回首頁</button></div>
     <section class="card"><p class="section-kicker">${esc(item.kind === "email" ? "WRITING · EMAIL" : item.kind === "essay" ? "WRITING · OPINION" : "SPEAKING")}</p><h1>${esc(item.title)}</h1><p class="zh-line" lang="zh-Hant">${esc(item.titleZh)}</p></section>`;
   const body = item.incoming
-    ? `<section class="card"><div class="passage">${lines(item.incoming)}</div><div class="zh-passage" lang="zh-Hant"><p class="zh-label">中文翻譯</p><div class="passage zh-doc">${lines(item.incomingZh)}</div></div>${tasks}</section>
+    ? `<section class="card"><div class="passage">${lines(item.incoming)}</div><div class="zh-passage" lang="zh-Hant"><p class="zh-label">中文翻譯</p><div class="passage zh-doc">${lines(item.incomingZh)}</div></div>${tasks}
+      ${item.id==="tw-price-negotiation"?'<a class="btn primary" href="./negotiation.html">換你上場：和買家談 10% 折扣 ↗</a>':""}</section>
       <section class="card"><h3>Your answer 你的作答 <span class="muted" id="sw-count">0 字 · 目標 ${esc(item.words)} 字</span></h3>
         <textarea id="sw-text" class="sw-text" rows="12" data-id="${esc(item.id)}" placeholder="Write here… 在這裡寫（只存在這台裝置）"></textarea>
         <div class="row"><button type="button" class="btn" data-action="sw-timer" data-minutes="${item.minutes}">開始 ${item.minutes} 分鐘計時</button><span class="timer" id="sw-clock">--:--</span></div></section>`

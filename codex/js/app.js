@@ -1121,6 +1121,7 @@ function renderHome(keepGroups = false) {
         <button class="btn small" data-action="home-jump" data-target="nav-sw">02 說與寫</button>
         <button class="btn small" data-action="home-jump" data-target="nav-meeting">03 會議</button>
         <button class="btn small" data-action="home-jump" data-target="nav-tone">04 語氣</button>
+        <a class="btn primary small" href="./negotiation.html">談判實戰室 · Negotiation Studio ↗</a>
       </div>
     </header>
     ${businessHomeCard(selectedBusinessLevel())}
