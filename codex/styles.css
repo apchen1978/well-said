@@ -2472,6 +2472,13 @@ body:has(.home-nav) .cx-sheet { bottom: 84px; }
 .cx-intro-en { font-family: var(--cx-serif); font-size: 1.08rem; line-height: 1.55; color: var(--cx-ink); }
 .cx-fill { padding: 0 3px; border-radius: 4px; background: color-mix(in srgb, var(--cx-accent) 14%, transparent); color: var(--cx-ink); font-weight: 600; }
 .cx-fill.is-empty { background: transparent; border: 1px dashed color-mix(in srgb, var(--cx-accent) 60%, transparent); color: var(--muted); font-weight: 400; }
+/* One way back on every page below home (backbar.js) */
+.ws-backbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 12px; }
+.ws-backbar button { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, transparent); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.ws-backbar .ws-back { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-backbar .ws-home { margin-left: auto; color: var(--brand); }
+.ws-backbar button:hover { border-color: var(--brand); }
+.ws-backbar button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 /* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */
 :root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
 .motion-ready .m-wait { opacity: 0; transform: translateY(10px); }

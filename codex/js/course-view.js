@@ -15,6 +15,7 @@ import { PLACEMENT_TRACKS, buildPlacement, placementResult, loadPlacement, saveP
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal, minutesOn, streak } from "./course-goal.js";
 import { weekRecap, recapHtml, rangeLabel, saveRecapImage } from "./course-recap.js";
 import { mgReason, mgHtml, animateMg } from "./course-mg.js";
+import { backbarHtml } from "./backbar.js";
 import { WARMUPS, INTROS, INTRO_FIELDS, loadIntro, saveIntro, fillParts, fillText, fillZh } from "./biz-warmup.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
@@ -190,8 +191,11 @@ export function renderCourseRoute(app) {
   return true;
 }
 
+// The back bar goes one level up the breadcrumb (from the course map: back to the home page's course section).
 function crumbs(parts) {
-  return `<nav class="cx-crumbs" aria-label="課程位置"><a href="#" data-action="course-home">首頁</a>${parts.map(([label, hash]) => hash ? `<span aria-hidden="true">›</span><a href="${hash}" data-action="course-go" data-hash="${hash}">${esc(label)}</a>` : `<span aria-hidden="true">›</span><span aria-current="page">${esc(label)}</span>`).join("")}</nav>`;
+  const up = [...parts].reverse().find(([, hash]) => hash);
+  const parent = up ? { label: up[0], action: "course-go", data: { hash: up[1] } } : { label: "課程", action: "ws-up", data: { target: "nav-course" } };
+  return `${backbarHtml(parent)}<nav class="cx-crumbs" aria-label="課程位置"><a href="#" data-action="course-home">首頁</a>${parts.map(([label, hash]) => hash ? `<span aria-hidden="true">›</span><a href="${hash}" data-action="course-go" data-hash="${hash}">${esc(label)}</a>` : `<span aria-hidden="true">›</span><span aria-current="page">${esc(label)}</span>`).join("")}</nav>`;
 }
 
 // ---------- hub ----------
