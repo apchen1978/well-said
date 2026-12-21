@@ -1,3 +1,4 @@
+import {aiGuide} from "./ai-guide.js";
 import {buyers,phases,hints,samples,coach,nextBuyer,topic,guide,risk,safeText} from "./negotiation-rules.js";
 const $=id=>document.getElementById(id);
 const say=(id,s)=>$(id).textContent=s;
@@ -51,7 +52,8 @@ function draw(){
   $("composer").hidden=done;$("finish").hidden=!done;
   $("reply").value=room().draft;
   say("notice","");
-  say("settings",options[mode]+"　⌄");
+  say("settings",mode===0?"用自己的 AI":(mode===1?"複製貼回":"Gemini")+"　⌄");
+  $("settings").setAttribute("aria-label","用自己的 AI，目前為"+options[mode]);
   say("submit",mode?"預覽指令　→":"回覆買家　→");
   say("disclosure",["預寫對話與規則提示，非即時 AI。進度僅保留在本頁。","手動複製貼回，不會自動傳送文字。","僅確認後傳送預覽中的文字。"][mode]);
   showCoach();
@@ -95,14 +97,31 @@ function dialog(name){
   return $("content");
 }
 $("close").onclick=close;$("modal").oncancel=close;window.addEventListener("pagehide",close);
-$("settings").onclick=()=>{
-  const box=dialog("選擇陪練方式");
-  ["免登入，用預寫買家對話與本機規則練習。","將指令貼到慣用的 AI 聊天室，再貼回結果。","使用自己的金鑰直接連線 Google，每次送出前確認。"].forEach((help,i)=>{
-    const b=addButton(box,options[i],()=>{mode=i;close();draw()},"choice");
-    b.append(node("small","",help));b.setAttribute("aria-pressed",String(mode===i));
-  });
-  box.append(node("p","fine","切換不會清除回合。外部模式只使用本場文字，不讀取其他課程、錄音或學習紀錄。"));
-};
+$("settings").onclick=()=>aiGuide($("settings"),{
+  dark:true,
+  title:"讓海外買家接著你的英文追問，再看兩位教練的建議。",
+  manual:{
+    steps:["輸入英文或按「試填一句」，再按「預覽指令」。","複製指令，貼到 AI 聊天室送出。","把五行回覆貼回來，核對後按「確認加入本回合」。"],
+    cta:"切換到複製貼回"
+  },
+  gemini:{
+    steps:["輸入英文或按「試填一句」，再按「預覽指令」。","檢查本場對話，輸入金鑰後按「確認送至 Gemini」。","先看買家追問和教練建議，再決定是否加入本回合。"],
+    cta:"切換到 Gemini"
+  },
+  note:"僅送出預覽文字，不含其他課程或錄音。請移除個資與機密，每次送出後清空金鑰。",
+  sample:"免金鑰試用會使用預寫對話。切換方式會保留本場回合與草稿。",
+  start(type){
+    mode=type==="manual"?1:type==="gemini"?2:0;
+    draw();
+    if(turn()===5){
+      say("notice","本場已完成。請換一位買家或按「重練」。");
+      $("restart").focus();
+    }else{
+      say("notice",mode?options[mode]+" · 先寫一句英文，再按「預覽指令」。":"預寫示範 · 不會連接外部 AI。");
+      $("reply").focus();
+    }
+  }
+});
 function insert(text){
   room().draft=text;$("reply").value=text;close();$("reply").focus();
   say("notice","已放入草稿，尚未回覆。");
