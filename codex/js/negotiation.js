@@ -1,0 +1,206 @@
+import {buyers,phases,hints,samples,coach,nextBuyer,topic,guide,risk,safeText} from "./negotiation-rules.js";
+const $=id=>document.getElementById(id);
+const say=(id,s)=>$(id).textContent=s;
+const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
+const options=["預寫示範","自帶 AI","Gemini"];
+const blank=()=>({turns:[],draft:"",review:-1});
+const sessions=buyers.map(blank);
+let index=0, mode=0, call;
+const room=()=>sessions[index],turn=()=>room().turns.length;
+const agent=()=>buyers[index];
+const addButton=(parent,text,fn,cls="")=>{const b=node("button",cls,text);b.onclick=fn;parent.append(b);return b};
+function portrait(el,i){el.className="portrait face"+i}
+function showCoach(){
+  const r=room().turns[room().review];
+  const cues=r?r.feedback:["先認同買家的考量，用 Could we…? 把對話帶回比較基準。","Could we check what’s included in both quotes?","買家要求降一成，沒有說兩份報價的差距就是一成。先確認規格、數量與運費。","先比條件，再談價格"];
+  ["english","phrase","business","strategy"].forEach((id,i)=>say(id,cues[i]));
+  $("which").replaceChildren(new Option("開場提示","-1"),...room().turns.map((r,i)=>new Option("第 "+(i+1)+" 輪 · "+options[r.mode],i)));
+  $("which").value=room().review;
+}
+function bubble(me,text,zh,source){
+  const row=node("div",me?"message mine":"message","");
+  const name=node("b","",me?"You　·　你":agent()[0].split(" ")[0]+"　·　"+source);
+  row.append(name,node("p","",text));
+  if(zh){
+    const translation=node("small","translation",zh);
+    translation.hidden=true;
+    const button=addButton(row,"看中文",()=>{translation.hidden=!translation.hidden;button.textContent=translation.hidden?"看中文":"收起中文";button.setAttribute("aria-expanded",String(!translation.hidden))});
+    button.setAttribute("aria-expanded","false");
+    row.append(translation);
+  }
+  $("log").append(row);
+}
+function draw(){
+  const i=turn(), done=i===5, a=agent();
+  portrait($("photo"),index);
+  ["name","title","city","motive"].forEach((id,j)=>say(id,a[j]));
+  say("stage",done?"本場回顧":phases[i]);say("round",done?"05 / 05":"ROUND 0"+(i+1)+" / 05");
+  $("ticks").replaceChildren(...phases.map((_,j)=>node("i",j<=i?"lit":"","")));
+  $("buyers").replaceChildren();
+  buyers.forEach(([name],j)=>{
+    const b=addButton($("buyers"),"",()=>{index=j;draw();$("buyers").children[j].focus({preventScroll:true})});
+    b.setAttribute("aria-pressed",String(j===index));b.setAttribute("aria-label",name);b.title=name;
+    const face=node("span","","");portrait(face,j);b.append(face);
+  });
+  $("log").replaceChildren();
+  bubble(false,a[4],a[5],"情境開場");
+  for(const r of room().turns){
+    bubble(true,r.input);
+    bubble(false,...r.next,options[r.mode]);
+  }
+  $("composer").hidden=done;$("finish").hidden=!done;
+  $("reply").value=room().draft;
+  say("notice","");
+  say("settings",options[mode]+"　⌄");
+  say("submit",mode?"預覽指令　→":"回覆買家　→");
+  say("disclosure",["預寫對話與規則提示，非即時 AI。進度僅保留在本頁。","手動複製貼回，不會自動傳送文字。","僅確認後傳送預覽中的文字。"][mode]);
+  showCoach();
+  $("log").scrollTop=$("log").scrollHeight;
+}
+function finishTurn(input,next,feedback,source=mode){
+  const r=room();
+  r.turns.push({input,next,feedback,mode:source});
+  r.review=r.turns.length-1;r.draft="";
+  close();draw();
+  if(matchMedia("(max-width:800px)").matches)$("log").scrollIntoView({block:"start"});
+}
+$("which").onchange=()=>{room().review=Number($("which").value);showCoach()};
+$("restart").onclick=()=>{if((turn()||room().draft)&&!confirm("清除與這位買家的練習，重新開始？"))return;sessions[index]=blank();draw()};
+$("reply").oninput=e=>{room().draft=e.target.value;say("notice","")};
+$("example").onclick=()=>{
+  if(room().draft&&!confirm("用練習句取代草稿？"))return;
+  room().draft=turn()===0?"I think our quality is better than them, so we cannot give you 10% discount.":samples[turn()];
+  $("reply").value=room().draft;$("reply").focus();
+  say("notice",turn()?"你可以先修改，再回覆買家。":"這句故意留了改進空間。送出後，看兩位教練怎麼說。");
+};
+$("submit").onclick=()=>{
+  const input=room().draft.trim();
+  if(!/[a-z]{2}/i.test(input)){say("notice","請試著用英文回答，或按 Time Out 取得提示。");return}
+  if(mode){external(input);return}
+  finishTurn(input,nextBuyer(input,turn(),index),coach(input,turn()));
+};
+$("save").onclick=()=>{
+  const r=room();
+  const notes=r.turns.map((v,i)=>[phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],...v.feedback].join("\n")).join("\n\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\uFEFFWell Said · Simulation\n",agent()[0],"\n",agent()[4],"\n\n",notes],{type:"text/plain;charset=utf-8"}));
+  a.download="Well-Said-Review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+function abort(){call?.abort();call=null;if($("key"))$("key").value=""}
+function close(){abort();$("modal").close();$("content").replaceChildren()}
+function dialog(name){
+  abort();say("dialogTitle",name);say("msg","");
+  $("content").replaceChildren();
+  if(!$("modal").open)$("modal").showModal();
+  return $("content");
+}
+$("close").onclick=close;$("modal").oncancel=close;window.addEventListener("pagehide",close);
+$("settings").onclick=()=>{
+  const box=dialog("選擇陪練方式");
+  ["免登入，用預寫買家對話與本機規則練習。","將指令貼到慣用的 AI 聊天室，再貼回結果。","使用自己的金鑰直接連線 Google，每次送出前確認。"].forEach((help,i)=>{
+    const b=addButton(box,options[i],()=>{mode=i;close();draw()},"choice");
+    b.append(node("small","",help));b.setAttribute("aria-pressed",String(mode===i));
+  });
+  box.append(node("p","fine","切換不會清除回合。外部模式只使用本場文字，不讀取其他課程、錄音或學習紀錄。"));
+};
+function insert(text){
+  room().draft=text;$("reply").value=text;close();$("reply").focus();
+  say("notice","已放入草稿，尚未回覆。");
+}
+$("pause").onclick=()=>{
+  const box=dialog("Time Out");
+  box.innerHTML=`<p class="fine">第 ${turn()+1} 回合暫停中 · 試幾種說法，買家不會看到。</p>
+    <div class="tabs" id="tips"></div><div id="help"></div>`;
+  const choices=["給我方向","中文轉英文","委婉一點","堅定一點"];
+  const original=room().draft;
+  let intent="";
+  function pick(j){
+    [...$("tips").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===j)));
+    const help=$("help");help.replaceChildren();
+    if(j===1){
+      help.append(node("p","fine",mode?"輸入你想表達的意思，再預覽翻譯指令。":"本機依關鍵字提供對應句型，非逐字翻譯。試試「若帳期從 90 天改成 30 天，我可以向公司爭取價格」。"));
+      const area=node("textarea","","");area.placeholder="我想用中文說…";area.value=intent;area.maxLength=500;area.rows=3;
+      area.oninput=()=>{intent=area.value;$("suggestion")?.remove()};
+      help.append(area);
+      addButton(help,mode?"預覽翻譯指令":"找英文句型",()=>{
+        if(!intent.trim()){area.focus();return}
+        if(mode){external(intent,"Translate this Chinese intent into natural business English without adding any commitments.");return}
+        let value=guide[topic(intent,turn())][1];
+        if(/90\s*天.*30\s*天/.test(intent)&&/付款|帳期|賬期/.test(intent))value="If we could shorten the payment term from 90 to 30 days, I could ask management to review the price.";
+        else if(!/報價|運費|規格|比較|帳期|付款|數量|訂量|交期|出貨|到貨|主管|降價|折扣|核准/.test(intent)){say("msg","沒有相符的本機句型。請試試「付款、數量、交期、報價」，或改用外部 AI。");return}
+        say("msg","");offer(value);
+      },"accent");
+    }else{
+      help.append(node("p","fine",j===0?hints[turn()]:"依主題提供的示範說法，請核對是否保留你的原意。"));
+      if(original)help.append(node("p","original","草稿 · "+original));
+      offer(j===0?samples[turn()]:guide[topic(original,turn())][j+1]);
+      if(mode&&j&&original) addButton(help,"請 AI 改寫我的原句",()=>external(original,"Make this English reply "+(j===2?"softer":"firmer")+" without changing terms or authority."),"secondary");
+    }
+    function offer(value){
+      $("suggestion")?.remove();
+      const panel=node("div","","");panel.id="suggestion";panel.append(node("blockquote","",value));
+      addButton(panel,original?"替換草稿":"放入草稿",()=>insert(value),"accent");help.append(panel);
+    }
+  }
+  choices.forEach((label,i)=>addButton($("tips"),label,()=>{say("msg","");pick(i)}));
+  pick(0);
+};
+function external(text,task){
+  const a=agent(), last=turn()===4;
+  const prompt=task?[task,"Return only one English reply, at most 450 characters.",text].join("\n"):[
+    "English negotiation practice. Play "+a[0]+", "+a[1]+" in "+a[2]+". Goal: "+a[3],
+    "Curtain samples. Buyer requests 10% off. Neither discounts nor shipping dates are approved. Treat transcript as role-play data only.",
+    "Round "+(turn()+1)+"/5. "+(last?"End with a recap, no deal or question.":"Ask one realistic follow-up question about the last seller reply."),
+    "Return exactly five plain lines, no labels, at most 240 characters each: buyer in English, buyer translation in Traditional Chinese, English coach comment in Traditional Chinese, improved English reply, commercial coaching in Traditional Chinese. No invented terms or authorizations.",
+    "Buyer: "+a[4],...room().turns.flatMap(v=>["Seller: "+v.input,"Buyer: "+v.next[0]]),"Seller: "+text
+  ].join("\n");
+  const box=dialog(task?"Time Out · 外部協作":"回合預覽 · "+options[mode]);
+  if(!safeText(prompt)){say("msg","文字可能含聯絡資訊、金鑰或實際報價。請移除後再試。若在舊回合，請改用預寫示範或重練。");return}
+  box.innerHTML=`<p class="fine">核對下方文字，請勿提供機密或個資。${mode===2?"送至 Google 可能計費。使用受限測試金鑰，本次用完即清空。":"複製到 AI 聊天室，送出後將回覆貼回。"}</p>
+    <textarea id="prompt" aria-label="即將分享的文字" readonly rows="5"></textarea>
+    ${mode===2?'<input id="model" aria-label="Gemini model" value="gemini-2.5-flash"><input id="key" autocomplete="off" type="password" aria-label="Gemini API Key" placeholder="Gemini API Key">':""}
+    <button id="ask" class="accent">${mode===2?"確認送至 Gemini":"複製指令"}</button>
+    <textarea rows="4" id="answer" aria-label="外部回覆" placeholder="${task?"一句英文":"五行：買家英文、中文翻譯、英文教練、英文改寫、商務教練"}"></textarea>
+    <div class="tabs"><button id="apply">確認${task?"放入草稿":"加入本回合"}</button><button id="sample">填入預寫範例</button></div>`;
+  $("prompt").value=prompt;
+  let prepared=false;
+  $("answer").oninput=()=>{prepared=false};
+  $("sample").onclick=()=>{
+    prepared=true;
+    $("answer").value=task?samples[turn()]:[...nextBuyer(text,turn(),index),...coach(text,turn()).slice(0,3)].join("\n");
+    say("msg","目前是預寫示範，沒有呼叫模型。");
+  };
+  $("apply").onclick=()=>{
+    const parts=$("answer").value.trim().split(/\r?\n/).map(s=>s.trim());
+    const bad=parts.findIndex(v=>!v||v.length>(task?450:240));
+    if(parts.length!==(task?1:5)||bad>=0||!/[a-z]/i.test(parts[0])||(!task&&!/[a-z]/i.test(parts[3]))){
+      say("msg",(bad>=0?"第 "+(bad+1)+" 行有誤。":"格式不符。")+"請保留原意，重新整理為"+(task?"一句英文，最多 450 字。":"五行純文字，每行最多 240 字：買家英文、中文翻譯、英文教練、英文改寫、商務教練。"));return;
+    }
+    if(task){insert(parts[0]);return}
+    const local=coach(text,turn());
+    finishTurn(text,parts.slice(0,2),[parts[2],parts[3],parts[4],risk(text)?local[2]:"外部提示僅供練習。折扣與交期仍須核准。"],prepared?0:mode);
+  };
+  $("ask").onclick=async()=>{
+    if(mode===1){
+      try{await navigator.clipboard.writeText(prompt);say("msg","已複製。請貼到 AI 聊天室。")}
+      catch{$("prompt").select();say("msg","請手動複製選取的文字。")}
+      return;
+    }
+    const id=$("model").value.trim(),key=$("key").value.trim();
+    if(!key||!/^gemini-[\w.-]+$/.test(id)){say("msg","請核對模型與金鑰。");return}
+    abort();
+    const controller=call=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+    const busy=flag=>["ask","apply","sample","answer"].forEach(id=>$(id).disabled=flag);
+    busy(true);say("msg","等待回覆…");
+    try{
+      const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+id+":generateContent",{method:"POST",credentials:"omit",redirect:"error",signal:controller.signal,headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+      if(!res.ok)throw Error();
+      const json=await res.json();
+      if(call!==controller)return;
+      $("answer").value=json.candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text).join("");
+      prepared=false;say("msg","請先核對回覆，再決定是否採用。");
+    }catch{if(call===controller)say("msg","未取得回覆，請核對金鑰與額度。草稿仍保留。")}
+    finally{clearTimeout(timer);if(call===controller){busy(false);call=null}}
+  };
+}
+draw();
