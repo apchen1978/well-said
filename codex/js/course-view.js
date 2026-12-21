@@ -15,6 +15,7 @@ import { PLACEMENT_TRACKS, buildPlacement, placementResult, loadPlacement, saveP
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal, minutesOn, streak } from "./course-goal.js";
 import { weekRecap, recapHtml, rangeLabel, saveRecapImage } from "./course-recap.js";
 import { mgReason, mgHtml, animateMg } from "./course-mg.js";
+import { WARMUPS, INTROS, INTRO_FIELDS, loadIntro, saveIntro, fillParts, fillText, fillZh } from "./biz-warmup.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
 // Tracks with a "今日複習": the card tracks, plus grammar (only questions you missed).
@@ -172,6 +173,15 @@ export function renderCourseRoute(app) {
     const practice = practiceLesson(track, levels, lessonId);
     if (!practice.items.length) { renderTrack(app, track); return true; }
     startLesson(app, track, levels, practice);
+    return true;
+  }
+  if (trackId === "biz" && lessonId === "warmup") { renderWarmupChooser(app, track); return true; }
+  if (trackId === "biz" && lessonId === "intro") { renderIntro(app, track); return true; }
+  const wm = trackId === "biz" && /^(warmup|drill)\.([a-z]+)$/.exec(lessonId);
+  const warm = wm && WARMUPS.find((w) => w.id === wm[2]);
+  if (warm) {
+    if (wm[1] === "warmup") renderWarmup(app, track, warm);
+    else startLesson(app, track, levels, warmupDrill(warm));
     return true;
   }
   const lesson = findLesson(levels, lessonId);
@@ -359,7 +369,11 @@ function grammarStrip(track) {
 
 // Business: the full tools stay one tap away (writing and speaking practice, the meeting phrasebook, the tone page).
 function bizStrip() {
-  return `<div class="cx-biz-links"><span class="cx-muted">完整工具</span>
+  return `<div class="cx-practice">
+    <button type="button" class="cx-practice-card" data-action="course-go" data-hash="#learn/biz/warmup"><span class="cx-practice-icon" aria-hidden="true">⏱</span><span><b>5 分鐘會前暖身</b><small>選會議類型：自我介紹、最可能用到的 6 句、2 分鐘小測</small></span><span class="cx-practice-n">${WARMUPS.length}</span></button>
+    <button type="button" class="cx-practice-card" data-action="course-go" data-hash="#learn/biz/intro"><span class="cx-practice-icon" aria-hidden="true">👋</span><span><b>自我介紹範本</b><small>填一次資料，${INTROS.length} 個情境的自我介紹自動帶入</small></span><span class="cx-practice-n">${INTROS.length}</span></button>
+  </div>
+  <div class="cx-biz-links"><span class="cx-muted">完整工具</span>
     <button type="button" class="cx-ref-link" data-action="sw-open">商務說與寫：寫 Email、錄音練口說 →</button>
     <button type="button" class="cx-ref-link" data-action="mk-open">會議急救包・我的句庫 →</button>
     <button type="button" class="cx-ref-link" data-action="tone-open">語氣光譜：8 個情境 →</button></div>`;
@@ -487,7 +501,7 @@ function renderCards() {
     st.app.innerHTML = lessonFrame(inner, { step: `① 學習 · ${st.i + 1}/${n}`, total: n * 2, done: st.i + 1 });
     return;
   }
-  if (st.phase === "quiz") return st.lesson.practice ? renderQuestion(st.lesson.practice === "review" ? "複習" : "生字本", n, 0) : renderQuestion("② 小測", n * 2, n);
+  if (st.phase === "quiz") return st.lesson.practice ? renderQuestion(st.lesson.practice === "review" ? "複習" : st.lesson.practice === "warmup" ? "暖身" : "生字本", n, 0) : renderQuestion("② 小測", n * 2, n);
   renderDone();
 }
 
@@ -674,6 +688,71 @@ function renderDone() {
   animateMg(st.app);
 }
 
+// ---------- 5-minute warm-up & self-introductions ----------
+const warmItems = (w) => w.lines.map(([term, meaning, when]) => ({ term, meaning, pos: when, example: "", exampleZh: "" }));
+function warmupDrill(w) {
+  // Distractors come from every warm-up set, so the right line is not obvious by topic alone.
+  const units = [{ lessons: WARMUPS.map((x) => ({ items: warmItems(x) })) }];
+  return { id: `drill.${w.id}`, kind: "cards", practice: "warmup", title: `暖身：${w.title}`, titleEn: "", items: warmItems(w), level: { label: "5 分鐘會前暖身", units }, unit: { no: "WU", title: w.title, titleEn: "" }, minutes: 2 };
+}
+function renderWarmupChooser(app, track) {
+  app.innerHTML = `<section class="cx-page cx-${track.color}">${crumbs([["課程地圖", "#learn"], [track.title, "#learn/biz"], ["5 分鐘會前暖身", null]])}
+    <header class="cx-hero"><p class="cx-eyebrow">PRE-MEETING WARM-UP</p><h1 class="cx-h1">5 分鐘會前暖身</h1>
+      <p class="cx-lead">開會前選一下這場是什麼會：先順一遍自我介紹，再把最可能用到的 6 句大聲念過，最後 2 分鐘確認。</p></header>
+    <div class="cx-warm-grid">${WARMUPS.map((w) => `<button type="button" class="cx-warm-card" data-action="course-go" data-hash="#learn/biz/warmup.${w.id}"><b>${esc(w.title)}</b><small lang="en">${esc(w.titleEn)}</small><span>${esc(w.blurb)}</span></button>`).join("")}</div>
+  </section>`;
+}
+function introLine(t, values) {
+  return fillParts(t.en, values).map((p) => (typeof p === "string" ? esc(p) : `<span class="cx-fill${p.empty ? " is-empty" : ""}" data-fill="${p.field}">${esc(p.value)}</span>`)).join("");
+}
+function renderWarmup(app, track, w) {
+  const intro = INTROS.find((t) => t.id === w.intro);
+  const values = loadIntro();
+  const all = w.lines.map(([en]) => en).join(" ");
+  app.innerHTML = `<section class="cx-page cx-${track.color}">${crumbs([["課程地圖", "#learn"], [track.title, "#learn/biz"], ["會前暖身", "#learn/biz/warmup"], [w.title, null]])}
+    <header class="cx-hero"><p class="cx-eyebrow">WARM-UP · ${esc(w.titleEn.toUpperCase())}</p><h1 class="cx-h1">${esc(w.title)}</h1><p class="cx-lead">${esc(w.blurb)}</p></header>
+    <ol class="cx-warm-steps">
+      <li><h2 class="cx-h3">① 自我介紹 <small class="cx-muted">${esc(intro.length)}</small></h2>
+        <blockquote class="cx-example"><p lang="en">${introLine(intro, values)}</p><p class="cx-zh">${esc(fillZh(intro.zh, values))}</p>
+          <button type="button" class="cx-mini" data-action="course-say" data-text="${esc(fillText(intro.en, values))}" aria-label="播放自我介紹">▶</button></blockquote>
+        <a class="cx-link" href="#learn/biz/intro" data-action="course-go" data-hash="#learn/biz/intro">${values.name ? "改我的資料・看其他範本 →" : "填入你的名字與職稱 →"}</a></li>
+      <li><h2 class="cx-h3">② 這 6 句先念一遍 <button type="button" class="cx-btn cx-ghost cx-sm" data-action="course-say" data-text="${esc(all)}">▶ 全部聽一遍</button></h2>
+        <ul class="cx-warm-lines">${w.lines.map(([en, zh, when]) => `<li><span class="cx-pos">${esc(when)}</span><span class="cx-warm-text"><b lang="en">${esc(en)}</b><small>${esc(zh)}</small></span><button type="button" class="cx-mini" data-action="course-say" data-text="${esc(en)}" aria-label="播放">▶</button></li>`).join("")}</ul></li>
+      <li><h2 class="cx-h3">③ 2 分鐘確認</h2><p class="cx-muted">看中文選出英文說法，答錯的會告訴你正確的那句。</p>
+        <button type="button" class="cx-btn cx-primary" data-action="course-go" data-hash="#learn/biz/drill.${w.id}">開始練一遍 →</button></li>
+    </ol>
+    <p class="cx-footnote">小技巧：會議前小聲念出來，比默讀有效得多。</p>
+  </section>`;
+}
+function renderIntro(app, track) {
+  const values = loadIntro();
+  const fields = INTRO_FIELDS.map(([key, label, ph]) => `<label class="cx-intro-field"><span>${esc(label)}</span><input type="text" name="${key}" value="${esc(values[key] ?? "")}" placeholder="${esc(ph)}" autocomplete="off" lang="en" spellcheck="false"></label>`).join("");
+  const cards = INTROS.map((t) => `<article class="cx-intro-card" data-intro="${t.id}">
+      <p class="cx-eyebrow">${esc(t.length)}</p><h2 class="cx-h3">${esc(t.title)}</h2>
+      <p class="cx-intro-en" lang="en">${introLine(t, values)}</p>
+      <p class="cx-zh cx-intro-zh">${esc(fillZh(t.zh, values))}</p>
+      <ul class="cx-clues">${t.tips.map((tip) => `<li>${esc(tip)}</li>`).join("")}</ul>
+      <div class="cx-audio"><button type="button" class="cx-btn cx-ghost cx-sm" data-action="course-intro-say" data-id="${t.id}">▶ 聽一遍</button><button type="button" class="cx-btn cx-ghost cx-sm" data-action="course-intro-copy" data-id="${t.id}">複製</button></div>
+    </article>`).join("");
+  app.innerHTML = `<section class="cx-page cx-${track.color}">${crumbs([["課程地圖", "#learn"], [track.title, "#learn/biz"], ["自我介紹範本", null]])}
+    <header class="cx-hero"><p class="cx-eyebrow">SELF-INTRODUCTIONS</p><h1 class="cx-h1">自我介紹範本</h1>
+      <p class="cx-lead">填一次你的資料（英文），下面 ${INTROS.length} 個情境的自我介紹會自動帶入。資料只存在這台裝置。</p></header>
+    <form class="cx-intro-form" data-intro-form>${fields}</form>
+    <div class="cx-intro-grid">${cards}</div>
+  </section>`;
+  app.querySelector("[data-intro-form]").addEventListener("input", (e) => {
+    const form = e.currentTarget;
+    const next = Object.fromEntries(INTRO_FIELDS.map(([key]) => [key, form.elements[key].value]));
+    saveIntro(next);
+    for (const t of INTROS) {
+      const card = app.querySelector(`[data-intro="${t.id}"]`);
+      card.querySelector(".cx-intro-en").innerHTML = introLine(t, next);
+      card.querySelector(".cx-intro-zh").textContent = fillZh(t.zh, next);
+    }
+  });
+  app.querySelector("[data-intro-form]").addEventListener("submit", (e) => e.preventDefault());
+}
+
 // ---------- weekly recap ----------
 function renderRecap(app) {
   const r = weekRecap(loadDaily(), loadProgress(), loadSrs());
@@ -708,6 +787,20 @@ export function courseAction(t, d, app) {
   const st = lessonState;
   switch (d.action) {
     case "course-hub": go("#learn"); return true;
+    case "course-intro-say": {
+      const t = INTROS.find((x) => x.id === d.id);
+      if (t) { audio.stop(); audio.playScript([{ speaker: "N", text: fillText(t.en, loadIntro()) }], { locale: "en-US" }); }
+      return true;
+    }
+    case "course-intro-copy": {
+      const t = INTROS.find((x) => x.id === d.id);
+      if (t) {
+        navigator.clipboard?.writeText(fillText(t.en, loadIntro())).catch(() => {});
+        const target = app.querySelector(`[data-action="course-intro-copy"][data-id="${d.id}"]`);
+        if (target) { target.textContent = "已複製 ✓"; setTimeout(() => { target.textContent = "複製"; }, 1600); }
+      }
+      return true;
+    }
     case "course-recap-save": {
       t.disabled = true;
       saveRecapImage(weekRecap(loadDaily(), loadProgress(), loadSrs())).then((how) => {

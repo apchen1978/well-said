@@ -47,3 +47,19 @@ test("MG drops by only when the goal is crossed or a 7-day streak starts today",
   assert.equal(mgReason({ before: 0, after: 3, goal: 10, streakCount: 7 }).kind, "streak");
   assert.equal(mgReason({ before: 2, after: 5, goal: 10, streakCount: 7 }), null);
 });
+
+test("warm-ups have six lines each and every intro template fills cleanly", async () => {
+  const { WARMUPS, INTROS, INTRO_FIELDS, fillText, fillZh } = await import("../codex/js/biz-warmup.js");
+  const fields = new Set(INTRO_FIELDS.map(([k]) => k));
+  for (const w of WARMUPS) {
+    assert.equal(w.lines.length, 6, w.id);
+    assert.ok(INTROS.some((t) => t.id === w.intro), `${w.id} points to an intro`);
+  }
+  const values = { name: "Alex", role: "sales manager", company: "[company]", team: "design", focus: "export orders", city: "Taipei" };
+  for (const t of INTROS) {
+    for (const [, key] of t.en.matchAll(/\{(\w+)\}/g)) assert.ok(fields.has(key), `${t.id}: ${key}`);
+    assert.doesNotMatch(fillText(t.en, values), /[{}]/);
+    assert.doesNotMatch(fillZh(t.zh, {}), /[{}]/);
+    assert.match(fillText(t.en, {}), /\[your /, "empty fields show a placeholder");
+  }
+});
