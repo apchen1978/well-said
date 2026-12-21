@@ -39,6 +39,7 @@ import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } 
 import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml, entryWordQuestion, WORD_BATCH } from "./entry-levels.js";
 import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
 import { courseHomeHtml, renderCourseRoute, courseAction, isCourseHash } from "./course-view.js";
+import { backbarFor } from "./backbar.js";
 import { BUSINESS_LEVEL_KEY, BUSINESS_PROGRESS_KEY, BUSINESS_LEVELS, businessHomeCard, businessPageHtml } from "./business-view.js";
 import { LEVEL_GUIDE_KEY, levelGuideHtml, levelDividerHtml, levelNoteHtml, applyLevelBadges } from "./level-guide.js";
 import { initMotion } from "./motion.js";
@@ -285,6 +286,8 @@ const ACCENT_OPTIONS = [["all", "全部口音"], ["US", "美式 US"], ["UK", "�
 const ACCENT_LOCALE = { US: "en-US", UK: "en-GB", CA: "en-CA", AU: "en-AU" };
 
 const app = document.getElementById("app");
+// Where on the home page the visitor last left from, so "← 回上一層" can return there.
+let homeSpot = null;
 // The HTML shell already paints this illustration and title before modules load.
 const homeHero = app.querySelector(".home-header")?.innerHTML ?? "";
 function accentFilter() {
@@ -2605,6 +2608,12 @@ app.addEventListener("click", async (e) => {
   const t = e.target.closest("[data-action]");
   if (!t) return;
   const d = t.dataset;
+  if (app.querySelector(".home-header") && !d.action.startsWith("ws-")) {
+    // The home area the click sits in: the last area marker that comes before it on the page.
+    const area = HOME_NAV.filter(([id]) => { const m = document.getElementById(id); return m && (m === t || m.contains(t) || (m.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)); }).pop();
+    const section = t.closest("section[id], details[id]");
+    homeSpot = area ? { target: section?.id ?? area[0], label: area[1] } : null;
+  }
   if (d.action?.startsWith("course-")) {
     e.preventDefault();
     if (d.action === "course-home") { window.history.pushState(null, "", location.pathname + location.search); renderHome(); window.scrollTo(0, 0); return; }
@@ -2922,6 +2931,17 @@ app.addEventListener("click", async (e) => {
     case "view": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id)); break;
     case "toggle-all": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id), d.all === "1"); break;
     case "home": stopSpeakWrite(); renderHome(); window.scrollTo(0, 0); break;
+    case "ws-home": case "ws-up": {
+      stopSpeakWrite();
+      if (location.hash) history.pushState(null, "", location.pathname + location.search);
+      renderHome();
+      const el = d.action === "ws-up" && document.getElementById(d.target);
+      if (el) {
+        for (let fold = el.closest("details"); fold; fold = fold.parentElement?.closest?.("details")) { if (!fold.open) { fold.open = true; wakeImages(fold); } }
+        focusItem(el);
+      } else window.scrollTo(0, 0);
+      break;
+    }
     case "preexam-open": renderPreExam(); break;
     case "preexam-reset": store.set(KEY_PREEXAM, {}); renderPreExam(); break;
     case "start-warmup": {
@@ -3236,3 +3256,16 @@ app.addEventListener('play', (e) => {
 }, true);
 
 init();
+
+// Every page below home gets the same back bar (course pages draw their own from the breadcrumb).
+function ensureBackbar() {
+  const bar = backbarFor(app, homeSpot);
+  if (!bar) return;
+  const parents = new Set(bar.remove.map((el) => el.parentElement));
+  for (const el of bar.remove) el.remove();
+  for (const box of parents) if (box && box !== app && !box.children.length && !box.textContent.trim()) box.remove();
+  for (const row of app.querySelectorAll(".page-head-row, .ref-top")) if (!row.querySelector("button, a")) row.remove();
+  app.insertAdjacentHTML("afterbegin", bar.html);
+}
+if (typeof MutationObserver === "function") new MutationObserver(ensureBackbar).observe(app, { childList: true });
+ensureBackbar();
