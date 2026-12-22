@@ -36128,6 +36128,738 @@
           "questionType": "detail"
         }
       ]
+    },
+    {
+      "id": "g-biz-a01",
+      "section": "reading",
+      "part": 7,
+      "title": "Shorter meetings, better decisions",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "Many teams spend more time in meetings than they would like. A simple way to save time is to send a short agenda the day before. When people know the two or three decisions the meeting must make, they arrive prepared and the discussion stays on track.\nAnother useful habit is to end every meeting five minutes early and use that time to agree on next steps. Each action should have one owner and a date. If nobody owns a task, it usually does not get done.\nFinally, not every update needs a meeting. A brief written note can share progress just as well, and colleagues can read it when it suits them."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-01-1",
+          "skill": "r-purpose",
+          "prompt": "What is the article mainly about?",
+          "options": [
+            "How to book a meeting room",
+            "Ways to make meetings more useful",
+            "Why teams should meet every day",
+            "How to write a long report"
+          ],
+          "answer": 1,
+          "explanation": "The article gives three habits (an agenda, clear next steps and written updates) that make meetings more useful.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-01-2",
+          "skill": "r-detail",
+          "prompt": "According to the article, what should each action have?",
+          "options": [
+            "A separate meeting",
+            "Approval from a manager",
+            "A written report",
+            "One owner and a date"
+          ],
+          "answer": 3,
+          "explanation": "The second paragraph says each action should have one owner and a date.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-01-3",
+          "skill": "r-vocabulary",
+          "prompt": "The phrase \"stays on track\" in paragraph 1 is closest in meaning to",
+          "options": [
+            "keeps to its purpose",
+            "moves to another room",
+            "ends very late",
+            "becomes more formal"
+          ],
+          "answer": 0,
+          "explanation": "A discussion that stays on track does not drift away from the decisions it must make.",
+          "ability": "R4",
+          "questionType": "synonym"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a02",
+      "section": "reading",
+      "part": 7,
+      "title": "Writing emails people actually read",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "A busy reader decides in a few seconds whether to read an email now or later. That is why the subject line matters. \"Question about the March invoice\" is far more useful than \"Hello\" or \"Update.\"\nIn the first two sentences, say what you need and by when. Background details can come after that. If you are asking for several things, use a short numbered list so the reader can reply to each point.\nBefore you press send, read the message once as if you were the receiver. Remove anything that does not help them act. A shorter email is not less polite; it simply respects the other person's time."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-02-1",
+          "skill": "r-purpose",
+          "prompt": "What is the main purpose of the article?",
+          "options": [
+            "To explain how to pay an invoice",
+            "To compare email with phone calls",
+            "To give advice on writing clear emails",
+            "To announce a new email system"
+          ],
+          "answer": 2,
+          "explanation": "Every paragraph gives a tip for writing emails that are quick to read and act on.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-02-2",
+          "skill": "r-detail",
+          "prompt": "What does the article suggest putting in the first two sentences?",
+          "options": [
+            "Background details",
+            "A polite greeting",
+            "What you need and by when",
+            "A numbered list of topics"
+          ],
+          "answer": 2,
+          "explanation": "The second paragraph says to state what you need and by when in the first two sentences; background comes after.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-02-3",
+          "skill": "r-inference",
+          "prompt": "What does the writer imply about short emails?",
+          "options": [
+            "They can still be polite",
+            "They are often ignored",
+            "They should never include lists",
+            "They take longer to write"
+          ],
+          "answer": 0,
+          "explanation": "The last sentence says a shorter email is not less polite; it respects the reader's time.",
+          "ability": "R1",
+          "questionType": "inference"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a03",
+      "section": "reading",
+      "part": 7,
+      "title": "Working across time zones",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "When a team works in Taipei, Berlin and Toronto, finding a meeting time that suits everyone is almost impossible. Some teams solve this by rotating the meeting time each month, so the early or late slot is shared fairly.\nOthers rely more on written work. They record short video updates, keep decisions in a shared document and agree that messages sent after local working hours do not need an immediate reply.\nWhatever method a team chooses, it helps to show each person's local time in the calendar and to name deadlines with a time zone, such as \"Friday 5 p.m. Berlin time.\" Small details like this prevent many misunderstandings."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-03-1",
+          "skill": "r-purpose",
+          "prompt": "What is the article mainly about?",
+          "options": [
+            "How to travel between three cities",
+            "Why video calls are expensive",
+            "How to set up a new calendar app",
+            "How teams in different countries can work together smoothly"
+          ],
+          "answer": 3,
+          "explanation": "The article describes ways teams spread across time zones can share meetings, written work and deadlines.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-03-2",
+          "skill": "r-detail",
+          "prompt": "Why do some teams rotate the meeting time?",
+          "options": [
+            "To meet more often",
+            "To share inconvenient hours fairly",
+            "To reduce travel costs",
+            "To avoid using video"
+          ],
+          "answer": 1,
+          "explanation": "The first paragraph says rotating the time means the early or late slot is shared fairly.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-03-3",
+          "skill": "r-detail",
+          "prompt": "According to the article, how should deadlines be written?",
+          "options": [
+            "Only in the shared document",
+            "In each person's local language",
+            "As a date without a time",
+            "With a time zone included"
+          ],
+          "answer": 3,
+          "explanation": "The last paragraph recommends naming deadlines with a time zone, such as Friday 5 p.m. Berlin time.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a04",
+      "section": "reading",
+      "part": 7,
+      "title": "Giving feedback that helps",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "Feedback is most useful when it is specific and timely. Saying \"Good job\" feels kind, but it does not tell a colleague what to repeat. Compare it with \"Your summary slide made the budget easy to follow.\"\nWhen something needs to change, describe the situation and its effect rather than the person. \"The report arrived after the client call, so we could not use the new figures\" is clearer and fairer than \"You are always late.\"\nIt also helps to ask a question at the end, such as \"What would make this easier next time?\" This turns feedback into a conversation and often brings out a reason the manager had not known about."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-04-1",
+          "skill": "r-purpose",
+          "prompt": "What is the article mainly about?",
+          "options": [
+            "How to prepare a budget slide",
+            "How to give feedback that is clear and fair",
+            "Why reports are often late",
+            "How to run a client call"
+          ],
+          "answer": 1,
+          "explanation": "The article explains how to make feedback specific, fair and two-way.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-04-2",
+          "skill": "r-detail",
+          "prompt": "Why does the writer mention \"Good job\"?",
+          "options": [
+            "As the best way to start a meeting",
+            "As a phrase clients like to hear",
+            "As an example of feedback that is not specific",
+            "As a sign that a report was late"
+          ],
+          "answer": 2,
+          "explanation": "The writer says \"Good job\" feels kind but does not tell a colleague what to repeat, so it is not specific.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-04-3",
+          "skill": "r-vocabulary",
+          "prompt": "The word \"timely\" in paragraph 1 is closest in meaning to",
+          "options": [
+            "given soon after the event",
+            "very long",
+            "written down",
+            "kept secret"
+          ],
+          "answer": 0,
+          "explanation": "Timely feedback comes soon after the work it is about.",
+          "ability": "R4",
+          "questionType": "synonym"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a05",
+      "section": "reading",
+      "part": 7,
+      "title": "Getting results from a trade show",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "A trade show can bring more new contacts in three days than a sales team meets in three months, but only if the team prepares. Start by deciding what you want from the event: new distributors, feedback on a product or orders from existing customers.\nBring fewer products than you think. A crowded stand is hard to understand from the aisle. Choose the items that best show what your company does and prepare one clear sentence about each.\nAfter the show, speed matters. Send a short follow-up message within two working days while visitors still remember your stand. Mention something you discussed so the message does not look like a standard reply."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-05-1",
+          "skill": "r-purpose",
+          "prompt": "What is the main purpose of the article?",
+          "options": [
+            "To invite readers to a trade show",
+            "To give tips on getting results from a trade show",
+            "To compare different trade shows",
+            "To announce a new product line"
+          ],
+          "answer": 1,
+          "explanation": "The article gives advice for before, during and after a trade show.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-05-2",
+          "skill": "r-detail",
+          "prompt": "Why does the writer advise bringing fewer products?",
+          "options": [
+            "Shipping costs are too high",
+            "Visitors prefer catalogs",
+            "The show limits the number of items",
+            "A crowded stand is difficult to understand"
+          ],
+          "answer": 3,
+          "explanation": "The second paragraph says a crowded stand is hard to understand from the aisle.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-05-3",
+          "skill": "r-detail",
+          "prompt": "When should follow-up messages be sent?",
+          "options": [
+            "Within two working days after the show",
+            "Before the show starts",
+            "On the last day of the show",
+            "About three months later"
+          ],
+          "answer": 0,
+          "explanation": "The last paragraph says to send a follow-up within two working days, while visitors still remember the stand.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a06",
+      "section": "reading",
+      "part": 7,
+      "title": "Handling a customer complaint",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "When a customer complains, the first reply often decides whether the relationship survives. Reply quickly, even if you do not yet have a full answer. A message such as \"Thank you for telling us. We are checking the shipment and will update you by Thursday\" shows that someone is responsible.\nAvoid arguing about who caused the problem in the first message. Focus on the facts you need: the order number, photos and the quantity affected.\nOnce the cause is clear, explain it briefly and say what will change. Customers rarely expect a company to be perfect, but they do expect it to learn. A short note a few weeks later, confirming that the fix has worked, can turn an unhappy customer into a loyal one."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-06-1",
+          "skill": "r-purpose",
+          "prompt": "What is the article mainly about?",
+          "options": [
+            "How to check a shipment",
+            "How to take product photos",
+            "How to respond well to customer complaints",
+            "Why companies change suppliers"
+          ],
+          "answer": 2,
+          "explanation": "The article walks through replying to a complaint, from the first message to a follow-up note.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-06-2",
+          "skill": "r-detail",
+          "prompt": "What does the writer recommend doing in the first reply?",
+          "options": [
+            "Explaining who caused the problem",
+            "Offering a full refund",
+            "Responding quickly and saying when there will be an update",
+            "Asking the customer to call"
+          ],
+          "answer": 2,
+          "explanation": "The first paragraph says to reply quickly, even without a full answer, and gives an example with an update date.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-06-3",
+          "skill": "r-inference",
+          "prompt": "What does the article suggest customers expect?",
+          "options": [
+            "That a company learns from its mistakes",
+            "That a company never makes mistakes",
+            "That every reply comes from a manager",
+            "That problems are fixed the same day"
+          ],
+          "answer": 0,
+          "explanation": "The last paragraph says customers rarely expect a company to be perfect, but they do expect it to learn.",
+          "ability": "R1",
+          "questionType": "inference"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a07",
+      "section": "reading",
+      "part": 7,
+      "title": "Smaller boxes, lower costs",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "More buyers now ask suppliers about packaging before they ask about price. Retailers want boxes that are easy to recycle, and shipping companies charge by size as well as weight.\nIn one example, a kitchenware maker tested a smaller carton for its best-selling pan. By removing extra plastic and fitting the box closely to the product, it placed 20 percent more units on each pallet. Freight costs fell, and the retailer was pleased that the new box used only paper.\nThe change was not free: the maker had to buy new cartons and test them for damage during transport. Even so, it expected to recover the cost within a year."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-07-1",
+          "skill": "r-purpose",
+          "prompt": "What is the main purpose of the article?",
+          "options": [
+            "To advertise a new pan",
+            "To explain recycling rules",
+            "To compare shipping companies",
+            "To describe how better packaging can save money"
+          ],
+          "answer": 3,
+          "explanation": "The article shows, with one example, how a smaller box lowered freight costs.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-07-2",
+          "skill": "r-detail",
+          "prompt": "What happened after the maker changed the carton?",
+          "options": [
+            "The pan became more expensive",
+            "More units fit on each pallet",
+            "The retailer asked for plastic",
+            "Transport damage increased"
+          ],
+          "answer": 1,
+          "explanation": "The second paragraph says it placed 20 percent more units on each pallet.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-07-3",
+          "skill": "r-detail",
+          "prompt": "What does the article say about the cost of the change?",
+          "options": [
+            "It was paid by the retailer",
+            "It was higher than expected",
+            "It had no cost at all",
+            "It was expected to be recovered within a year"
+          ],
+          "answer": 3,
+          "explanation": "The last paragraph says the change was not free, but the maker expected to recover the cost within a year.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a08",
+      "section": "reading",
+      "part": 7,
+      "title": "Saying no without closing the door",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "In business, you cannot accept every request. A customer may ask for a lower price, an earlier delivery date or a special design that your factory cannot make. Saying no is normal; the skill is saying it in a way that keeps the door open.\nStart by showing that you understand the request. Then give a short, honest reason and, whenever possible, offer an alternative: \"We cannot ship by the 10th, but we can send half the order by then and the rest a week later.\"\nAvoid vague answers such as \"We will try.\" They sound friendly but often create bigger problems later, when the promise is not kept."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-08-1",
+          "skill": "r-purpose",
+          "prompt": "What is the article mainly about?",
+          "options": [
+            "How to lower prices for customers",
+            "How to refuse a request while keeping a good relationship",
+            "How to design special products",
+            "How to plan a delivery schedule"
+          ],
+          "answer": 1,
+          "explanation": "The article explains how to say no in a way that keeps the door open.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-08-2",
+          "skill": "r-detail",
+          "prompt": "What does the writer suggest offering when possible?",
+          "options": [
+            "A discount",
+            "A longer reason",
+            "An alternative",
+            "A sample"
+          ],
+          "answer": 2,
+          "explanation": "The second paragraph says to offer an alternative whenever possible, and gives a split shipment as an example.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-08-3",
+          "skill": "r-inference",
+          "prompt": "Why does the writer warn against saying \"We will try\"?",
+          "options": [
+            "It may lead to a broken promise",
+            "It sounds too formal",
+            "It is too long",
+            "Customers do not understand it"
+          ],
+          "answer": 0,
+          "explanation": "The last paragraph says vague answers create bigger problems later, when the promise is not kept.",
+          "ability": "R1",
+          "questionType": "inference"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a09",
+      "section": "reading",
+      "part": 7,
+      "title": "Your first week in a new team",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "The first week in a new job is less about doing and more about learning how the team works. Ask your manager what a good first month would look like, so you know what matters most.\nMeet the people you will work with most often, even for fifteen minutes each. Ask what they are working on and how you can help. You will learn more in these short talks than in any handbook.\nKeep a simple list of words, tools and names you do not know yet, and ask about them in batches rather than one at a time. By the end of the week, you will have a clearer picture of the team and a few people you can turn to."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-09-1",
+          "skill": "r-purpose",
+          "prompt": "What is the main purpose of the article?",
+          "options": [
+            "To describe a company handbook",
+            "To advise new employees on settling into a team",
+            "To explain how to hire new staff",
+            "To list tools every team uses"
+          ],
+          "answer": 1,
+          "explanation": "The article gives a new employee advice for the first week in a team.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-09-2",
+          "skill": "r-detail",
+          "prompt": "What does the writer suggest asking the manager?",
+          "options": [
+            "Which tools are the newest",
+            "When the handbook will be updated",
+            "How long meetings should last",
+            "What a good first month would look like"
+          ],
+          "answer": 3,
+          "explanation": "The first paragraph says to ask your manager what a good first month would look like.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-09-3",
+          "skill": "r-vocabulary",
+          "prompt": "The phrase \"in batches\" in paragraph 3 is closest in meaning to",
+          "options": [
+            "in groups at one time",
+            "very politely",
+            "by email only",
+            "at the end of the year"
+          ],
+          "answer": 0,
+          "explanation": "Asking in batches means saving several questions and asking them together, not one at a time.",
+          "ability": "R4",
+          "questionType": "synonym"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a10",
+      "section": "reading",
+      "part": 7,
+      "title": "Profitable but short of cash",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "A small business can be profitable on paper and still run out of cash. The reason is timing: suppliers may want payment in thirty days, while customers pay in sixty or ninety.\nOne way to reduce the gap is to agree on clear payment terms before work starts and to send invoices on the same day the goods are delivered. Some companies offer a small discount, such as two percent, for payment within ten days.\nIt also helps to look at a simple cash forecast every week: money expected in, money due out and the balance left. Problems that are visible a month ahead are much easier to solve than surprises."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-10-1",
+          "skill": "r-purpose",
+          "prompt": "What is the article mainly about?",
+          "options": [
+            "How to make a business more profitable",
+            "How to choose a new supplier",
+            "Why cash timing matters and how to manage it",
+            "Why discounts reduce profits"
+          ],
+          "answer": 2,
+          "explanation": "The article explains the gap between paying and being paid, and gives three ways to manage it.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-10-2",
+          "skill": "r-detail",
+          "prompt": "According to the article, when should invoices be sent?",
+          "options": [
+            "Thirty days before delivery",
+            "At the end of each month",
+            "On the day the goods are delivered",
+            "After the customer asks for them"
+          ],
+          "answer": 2,
+          "explanation": "The second paragraph says to send invoices on the same day the goods are delivered.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-10-3",
+          "skill": "r-detail",
+          "prompt": "What is the purpose of the two percent discount?",
+          "options": [
+            "To encourage customers to pay early",
+            "To attract new suppliers",
+            "To reduce shipping costs",
+            "To end a contract"
+          ],
+          "answer": 0,
+          "explanation": "The discount is offered for payment within ten days, so customers pay sooner.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a11",
+      "section": "reading",
+      "part": 7,
+      "title": "Presenting numbers clearly",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "Numbers convince people only when they are easy to understand. In a presentation, show one main number per slide and say what it means: \"Returns fell from 6 percent to 2 percent after we changed the packaging.\"\nRound numbers when precision is not important. \"About 1.2 million\" is easier to remember than \"1,187,436.\" Keep the exact figures in an appendix for anyone who wants them.\nFinally, compare numbers with something familiar. Saying that a delay cost \"the same as two months of rent\" helps listeners feel the size of a problem much better than a total on its own."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-11-1",
+          "skill": "r-purpose",
+          "prompt": "What is the main purpose of the article?",
+          "options": [
+            "To report a drop in returns",
+            "To explain how packaging was changed",
+            "To describe how to pay rent",
+            "To give advice on presenting numbers"
+          ],
+          "answer": 3,
+          "explanation": "The article gives three tips for making numbers in a presentation easy to understand.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-11-2",
+          "skill": "r-detail",
+          "prompt": "Where does the writer suggest keeping exact figures?",
+          "options": [
+            "On the first slide",
+            "In an appendix",
+            "In the speaker's notes only",
+            "In a separate email"
+          ],
+          "answer": 1,
+          "explanation": "The second paragraph says to keep exact figures in an appendix for anyone who wants them.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-11-3",
+          "skill": "r-vocabulary",
+          "prompt": "The word \"precision\" in paragraph 2 is closest in meaning to",
+          "options": [
+            "speed",
+            "agreement",
+            "length",
+            "exactness"
+          ],
+          "answer": 3,
+          "explanation": "Precision means how exact a number is; rounding gives up some exactness.",
+          "ability": "R4",
+          "questionType": "synonym"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-a12",
+      "section": "reading",
+      "part": 7,
+      "title": "Small talk before business",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "In many cultures, business conversations begin with a few minutes of small talk. It is not wasted time; it helps both sides relax and build trust before discussing prices or problems.\nSafe topics include travel, the weather, food and the event you are both attending. Questions that invite a short story work well: \"How was your flight?\" or \"Have you been to this city before?\"\nTopics such as politics, salary or personal relationships are best avoided with new contacts. And listen as much as you speak. When the other person mentions something they care about, remember it and ask about it at your next meeting."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZA-12-1",
+          "skill": "r-purpose",
+          "prompt": "What is the article mainly about?",
+          "options": [
+            "How to discuss prices with new contacts",
+            "Why small talk is useful and how to do it well",
+            "Which cities are best for business travel",
+            "How to plan an international event"
+          ],
+          "answer": 1,
+          "explanation": "The article explains what small talk does and gives advice on topics and listening.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZA-12-2",
+          "skill": "r-detail",
+          "prompt": "Which topic does the writer suggest avoiding with new contacts?",
+          "options": [
+            "Food",
+            "Travel",
+            "Salary",
+            "The weather"
+          ],
+          "answer": 2,
+          "explanation": "The last paragraph lists politics, salary and personal relationships as topics best avoided.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZA-12-3",
+          "skill": "r-inference",
+          "prompt": "What does the writer suggest doing at a later meeting?",
+          "options": [
+            "Asking about something the other person cares about",
+            "Talking about politics",
+            "Bringing a gift",
+            "Starting with prices"
+          ],
+          "answer": 0,
+          "explanation": "The writer says to remember what the other person cares about and ask about it at your next meeting.",
+          "ability": "R1",
+          "questionType": "inference"
+        }
+      ]
     }
   ]
 }
