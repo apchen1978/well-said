@@ -1,6 +1,6 @@
 // backbar.js: one way back on every page below the home page: "← 回上一層" and "⌂ Well Said 首頁".
 // Course pages build it from their breadcrumb; other pages get it from app.js (backbarFor), which reuses
-// the page's own "← …" button when it has one, or returns to the home section the visitor came from.
+// the page's own "← …" button when it has one, or returns to the course page or home section the visitor came from.
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const attr = (key) => `data-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
 
@@ -29,6 +29,8 @@ export function backbarFor(root, spot) {
     parent = { label: backLabel(own.textContent), action: own.dataset.action, data: { ...own.dataset } };
     // The bar replaces the page's own back button and a home button sitting next to it.
     remove.push(own, ...[...(own.parentElement?.children ?? [])].filter((s) => s !== own && s.dataset?.action === "home"));
+  } else if (spot?.hash) {
+    parent = { label: spot.label, action: "course-go", data: { hash: spot.hash } };
   } else if (spot?.target) {
     parent = { label: spot.label || "上一層", action: "ws-up", data: { target: spot.target } };
   }

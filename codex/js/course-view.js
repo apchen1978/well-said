@@ -16,6 +16,7 @@ import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml
 import { weekRecap, recapHtml, rangeLabel, saveRecapImage } from "./course-recap.js";
 import { mgReason, mgHtml, animateMg } from "./course-mg.js";
 import { backbarHtml } from "./backbar.js";
+import { ARTICLE_PRACTICE, SCENE_READING, WARMUP_READING, linkHtml } from "./reading-links.js";
 import { WARMUPS, INTROS, INTRO_FIELDS, loadIntro, saveIntro, fillParts, fillText, fillZh } from "./biz-warmup.js";
 
 const SRS_TRACKS = new Set(["vocab", "phrase"]);
@@ -682,7 +683,8 @@ function renderDone() {
       ${mgHtml(st.mg)}
       ${srsNote}
       ${missed.length ? `<div class="cx-missed"><h3 class="cx-h3">這幾題再看一次</h3><ul>${missed.map(missedRow).join("")}</ul></div>` : ""}
-      ${st.lesson.kind === "reading" ? readingSummaryHtml(st) : ""}
+      ${st.lesson.kind === "reading" ? readingSummaryHtml(st) + linkHtml(ARTICLE_PRACTICE[st.lesson.groupId], "讀完就練：") : ""}
+      ${st.lesson.kind === "scenario" ? linkHtml(SCENE_READING[/^biz\.(?:beginner|intermediate)\.(\w+)$/.exec(st.lesson.id)?.[1]], "延伸閱讀：") : ""}
       ${st.lesson.kind === "grammar" ? `<div class="cx-done-card"><h3 class="cx-h3">這一課的重點小卡</h3>${ruleCardHtml(st.lesson)}<p class="cx-muted">收在「文法重點小卡」裡，隨時可以翻。</p></div>` : ""}
       <div class="cx-done-actions">${next ? `<button type="button" class="cx-btn cx-primary" data-action="course-go" data-hash="#learn/${st.track.id}/${next.id}">下一課：${esc(next.title)} →</button>` : ""}
         <button type="button" class="cx-btn" data-action="course-retry">再練一次</button>
@@ -725,6 +727,7 @@ function renderWarmup(app, track, w) {
       <li><h2 class="cx-h3">③ 2 分鐘確認</h2><p class="cx-muted">看中文選出英文說法，答錯的會告訴你正確的那句。</p>
         <button type="button" class="cx-btn cx-primary" data-action="course-go" data-hash="#learn/biz/drill.${w.id}">開始練一遍 →</button></li>
     </ol>
+    ${linkHtml(WARMUP_READING[w.id], "有空再讀：")}
     <p class="cx-footnote">小技巧：會議前小聲念出來，比默讀有效得多。</p>
   </section>`;
 }
