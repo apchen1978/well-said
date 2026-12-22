@@ -95,3 +95,37 @@ test("scene 02 Late & Off-Color: six fictional buyers across ages, five clean ro
   assert.match(html, /id="scenes"/);
   assert.match(readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8"), /js\/negotiation-ep2\.js/);
 });
+
+test("scene 03 Samples & Inspection: six buyers, clean sample rounds, no identical / zero-defect / free-for-all promises, age-aware tips", async () => {
+  const three = await import("../codex/js/negotiation-ep3.js");
+  assert.equal(three.buyers.length, 6);
+  assert.equal(new Set(three.buyers.map((b) => b[4])).size, 6);
+  for (const [b, row] of three.buyers.entries()) {
+    assert.equal(row.length, 8, row[0]);
+    assert.deepEqual(three.nextBuyer("Thank you.", 0, b), [row[6], row[7]]);
+    three.samples.forEach((line, n) => {
+      assert.equal(three.risk(line), false, line);
+      assert.equal(three.mood(line, n, b), "open", `${row[0]} round ${n + 1}`);
+      assert.equal(three.coach(line, n, b).length, 4);
+      assert.equal(three.nextBuyer(line, n, b).length, 2);
+    });
+  }
+  for (const s of [three.firstDraft, "The bulk will be identical to the samples.", "We guarantee zero defects.", "We can send as many samples as you want."]) {
+    assert.equal(three.risk(s), true, s);
+    assert.match(three.nextBuyer(s, 1, 0)[0], /guarantee/);
+  }
+  assert.equal(three.risk("I can’t promise zero defects, but we can agree on AQL 2.5."), false);
+  assert.equal(three.vague("We will send them soon."), true);
+  assert.match(three.coach("We check everything carefully.", 2, 1)[0], /AQL/);
+  assert.equal(three.mood("We check everything carefully.", 2, 1), "skeptical");
+  assert.match(three.coach("Sure, we can help.", 0, 3)[2], /數量上限/);
+  assert.match(three.nextBuyer(three.samples[1], 1, 4)[0], /Another supplier/);
+  const { readFileSync } = await import("node:fs");
+  const css = readFileSync(new URL("../codex/negotiation.css", import.meta.url), "utf8");
+  for (const [sel, file] of [["\\.ep3", "negotiation-buyers-3"], ["\\.ep3\\.mood-skeptical", "negotiation-buyers-3-skeptical"], ["\\.ep3\\.mood-open", "negotiation-buyers-3-open"]]) {
+    assert.match(css, new RegExp(`\\.portrait${sel}\\{background-image:url\\(images/${file}\\.webp\\)`));
+    assert.ok(readFileSync(new URL(`../codex/images/${file}.webp`, import.meta.url)).length < 260_000, file);
+  }
+  assert.match(readFileSync(new URL("../codex/negotiation.html", import.meta.url), "utf8"), /03 · 索樣與驗貨/);
+  assert.match(readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8"), /js\/negotiation-ep3\.js/);
+});

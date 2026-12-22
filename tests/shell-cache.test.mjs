@@ -6,7 +6,7 @@ const worker = readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8");
 const shell = [...worker.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 
 test("install precache is the app shell and data, not photos or speech files", () => {
-  assert.match(worker, /const CACHE = "toeic950-codex-v197"/);
+  assert.match(worker, /const CACHE = "toeic950-codex-v198"/);
   for (const file of ["ai-guide.css","js/ai-guide.js"]) assert.ok(shell.includes(file), file);
   for (const file of ["negotiation.html","negotiation.css","js/negotiation.js","js/negotiation-rules.js"]) assert.ok(shell.includes(file), file);
   assert.match(worker, /const files = SHELL\.map\(.*cache: "no-cache"/);

@@ -1,6 +1,7 @@
 import {aiGuide} from "./ai-guide.js";
 import * as one from "./negotiation-rules.js";
 import * as two from "./negotiation-ep2.js";
+import * as three from "./negotiation-ep3.js";
 const {safeText,MOOD_TAG}=one;
 // Two scenes share this page. Scene 01 keeps its original rules; scene 02 lives in negotiation-ep2.js.
 const SCENES=[
@@ -8,11 +9,12 @@ const SCENES=[
     firstDraft:"I think our quality is better than them, so we cannot give you 10% discount.",
     intro:{kicker:"SALES NEGOTIATION　 /　 01",title:"The <em>10%</em> Discount",lead:"海外買家要你降價一成。你會怎麼接這句話？",brief:"窗簾樣品已獲好評。先確認比價基準，再談交換條件。",limit:"折扣與交期須另行核准",scene:"Curtain samples. Buyer requests 10% off. Neither discounts nor shipping dates are approved."},
     intentWords:/報價|運費|規格|比較|帳期|付款|數量|訂量|交期|出貨|到貨|主管|降價|折扣|核准/},
-  {...two,img:"-2"}
+  {...two,img:"-2"},
+  {...three,img:"-3"}
 ];
-let scene=new URLSearchParams(location.search).get("ep")==="2"?1:0;
+let scene=Math.max(0,["1","2","3"].indexOf(new URLSearchParams(location.search).get("ep")));
 const sc=()=>SCENES[scene];
-const picks=[0,0];
+const picks=SCENES.map(()=>0);
 const $=id=>document.getElementById(id);
 const say=(id,s)=>$(id).textContent=s;
 const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
@@ -23,7 +25,7 @@ let index=0, mode=0, call;
 const room=()=>sessions[scene][index],turn=()=>room().turns.length;
 const agent=()=>sc().buyers[index];
 const addButton=(parent,text,fn,cls="")=>{const b=node("button",cls,text);b.onclick=fn;parent.append(b);return b};
-function portrait(el,i,m){el.className="portrait face"+i+(scene?" ep2":"")+(m&&m!=="neutral"?" mood-"+m:"")}
+function portrait(el,i,m){el.className="portrait face"+i+(scene?" ep"+(scene+1):"")+(m&&m!=="neutral"?" mood-"+m:"")}
 // The two other expressions load once the learner starts typing, so the first switch is instant.
 const preloaded=new Set();
 function preloadMoods(){if(preloaded.has(scene))return;preloaded.add(scene);["skeptical","open"].forEach(m=>{new Image().src="images/negotiation-buyers"+sc().img+"-"+m+".webp"})}
@@ -35,7 +37,7 @@ function drawScene(){
 document.querySelectorAll("#scenes button").forEach((b,n)=>b.onclick=()=>{
   if(n===scene)return;
   picks[scene]=index;scene=n;index=picks[n];shown=null;
-  history.replaceState(null,"",n?"?ep=2":location.pathname);
+  history.replaceState(null,"",n?"?ep="+(n+1):location.pathname);
   draw();
 });
 let shown=null;
@@ -179,7 +181,7 @@ $("pause").onclick=()=>{
         if(mode){external(intent,"Translate this Chinese intent into natural business English without adding any commitments.");return}
         let value=sc().guide[sc().topic(intent,turn())][1];
         if(scene===0&&/90\s*天.*30\s*天/.test(intent)&&/付款|帳期|賬期/.test(intent))value="If we could shorten the payment term from 90 to 30 days, I could ask management to review the price.";
-        else if(!sc().intentWords.test(intent)){say("msg","沒有相符的本機句型。"+(scene?"請試試「道歉、照片、換貨、補償、書面」":"請試試「付款、數量、交期、報價」")+"，或改用外部 AI。");return}
+        else if(!sc().intentWords.test(intent)){say("msg","沒有相符的本機句型。"+(["請試試「付款、數量、交期、報價」","請試試「道歉、照片、換貨、補償、書面」","請試試「樣品、運費、驗貨、標準、保證」"][scene])+"，或改用外部 AI。");return}
         say("msg","");offer(value);
       },"accent");
     }else{
