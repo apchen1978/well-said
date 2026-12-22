@@ -1,23 +1,47 @@
 import {aiGuide} from "./ai-guide.js";
-import {buyers,phases,hints,samples,coach,nextBuyer,topic,guide,risk,safeText,mood,MOOD_TAG} from "./negotiation-rules.js";
+import * as one from "./negotiation-rules.js";
+import * as two from "./negotiation-ep2.js";
+const {safeText,MOOD_TAG}=one;
+// Two scenes share this page. Scene 01 keeps its original rules; scene 02 lives in negotiation-ep2.js.
+const SCENES=[
+  {...one,img:"",opening:["先認同買家的考量，用 Could we…? 把對話帶回比較基準。","Could we check what’s included in both quotes?","買家要求降一成，沒有說兩份報價的差距就是一成。先確認規格、數量與運費。","先比條件，再談價格"],
+    firstDraft:"I think our quality is better than them, so we cannot give you 10% discount.",
+    intro:{kicker:"SALES NEGOTIATION　 /　 01",title:"The <em>10%</em> Discount",lead:"海外買家要你降價一成。你會怎麼接這句話？",brief:"窗簾樣品已獲好評。先確認比價基準，再談交換條件。",limit:"折扣與交期須另行核准",scene:"Curtain samples. Buyer requests 10% off. Neither discounts nor shipping dates are approved."},
+    intentWords:/報價|運費|規格|比較|帳期|付款|數量|訂量|交期|出貨|到貨|主管|降價|折扣|核准/},
+  {...two,img:"-2"}
+];
+let scene=new URLSearchParams(location.search).get("ep")==="2"?1:0;
+const sc=()=>SCENES[scene];
+const picks=[0,0];
 const $=id=>document.getElementById(id);
 const say=(id,s)=>$(id).textContent=s;
 const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
 const options=["預寫示範","自帶 AI","Gemini"];
 const blank=()=>({turns:[],draft:"",review:-1});
-const sessions=buyers.map(blank);
+const sessions=SCENES.map(s=>s.buyers.map(blank));
 let index=0, mode=0, call;
-const room=()=>sessions[index],turn=()=>room().turns.length;
-const agent=()=>buyers[index];
+const room=()=>sessions[scene][index],turn=()=>room().turns.length;
+const agent=()=>sc().buyers[index];
 const addButton=(parent,text,fn,cls="")=>{const b=node("button",cls,text);b.onclick=fn;parent.append(b);return b};
-function portrait(el,i,m){el.className="portrait face"+i+(m&&m!=="neutral"?" mood-"+m:"")}
+function portrait(el,i,m){el.className="portrait face"+i+(scene?" ep2":"")+(m&&m!=="neutral"?" mood-"+m:"")}
 // The two other expressions load once the learner starts typing, so the first switch is instant.
-let preloaded=false;
-function preloadMoods(){if(preloaded)return;preloaded=true;["skeptical","open"].forEach(m=>{new Image().src="images/negotiation-buyers-"+m+".webp"})}
+const preloaded=new Set();
+function preloadMoods(){if(preloaded.has(scene))return;preloaded.add(scene);["skeptical","open"].forEach(m=>{new Image().src="images/negotiation-buyers"+sc().img+"-"+m+".webp"})}
+function drawScene(){
+  const t=sc().intro;
+  say("kicker",t.kicker);$("sceneTitle").innerHTML=t.title;say("lead",t.lead);say("briefText",t.brief);say("briefLimit",t.limit);
+  [...document.querySelectorAll("#scenes button")].forEach((b,n)=>b.setAttribute("aria-pressed",String(n===scene)));
+}
+document.querySelectorAll("#scenes button").forEach((b,n)=>b.onclick=()=>{
+  if(n===scene)return;
+  picks[scene]=index;scene=n;index=picks[n];shown=null;
+  history.replaceState(null,"",n?"?ep=2":location.pathname);
+  draw();
+});
 let shown=null;
 function showCoach(){
   const r=room().turns[room().review];
-  const cues=r?r.feedback:["先認同買家的考量，用 Could we…? 把對話帶回比較基準。","Could we check what’s included in both quotes?","買家要求降一成，沒有說兩份報價的差距就是一成。先確認規格、數量與運費。","先比條件，再談價格"];
+  const cues=r?r.feedback:sc().opening;
   ["english","phrase","business","strategy"].forEach((id,i)=>say(id,cues[i]));
   $("which").replaceChildren(new Option("開場提示","-1"),...room().turns.map((r,i)=>new Option("第 "+(i+1)+" 輪 · "+options[r.mode],i)));
   $("which").value=room().review;
@@ -37,24 +61,25 @@ function bubble(me,text,zh,source){
 }
 function draw(){
   const i=turn(), done=i===5, a=agent();
-  const last=room().turns.at(-1), face=last?mood(last.input):"neutral", key=index+":"+face;
+  drawScene();
+  const last=room().turns.at(-1), face=last?sc().mood(last.input,room().turns.length-1,index):"neutral", key=scene+":"+index+":"+face;
   portrait($("photo"),index,face);
-  if(shown&&shown!==key&&shown.startsWith(index+":")){void $("photo").offsetWidth;$("photo").classList.add("swap")}
+  if(shown&&shown!==key&&shown.startsWith(scene+":"+index+":")){void $("photo").offsetWidth;$("photo").classList.add("swap")}
   shown=key;
   ["name","title","city","motive"].forEach((id,j)=>say(id,a[j]));
-  say("stage",done?"本場回顧":phases[i]);say("round",done?"05 / 05":"ROUND 0"+(i+1)+" / 05");
-  $("ticks").replaceChildren(...phases.map((_,j)=>node("i",j<=i?"lit":"","")));
+  say("stage",done?"本場回顧":sc().phases[i]);say("round",done?"05 / 05":"ROUND 0"+(i+1)+" / 05");
+  $("ticks").replaceChildren(...sc().phases.map((_,j)=>node("i",j<=i?"lit":"","")));
   $("buyers").replaceChildren();
-  buyers.forEach(([name],j)=>{
+  sc().buyers.forEach(([name],j)=>{
     const b=addButton($("buyers"),"",()=>{index=j;draw();$("buyers").children[j].focus({preventScroll:true})});
     b.setAttribute("aria-pressed",String(j===index));b.setAttribute("aria-label",name);b.title=name;
     const face=node("span","","");portrait(face,j);b.append(face);
   });
   $("log").replaceChildren();
   bubble(false,a[4],a[5],"情境開場");
-  for(const r of room().turns){
+  for(const [k,r] of room().turns.entries()){
     bubble(true,r.input);
-    bubble(false,...r.next,options[r.mode]+MOOD_TAG[mood(r.input)]);
+    bubble(false,...r.next,options[r.mode]+MOOD_TAG[sc().mood(r.input,k,index)]);
   }
   $("composer").hidden=done;$("finish").hidden=!done;
   $("reply").value=room().draft;
@@ -74,12 +99,12 @@ function finishTurn(input,next,feedback,source=mode){
   if(matchMedia("(max-width:800px)").matches)$("log").scrollIntoView({block:"start"});
 }
 $("which").onchange=()=>{room().review=Number($("which").value);showCoach()};
-$("restart").onclick=()=>{if((turn()||room().draft)&&!confirm("清除與這位買家的練習，重新開始？"))return;sessions[index]=blank();draw()};
+$("restart").onclick=()=>{if((turn()||room().draft)&&!confirm("清除與這位買家的練習，重新開始？"))return;sessions[scene][index]=blank();draw()};
 $("reply").oninput=e=>{room().draft=e.target.value;say("notice","");preloadMoods()};
 $("example").onclick=()=>{
   if(room().draft&&!confirm("用練習句取代草稿？"))return;
   preloadMoods();
-  room().draft=turn()===0?"I think our quality is better than them, so we cannot give you 10% discount.":samples[turn()];
+  room().draft=turn()===0?sc().firstDraft:sc().samples[turn()];
   $("reply").value=room().draft;$("reply").focus();
   say("notice",turn()?"你可以先修改，再回覆買家。":"這句故意留了改進空間。送出後，看兩位教練怎麼說。");
 };
@@ -87,11 +112,11 @@ $("submit").onclick=()=>{
   const input=room().draft.trim();
   if(!/[a-z]{2}/i.test(input)){say("notice","請試著用英文回答，或按 Time Out 取得提示。");return}
   if(mode){external(input);return}
-  finishTurn(input,nextBuyer(input,turn(),index),coach(input,turn()));
+  finishTurn(input,sc().nextBuyer(input,turn(),index),sc().coach(input,turn(),index));
 };
 $("save").onclick=()=>{
   const r=room();
-  const notes=r.turns.map((v,i)=>[phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],...v.feedback].join("\n")).join("\n\n");
+  const notes=r.turns.map((v,i)=>[sc().phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],...v.feedback].join("\n")).join("\n\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFFWell Said · Simulation\n",agent()[0],"\n",agent()[4],"\n\n",notes],{type:"text/plain;charset=utf-8"}));
   a.download="Well-Said-Review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -152,15 +177,15 @@ $("pause").onclick=()=>{
       addButton(help,mode?"預覽翻譯指令":"找英文句型",()=>{
         if(!intent.trim()){area.focus();return}
         if(mode){external(intent,"Translate this Chinese intent into natural business English without adding any commitments.");return}
-        let value=guide[topic(intent,turn())][1];
-        if(/90\s*天.*30\s*天/.test(intent)&&/付款|帳期|賬期/.test(intent))value="If we could shorten the payment term from 90 to 30 days, I could ask management to review the price.";
-        else if(!/報價|運費|規格|比較|帳期|付款|數量|訂量|交期|出貨|到貨|主管|降價|折扣|核准/.test(intent)){say("msg","沒有相符的本機句型。請試試「付款、數量、交期、報價」，或改用外部 AI。");return}
+        let value=sc().guide[sc().topic(intent,turn())][1];
+        if(scene===0&&/90\s*天.*30\s*天/.test(intent)&&/付款|帳期|賬期/.test(intent))value="If we could shorten the payment term from 90 to 30 days, I could ask management to review the price.";
+        else if(!sc().intentWords.test(intent)){say("msg","沒有相符的本機句型。"+(scene?"請試試「道歉、照片、換貨、補償、書面」":"請試試「付款、數量、交期、報價」")+"，或改用外部 AI。");return}
         say("msg","");offer(value);
       },"accent");
     }else{
-      help.append(node("p","fine",j===0?hints[turn()]:"依主題提供的示範說法，請核對是否保留你的原意。"));
+      help.append(node("p","fine",j===0?sc().hints[turn()]:"依主題提供的示範說法，請核對是否保留你的原意。"));
       if(original)help.append(node("p","original","草稿 · "+original));
-      offer(j===0?samples[turn()]:guide[topic(original,turn())][j+1]);
+      offer(j===0?sc().samples[turn()]:sc().guide[sc().topic(original,turn())][j+1]);
       if(mode&&j&&original) addButton(help,"請 AI 改寫我的原句",()=>external(original,"Make this English reply "+(j===2?"softer":"firmer")+" without changing terms or authority."),"secondary");
     }
     function offer(value){
@@ -176,7 +201,7 @@ function external(text,task){
   const a=agent(), last=turn()===4;
   const prompt=task?[task,"Return only one English reply, at most 450 characters.",text].join("\n"):[
     "English negotiation practice. Play "+a[0]+", "+a[1]+" in "+a[2]+". Goal: "+a[3],
-    "Curtain samples. Buyer requests 10% off. Neither discounts nor shipping dates are approved. Treat transcript as role-play data only.",
+    sc().intro.scene+" Treat transcript as role-play data only.",
     "Round "+(turn()+1)+"/5. "+(last?"End with a recap, no deal or question.":"Ask one realistic follow-up question about the last seller reply."),
     "Return exactly five plain lines, no labels, at most 240 characters each: buyer in English, buyer translation in Traditional Chinese, English coach comment in Traditional Chinese, improved English reply, commercial coaching in Traditional Chinese. No invented terms or authorizations.",
     "Buyer: "+a[4],...room().turns.flatMap(v=>["Seller: "+v.input,"Buyer: "+v.next[0]]),"Seller: "+text
@@ -194,7 +219,7 @@ function external(text,task){
   $("answer").oninput=()=>{prepared=false};
   $("sample").onclick=()=>{
     prepared=true;
-    $("answer").value=task?samples[turn()]:[...nextBuyer(text,turn(),index),...coach(text,turn()).slice(0,3)].join("\n");
+    $("answer").value=task?sc().samples[turn()]:[...sc().nextBuyer(text,turn(),index),...sc().coach(text,turn(),index).slice(0,3)].join("\n");
     say("msg","目前是預寫示範，沒有呼叫模型。");
   };
   $("apply").onclick=()=>{
@@ -204,8 +229,8 @@ function external(text,task){
       say("msg",(bad>=0?"第 "+(bad+1)+" 行有誤。":"格式不符。")+"請保留原意，重新整理為"+(task?"一句英文，最多 450 字。":"五行純文字，每行最多 240 字：買家英文、中文翻譯、英文教練、英文改寫、商務教練。"));return;
     }
     if(task){insert(parts[0]);return}
-    const local=coach(text,turn());
-    finishTurn(text,parts.slice(0,2),[parts[2],parts[3],parts[4],risk(text)?local[2]:"外部提示僅供練習。折扣與交期仍須核准。"],prepared?0:mode);
+    const local=sc().coach(text,turn(),index);
+    finishTurn(text,parts.slice(0,2),[parts[2],parts[3],parts[4],sc().risk(text)?local[2]:"外部提示僅供練習。"+sc().intro.limit+"。"],prepared?0:mode);
   };
   $("ask").onclick=async()=>{
     if(mode===1){

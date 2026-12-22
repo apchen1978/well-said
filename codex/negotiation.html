@@ -19,9 +19,10 @@
 </div></header>
 <main class="wrap">
   <div class="intro">
-    <div><div class="kicker">SALES NEGOTIATION　 /　 01</div>
-    <h1>The <em>10%</em> Discount</h1>
-    <p>海外買家要你降價一成。你會怎麼接這句話？</p></div>
+    <div><div class="kicker" id="kicker">SALES NEGOTIATION　 /　 01</div>
+    <h1 id="sceneTitle">The <em>10%</em> Discount</h1>
+    <p id="lead">海外買家要你降價一成。你會怎麼接這句話？</p>
+    <div class="scenes" id="scenes" role="group" aria-label="選擇情境"><button type="button" aria-pressed="true">01 · 降價一成</button><button type="button" aria-pressed="false">02 · 延誤與色差</button></div></div>
     <div class="progress"><div class="split"><b id="stage"></b><span id="round"></span></div><div id="ticks"></div></div>
   </div>
   <div class="desk">
@@ -34,7 +35,7 @@
         <div class="split"><b>選擇談判對手</b><small>6 BUYERS</small></div>
         <div id="buyers" role="group" aria-label="選擇買家，各自保留這次的練習"></div>
         <p id="motive"></p>
-        <div class="brief"><h3>你的任務</h3><p>窗簾樣品已獲好評。先確認比價基準，再談交換條件。</p><div>折扣與交期須另行核准</div></div>
+        <div class="brief"><h3>你的任務</h3><p id="briefText">窗簾樣品已獲好評。先確認比價基準，再談交換條件。</p><div id="briefLimit">折扣與交期須另行核准</div></div>
       </div>
     </section>
     <section class="conversation">
