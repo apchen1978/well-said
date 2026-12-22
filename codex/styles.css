@@ -3076,3 +3076,58 @@ a:focus-visible,
   outline: 3px solid var(--brand);
   outline-offset: 3px;
 }
+
+/* Signature entrance: premium editorial cover; rich navy and restrained champagne gold. */
+.home-header h1 .brand-gold {
+  color: #183658;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.home-header h1 .brand-gold::after {
+  width: 40%;
+  border-top-color: #b18b4b;
+}
+.home-header .area-art {
+  width: min(46%, 400px);
+  border-radius: 12px;
+  border: 1px solid rgba(171, 136, 77, .45);
+  box-shadow: 0 14px 32px -17px rgba(23, 41, 72, .4);
+  margin: 30px 0 10px 26px;
+}
+.negotiation-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 26rem);
+  box-sizing: border-box;
+  min-height: 76px;
+  padding: 12px 16px;
+  margin-top: 16px;
+  background: linear-gradient(115deg, #142e4a, #24486a);
+  color: #fff8e9;
+  border: 1px solid #b99a61;
+  border-left: 3px solid #d7b774;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px -12px rgba(18, 45, 77, .65);
+  text-decoration: none;
+}
+.negotiation-feature-copy { display: grid; gap: 4px; min-width: 0; }
+.negotiation-feature-kicker { color: #f0d7a1; font-size: .66rem; font-weight: 700; letter-spacing: .13em; line-height: 1.35; }
+.negotiation-feature strong { color: #fff8e9; font-size: 1.14rem; line-height: 1.35; }
+.negotiation-feature-caption { color: #e1e9ee; font-size: .86rem; line-height: 1.4; }
+.negotiation-feature-arrow { font-size: 1.4rem; color: #f0d7a1; flex: 0 0 auto; }
+.negotiation-feature:hover { background: #254b71; border-color: #f0d7a1; }
+.negotiation-feature:focus-visible, .negotiation-shortcut:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+#business-path .negotiation-shortcut { color: #fff8e9; background: #173957; border-color: #b99a61; border-left: 3px solid #d7b774; font-weight: 750; text-decoration: none; }
+#business-path .negotiation-shortcut:hover { color: #fff8e9; background: #254b71; }
+@media (prefers-color-scheme: dark) {
+  .home-header h1 .brand-gold { color: #f1d6a2; }
+  .home-header .area-art { border-color: rgba(240, 215, 161, .42); box-shadow: 0 12px 30px -15px #060b13; }
+}
+@media (max-width: 640px) {
+  .home-header .area-art { float: none; width: 100%; max-height: 164px; object-position: center 56%; margin: 0 0 12px; }
+  .negotiation-feature { width: 100%; min-height: 72px; margin-top: 12px; padding: 10px 14px; }
+  .negotiation-feature-kicker { font-size: .64rem; }
+  .negotiation-feature strong { font-size: 1.1rem; }
+}
