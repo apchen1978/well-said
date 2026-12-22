@@ -68,3 +68,15 @@ export function nextBuyer(s,i,b){
 export function safeText(text){
   return !/@|https?:\/\/|(?:\d[\s()+.-]*){8}|(?:sk-|AIza)[\w-]{10,}|(?:USD|NT\$|\$|€|￥|AED)\s*\d/i.test(text);
 }
+// The buyer's face after your reply: unconvinced when you sound like you are promising something you
+// cannot, claim quality without anything to check, or refuse with nothing to offer; open when you bring a
+// comparison, a condition or a concrete next step; otherwise neutral.
+export function mood(s){
+  if(!s)return "neutral";
+  if(risk(s))return "skeptical";
+  if(/better|quality/i.test(s)&&!/spec|test|sample|compar/i.test(s))return "skeptical";
+  if(/\b(?:can't|cannot|no way)\b/i.test(s)&&!/\b(?:but|if|could|check|request|review)\b/i.test(s))return "skeptical";
+  if(/compar|spec|sample|freight|\bif (?:you|we)\b|could we|would you|confirm|check|request a (?:price )?review|in writing|volume|trial/i.test(s))return "open";
+  return "neutral";
+}
+export const MOOD_TAG={skeptical:"　·　存疑",open:"　·　鬆口",neutral:""};

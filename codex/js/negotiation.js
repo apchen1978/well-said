@@ -1,5 +1,5 @@
 import {aiGuide} from "./ai-guide.js";
-import {buyers,phases,hints,samples,coach,nextBuyer,topic,guide,risk,safeText} from "./negotiation-rules.js";
+import {buyers,phases,hints,samples,coach,nextBuyer,topic,guide,risk,safeText,mood,MOOD_TAG} from "./negotiation-rules.js";
 const $=id=>document.getElementById(id);
 const say=(id,s)=>$(id).textContent=s;
 const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
@@ -10,7 +10,11 @@ let index=0, mode=0, call;
 const room=()=>sessions[index],turn=()=>room().turns.length;
 const agent=()=>buyers[index];
 const addButton=(parent,text,fn,cls="")=>{const b=node("button",cls,text);b.onclick=fn;parent.append(b);return b};
-function portrait(el,i){el.className="portrait face"+i}
+function portrait(el,i,m){el.className="portrait face"+i+(m&&m!=="neutral"?" mood-"+m:"")}
+// The two other expressions load once the learner starts typing, so the first switch is instant.
+let preloaded=false;
+function preloadMoods(){if(preloaded)return;preloaded=true;["skeptical","open"].forEach(m=>{new Image().src="images/negotiation-buyers-"+m+".webp"})}
+let shown=null;
 function showCoach(){
   const r=room().turns[room().review];
   const cues=r?r.feedback:["先認同買家的考量，用 Could we…? 把對話帶回比較基準。","Could we check what’s included in both quotes?","買家要求降一成，沒有說兩份報價的差距就是一成。先確認規格、數量與運費。","先比條件，再談價格"];
@@ -33,7 +37,10 @@ function bubble(me,text,zh,source){
 }
 function draw(){
   const i=turn(), done=i===5, a=agent();
-  portrait($("photo"),index);
+  const last=room().turns.at(-1), face=last?mood(last.input):"neutral", key=index+":"+face;
+  portrait($("photo"),index,face);
+  if(shown&&shown!==key&&shown.startsWith(index+":")){void $("photo").offsetWidth;$("photo").classList.add("swap")}
+  shown=key;
   ["name","title","city","motive"].forEach((id,j)=>say(id,a[j]));
   say("stage",done?"本場回顧":phases[i]);say("round",done?"05 / 05":"ROUND 0"+(i+1)+" / 05");
   $("ticks").replaceChildren(...phases.map((_,j)=>node("i",j<=i?"lit":"","")));
@@ -47,7 +54,7 @@ function draw(){
   bubble(false,a[4],a[5],"情境開場");
   for(const r of room().turns){
     bubble(true,r.input);
-    bubble(false,...r.next,options[r.mode]);
+    bubble(false,...r.next,options[r.mode]+MOOD_TAG[mood(r.input)]);
   }
   $("composer").hidden=done;$("finish").hidden=!done;
   $("reply").value=room().draft;
@@ -68,9 +75,10 @@ function finishTurn(input,next,feedback,source=mode){
 }
 $("which").onchange=()=>{room().review=Number($("which").value);showCoach()};
 $("restart").onclick=()=>{if((turn()||room().draft)&&!confirm("清除與這位買家的練習，重新開始？"))return;sessions[index]=blank();draw()};
-$("reply").oninput=e=>{room().draft=e.target.value;say("notice","")};
+$("reply").oninput=e=>{room().draft=e.target.value;say("notice","");preloadMoods()};
 $("example").onclick=()=>{
   if(room().draft&&!confirm("用練習句取代草稿？"))return;
+  preloadMoods();
   room().draft=turn()===0?"I think our quality is better than them, so we cannot give you 10% discount.":samples[turn()];
   $("reply").value=room().draft;$("reply").focus();
   say("notice",turn()?"你可以先修改，再回覆買家。":"這句故意留了改進空間。送出後，看兩位教練怎麼說。");

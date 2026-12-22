@@ -35,3 +35,23 @@ test("promise vs review, time out topics and public practice boundaries",()=>{
   assert.equal(safeText("USD 2,000"),false);
   assert.equal(safeText(buyers[0][4]),true);
 });
+
+test("buyer expressions follow the reply: promises and empty claims look unconvinced, conditions and checks look open", async () => {
+  const { mood, MOOD_TAG } = await import("../codex/js/negotiation-rules.js");
+  assert.equal(mood("I think our quality is better than them, so we cannot give you 10% discount."), "skeptical");
+  assert.equal(mood("OK, we will give you 10% off."), "skeptical");
+  assert.equal(mood("We cannot do that."), "skeptical");
+  assert.equal(mood("We cannot do 10%, but I can check the freight terms."), "open");
+  assert.equal(mood(samples[0]), "open");
+  assert.equal(mood("Thanks for your message."), "neutral");
+  assert.equal(mood(""), "neutral");
+  assert.equal(MOOD_TAG.neutral, "");
+  const { readFileSync } = await import("node:fs");
+  const css = readFileSync(new URL("../codex/negotiation.css", import.meta.url), "utf8");
+  for (const m of ["skeptical", "open"]) {
+    assert.match(css, new RegExp(`mood-${m}\\{background-image:url\\(images/negotiation-buyers-${m}\\.webp\\)`));
+    const img = readFileSync(new URL(`../codex/images/negotiation-buyers-${m}.webp`, import.meta.url));
+    assert.ok(img.length < 260_000, `${m} image budget`);
+  }
+  assert.match(css, /prefers-reduced-motion:reduce\)\{#photo\.swap\{animation:none\}/);
+});

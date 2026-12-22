@@ -139,3 +139,9 @@ dialog blockquote{background:#f0f5f9;color:#153753;padding:15px 19px;margin:15px
  dialog{padding:16px}.tabs{display:grid;grid-template-columns:1fr 1fr}
 }
 @media(max-width:360px){.back{display:none}#settings{margin-left:auto}h1{font-size:32px}}
+/* Buyer expressions (2026-12-22): same grid as negotiation-buyers.webp, only the face changes. */
+.portrait.mood-skeptical{background-image:url(images/negotiation-buyers-skeptical.webp)}
+.portrait.mood-open{background-image:url(images/negotiation-buyers-open.webp)}
+#photo.swap{animation:moodIn .18s ease-out}
+@keyframes moodIn{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#photo.swap{animation:none}}
