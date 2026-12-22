@@ -36860,6 +36860,787 @@
           "questionType": "inference"
         }
       ]
+    },
+    {
+      "id": "g-biz-d01",
+      "section": "reading",
+      "part": 7,
+      "courseOnly": true,
+      "title": "Thursday review moves to Room B",
+      "passage": {
+        "docs": [
+          {
+            "label": "E-mail",
+            "text": "To: Design team\nFrom: Grace Lin\nSubject: Thursday review\n\nHi all,\nOur product review on Thursday will move to Room B because Room A is being painted. We will start at 10:00 as planned. Please bring the latest samples and your cost notes. If you cannot attend, send your comments to me by Wednesday noon.\nThanks,\nGrace"
+          },
+          {
+            "label": "Schedule",
+            "text": "Room B bookings, Thursday\n9:00-9:45 | Sales weekly call\n10:00-11:30 | Design team: product review\n13:00-14:00 | New staff training\n15:00-16:00 | Open"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZD-01-1",
+          "skill": "r-detail",
+          "prompt": "Why is the review moving to Room B?",
+          "options": [
+            "Room B is larger",
+            "The start time has changed",
+            "Room A is being painted",
+            "The sales team needs Room A"
+          ],
+          "answer": 2,
+          "explanation": "The e-mail says the review is moving because Room A is being painted.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-01-2",
+          "skill": "r-detail",
+          "prompt": "What should people who cannot attend do?",
+          "options": [
+            "Send comments by Wednesday noon",
+            "Book another room",
+            "Join the sales call",
+            "Bring samples on Friday"
+          ],
+          "answer": 0,
+          "explanation": "Grace asks anyone who cannot attend to send comments to her by Wednesday noon.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-01-3",
+          "skill": "r-crossref",
+          "prompt": "When will the review most likely end?",
+          "options": [
+            "At 9:45",
+            "At 14:00",
+            "At 16:00",
+            "At 11:30"
+          ],
+          "answer": 3,
+          "explanation": "The e-mail says the review starts at 10:00, and the schedule books it from 10:00 to 11:30. Cross-reference: E-mail and Schedule.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-01-4",
+          "skill": "r-purpose",
+          "prompt": "What is the main purpose of the e-mail?",
+          "options": [
+            "To invite staff to a training session",
+            "To tell the team about a change of room",
+            "To ask for new samples to be made",
+            "To cancel the product review"
+          ],
+          "answer": 1,
+          "explanation": "Grace writes to say the Thursday review will be held in Room B instead of Room A.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZD-01-5",
+          "skill": "r-detail",
+          "prompt": "What is planned in Room B at 13:00?",
+          "options": [
+            "A product review",
+            "Training for new employees",
+            "A sales call",
+            "Painting work"
+          ],
+          "answer": 1,
+          "explanation": "The schedule lists new staff training from 13:00 to 14:00.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-d02",
+      "section": "reading",
+      "part": 7,
+      "courseOnly": true,
+      "title": "Spring offer on office chairs",
+      "passage": {
+        "docs": [
+          {
+            "label": "Advertisement",
+            "text": "Comfort Desk Chairs: Spring Offer\nModel C2: $120 (was $150)\nModel C5: $180 (was $220)\nFree delivery on orders of three chairs or more.\nOffer ends April 30."
+          },
+          {
+            "label": "E-mail",
+            "text": "Subject: Chair order\n\nHello,\nWe would like to order two Model C5 chairs and one Model C2 chair for our new office. Could you deliver them next Friday morning? Please send the invoice to our accounts team.\nThank you,\nDaniel Ortiz"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZD-02-1",
+          "skill": "r-purpose",
+          "prompt": "What is being advertised?",
+          "options": [
+            "A new office building",
+            "A furniture design service",
+            "A chair repair service",
+            "Office chairs at reduced prices"
+          ],
+          "answer": 3,
+          "explanation": "The advertisement lists two chair models with sale prices and the old prices.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZD-02-2",
+          "skill": "r-detail",
+          "prompt": "How many chairs does Mr. Ortiz want to order?",
+          "options": [
+            "Three",
+            "Two",
+            "Five",
+            "One"
+          ],
+          "answer": 0,
+          "explanation": "He orders two Model C5 chairs and one Model C2 chair, three in total.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-02-3",
+          "skill": "r-crossref",
+          "prompt": "Why will Mr. Ortiz most likely not pay for delivery?",
+          "options": [
+            "His office is nearby",
+            "He chose only Model C2",
+            "He is ordering three chairs",
+            "He asked for morning delivery"
+          ],
+          "answer": 2,
+          "explanation": "The advertisement offers free delivery on three chairs or more, and the e-mail orders three. Cross-reference: Advertisement and E-mail.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-02-4",
+          "skill": "r-detail",
+          "prompt": "What does Mr. Ortiz ask about in his e-mail?",
+          "options": [
+            "A different chair color",
+            "A refund for an old order",
+            "A delivery time",
+            "A discount for Model C2"
+          ],
+          "answer": 2,
+          "explanation": "He asks whether the chairs can be delivered next Friday morning.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-02-5",
+          "skill": "r-crossref",
+          "prompt": "If the offer prices apply, how much will the chairs cost in total?",
+          "options": [
+            "$480",
+            "$360",
+            "$540",
+            "$590"
+          ],
+          "answer": 0,
+          "explanation": "Two Model C5 chairs at $180 and one Model C2 at $120 come to $480. Cross-reference: Advertisement and E-mail.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-d03",
+      "section": "reading",
+      "part": 7,
+      "courseOnly": true,
+      "title": "East elevator closed on Saturday",
+      "passage": {
+        "docs": [
+          {
+            "label": "Notice",
+            "text": "Building Notice\nThe east elevator will be closed for maintenance on Saturday, June 8, from 8 a.m. to 2 p.m. The west elevator will work as usual. Deliveries during this time should use the loading area at the back of the building."
+          },
+          {
+            "label": "Text-message chain",
+            "text": "Ken (9:12 a.m.): The printer paper delivery is here, but the driver says the east elevator is closed.\nMia (9:14 a.m.): Ask him to go to the back of the building. I'll meet him there.\nKen (9:15 a.m.): Thanks. He has twelve boxes."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZD-03-1",
+          "skill": "r-purpose",
+          "prompt": "What is the purpose of the notice?",
+          "options": [
+            "To announce a new loading area",
+            "To ask for more delivery staff",
+            "To change office hours",
+            "To inform people about elevator maintenance"
+          ],
+          "answer": 3,
+          "explanation": "The notice explains that the east elevator will be closed for maintenance and what to do meanwhile.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZD-03-2",
+          "skill": "r-crossref",
+          "prompt": "On what day are Ken and Mia most likely writing?",
+          "options": [
+            "Monday",
+            "Saturday",
+            "Friday",
+            "Sunday"
+          ],
+          "answer": 1,
+          "explanation": "The east elevator is closed only on Saturday, June 8, from 8 a.m. to 2 p.m., and Ken writes at 9:12 a.m. that it is closed. Cross-reference: Notice and Text-message chain.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-03-3",
+          "skill": "r-crossref",
+          "prompt": "Where will Mia meet the driver?",
+          "options": [
+            "At the west elevator",
+            "At the loading area",
+            "At the front desk",
+            "On the second floor"
+          ],
+          "answer": 1,
+          "explanation": "Mia says to go to the back of the building, where the notice says the loading area is. Cross-reference: Notice and Text-message chain.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-03-4",
+          "skill": "r-detail",
+          "prompt": "What does the notice say about the west elevator?",
+          "options": [
+            "It will close at 2 p.m.",
+            "It is only for deliveries",
+            "It is being painted",
+            "It will work as usual"
+          ],
+          "answer": 3,
+          "explanation": "The notice says the west elevator will work as usual while the east one is closed.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-03-5",
+          "skill": "r-detail",
+          "prompt": "What is being delivered?",
+          "options": [
+            "Printer paper",
+            "Office chairs",
+            "Elevator parts",
+            "Food for a meeting"
+          ],
+          "answer": 0,
+          "explanation": "Ken writes that the printer paper delivery is here.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-d04",
+      "section": "reading",
+      "part": 7,
+      "courseOnly": true,
+      "title": "Expense claims after the trade show",
+      "passage": {
+        "docs": [
+          {
+            "label": "E-mail",
+            "text": "Subject: Expense claims\n\nDear team,\nPlease submit your expense claims for last month's trade show by Friday. Attach a receipt for every item over $25. Taxi rides under $25 can be listed without a receipt.\nThank you,\nFinance Office"
+          },
+          {
+            "label": "Expense form",
+            "text": "Expense claim: Tom Reyes\nHotel (2 nights) | $240 | receipt attached\nTrain ticket | $68 | receipt attached\nTaxi | $18 | no receipt\nDinner with client | $52 | no receipt"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZD-04-1",
+          "skill": "r-purpose",
+          "prompt": "What is the main purpose of the e-mail?",
+          "options": [
+            "To announce a trade show",
+            "To change the taxi company",
+            "To remind staff to submit expense claims",
+            "To book hotel rooms"
+          ],
+          "answer": 2,
+          "explanation": "The Finance Office asks the team to submit their trade show expense claims by Friday.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZD-04-2",
+          "skill": "r-detail",
+          "prompt": "By when must claims be submitted?",
+          "options": [
+            "Monday",
+            "The end of the month",
+            "Friday",
+            "The day of the trade show"
+          ],
+          "answer": 2,
+          "explanation": "The e-mail asks staff to submit claims by Friday.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-04-3",
+          "skill": "r-crossref",
+          "prompt": "Which item on Mr. Reyes's form still needs a receipt?",
+          "options": [
+            "The dinner with a client",
+            "The taxi ride",
+            "The hotel",
+            "The train ticket"
+          ],
+          "answer": 0,
+          "explanation": "Items over $25 need a receipt. The $52 dinner has none; the $18 taxi does not need one. Cross-reference: E-mail and Expense form.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-04-4",
+          "skill": "r-detail",
+          "prompt": "How much did Mr. Reyes pay for the train ticket?",
+          "options": [
+            "$18",
+            "$52",
+            "$240",
+            "$68"
+          ],
+          "answer": 3,
+          "explanation": "The form lists the train ticket at $68, with a receipt attached.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-04-5",
+          "skill": "r-detail",
+          "prompt": "How many nights did Mr. Reyes stay at the hotel?",
+          "options": [
+            "One",
+            "Two",
+            "Three",
+            "Four"
+          ],
+          "answer": 1,
+          "explanation": "The form lists the hotel as 2 nights.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-d05",
+      "section": "reading",
+      "part": 7,
+      "courseOnly": true,
+      "title": "Signing up a team for an online course",
+      "passage": {
+        "docs": [
+          {
+            "label": "Web page",
+            "text": "Business Writing Online: 4-week course\nStarts: the first Monday of every month\nFormat: one video lesson and one writing task each week\nPrice: $90 per person; teams of five or more pay $75 per person\nRegister at least three days before the start date."
+          },
+          {
+            "label": "E-mail",
+            "text": "Subject: Course for my team\n\nHi,\nSix people on my team would like to take Business Writing Online. The next course starts on Monday, September 2. Can we still register if I send our names on September 1?\nBest,\nAmy Wu"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZD-05-1",
+          "skill": "r-detail",
+          "prompt": "How often does the course give a writing task?",
+          "options": [
+            "Every day",
+            "Once a week",
+            "Once a month",
+            "Only at the end"
+          ],
+          "answer": 1,
+          "explanation": "The web page says there is one video lesson and one writing task each week.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-05-2",
+          "skill": "r-crossref",
+          "prompt": "How much will each person on Ms. Wu's team pay?",
+          "options": [
+            "$90",
+            "$60",
+            "$15",
+            "$75"
+          ],
+          "answer": 3,
+          "explanation": "Teams of five or more pay $75 per person, and Ms. Wu's team has six people. Cross-reference: Web page and E-mail.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-05-3",
+          "skill": "r-crossref",
+          "prompt": "What will Ms. Wu most likely be told?",
+          "options": [
+            "It is too late to join the September 2 course",
+            "The course is full",
+            "Her team must pay $90 each",
+            "The course is only for one person"
+          ],
+          "answer": 0,
+          "explanation": "Registration must be at least three days before the start date; September 1 is only one day before September 2. Cross-reference: Web page and E-mail.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-05-4",
+          "skill": "r-detail",
+          "prompt": "On which day of the week does each course start?",
+          "options": [
+            "Wednesday",
+            "Friday",
+            "Monday",
+            "Sunday"
+          ],
+          "answer": 2,
+          "explanation": "The web page says the course starts on the first Monday of every month.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-05-5",
+          "skill": "r-purpose",
+          "prompt": "Why did Ms. Wu write the e-mail?",
+          "options": [
+            "To cancel a course",
+            "To complain about a lesson",
+            "To ask about registering her team",
+            "To ask for a refund"
+          ],
+          "answer": 2,
+          "explanation": "Ms. Wu asks whether her team of six can still register for the next course.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-d06",
+      "section": "reading",
+      "part": 7,
+      "courseOnly": true,
+      "title": "New recycling bins on every floor",
+      "passage": {
+        "docs": [
+          {
+            "label": "Notice",
+            "text": "To: All staff\nRe: Recycling bins\nFrom Monday, each floor will have three bins: blue for paper, green for bottles and cans, and gray for everything else. Please empty coffee cups before putting them in the gray bin. Cleaning staff will collect the bins every evening."
+          },
+          {
+            "label": "Table",
+            "text": "Office waste collected last month (kg)\nPaper | 310\nBottles and cans | 95\nOther | 240"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZD-06-1",
+          "skill": "r-detail",
+          "prompt": "What will happen from Monday?",
+          "options": [
+            "New bins will be placed on each floor",
+            "Cleaning staff will work in the morning",
+            "Coffee will no longer be served",
+            "Paper will be collected weekly"
+          ],
+          "answer": 0,
+          "explanation": "The notice says each floor will have three bins from Monday.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-06-2",
+          "skill": "r-detail",
+          "prompt": "Which bin should coffee cups go in?",
+          "options": [
+            "The blue bin",
+            "The green bin",
+            "A bin in the kitchen",
+            "The gray bin"
+          ],
+          "answer": 3,
+          "explanation": "The notice asks staff to empty coffee cups before putting them in the gray bin.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-06-3",
+          "skill": "r-crossref",
+          "prompt": "Judging from last month's figures, which bin will probably fill fastest?",
+          "options": [
+            "The green bin",
+            "The blue bin",
+            "The gray bin",
+            "All three equally"
+          ],
+          "answer": 1,
+          "explanation": "Paper was the largest amount last month (310 kg), and paper goes in the blue bin. Cross-reference: Notice and Table.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-06-4",
+          "skill": "r-purpose",
+          "prompt": "What is the main purpose of the notice?",
+          "options": [
+            "To report last month's costs",
+            "To explain a new way of sorting waste",
+            "To hire more cleaning staff",
+            "To ask staff to drink less coffee"
+          ],
+          "answer": 1,
+          "explanation": "The notice introduces three bins and says what goes in each.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZD-06-5",
+          "skill": "r-detail",
+          "prompt": "How often will the bins be collected?",
+          "options": [
+            "Once a week",
+            "Every morning",
+            "Twice a month",
+            "Every evening"
+          ],
+          "answer": 3,
+          "explanation": "The notice says cleaning staff will collect the bins every evening.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-d07",
+      "section": "reading",
+      "part": 7,
+      "courseOnly": true,
+      "title": "Fabric samples for an autumn line",
+      "passage": {
+        "docs": [
+          {
+            "label": "E-mail",
+            "text": "Subject: Fabric samples\n\nDear Ms. Park,\nThank you for your catalog. Could you send samples of the cotton fabric in blue and gray? We are planning an order of about 2,000 meters for our autumn line.\nRegards,\nLeo Martins"
+          },
+          {
+            "label": "E-mail",
+            "text": "Subject: RE: Fabric samples\n\nDear Mr. Martins,\nThank you for your interest. The blue and gray samples will be posted tomorrow. The gray also comes in a lighter shade, so I will include that as well. For orders over 1,500 meters, we offer a 5% discount.\nBest regards,\nHana Park"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZD-07-1",
+          "skill": "r-purpose",
+          "prompt": "Why did Mr. Martins write to Ms. Park?",
+          "options": [
+            "To request fabric samples",
+            "To place a final order",
+            "To ask for a catalog",
+            "To complain about a color"
+          ],
+          "answer": 0,
+          "explanation": "Mr. Martins thanks Ms. Park for the catalog and asks for samples in blue and gray.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZD-07-2",
+          "skill": "r-crossref",
+          "prompt": "How many samples will Ms. Park most likely send?",
+          "options": [
+            "Two",
+            "One",
+            "Three",
+            "Four"
+          ],
+          "answer": 2,
+          "explanation": "Mr. Martins asks for blue and gray, and Ms. Park adds a lighter gray: three samples. Cross-reference: both e-mails.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-07-3",
+          "skill": "r-crossref",
+          "prompt": "What will Mr. Martins receive if he orders as planned?",
+          "options": [
+            "Free samples every month",
+            "A new catalog",
+            "A 5% discount",
+            "Faster delivery"
+          ],
+          "answer": 2,
+          "explanation": "He plans to order about 2,000 meters, which is over the 1,500 meters needed for the 5% discount. Cross-reference: both e-mails.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-07-4",
+          "skill": "r-detail",
+          "prompt": "When will the samples be posted?",
+          "options": [
+            "Tomorrow",
+            "Today",
+            "Next month",
+            "In two weeks"
+          ],
+          "answer": 0,
+          "explanation": "Ms. Park writes that the samples will be posted tomorrow.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-07-5",
+          "skill": "r-vocabulary",
+          "prompt": "The word \"shade\" in the second e-mail is closest in meaning to",
+          "options": [
+            "cover",
+            "size",
+            "price",
+            "color tone"
+          ],
+          "answer": 3,
+          "explanation": "A lighter shade of gray is a lighter tone of the same color.",
+          "ability": "R4",
+          "questionType": "synonym"
+        }
+      ]
+    },
+    {
+      "id": "g-biz-d08",
+      "section": "reading",
+      "part": 7,
+      "courseOnly": true,
+      "title": "Missing lids on an invoice",
+      "passage": {
+        "docs": [
+          {
+            "label": "Invoice",
+            "text": "Invoice 2047\nItem | Quantity | Unit price | Total\nGlass jars | 500 | $1.20 | $600\nMetal lids | 500 | $0.30 | $150\nAmount due: $750\nPayment due within 30 days"
+          },
+          {
+            "label": "E-mail",
+            "text": "Subject: Invoice 2047\n\nHello,\nThank you for the quick delivery. However, we received only 400 metal lids, not 500. All 500 jars arrived. Could you send a corrected invoice, or ship the missing lids this week?\nBest,\nOlivia Grant"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "BZD-08-1",
+          "skill": "r-purpose",
+          "prompt": "Why did Ms. Grant write the e-mail?",
+          "options": [
+            "To place a new order",
+            "To report a problem with an order",
+            "To ask for a lower price",
+            "To change the payment terms"
+          ],
+          "answer": 1,
+          "explanation": "Ms. Grant reports that fewer lids arrived than the invoice shows.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "BZD-08-2",
+          "skill": "r-crossref",
+          "prompt": "How many lids are missing?",
+          "options": [
+            "400",
+            "100",
+            "500",
+            "50"
+          ],
+          "answer": 1,
+          "explanation": "The invoice lists 500 lids, and Ms. Grant received 400, so 100 are missing. Cross-reference: Invoice and E-mail.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-08-3",
+          "skill": "r-crossref",
+          "prompt": "If the invoice is corrected, what will the new amount due be?",
+          "options": [
+            "$750",
+            "$600",
+            "$630",
+            "$720"
+          ],
+          "answer": 3,
+          "explanation": "500 jars cost $600 and 400 lids at $0.30 cost $120, so the corrected total is $720. Cross-reference: Invoice and E-mail.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "BZD-08-4",
+          "skill": "r-detail",
+          "prompt": "What does Ms. Grant say about the jars?",
+          "options": [
+            "All of them arrived",
+            "Some were broken",
+            "They were delivered late",
+            "They cost more than expected"
+          ],
+          "answer": 0,
+          "explanation": "She writes that all 500 jars arrived; only lids were missing.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "BZD-08-5",
+          "skill": "r-detail",
+          "prompt": "What does the invoice say about payment?",
+          "options": [
+            "It must be made in cash",
+            "It is due on delivery",
+            "It is due within 30 days",
+            "It has already been made"
+          ],
+          "answer": 2,
+          "explanation": "The invoice says payment is due within 30 days.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
     }
   ]
 }

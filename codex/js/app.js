@@ -2614,6 +2614,11 @@ app.addEventListener("click", async (e) => {
     const section = t.closest("section[id], details[id]");
     homeSpot = area ? { target: section?.id ?? area[0], label: area[1] } : null;
   }
+  // Leaving a course page for an app tool (e.g. the tone page): the way back is that course page.
+  else if (app.querySelector(".cx-page") && !d.action.startsWith("course-") && !d.action.startsWith("ws-") && location.hash) {
+    const here = app.querySelector(".cx-crumbs [aria-current]")?.textContent?.trim();
+    homeSpot = { hash: location.hash, label: here || "上一頁" };
+  }
   if (d.action?.startsWith("course-")) {
     e.preventDefault();
     if (d.action === "course-home") { window.history.pushState(null, "", location.pathname + location.search); renderHome(); window.scrollTo(0, 0); return; }

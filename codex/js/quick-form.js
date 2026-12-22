@@ -272,8 +272,9 @@ export function partsForSection(parts, section) {
   return parts;
 }
 
+// courseOnly groups (gentle two-document sets for the reading course) stay out of exam-style random pools.
 export function isActiveGroup(group) {
-  return !group.retired && !group.questions?.some((question) => question.retired);
+  return !group.retired && !group.courseOnly && !group.questions?.some((question) => question.retired);
 }
 
 export function assembleQuickForm(bank, formId, options = {}) {

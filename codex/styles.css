@@ -2479,6 +2479,10 @@ body:has(.home-nav) .cx-sheet { bottom: 84px; }
 .ws-backbar .ws-home { margin-left: auto; color: var(--brand); }
 .ws-backbar button:hover { border-color: var(--brand); }
 .ws-backbar button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+/* Links between short articles and the business track (reading-links.js) */
+.cx-next-link { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 8px; margin: 12px auto 4px; padding: 10px 14px; max-width: 520px; border-radius: 14px; background: var(--cx-soft); font-size: .92rem; }
+.cx-next-link > span { color: var(--muted); }
+.cx-next-link .cx-link { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--cx-accent); cursor: pointer; text-align: left; }
 /* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */
 :root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
 .motion-ready .m-wait { opacity: 0; transform: translateY(10px); }
