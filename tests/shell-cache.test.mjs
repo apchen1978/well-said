@@ -6,7 +6,7 @@ const worker = readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8");
 const shell = [...worker.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 
 test("install precache is the app shell and data, not photos or speech files", () => {
-  assert.match(worker, /const CACHE = "toeic950-codex-v198"/);
+  assert.match(worker, /const CACHE = "toeic950-codex-v199"/);
   for (const file of ["ai-guide.css","js/ai-guide.js"]) assert.ok(shell.includes(file), file);
   for (const file of ["negotiation.html","negotiation.css","js/negotiation.js","js/negotiation-rules.js"]) assert.ok(shell.includes(file), file);
   assert.match(worker, /const files = SHELL\.map\(.*cache: "no-cache"/);
@@ -53,4 +53,20 @@ test("the first paint shows the home illustration and updates do not interrupt a
   assert.doesNotMatch(page, /載入中|location\.reload|confirm\(/);
   assert.match(page, /registration\.update\(/);
   assert.match(worker, /await cache\.addAll\(files\);\s+await self\.skipWaiting\(\)/);
+});
+
+test("signature negotiation entrance is present on the initial home shell and points to the studio", () => {
+  const page = readFileSync(new URL("../codex/index.html", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
+  assert.match(page, /class="negotiation-feature" href="\.\/negotiation\.html"/);
+  assert.match(page, /商務談判實戰室/);
+  assert.match(app, /class="btn primary small negotiation-shortcut" href="\.\/negotiation\.html"/);
+  const css = readFileSync(new URL("../codex/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.negotiation-feature:focus-visible/);
+  for (const suffix of ["", "-480"]) {
+    const bytes = readFileSync(new URL(`../codex/images/area-hero${suffix}.webp`, import.meta.url));
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+    assert.ok(bytes.length < 120_000, "cover image budget");
+  }
 });
