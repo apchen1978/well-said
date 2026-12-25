@@ -1104,7 +1104,13 @@ function renderHome(keepGroups = false) {
   const focus = homeFocus();
   app.classList.toggle("home-focus", focus);
   app.innerHTML = `
-    <header class="home-header">${homeHero}</header>
+    <header class="home-header">${homeHero}
+      <nav class="study-start" aria-label="選擇學習目的">
+        <button type="button" data-action="short-lesson">日常說一句</button>
+        <a href="#learn/biz" data-action="course-open" data-track="biz">工作情境</a>
+        <button type="button" data-action="home-jump" data-target="toeic">考試練習</button>
+      </nav>
+    </header>
     ${courseHomeHtml()}
     ${resumeCardHtml(progressNow(), progressCtx())}
     ${homeNav(dueQuestions.length, focus)}

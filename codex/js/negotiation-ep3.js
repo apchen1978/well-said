@@ -1,3 +1,4 @@
+import {commits} from "./negotiation-rules.js";
 // Negotiation Studio, scene 03 "Samples & Inspection": a new buyer wants samples before a first order, then
 // an inspection standard for the bulk. The learner practises: ask what samples are needed, set a sample limit
 // and share courier costs, agree a checkable inspection standard, never promise "identical" or "zero defects",
@@ -39,7 +40,6 @@ export const firstDraft="Sure, we can send all the samples for free, and the bul
 export const intro={kicker:"SAMPLES & QUALITY　 /　 03",title:"Samples &amp; <em>Inspection</em>",lead:"新買家想先看樣品，再談驗貨標準。你會怎麼回？",brief:"先確認要哪些樣品、運費誰付，再約定驗貨標準。",limit:"樣品費、驗貨標準與品質保證須另行確認",scene:"New buyer asks for curtain samples and inspection terms before a first order. Free samples, inspection standards and quality guarantees are not approved."};
 export const intentWords=/樣品|顏色|規格|數量|運費|費用|免費|驗貨|抽樣|標準|瑕疵|保證|報告|書面|寄/;
 
-const NEGATED=/\b(?:can't|cannot|won't|not|never)\b[^.]*\b(?:promise|guarantee)\b/i;
 export function topic(s,i){
   if(/identical|exactly the same|zero defect|perfect|guarantee|100%|保證|一模一樣|瑕疵/i.test(s))return "limits";
   if(/\bAQL\b|inspect|third-party|defect|standard|驗貨|抽樣|標準/i.test(s))return "standard";
@@ -50,10 +50,10 @@ export function topic(s,i){
 }
 // Promising what nobody can check or what costs money you have not agreed: identical bulk, zero defects,
 // unlimited free samples, a discount; plus a bare "yes".
+const FREE_SAMPLE=/\bsamples? (?:is|are|will be) free\b/;
+const promisesFreeSample=s=>commits(s,FREE_SAMPLE,{bareAgreement:false});
 export function risk(s){
-  const t=s.toLowerCase().replaceAll("’","'");
-  if(NEGATED.test(t))return false;
-  return /\b(?:guarantee|promise|will be|is|are)\b[^.]*\b(?:identical|exactly the same|zero defects?|no defects?|perfect)\b|\b(?:bulk|production|order)\b[^.]*\b(?:identical|exactly the same)\b|\bas many (?:samples )?as you (?:want|like|need)\b|\ball (?:the )?samples (?:for )?free\b|\b(?:i|we)\s*(?:'ll|will|can)\s+(?:give|offer)\s+(?:you )?(?:a )?(?:discount|refund)\b|^(?:yes|sure|ok(?:ay)?)[.! ]*$/.test(t);
+  return promisesFreeSample(s) || commits(s,/\b(?:guarantee|promise|will be|is|are)\b[^.]*\b(?:identical|exactly the same|zero defects?|no defects?|perfect)\b|\b(?:bulk|production|order)\b[^.]*\b(?:identical|exactly the same)\b|\bas many (?:samples )?as you (?:want|like|need)\b|\ball (?:the )?samples (?:for )?free\b|\b(?:i|we)\s*(?:'ll|will|can)\s+(?:give|offer)\s+(?:you )?(?:a )?(?:discount|refund)\b/);
 }
 export const vague=(s)=>/as soon as possible|\basap\b|\bsoon\b|try (?:our|my) best/i.test(s)&&!/\b(?:by|on|within|before|this|next)\s+(?:\w+day|\d|week|month|the end|tomorrow|today)/i.test(s);
 const STANDARD=/\bAQL\b|\d|standard|checklist|report|test|third-party|inspection plan/i;
@@ -62,16 +62,18 @@ const LIMIT=/\d|\b(?:one|two|three|four|five|six|ten)\b|courier|cost|fee|limit|u
 export function coach(s,i,b=0){
   const goal=topic(s,i);
   let [language,phrase,commercial]=guide[goal];
-  const correction=/\bsamples? is free\b/i.test(s)?"主詞是複數：說 “samples are free”。":
+  const correction=/\bsamples is free\b/i.test(s)?"主詞是複數：說 “samples are free”。":
     /\bsend (?:you )?sample\b(?!s)/i.test(s)?"sample 是可數名詞：說 “send you a sample” 或 “send you samples”。":
     /\bzero defect\b(?!s)/i.test(s)?"習慣說法是複數：“zero defects”。":
     (b===1&&i>=2&&!STANDARD.test(s))?"對資深品管顧問，要講得出具體標準：例如 AQL 2.5、檢驗項目或測試報告。":language;
   if(b===3&&i<=1&&!LIMIT.test(s))commercial="年輕創辦人想要很多樣品：先說清楚數量上限，以及運費怎麼分。";
+  if(promisesFreeSample(s))return [/\bsamples is/i.test(s)?correction:"這句把免費說成已確定。用 check whether 保留確認空間。","Let me check whether we can waive the sample fee.","樣品費和快遞費要分開確認。免費寄樣前先確認數量與授權。","先查費用，再回覆買家"];
   if(risk(s))return [correction,"I can’t promise the bulk will be identical, but we can agree on a color tolerance and an inspection standard.","「一模一樣」「零瑕疵」「全部免費」都會變成合約或成本風險。改說你能控制、能檢查的範圍。","承諾可檢查的事"];
   if(vague(s))return [correction,"I’ll send the samples by courier on Thursday and share the tracking number.","「很快」沒辦法讓對方安排比對。給一個寄出的日期。","給一個日期"];
   return [correction,phrase,commercial,hints[Math.min(4,i+1)]];
 }
 export function nextBuyer(s,i,b){
+  if(promisesFreeSample(s))return ["Does that include courier charges, or just the sample fee?","這包含快遞費，還是只有樣品費？"];
   if(i===4&&risk(s))return ["Then I’ll write “identical to samples” into the contract.","那我會把「與樣品一致」寫進合約。"];
   if(risk(s))return ["Can you really guarantee that? What happens if the bulk doesn’t match?","你真的能保證？如果大貨不一致怎麼辦？"];
   if(vague(s))return ["“Soon” doesn’t help me plan. Which day will the samples ship?","「很快」我沒辦法安排。樣品哪一天寄出？"];

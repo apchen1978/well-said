@@ -129,3 +129,41 @@ test("scene 03 Samples & Inspection: six buyers, clean sample rounds, no identic
   assert.match(readFileSync(new URL("../codex/negotiation.html", import.meta.url), "utf8"), /03 · 索樣與驗貨/);
   assert.match(readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8"), /js\/negotiation-ep3\.js/);
 });
+
+test("distinguish withholding approval from a promise in each clause",async()=>{
+  const two=await import("../codex/js/negotiation-ep2.js");
+  const three=await import("../codex/js/negotiation-ep3.js");
+  const hold="We can’t promise a full refund yet. I’ll check the batch records today.";
+  assert.equal(two.risk(hold),false);
+  assert.doesNotMatch(two.nextBuyer(hold,0,0)[0],/firm commitment/);
+  assert.match(two.coach(hold,0,0)[2],/補償仍待核准/);
+  for(const line of ["I'm sorry for the delay. We'll reimburse you for all costs.",
+    "I can't guarantee delivery, but we'll refund you.","We will cover the costs.",
+    "We cannot offer a discount. We will pay for the replacement.",
+    "We'll deliver the replacement by Friday."]){
+    assert.equal(two.risk(line),true,line);
+    assert.equal(two.mood(line,0,0),"skeptical",line);
+    assert.match(two.nextBuyer(line,0,0)[0],/approved/);
+  }
+  for(const line of ["I'll give you an update by Friday.","We can request a review of a full refund.","We won't reimburse you without approval."]){
+    assert.equal(two.risk(line),false,line);
+    assert.equal(risk(line),false,line);
+  }
+  assert.equal(risk("I can request a price review."),false);
+  assert.equal(risk("We can't ship today, but I can offer a 10% discount."),true);
+  assert.equal(three.risk("I can't promise zero defects, but the sample is free."),true);
+  assert.equal(three.risk("I can't guarantee the bulk will be identical."),false);
+});
+test("sample grammar and sample cost are separate issues",async()=>{
+  const three=await import("../codex/js/negotiation-ep3.js");
+  assert.doesNotMatch(three.coach("The sample is free.",0)[0],/複數/);
+  assert.match(three.coach("The sample is free.",0)[2],/樣品費/);
+  assert.match(three.coach("The samples is free.",0)[0],/複數/);
+  assert.match(three.nextBuyer("The sample is free.",4,0)[0],/courier/);
+  assert.equal(three.risk("Let me check whether the samples are free."),false);
+});
+test("known batch B does not need to be elicited again",async()=>{
+  const two=await import("../codex/js/negotiation-ep2.js");
+  assert.doesNotMatch(JSON.stringify([two.guide,two.samples,two.opening,two.hints]),/which batch|batch numbers/i);
+  assert.match(two.coach("Could you share photos of batch B?",0,0)[1],/how many/);
+});
