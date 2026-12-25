@@ -22,7 +22,7 @@
     <div><div class="kicker" id="kicker">SALES NEGOTIATION　 /　 01</div>
     <h1 id="sceneTitle">The <em>10%</em> Discount</h1>
     <p id="lead">海外買家要你降價一成。你會怎麼接這句話？</p>
-    <div class="scenes" id="scenes" role="group" aria-label="選擇情境"><button type="button" aria-pressed="true">01 · 降價一成</button><button type="button" aria-pressed="false">02 · 延誤與色差</button><button type="button" aria-pressed="false">03 · 索樣與驗貨</button></div></div>
+    <div class="scenes" id="scenes" role="group" aria-label="選擇情境"><button type="button" aria-pressed="true">01 · 降價一成</button><button type="button" aria-pressed="false">02 · 延誤與色差</button><button type="button" aria-pressed="false">03 · 索樣與驗貨</button><button type="button" aria-pressed="false">04 · 付款條件</button></div></div>
     <div class="progress"><div class="split"><b id="stage"></b><span id="round"></span></div><div id="ticks"></div></div>
   </div>
   <div class="desk">
@@ -41,6 +41,25 @@
     <section class="conversation">
       <div class="split bar"><h2>Negotiation <small>談判桌</small></h2><div id="reaction" hidden><span id="reactionFace" aria-hidden="true"></span><b id="reactionLabel"></b></div><button id="restart">↺　重練</button></div>
       <div id="log" aria-live="polite" tabindex="0" aria-label="本場對話"></div>
+      <div id="funding" hidden>
+        <div class="cash-title"><b>最高墊款試算</b><small>示範 · 額度 US$15,000</small></div>
+        <div class="cash-options" role="group" aria-label="比較付款起算點">
+          <button id="fromShip">裝船起算</button><button id="fromSite">簽收起算</button>
+          <button id="advance" aria-pressed="false">預付 30%</button>
+          <button id="late" aria-pressed="false">晚收 30 天</button>
+        </div>
+        <div aria-live="polite"><p id="terms" lang="en"></p>
+        <div class="cash-title"><strong id="peak"></strong><b id="gap"></b></div>
+        <p id="timing"></p></div>
+        <details><summary>看計算依據</summary>
+          <p>假設第 0 天裝船，第 20 天工地簽收。賣出 2,400 m² 壁布，每平方公尺 US$11.50，應收 US$27,600。</p>
+          <p>布廠同意延期。裝船先付布款六成 US$12,960、處理費 US$600 和延期費 US$300。第 100 天付尾款 US$8,640。可動用 US$15,000。</p>
+          <p>最高墊款是收款前要先付出的金額。切換起算日不改變這筆訂單的售價與成本。選預付 30% 時，假設出貨前先收到 US$8,280，餘款 US$19,320 按選定起算日計算。試算條件未核准。</p>
+          <small>《離港之前》從頭開始。選布廠談延期、一次出貨、每平方公尺 US$11.50。預付比例可到主管決策台調整。</small>
+        </details>
+        <a href="https://paulstradecraft.com/prototype/before-sailing/?lang=zh" target="_blank" rel="noopener noreferrer">到《離港之前》試談條件 ↗</a>
+        <small class="cash-note">另開案例，從頭談。這裡已談妥布廠延期，外站開場尚未談妥。</small>
+      </div>
       <div class="chair" id="composer">
         <div class="split"><label for="reply">你的回覆 <small>YOUR TURN</small></label><button id="pause" aria-haspopup="dialog"><i>Ⅱ</i> Time Out</button></div>
         <textarea lang="en" id="reply" maxlength="750" rows="4" placeholder="Type your reply in English…&#10;想不到怎麼說？先按 Time Out"></textarea>

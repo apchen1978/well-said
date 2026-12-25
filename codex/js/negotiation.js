@@ -1,6 +1,7 @@
 import {aiGuide} from "./ai-guide.js";
 import * as one from "./negotiation-rules.js";
 import * as two from "./negotiation-ep2.js";
+import * as four from "./negotiation-ep4.js";
 import * as three from "./negotiation-ep3.js";
 const {safeText,MOOD_TAG}=one;
 // Each scene has its own buyers and coaching rules.
@@ -10,9 +11,10 @@ const SCENES=[
     intro:{kicker:"SALES NEGOTIATION　 /　 01",title:"The <em>10%</em> Discount",lead:"海外買家要你降價一成。你會怎麼接這句話？",brief:"窗簾樣品已獲好評。先確認比價基準，再談交換條件。",limit:"折扣與交期須另行核准",scene:"Curtain samples. Buyer requests 10% off. Neither discounts nor shipping dates are approved."},
     intentWords:/報價|運費|規格|比較|帳期|付款|數量|訂量|交期|出貨|到貨|主管|降價|折扣|核准/},
   {...two,img:"-2"},
-  {...three,img:"-3"}
+  {...three,img:"-3"},
+  four
 ];
-let scene=Math.max(0,["1","2","3"].indexOf(new URLSearchParams(location.search).get("ep")));
+let scene=Math.max(0,["1","2","3","4"].indexOf(new URLSearchParams(location.search).get("ep")));
 const sc=()=>SCENES[scene];
 const picks=SCENES.map(()=>0);
 const $=id=>document.getElementById(id);
@@ -25,11 +27,32 @@ let index=0, mode=0, call;
 const room=()=>sessions[scene][index],turn=()=>room().turns.length;
 const agent=()=>sc().buyers[index];
 const addButton=(parent,text,fn,cls="")=>{const b=node("button",cls,text);b.onclick=fn;parent.append(b);return b};
-function portrait(el,i,m){el.className="portrait face"+i+(scene?" ep"+(scene+1):"")+(m&&m!=="neutral"?" mood-"+m:"")}
+function portrait(el,i,m){el.className="portrait face"+i+(scene && sc()!==four?" ep"+(scene+1):"")+(m&&m!=="neutral"?" mood-"+m:"")}
 // The two other expressions load once the learner starts typing, so the first switch is instant.
 const preloaded=new Set();
 function preloadMoods(){if(preloaded.has(scene))return;preloaded.add(scene);["skeptical","open"].forEach(m=>{new Image().src="images/negotiation-buyers"+sc().img+"-"+m+".webp"})}
+// A clause is a comparison, never an approval. Keep each buyer's what-if separate.
+function showFunding(){
+  $("funding").hidden=sc()!==four;
+  if(sc()!==four)return;
+  const {site=true,late=false,advance=false}=room();
+  const {receipt,peak,gap}=four.funding(site,late,advance);
+  $("fromShip").setAttribute("aria-pressed",String(!site));
+  $("fromSite").setAttribute("aria-pressed",String(site));
+  $("advance").setAttribute("aria-pressed",String(advance));
+  $("late").setAttribute("aria-pressed",String(late));
+  say("terms",(advance?"30% deposit · 70%":"No deposit · 100%")+" due 90 days from "+(site?"site receipt":"the on-board date"));
+  say("peak","US$"+peak.toLocaleString("en-US"));
+  say("gap",(gap>0?"超出額度 ":"剩餘額度 ")+"US$"+Math.abs(gap).toLocaleString("en-US"));
+  $("gap").classList.toggle("over",gap>0);
+  say("timing",(late?"第 "+(receipt-30)+" 天到期，":"")+"第 "+receipt+" 天收款，"+(receipt>=100?"得先墊第 100 天的布廠尾款。":"趕在第 100 天付布廠尾款前入帳。"));
+}
+$("fromShip").onclick=()=>{room().site=false;showFunding()};
+$("fromSite").onclick=()=>{room().site=true;showFunding()};
+$("advance").onclick=()=>{room().advance=!room().advance;showFunding()};
+$("late").onclick=()=>{room().late=!room().late;showFunding()};
 function drawScene(){
+  showFunding();
   const t=sc().intro;
   say("kicker",t.kicker);$("sceneTitle").innerHTML=t.title;say("lead",t.lead);say("briefText",t.brief);say("briefLimit",t.limit);
   [...document.querySelectorAll("#scenes button")].forEach((b,n)=>b.setAttribute("aria-pressed",String(n===scene)));
@@ -158,6 +181,10 @@ function draw(){
 }
 function finishTurn(input,next,feedback,source=mode){
   const r=room();
+  if(sc()===four){
+    r.site=four.trigger(input)??r.site;
+    r.advance=four.depositChoice(input)??r.advance;
+  }
   r.turns.push({input,next,feedback,mode:source});
   r.review=r.turns.length-1;r.draft="";
   close();draw();
@@ -193,8 +220,9 @@ $("submit").onclick=()=>{
 $("save").onclick=()=>{
   const r=room();
   const notes=r.turns.map((v,i)=>[sc().phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],...v.feedback,...(v.rewrite?["改寫："+v.rewrite]:[])].join("\n")).join("\n\n");
+  const snapshot=sc()===four?["試算快照（未核准）",$("terms").textContent,"最高墊款 "+$("peak").textContent+" · "+$("gap").textContent,$("timing").textContent].join("\n"):"";
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob(["\uFEFFWell Said · Simulation\n",agent()[0],"\n",agent()[4],"\n\n",notes],{type:"text/plain;charset=utf-8"}));
+  a.href=URL.createObjectURL(new Blob(["\uFEFFWell Said · Simulation\n",agent()[0],"\n",agent()[4],"\n\n",notes,snapshot?"\n\n"+snapshot:""],{type:"text/plain;charset=utf-8"}));
   a.download="Well-Said-Review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 function abort(){call?.abort();call=null;if($("key"))$("key").value=""}
@@ -246,7 +274,7 @@ $("pause").onclick=()=>{
     [...$("tips").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===j)));
     const help=$("help");help.replaceChildren();
     if(j===1){
-      help.append(node("p","fine",mode?"輸入你想表達的意思，再預覽翻譯指令。":"本機依關鍵字提供對應句型，非逐字翻譯。試試「若帳期從 90 天改成 30 天，我可以向公司爭取價格」。"));
+      help.append(node("p","fine",mode?"輸入你想表達的意思，再預覽翻譯指令。":"本機依關鍵字提供對應句型，非逐字翻譯。請輸入本場想練的重點。"));
       const area=node("textarea","","");area.placeholder="我想用中文說…";area.value=intent;area.maxLength=500;area.rows=3;
       area.oninput=()=>{intent=area.value;$("suggestion")?.remove()};
       help.append(area);
@@ -255,7 +283,7 @@ $("pause").onclick=()=>{
         if(mode){external(intent,"Translate this Chinese intent into natural business English without adding any commitments.");return}
         let value=sc().guide[sc().topic(intent,turn())][1];
         if(scene===0&&/90\s*天.*30\s*天/.test(intent)&&/付款|帳期|賬期/.test(intent))value="If we could shorten the payment term from 90 to 30 days, I could ask management to review the price.";
-        else if(!sc().intentWords.test(intent)){say("msg","沒有相符的本機句型。"+(["請試試「付款、數量、交期、報價」","請試試「道歉、照片、換貨、補償、書面」","請試試「樣品、運費、驗貨、標準、保證」"][scene])+"，或改用外部 AI。");return}
+        else if(!sc().intentWords.test(intent)){say("msg","沒有相符的本機句型。"+(["請試試「付款、數量、交期、報價」","請試試「道歉、照片、換貨、補償、書面」","請試試「樣品、運費、驗貨、標準、保證」","請試試「起算、簽收、裝船、訂金、核准」"][scene])+"，或改用外部 AI。");return}
         say("msg","");offer(value);
       },"accent");
     }else{
