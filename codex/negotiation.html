@@ -39,14 +39,14 @@
       </div>
     </section>
     <section class="conversation">
-      <div class="split bar"><h2>Negotiation <small>談判桌</small></h2><button id="restart">↺　重練</button></div>
+      <div class="split bar"><h2>Negotiation <small>談判桌</small></h2><div id="reaction" hidden><span id="reactionFace" aria-hidden="true"></span><b id="reactionLabel"></b></div><button id="restart">↺　重練</button></div>
       <div id="log" aria-live="polite" tabindex="0" aria-label="本場對話"></div>
       <div class="chair" id="composer">
         <div class="split"><label for="reply">你的回覆 <small>YOUR TURN</small></label><button id="pause" aria-haspopup="dialog"><i>Ⅱ</i> Time Out</button></div>
         <textarea lang="en" id="reply" maxlength="750" rows="4" placeholder="Type your reply in English…&#10;想不到怎麼說？先按 Time Out"></textarea>
         <div class="split"><button id="example">＋　試填一句</button><button id="submit" class="accent">回覆買家　→</button></div>
       </div>
-      <div id="finish" hidden><h3>五回合練習完成</h3><p>回看每一句的教練建議，挑一句下次會用的英文。</p><button id="save" class="accent">下載練習與筆記 ↓</button></div>
+      <div id="finish" hidden><h3>五回合練習完成</h3><div id="recap"></div><button id="save" class="accent">下載練習與筆記 ↓</button></div>
       <p id="notice" role="status"></p>
     </section>
     <aside>

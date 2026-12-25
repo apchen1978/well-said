@@ -159,3 +159,30 @@ dialog blockquote{background:#f0f5f9;color:#153753;padding:15px 19px;margin:15px
 .portrait.ep3.mood-skeptical{background-image:url(images/negotiation-buyers-3-skeptical.webp)}
 .portrait.ep3.mood-open{background-image:url(images/negotiation-buyers-3-open.webp)}
 @media(max-width:800px){.scenes{gap:6px}.scenes button{min-height:38px;padding:7px 10px;font-size:13px}}
+
+#reaction { display:none }
+#recap { margin:16px 0; overflow-wrap:anywhere }
+#recap blockquote { margin:8px 0 16px; padding:10px 12px; background:white; border-left:3px solid #ae7933; color:#153a59 }
+#recap select,#recap textarea { display:block; width:100%; margin-top:10px; background:white; border:1px solid #b4c6d5; border-radius:8px; padding:10px; font:inherit; color:#123553 }
+#recap .model { color:#14565e }
+#recap button,#recap summary { cursor:pointer; color:#164d70; min-height:44px; padding:10px 0; font-weight:700 }
+#recap .practice-feedback {white-space:pre-line}
+#recap .practice-feedback:empty {display:none}
+#recap details {border-block:1px solid #cad7df}
+#recap .fine {margin-top:14px}
+@media(max-width:800px){
+ .conversation:has(#reaction:not([hidden])) {overflow:visible}
+ .conversation .bar:has(#reaction:not([hidden])) {position:sticky;top:0;z-index:2;background:#fff;border-radius:16px 16px 0 0}
+ .bar:has(#reaction:not([hidden])) h2 {display:none}
+ #reaction:not([hidden]) {display:flex;align-items:center;gap:9px;font-size:14px;color:#193954}
+ #reactionFace {width:48px;flex:none;border-radius:50%}
+ #log {scroll-margin-top:64px}
+ #restart {flex:none}
+}
+
+#finish {scroll-margin-top:72px}
+@media(min-width:961px){
+ .desk:has(#finish:not([hidden])) {align-items:start}
+ .desk:has(#finish:not([hidden])) aside {position:sticky;top:12px}
+ .desk:has(#finish:not([hidden])) .profile {position:sticky;top:12px}
+}

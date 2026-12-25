@@ -3,7 +3,7 @@ import * as one from "./negotiation-rules.js";
 import * as two from "./negotiation-ep2.js";
 import * as three from "./negotiation-ep3.js";
 const {safeText,MOOD_TAG}=one;
-// Two scenes share this page. Scene 01 keeps its original rules; scene 02 lives in negotiation-ep2.js.
+// Each scene has its own buyers and coaching rules.
 const SCENES=[
   {...one,img:"",opening:["先認同買家的考量，用 Could we…? 把對話帶回比較基準。","Could we check what’s included in both quotes?","買家要求降一成，沒有說兩份報價的差距就是一成。先確認規格、數量與運費。","先比條件，再談價格"],
     firstDraft:"I think our quality is better than them, so we cannot give you 10% discount.",
@@ -61,13 +61,76 @@ function bubble(me,text,zh,source){
   }
   $("log").append(row);
 }
-function draw(){
-  const i=turn(), done=i===5, a=agent();
-  drawScene();
-  const last=room().turns.at(-1), face=last?sc().mood(last.input,room().turns.length-1,index):"neutral", key=scene+":"+index+":"+face;
+// Rehearsal stays separate from the actual transcript and external AI prompts.
+function showRecap(){
+  const r=room(), box=$("recap");
+  box.replaceChildren();
+  if(turn()!==5)return;
+  const riskIndex=r.turns.findIndex(t=>sc().risk(t.input));
+  const doubtful=r.turns.findIndex((t,i)=>sc().mood(t.input,i,index)==="skeptical");
+  const focus=riskIndex>=0?riskIndex:doubtful>=0?doubtful:4;
+  const good=r.turns.findIndex((t,i)=>i!==focus && sc().mood(t.input,i,index)==="open");
+  if(good>=0){
+    box.append(node("strong","","買家鬆口 · 第 "+(good+1)+" 輪"),node("blockquote","",r.turns[good].input));
+  }
+  const title=node("strong","","");
+  box.append(title);
+  const pick=node("select","","");
+  pick.setAttribute("aria-label","選擇重練回合");
+  r.turns.forEach((t,i)=>pick.add(new Option("第 "+(i+1)+" 輪 · "+sc().phases[i],i)));
+  pick.value=String(r.practiceRound??focus);
+  const prompt=node("p","",""), answer=node("blockquote","",""),hint=node("p","",""),model=node("p","model","");
+  const field=node("textarea","","");
+  field.rows=3;field.maxLength=$("reply").maxLength>0?$("reply").maxLength:600;
+  field.placeholder="換個說法試試，不送出給買家";
+  field.setAttribute("aria-label","重寫這一句");
+  const feedback=node("p","practice-feedback","");
+  feedback.setAttribute("role","status");
+  function update(){
+    const k=Number(pick.value),t=r.turns[k];
+    r.practiceRound=k;
+    r.review=k;
+    showReaction(k);
+    showCoach();
+    title.textContent=sc().risk(t.input)?"先檢查這句承諾":"挑一句再練習";
+    prompt.textContent="買家原話　"+(k?r.turns[k-1].next[0]:agent()[4]);
+    answer.textContent=t.input;
+    hint.textContent=sc().risk(t.input)?sc().coach(t.input,k,index)[2]:t.feedback[2];
+    model.textContent="參考說法　"+t.feedback[1];
+    field.value=t.rewrite||"";
+    feedback.textContent="";
+  }
+  field.oninput=()=>{r.turns[r.practiceRound].rewrite=field.value;feedback.textContent=""};
+  pick.onchange=update;update();
+  box.append(pick,prompt,answer,hint,model,field);
+  addButton(box,"檢查改寫 · 本機提示",()=>{
+    const text=field.value.trim();
+    if(!/[a-z]{2}/i.test(text)){feedback.textContent="先試著用英文寫一句。";return}
+    const [english,phrase,commercial]=sc().coach(text,r.practiceRound,index);
+    feedback.textContent=[english,phrase,commercial].join("\n");
+  });
+  box.append(feedback);
+  const more=node("details","","");
+  more.append(node("summary","","帶走三句英文"));
+  for(const i of [0,2,4])more.append(node("p","",sc().samples[i]));
+  box.append(more,node("p","fine","仍需確認 · "+sc().intro.limit));
+}
+function showReaction(k){
+  const a=agent(), last=room().turns[k];
+  const face=last?sc().mood(last.input,k,index):"neutral";
+  const key=scene+":"+index+":"+face;
   portrait($("photo"),index,face);
   if(shown&&shown!==key&&shown.startsWith(scene+":"+index+":")){void $("photo").offsetWidth;$("photo").classList.add("swap")}
   shown=key;
+  $("reaction").hidden=!last;
+  portrait($("reactionFace"),index,face);
+  say("reactionLabel",a[0]+(MOOD_TAG[face]||"　·　聆聽中"));
+}
+function draw(){
+  const i=turn(), done=i===5, a=agent();
+  drawScene();
+  if(!done)showReaction(i-1);
+  showRecap();
   ["name","title","city","motive"].forEach((id,j)=>say(id,a[j]));
   say("stage",done?"本場回顧":sc().phases[i]);say("round",done?"05 / 05":"ROUND 0"+(i+1)+" / 05");
   $("ticks").replaceChildren(...sc().phases.map((_,j)=>node("i",j<=i?"lit":"","")));
@@ -90,7 +153,7 @@ function draw(){
   $("settings").setAttribute("aria-label","用自己的 AI，目前為"+options[mode]);
   say("submit",mode?"預覽指令　→":"回覆買家　→");
   say("disclosure",["預寫對話與規則提示，非即時 AI。進度僅保留在本頁。","手動複製貼回，不會自動傳送文字。","僅確認後傳送預覽中的文字。"][mode]);
-  showCoach();
+  if(!done)showCoach();
   $("log").scrollTop=$("log").scrollHeight;
 }
 function finishTurn(input,next,feedback,source=mode){
@@ -98,9 +161,20 @@ function finishTurn(input,next,feedback,source=mode){
   r.turns.push({input,next,feedback,mode:source});
   r.review=r.turns.length-1;r.draft="";
   close();draw();
-  if(matchMedia("(max-width:800px)").matches)$("log").scrollIntoView({block:"start"});
+  if(turn()===5)$("finish").scrollIntoView({block:"start"});
+  else if(matchMedia("(max-width:800px)").matches)$("log").scrollIntoView({block:"start"});
 }
-$("which").onchange=()=>{room().review=Number($("which").value);showCoach()};
+$("which").onchange=()=>{
+  const k=Number($("which").value);
+  if(turn()===5 && k>=0){
+    const pick=$("recap").querySelector("select");
+    pick.value=String(k);
+    pick.onchange();
+    return;
+  }
+  room().review=k;
+  showCoach();
+};
 $("restart").onclick=()=>{if((turn()||room().draft)&&!confirm("清除與這位買家的練習，重新開始？"))return;sessions[scene][index]=blank();draw()};
 $("reply").oninput=e=>{room().draft=e.target.value;say("notice","");preloadMoods()};
 $("example").onclick=()=>{
@@ -118,7 +192,7 @@ $("submit").onclick=()=>{
 };
 $("save").onclick=()=>{
   const r=room();
-  const notes=r.turns.map((v,i)=>[sc().phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],...v.feedback].join("\n")).join("\n\n");
+  const notes=r.turns.map((v,i)=>[sc().phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],...v.feedback,...(v.rewrite?["改寫："+v.rewrite]:[])].join("\n")).join("\n\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFFWell Said · Simulation\n",agent()[0],"\n",agent()[4],"\n\n",notes],{type:"text/plain;charset=utf-8"}));
   a.download="Well-Said-Review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);

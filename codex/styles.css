@@ -2483,6 +2483,27 @@ body:has(.home-nav) .cx-sheet { bottom: 84px; }
 .cx-next-link { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 8px; margin: 12px auto 4px; padding: 10px 14px; max-width: 520px; border-radius: 14px; background: var(--cx-soft); font-size: .92rem; }
 .cx-next-link > span { color: var(--muted); }
 .cx-next-link .cx-link { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--cx-accent); cursor: pointer; text-align: left; }
+/* Home study shortcuts and buyer portraits */
+.studio-faces { display:flex; padding-left:10px; margin-left:auto; }
+.studio-faces i { width:40px; height:40px; border:2px solid #f9eed5; border-radius:50%; margin-left:-10px; background:url(images/negotiation-buyers.webp) 0 0/300% 200%; }
+.studio-faces i + i { background-image:url(images/negotiation-buyers-2.webp); }
+.studio-faces i:last-child { background-position:100% 0; }
+.study-start { display:flex; gap:8px; margin-top:12px; max-width:26rem; }
+.study-start :is(button,a) { display:flex; align-items:center; justify-content:center; flex:1; min-height:44px; border:1px solid #b5cade; border-radius:10px; color:#183f64; background:#ffffffc9; font:600 14px/1.35 system-ui; text-decoration:none; padding:4px; }
+.study-start :is(button,a):hover { background:#e4f0fb; }
+@media(max-width:640px){
+ .study-start {max-width:none}
+ .home-header .negotiation-feature {gap:6px}
+ .studio-faces i {width:34px;height:34px}
+ .negotiation-feature-kicker {letter-spacing:.04em}
+}
+@media(max-width:370px){
+ .home-header .negotiation-feature-arrow {display:none}
+ .studio-faces i {width:30px;height:30px}
+ .home-header .negotiation-feature-caption {font-size:.78rem}
+ .study-start :is(button,a){font-size:13px}
+}
+
 /* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */
 :root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
 .motion-ready .m-wait { opacity: 0; transform: translateY(10px); }

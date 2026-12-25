@@ -37,9 +37,21 @@ export function topic(s,i){
   if(/compar|spec|freight|fabric|規格|比較|運費/i.test(s))return "compare";
   return ["compare","compare","volume","approval","close"][i];
 }
+// Negation and approval apply to one clause, never to a later promise.
+export function commits(s,pattern,{bareAgreement=true}={}){
+  const text=s.toLowerCase().replaceAll("’","'").trim();
+  if(/^(?:yes|sure|ok(?:ay)?|deal)[.! ]*$/.test(text))return bareAgreement;
+  return text.split(/[.!?;\n]|\b(?:but|however|although|even if)\b|(?:,|\band\b)\s*(?=(?:we|i|the|you|all|our)\b)/)
+    .some(part=>{
+      const clause=part.trim();
+      if(/\b(?:check|see|ask|confirm) (?:whether|if)\b/.test(clause))return false;
+      if(/\b(?:cannot|can't|won't|isn't|aren't|not|never|unable to|don't|haven't|hasn't)\b/.test(clause))return false;
+      if(/\b(?:subject to approval|pending approval|requires? approval|needs? approval)\b/.test(clause))return false;
+      return pattern.test(clause);
+    });
+}
 export function risk(s){
-  const text=s.toLowerCase().replaceAll("’","'");
-  return /\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|shall|are able to|confirm)\s+(?:give|offer|lower|reduce|take|match|cut|ship|deliver|guarantee|promise|confirm (?:the )?(?:discount|date))|\b(?:guaranteed|you can have|you get|you'll get|deal!|we agree|consider it done)\b|^(?:yes|sure|ok(?:ay)?)[.! ]*$/i.test(text);
+  return commits(s,/\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|shall|are able to|confirm)\s+(?:give\b(?! (?:you )?(?:an? )?(?:written )?update)|offer\b(?! (?:you )?(?:an? )?(?:update|review))|lower|reduce|take (?:off|\d)|match|cut|ship|deliver|guarantee|promise|confirm (?:the )?(?:discount|date))|\b(?:guaranteed|you can have|you get|you'll get|deal!|we agree|consider it done)\b/i);
 }
 export function coach(s,i){
   const goal=topic(s,i);
