@@ -155,6 +155,7 @@ export const cities = [
   { lesson: "taipei", locale: "en-US", preview: "介紹蛋餅、問路去台北 101，或是聊聊饒河夜市的胡椒餅和迪化街的年貨。", topics: ["taipei101","raohe","dihua"], name: "台北", en: "Taipei", art: "life-taipei", alt: "遠處是台北 101，旅客在巷口早餐店買蛋餅和豆漿", intro: "台北巷口，旅客好奇你點了什麼。試著用英文介紹蛋餅和豆漿。" },
   { lesson: "shanghai", locale: "en-US", preview: "在外灘碰面，到新天地看石庫門。吃完生煎，再沿著蘇州河散步。", topics: ["xintiandi","shengjian","creek"], name: "上海", en: "Shanghai", landmark: "The Bund", art: "life-shanghai-bund", alt: "兩位上海同事在外灘江邊交談，身後是黃浦江和浦東天際線", intro: "客戶到了外灘，卻找不到你。試著用鐘樓和路燈說清楚碰面地點。" },
   { lesson: "singapore", locale: "en-US", preview: "沿濱海灣散步，到小販中心找位子，點一杯咖啡，再逛如切的彩色店屋。", topics: ["chope","kopi","joochiat"], name: "新加坡", en: "Singapore", art: "life-singapore-walk", alt: "新加坡濱海灣，兩位同事並肩散步，一同望向夕陽", intro: "會議剛結束，邀同事沿濱海灣散步，聊聊拍夕陽的好地方。" },
+  { lesson: "seoul", locale: "en-US", preview: "在益善洞躲雨，到廣藏市場分一張煎餅。再去聖水洞看手工鞋，傍晚到漢江邊野餐。", topics: ["gwangjang","seongsu","hangang"], name: "首爾", en: "Seoul", art: "life-seoul-rain", alt: "兩位朋友共撐透明傘，走在首爾益善洞雨中的韓屋巷弄裡", intro: "在益善洞遇上大雨，邀朋友進韓屋喝杯茶，聊聊雨聲勾起的回憶。" },
 ];
 
 export function cityImage(city) {
@@ -246,6 +247,30 @@ lessons.push(
     ["Do people still live here, or are they all shops now?", "這裡現在還有人住嗎？還是都改成店面了？"],
     ["Some are still homes. Let’s take a photo from across the street.", "有些還是住家。我們到街對面拍張照吧。"],
   ], "shophouse 是「店屋」。加東、如切一帶可以看到土生華人風格的裝飾，也有居民在這裡生活。拍照時留在公共空間，別擋住出入口。", "你想拍整排店屋，又不想擋到門口，邀朋友到對街拍。", "Shall we take a photo of the whole row from across the street? I don’t want to block the doorway."),
+  localLesson("seoul", "friends", "Ikseon-dong", "益善洞，躲雨喝杯茶", "和朋友走進益善洞的韓屋巷弄，雨忽然下大了。你們共撐一把傘，旁邊正好有間亮著暖燈的茶館。", [
+    ["Want to duck in here for some tea until the rain lets up?", "要不要進去喝杯茶，等雨小一點？"],
+    ["Good idea. I love the sound of rain on a tiled roof.", "好啊。我很喜歡聽雨滴打在瓦屋頂上的聲音。"],
+    ["Is that why you like coming to this neighborhood?", "所以你才喜歡來這一帶嗎？"],
+    ["Partly. My grandparents lived in a house like this. It reminds me of them.", "有一部分是。我祖父母以前住的房子就像這樣，讓我想起他們。"],
+  ], "益善洞的韓屋小巷裡有不少咖啡館。duck in 是先進去避一避，the rain lets up 指雨勢變小。朋友提到雨聲時，用 Is that why…? 順著他的話聊下去。", "換成一位剛認識的同事。客氣地邀他進咖啡館，等雨小一點再走。", "Would you like to grab a coffee here until the rain lets up?"),
+  localLesson("gwangjang", "cafe", "Gwangjang Market", "廣藏市場，分一張綠豆煎餅", "市場裡的煎餅正滋滋作響。你還想留點胃口吃別的小吃，打算和朋友分著吃。", [
+    ["What’s that sizzling on the griddle?", "鐵板上煎得滋滋作響的是什麼？"],
+    ["It’s a mung bean pancake. My favorite part is the crispy edge.", "是綠豆煎餅。我最喜歡邊緣酥脆的地方。"],
+    ["That looks pretty big. Want to split one?", "看起來滿大一張的，要不要分一張？"],
+    ["Sure. That way we’ll still have room for something else.", "好啊，這樣我們還吃得下別的東西。"],
+  ], "廣藏市場的綠豆煎餅叫 bindaetteok。用英文形容做法和口感，比只說菜名更容易接話。split one 是兩人分一份，split the bill 則是分攤帳單。", "換你向攤主點一張綠豆煎餅，請他幫忙切成兩半。", "Could we get one mung bean pancake, cut in half, please?"),
+  localLesson("seongsu", "work", "Seongsu", "聖水洞，跟製鞋師傅聊手藝", "你在聖水洞的手工鞋工坊看見師傅正在縫鞋。你對工序很好奇，也想禮貌地詢問能不能拍照。", [
+    ["Which part of making a pair of shoes takes the longest?", "做一雙鞋，哪個步驟最花時間？"],
+    ["For me, it’s getting the fit right. No two feet are exactly alike.", "對我來說，是調整到合腳。沒有兩隻腳完全一樣。"],
+    ["Would you mind if I took a photo of the stitching?", "我可以拍一下這些縫線嗎？"],
+    ["Go right ahead. Just keep the customer’s name out of the picture, please.", "請拍吧，只要別把客戶的名字拍進去就好。"],
+  ], "聖水洞有手工鞋街。想了解師傅的專業，可以先問哪個步驟最費工。Would you mind if I took…? 裡的 took 讓請求更委婉。Go right ahead 表示對方同意了。", "你想拍桌上的皮革樣本給設計團隊看。先說明用途，再徵求同意。", "I’d like to show my design team the different finishes. Would you mind if I took a photo of these leather samples?"),
+  localLesson("hangang", "travel", "Yeouido", "汝矣島，漢江邊的傍晚", "和首爾朋友約在汝矣島漢江公園看夕陽。河岸很長，你想先約好碰面地點，再分工準備野餐。", [
+    ["Where do you usually go for a picnic by the Han River?", "你平常喜歡在漢江哪一段野餐？"],
+    ["There’s a grassy spot near the bridge. You can see the sunset from there.", "橋邊有塊草地，從那裡看得到夕陽。"],
+    ["Could you send me a pin? I’ll pick up some fried chicken on the way.", "可以傳個定位給我嗎？我會順路買炸雞。"],
+    ["Sure. I’ll bring a picnic mat and some cold drinks.", "好，我帶野餐墊和冷飲。"],
+  ], "在漢江邊野餐，光說「橋邊」可能還是找不到人。send me a pin 是傳地圖定位，pick up 是順路去買或取東西。", "你已經到河邊，卻沒看到朋友。請他傳目前的位置，告訴他你在橋下等。", "I’m by the river, but I can’t see you. Could you send me your location? I’ll wait under the bridge."),
 );
 
 export function cityOf(id) {
