@@ -158,6 +158,9 @@ export const cities = [
   { lesson: "seoul", locale: "en-US", preview: "在益善洞躲雨，到廣藏市場分一張煎餅。再去聖水洞看手工鞋，傍晚到漢江邊野餐。", topics: ["gwangjang","seongsu","hangang"], name: "首爾", en: "Seoul", art: "life-seoul-rain", alt: "兩位朋友共撐透明傘，走在首爾益善洞雨中的韓屋巷弄裡", intro: "在益善洞遇上大雨，邀朋友進韓屋喝杯茶，聊聊雨聲勾起的回憶。" },
   { lesson: "sf", locale: "en-US", preview: "搭纜車去漁人碼頭，看霧中的金門大橋。在市集挑麵包，再到咖啡館聊新產品。", topics: ["crissy","ferrybread","soma"], name: "舊金山", en: "SF", art: "life-sf-cable", alt: "舊金山海德街坡道上，旅客和在地人一起看地圖，身旁有紅色纜車，遠處是海灣和惡魔島", intro: "你想搭纜車去漁人碼頭，試著指著地圖說清楚想在哪裡下車。" },
   { lesson: "dubai", locale: "en-US", preview: "搭木船過杜拜河，逛老市集挑布。噴泉旁見客戶，再和飯店談報價。", topics: ["souk","downtown","mockroom"], name: "杜拜", en: "Dubai", art: "life-dubai-creek", alt: "杜拜河畔，穿孔雀藍長袍的女子為旅客指引渡船，對岸可見沙色風塔", intro: "你想搭傳統木船過杜拜河。先問這艘船到哪裡，再確認下船後怎麼去布料市集。" },
+  { lesson: "tokyo", locale: "en-US", preview: "新宿站找朋友，去築地點握壽司。代官山聊設計，銀座會客談預算。", topics: ["tsukiji","daikanyama","ginza"], name: "東京", en: "Tokyo", art: "life-tokyo-shinjuku", alt: "春日傍晚，櫻花下的朋友正向講電話的男子揮手，綠色電車駛過新宿街頭", intro: "你們都說到了新宿站，卻各自在不同的出口等。先確認方向，再說一個能認出你的特徵。" },
+  { lesson: "hk", locale: "en-US", preview: "搭天星小輪，和朋友喝茶吃點心。坐叮叮車看街景，再到九龍談急單。", topics: ["dimsum","dingding","kowloon"], name: "香港", en: "HK", art: "life-hk-harbour", alt: "晴朗的維港邊，兩位朋友靠著欄杆談笑，綠白色天星小輪駛過中環天際線", intro: "你在尖沙咀想搭船到中環。和朋友確認航線，再挑一個看得到海港的座位。" },
+  { lesson: "frankfurt", locale: "en-US", preview: "沿美茵河散步，嚐一口法蘭克福綠醬。在老城碰面，再到家紡展接待買家。", topics: ["greensauce","romerberg","heimtextil"], name: "法蘭克福", en: "Frankfurt", art: "life-frankfurt-main", alt: "秋日的美茵河畔，旅客與牽單車的女子沿岸交談，遠處是鐵橋和法蘭克福天際線", intro: "美茵河兩岸，哪一邊比較適合拍天際線？問問牽著單車的在地人。" },
 ];
 
 export function cityImage(city) {
@@ -333,6 +336,110 @@ lessons.push(
   ], "move forward 沒說要做多少。用 When you say…, do you mean…? 問清楚範圍。採購只要先看一間的報價，設計師還要看遮光效果才會 sign off（正式核准）。你答應的是今天寄報價，折扣和安裝日都還要確認。", "採購改口問，能不能把八十間的價格鎖到月底？先問他要的是預估價還是正式報價，再說明你要先確認布料成本。", "Do you need an estimate or a firm quote? I’ll need to check fabric costs before I can hold that price through the end of the month."),
     speakFirst:false, cast: {M:"你", M2:"Omar · 採購", W:"Leila · 設計師"},
   },
+  localLesson("tokyo", "travel", "Shinjuku", "都到新宿了，怎麼沒看到你？", "你和朋友約在新宿站。你站在西口打電話，才發現她說的出口和你想的不一樣。", [
+    ["I’m at the west exit. Can you see me?", "我在西口。你看得到我嗎？"],
+    ["Oh, I meant the east exit. Sorry, I should’ve been clearer.", "啊，我說的是東口。抱歉，我應該講清楚一點。"],
+    ["No worries. I’ll come over to your side. What are you wearing?", "沒關係，我過去找你。你穿什麼？"],
+    ["A tan trench coat. I’ll wave when I see you.", "一件淺棕色風衣。看到你我會揮手。"],
+  ], "I meant… 可以修正剛才沒講清楚的地方。約在大車站，說完出口，再問 What are you wearing?，就多一個認人的線索。", "換成你說錯了。告訴朋友你指的是南口，請她留在原地，你過去找她。", "Sorry, I meant the south exit. Stay where you are. I’ll come find you."),
+  { ...localLesson("tsukiji", "cafe", "Tsukiji", "在築地問今天吃什麼魚", "春天的築地場外市場，師傅正在做握壽司。你想試試當季的魚，偏好清淡的口味。", [
+    ["What’s in season right now?", "現在什麼魚正當季？", "M"],
+    ["I’d go with the sea bream. It’s got a delicate flavor.", "我會選鯛魚，味道很細緻。", "M2"],
+    ["That sounds good. Could I start with two pieces?", "聽起來不錯。我可以先來兩貫嗎？", "M"],
+    ["Of course. Try the first one with just a pinch of salt.", "當然。第一貫試試只加一點點鹽。", "M2"],
+  ], "in season 用來問當季食材。點握壽司說 two pieces 就是兩貫。start with 留了吃完再加點的空間。", "朋友想試試口感更緊實的魚。請師傅推薦一種，再點一貫分給朋友。", "Could you recommend something a little firmer? I’d like one piece for my friend."),
+    cast: {M:"你", M2:"壽司師傅"},
+  },
+  localLesson("daikanyama", "friends", "Daikanyama", "聊聊咖啡館裡的光", "在代官山喝咖啡，設計師朋友注意到你一直望著窗邊。你想知道這麼亮的房間，為什麼一點都不刺眼。", [
+    ["What makes this place feel so calm?", "這裡為什麼讓人這麼放鬆？"],
+    ["See those sheer curtains? They soften the light without blocking the view.", "看到那層薄紗簾嗎？它讓光線變柔和，又看得見外面。"],
+    ["I love the way the shadows move across the wall. Would this work in a small apartment?", "我喜歡樹影在牆上移動的樣子。小公寓也適合這樣做嗎？"],
+    ["Definitely. I’d keep the curtains light and let the wood add some warmth.", "當然。窗簾我會選淺色，再用木頭添點暖意。"],
+  ], "把 I like it 換成 I love the way…，說出你注意到的細節。Would this work in…? 可以接著聊這個做法能不能用在別處。", "朋友想把咖啡館的做法用在臥室。先說你喜歡早上的光，再問晚上怎麼保有隱私。", "I love the morning light, but how would you keep the room private at night?"),
+  discussion("ginza", "Ginza", "客戶說要再想想，怎麼接？", "銀座的飯店改裝案。設計師喜歡這套窗簾，採購卻把報價單放回桌上。聽完兩人怎麼說，再選一句回應。",
+    {W:"Yui · 設計師", M2:"Ken · 採購"}, [
+      ["We love the collection. We just need a little more time to discuss it internally.", "我們很喜歡這個系列，只是還需要一點時間內部討論。", "W"],
+      ["The price might be a little challenging for us.", "這個價格對我們來說可能有點吃力。", "M2"],
+    ], [
+      reply("ginza-budget", "先問預算", [
+        ["What price range would work for you?", "什麼樣的價格範圍比較合適？", "M"],
+        ["We need to stay under a hundred dollars per window, including installation.", "每扇窗含安裝得低於一百美元。", "M2"],
+        ["Could we see two options in that range, both in the same soft green?", "可以給我們看兩款符合預算、同樣是柔和綠色的選擇嗎？", "W"],
+      ], "你問出了含安裝的上限。先確認窗戶尺寸，才知道哪兩款有機會符合預算。", "請對方提供尺寸，說明你會先查安裝費。", "Could you send me the window measurements? I’ll check the installation cost first."),
+      reply("ginza-keep", "先問哪些不能改", [
+        ["If we change the fabric, what would you want to keep?", "如果換布料，哪些特點是你們希望保留的？", "M"],
+        ["The texture. We could change the color, but the fabric has to feel like linen.", "手感。顏色可以改，但摸起來得像亞麻。", "W"],
+        ["Before we talk numbers again, could you send a swatch to our designer?", "再談價格之前，可以先寄一塊布樣給設計師嗎？", "M2"],
+      ], "你問出了手感比顏色重要。對方想先摸到布樣，還沒決定採用哪一款。", "確認收件地址，再約好看完布樣後談價格。", "Where should I send the swatch? Let’s talk pricing after you’ve felt the fabric."),
+    ], "might be a little challenging 是在提出顧慮。別急著猜對方要多少折扣，先問清楚他們希望調整什麼。", "另一位買家覺得原方案有點難。請他說明是總價，還是付款時間讓他為難。", "Is it the total price or the timing of the payments that’s giving you trouble?"),
+  localLesson("hk", "travel", "Victoria Harbour", "這班天星小輪到中環嗎？", "尖沙咀碼頭，朋友提議搭船過海。你看到往灣仔和中環的指示，想先確認要往哪裡走。", [
+    ["Is this the line for the ferry to Central?", "這是排隊搭船去中環的隊伍嗎？"],
+    ["This one’s for Wan Chai. We want the other line.", "這隊是去灣仔的。我們要排另一隊。"],
+    ["Good catch. Can we sit by the window? I brought my camera.", "還好你發現了。我們可以坐窗邊嗎？我帶了相機。"],
+    ["Sure. You’ll get a great shot of the skyline as we pull away.", "好啊。船離岸的時候，你會拍到很漂亮的天際線。"],
+  ], "在碼頭排隊，Is this the line for…? 可以確認目的地。朋友幫你發現排錯隊，說句 Good catch 就很自然。回程說的 TST 是尖沙咀（Tsim Sha Tsui）的簡稱。", "回程想去尖沙咀。向工作人員確認這艘船的目的地，再問上層還有沒有座位。", "Does this ferry go to TST? Are there any seats left upstairs?"),
+  localLesson("dimsum", "cafe", "Yum Cha", "一籠蝦餃夠分嗎？", "四個人到茶樓飲茶，點心車正好經過。你想每人都能吃到一顆蝦餃，也想留點胃口給燒賣。", [
+    ["How many shrimp dumplings come in a basket?", "一籠蝦餃有幾顆？"],
+    ["Four. That’s one each if we share.", "四顆。一起分的話，剛好一人一顆。"],
+    ["Shall we get one basket of those and some pork dumplings, too?", "那我們點一籠蝦餃，再來點燒賣好嗎？"],
+    ["Sounds good. Let’s save some room for egg tarts.", "好啊。留點肚子吃蛋撻吧。"],
+  ], "想知道一份有幾個，用 How many… come in…?。在茶樓大家分著吃，one each 就是一人一個。", "桌上有三個蛋撻，你們有六個人。請服務員幫忙把每個切成兩半。", "There are six of us. Could you cut each egg tart in half?"),
+  localLesson("dingding", "friends", "Hong Kong Island", "叮叮車上，誰要坐前排？", "朋友帶你搭香港島的雙層電車。你們不趕時間，想從上層看沿途的街景。", [
+    ["Why do you call it the ding ding?", "為什麼你們叫它叮叮車？"],
+    ["Listen to the bell. There it is!", "聽那個鈴聲。你聽，就是這個！"],
+    ["Can we head upstairs? I’d love to sit right at the front.", "我們上樓好嗎？我很想坐最前面。"],
+    ["Go ahead. I’ll sit behind you. Tell me if you spot that old bakery.", "你坐前面吧。我坐你後面。看到那間老餅店就叫我。"],
+  ], "right at the front 指最前面。spot 當動詞有「從一堆東西中看見」的意思，用來找街邊小店很貼切。", "前排只剩一個位子。請朋友先坐，你想在下一站跟他換位子。", "You take the front seat. Can we switch at the next stop?"),
+  discussion("kowloon", "Kowloon", "週五開店，怎麼趕上急單？", "九龍的展示間裡，客戶想在週五開店前收到兩百個抱枕套。你得先問清楚需求，才能安排出貨。",
+    {W:"May · 採購", M2:"Ben · 物流"}, [
+      ["Our new store opens on Friday. Can we get all two hundred cushion covers by then?", "新店週五開幕。兩百個抱枕套能在那之前送到嗎？", "W"],
+      ["Our regular truck won’t get there until Monday.", "照平常的貨車班次，要到週一才會送到。", "M2"],
+    ], [
+      reply("kowloon-split", "先問開幕需要幾個", [
+        ["How many do you actually need for opening day?", "開幕當天實際需要幾個？", "M"],
+        ["Forty would cover the display. The rest can wait until Monday.", "四十個就能擺滿展示區。剩下的可以等到週一。", "W"],
+        ["I can check whether a courier could take those forty on Thursday.", "我可以查一下快遞週四能不能送那四十個。", "M2"],
+      ], "先問數量，才發現只有四十個要趕。週四的快遞仍待確認。", "請物流查運費和到貨時間，再回覆買家。", "Could you check the courier fee and arrival time before I get back to May?"),
+      reply("kowloon-pickup", "改問能否自取", [
+        ["Could your team pick up the order from our warehouse?", "你們團隊能到我們倉庫自取嗎？", "M"],
+        ["Our driver could stop by on Thursday. Would it all fit in a van?", "我們的司機週四可以過去。一台廂型車裝得下嗎？", "W"],
+        ["That depends on the carton size. I’ll measure one now.", "要看紙箱尺寸。我現在量一箱。", "M2"],
+      ], "客戶有車，但載不載得下還要看尺寸和箱數。先把資料交給司機判斷。", "告訴買家你會傳箱數和尺寸，請司機確認。", "I’ll send the carton count and dimensions. Could your driver check if everything will fit?"),
+    ], "by Friday 問的是到貨期限。先分清楚客戶真正需要的數量和送貨方式，才知道哪件事需要趕。", "客戶說週三要用。問清楚是希望週三寄出，還是週三就要收到。", "Do you need us to ship it on Wednesday, or do you need it delivered by Wednesday?"),
+  localLesson("frankfurt", "travel", "Main River", "哪一岸拍得到天際線？", "秋天的美茵河畔，你站在鐵橋南端，想把河面和高樓一起拍進去。旁邊一位牽著單車的女士停了下來。", [
+    ["Would I get a better view of the skyline across the river?", "到對岸看天際線，視野會更好嗎？"],
+    ["Actually, I’d stay on this side. You can get the bridge in the picture, too.", "換成我會留在這一岸。還能把橋一起拍進去。"],
+    ["Where would you stand to get the whole bridge in?", "你會站在哪裡把整座橋拍進去？"],
+    ["A little farther down the path, just past those trees.", "順著步道再走一小段，過了那幾棵樹就到了。"],
+  ], "get something in the picture 可以說把什麼拍進畫面。知道在聊拍照後，直接問 How do I get the whole bridge in? 就夠了。", "朋友想把你和高樓一起拍進去。請他往後退一點，看看這樣能不能拍到塔頂。", "Could you take a step back and see if you can get the top of the tower in?"),
+  localLesson("greensauce", "cafe", "Kleinmarkthalle", "馬鈴薯旁的綠醬是什麼？", "你在法蘭克福的室內市場看到一盤水煮蛋和馬鈴薯，旁邊淋了一大匙綠醬。", [
+    ["What gives this sauce its color?", "這個醬的顏色是怎麼來的？"],
+    ["Seven different herbs. It’s Frankfurt green sauce.", "七種不同的香草。這是法蘭克福綠醬。"],
+    ["Do you serve it warm or cold?", "這個醬是熱的還是冷的？"],
+    ["Cold, with warm potatoes and hard-boiled eggs. Want to try some?", "醬是冷的，配溫熱的馬鈴薯和水煮蛋。想試試看嗎？"],
+  ], "比起只問 What’s this?，從顏色問起更容易聊到食材。What gives it that flavor? 也可以用來問某種味道從哪裡來。", "你想先試試綠醬的味道。點一份馬鈴薯，請店家把醬另外放。", "Could I have the potatoes with the green sauce on the side?"),
+  localLesson("romerberg", "friends", "Römerberg", "老城廣場，認出導覽團", "你和同事約在羅馬廣場參加導覽。階梯狀屋頂和木骨架房屋都很醒目，但噴泉旁有好幾團人。", [
+    ["Which group are we with?", "我們跟的是哪一團？"],
+    ["Our guide said she’d be holding a red folder.", "我們的導遊說她會拿著一個紅色資料夾。"],
+    ["Is that her by the fountain, facing the old town hall?", "是噴泉旁面向舊市政廳的那位嗎？"],
+    ["That’s her. Let’s join them before they head off.", "就是她。趁他們還沒出發，趕快過去吧。"],
+  ], "by the fountain 說位置，facing the old town hall 補上面向哪裡。兩個線索一起用，在人群裡找人更容易。", "同事找不到你。告訴他你站在木骨架房屋前，背對噴泉。", "I’m in front of the half-timbered houses with my back to the fountain."),
+  discussion("heimtextil", "Heimtextil", "拿到名片，展後寄什麼？", "法蘭克福家紡展快閉館了。買家摸了摸攤位上的織毯，同事遞來一張名片。你還有時間多問一句。",
+    {W:"Anna · 買家", M2:"Felix · 採購"}, [
+      ["I like the feel of this throw. Could you send us some information?", "我喜歡這條蓋毯的手感。可以寄點資料給我們嗎？", "W"],
+      ["Here’s my card. We’ve got another meeting in five minutes.", "這是我的名片。我們五分鐘後還有一場會。", "M2"],
+    ], [
+      reply("heimtextil-sample", "確認要寄哪款樣品", [
+        ["Which color would you like to see a sample of?", "你們想看哪個顏色的樣品？", "M"],
+        ["The blue one. A small swatch is fine if it shows the weave.", "藍色那款。只要看得出織紋，小布樣就可以。", "W"],
+        ["Please send it to our design studio, not the address on my card.", "請寄到我們的設計工作室，地址和名片上的不同。", "M2"],
+      ], "買家只要一塊看得出織紋的藍色布樣。名片上的地址不能直接拿來寄件。", "請對方把工作室地址和收件人寄給你。", "Could you email me the studio address and the name of the person I should send it to?"),
+      reply("heimtextil-spec", "確認採購規格", [
+        ["What size are you looking for, and roughly how many?", "你們在找什麼尺寸？數量大概多少？", "M"],
+        ["About three hundred to start, a hundred and thirty by a hundred and seventy centimeters.", "先從三百條左右開始，尺寸是一百三十乘一百七十公分。", "M2"],
+        ["Could you email us the care instructions before our review on Tuesday?", "能在我們週二開會前把洗護說明寄來嗎？", "W"],
+      ], "這是初估數量。先記下尺寸和週二的會議時間，別把三百條當成已下單。", "確認會在週一寄洗護說明，並問是否也需要初步報價。", "I’ll email the care instructions on Monday. Would you like a price estimate as well?"),
+    ], "send us some information 範圍很大。多問一句，就能確認買家要看實物還是先審規格。", "另一位買家趕著離開。問他希望你先寄哪些資料，哪一天方便再談。", "What would you like me to send first, and when would be a good time to follow up?"),
 );
 
 export function cityOf(id) {
@@ -342,6 +449,16 @@ export function cityOf(id) {
 export function cityLessons(city) {
   return [city.lesson,...city.topics].map(id => lessons.find(l => l.id === id));
 }
+
+// Branches have their own audio, but only the parent lesson owns progress and review.
+function discussion(id, place, title, setting, cast, lines, branches, tip, cue, example) {
+  return { ...localLesson(id, "work", place, title, setting, lines, tip, cue, example),
+    speakFirst:false, cast:{M:"你", ...cast}, branches };
+}
+function reply(id, label, lines, tip, cue, example) {
+  return { id, label, lines, tip, cue, example, speakFirst:true };
+}
+export const recordingScripts = lessons.flatMap(l=>[l,...(l.branches ?? [])]);
 
 // The learner is M. Group discussions can give each line an explicit voice.
 export function conversationRole(item, i) {
