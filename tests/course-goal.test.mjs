@@ -69,3 +69,15 @@ test("lessons record time once, the home today row shows the strip, and the modu
   const sw = readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8");
   assert.match(sw, /"js\/course-goal\.js"/);
 });
+
+test("the conversation finish screen shows seven days and today's total", async () => {
+  const { weekStripHtml, dayKey } = await import("../codex/js/course-goal.js");
+  const now = new Date(2026, 11, 27, 12).getTime(), day = 86400000;
+  const daily = { goal: 10, days: { [dayKey(now)]: 4, [dayKey(now - day)]: 12 } };
+  const html = weekStripHtml(daily, now);
+  assert.equal(html.match(/<li /g).length, 7);
+  assert.equal(html.match(/is-on/g).length, 2);
+  assert.match(html, /連續 2 天/);
+  assert.match(html, /今天 4 分鐘 \/ 目標 10 分鐘/);
+  assert.match(weekStripHtml({ goal: 5, days: { [dayKey(now)]: 6 } }, now), /今天開始累積.*目標達成/);
+});

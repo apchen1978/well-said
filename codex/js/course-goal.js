@@ -87,6 +87,14 @@ export function goalHtml(daily = loadDaily(), now = Date.now()) {
   </div>`;
 }
 
+// The conversation finish screen: seven days at a glance, then what today adds up to.
+export function weekStripHtml(daily = loadDaily(), now = Date.now()) {
+  const today = minutesOn(daily, now);
+  const s = streak(daily, now);
+  const days = weekDays(daily, now).map((d) => `<li class="${d.minutes > 0 ? "is-on" : ""}${d.key === dayKey(now) ? " is-today" : ""}"><i aria-hidden="true">${d.minutes > 0 ? "✓" : ""}</i><small>${d.label}</small><span class="sr">${d.minutes > 0 ? "有練習" : "沒有紀錄"}</span></li>`).join("");
+  return `<div class="week-strip"><ol aria-label="最近 7 天">${days}</ol><p><b>${s.count > 1 ? `連續 ${s.count} 天` : "今天開始累積"}</b>　今天 ${shownMinutes(today)} 分鐘${today >= daily.goal ? "，目標達成" : ` / 目標 ${daily.goal} 分鐘`}</p></div>`;
+}
+
 // One line for the lesson-done screen.
 export function goalNoteHtml(daily = loadDaily(), now = Date.now()) {
   const today = minutesOn(daily, now);
