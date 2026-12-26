@@ -299,14 +299,14 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a {display:grid;grid-template-columns:34% 1fr}
   .town-places img {height:100%;min-height:136px;object-position:50% 50%}
   /* Keep all speakers visible in the wide conversation scenes. */
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"],[href="#sf"],[href="#soma"]) {display:flex}
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"],[href="#sf"],[href="#soma"]) img {height:auto;aspect-ratio:2.4;object-position:center 16%}
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"],[href="#sf"],[href="#soma"]) div {display:grid;grid-template-columns:1fr auto;column-gap:6px}
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"],[href="#sf"],[href="#soma"]) b {grid-area:1/2/3/3;align-self:center;margin:0}
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"],[href="#sf"],[href="#soma"]) span {grid-column:1/-1;margin:2px 0 0}
+  .town-places a.wide-scene {display:flex}
+  .town-places a.wide-scene img {height:auto;aspect-ratio:2.4;object-position:center 16%}
+  .town-places a.wide-scene div {display:grid;grid-template-columns:1fr auto;column-gap:6px}
+  .town-places a.wide-scene b {grid-area:1/2/3/3;align-self:center;margin:0}
+  .town-places a.wide-scene span {grid-column:1/-1;margin:2px 0 0}
   .town-places a:is([href="#coffee"],[href="#singapore"],[href="#seoul"]) img {aspect-ratio:1.95;object-position:center 32%}
-  .town-places a[href="#soma"] img {aspect-ratio:1.52;object-position:center}
-  .town-places a[href="#sf"] img {aspect-ratio:1.68;object-position:center 58%}
+  .town-places a:is([href="#soma"],[href="#mockroom"]) img {aspect-ratio:1.52;object-position:center}
+  .town-places a:is([href="#sf"],[href="#dubai"]) img {aspect-ratio:1.68;object-position:center 58%}
   .town-places a div {padding:12px;gap:4px}
   .town-places strong {font-size:1rem;text-wrap:balance}
   .town-places span {font-size:1rem;line-height:1.32}
@@ -318,15 +318,15 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a {background:#172f41}
 }
 
-/* Leave enough room for bilingual names. Five cities wrap 3 + 2, six wrap 3 + 3. */
-.town-nav:has(:nth-child(6)) a {flex-direction:column;gap:0;padding-block:5px}
-.city-picker:has(:nth-child(6)) button {flex-basis:calc(33.333% - 6px)}
-@media(max-width:440px), (min-width:701px) and (max-width:960px) {
-  .city-picker button,.town-nav a {flex-basis:calc(33.333% - 6px)}
-  .city-picker span,.town-nav i {font-size:.87rem}
+/* Seven cities: four above three on the cover and narrow lesson directories. */
+.city-picker button {flex-basis:calc(25% - 10px)}
+.town-nav a {flex-direction:column;gap:0;padding-block:5px}
+@media(max-width:760px){
+  .town-nav a {flex-basis:calc(25% - 6px)}
 }
-@media(min-width:441px) and (max-width:760px) {
-  .town-nav:has(:nth-child(6)) a {flex-basis:calc(33.333% - 6px)}
+@media(max-width:365px){
+  .city-picker,.town-nav {gap:4px}
+  .city-picker button {padding-inline:0}
 }
 @media (max-width:380px) {
   .town-title h1 {font-size:1.4rem}
@@ -372,7 +372,9 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 }
 
 /* Keep the map below the faces visible on the Hyde Street cover and lesson. */
+.city-scene img[src*="city-mockroom"] {height:auto;aspect-ratio:1.58}
 .city-scene img[src*="life-sf-cable"] {height:auto;aspect-ratio:1.78;object-position:center 62%}
 @media(max-width:700px){
+  .cover-watercolor[src*="life-dubai-creek"] {object-position:center 45%;height:clamp(195px,62vw,316px)}
   .cover-watercolor[src*="life-sf-cable"] {object-position:center 63%;height:clamp(195px,62vw,316px)}
 }

@@ -35,16 +35,16 @@ function cityPage(city) {
     ${cityNav(city)}
     <div class="town-title"><h1>${city.name}街頭會話</h1><span>已完成 ${group.filter(l=>state.done.includes(l.id)).length} / ${group.length}</span></div>
     <p>挑個地方，聽聽在地人怎麼接話。每堂約 3 分鐘。</p>
-    <div class="town-places">${group.map(l=>`<a href="#${l.id}">
+    <div class="town-places">${group.map(l=>`<a href="#${l.id}"${l.cast || (l.id===city.lesson && l.id!=="taipei") ? ' class="wide-scene"' : ""}>
       ${illustration(l,city)}
       <div><small lang="en">${l.place || city.landmark || city.en}</small><strong>${l.title}</strong>
-      <span lang="en">${l.lines[l.speakFirst?0:1][0]}</span>
+      <span lang="en">${l.lines.find((_,i)=>conversationRole(l,i)==="M")[0]}</span>
       <b>${state.current===l.id?"繼續練習":state.done.includes(l.id)?"已完成 · 再練":"開始對話"} →</b></div>
     </a>`).join("")}</div>`;
   focusTitle();
 }
 
-// City questions start with the learner. Keep the hidden line and its voice in sync.
+// A guest can open a group conversation. Keep the hidden line and its voice in sync.
 const myTurn = i => conversationRole(item,i)==="M";
 
 function index(chapter, review) {
@@ -75,9 +75,14 @@ function activity() {
   if(step===0)return `
     ${item.lines.map((_,i)=>line(i)).join("")}
     <div class="takeaway"><b>這樣說的原因</b><p>${item.tip}</p></div>`;
-  if(step===1)return `<p class="instruction">${item.cast?"你先開口。聽完兩人的不同想法，再用自己的話回應。":item.speakFirst?"這次你先開口。看中文問一句，聽對方怎麼回答，再接著問。":"先聽對方說，再看中文自己接話。"}說完對照英文，看看哪裡可以更自然。</p>
+  if(step===1){
+    const prompt=item.cast
+      ? (item.speakFirst?"你先開口。聽完兩人的不同想法，再用自己的話回應。":"先聽兩人各說一句，再問清楚他們想怎麼做。")
+      : (item.speakFirst?"這次你先開口。看中文說一句，聽對方怎麼回答，再接著說。":"先聽對方說，再看中文自己接話。");
+    return `<p class="instruction">${prompt}說完對照英文，看看哪裡可以更自然。</p>
     <div id="talk">${item.lines.map((_,i)=>line(i,myTurn(i))).join("")}</div>
     <button class="primary turn" data-do="turn">說完了，看英文</button>`;
+  }
   return `<div class="challenge"><b>這次換你說</b><h2>${item.cue}</h2>
     <p>先說出自己的版本，再看下面的例句。不用逐字相同。</p>
     ${takeHtml()}
@@ -164,6 +169,12 @@ function talkDone(button) {
   next.className="primary";
   next.focus({preventScroll:true});
 }
+async function playOpening(button) {
+  // Play only the guests' lines. A second tap or leaving the page cancels the rest.
+  for(let i=0;i<item.lines.length && !myTurn(i);i++){
+    if(!button.isConnected || !await play(button,String(i)))break;
+  }
+}
 async function takeTurn(button) {
   const rows=[...document.getElementById("talk").children];
   if(!button.dataset.ready){ rows[turn].querySelector("details").open=true; answered(); return; }
@@ -191,20 +202,19 @@ function stop() {
 // Fixed takes are already paced for learners. The optional slow mode never
 // writes to the user's exam or device-voice preferences.
 const lessonRate=()=>slower?0.86:1;
-function voiceTools(includeDialogue=false){
+function voiceTools(includeDialogue=false, includeOpening=false){
   const accent=conversationLocale(item)==="en-GB"?"英式":"美式";
   return `<div class="tools lesson-voice">
-    ${includeDialogue?listen("all","聽完整對話"):""}
+    ${includeDialogue?listen("all","聽完整對話"):includeOpening?listen("opening","聽兩人開場"):""}
     <span class="accent-name">${accent}英語</span>
     <label><input type="checkbox" id="slow" ${slower?"checked":""}> 慢速</label>
   </div>`;
 }
 
-async function play(button) {
+async function play(button, key=button.dataset.play) {
   const repeat=playing?.button===button;
   stop();
   if(repeat)return;
-  const key=button.dataset.play;
   const locale=conversationLocale(item);
   const file=conversationRecording(item,key);
   const run=playing={button,original:button.innerHTML};
@@ -249,7 +259,7 @@ function showStep() {
     ${city && step===0 ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
     <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
     <div id="voice-status" role="status"></div>
-    ${voiceTools(step===0)}
+    ${voiceTools(step===0,step===1 && item.cast && !item.speakFirst)}
     ${activity()}
     <div class="actions">${step?'<button data-do="back">← 上一步</button>':item.cast?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",steps[step+1])}</div>
@@ -342,6 +352,7 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.dataset.play==="opening")return playOpening(button);
   if(button.dataset.play!==undefined)return play(button);
   if(button.dataset.take){
     if(playing)stop();

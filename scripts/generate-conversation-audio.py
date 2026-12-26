@@ -23,11 +23,11 @@ DEST = ROOT / "codex" / "audio" / "conversations-v1"
 CACHE = Path(tempfile.gettempdir()) / "well-said-city-lines"
 VOICES = {
     "en-GB": {"M": "en-GB-RyanNeural", "W": "en-GB-SoniaNeural"},
-    "en-US": {"M": "en-US-GuyNeural", "W": "en-US-AriaNeural", "W2": "en-US-JennyNeural"},
+    "en-US": {"M": "en-US-GuyNeural", "W": "en-US-AriaNeural", "W2": "en-US-JennyNeural", "M2": "en-US-ChristopherNeural"},
 }
 # Measured active speech levels vary between voices. Use a small
 # fixed trim per voice, preserving the dynamics within each line.
-GAIN_DB = {"en-GB": {"M": 1, "W": -1.5}, "en-US": {"M": -0.5, "W": 0.5, "W2": 0}}
+GAIN_DB = {"en-GB": {"M": 1, "W": -1.5}, "en-US": {"M": -0.5, "W": 0.5, "W2": 0, "M2": 0}}
 # Spoken spelling only. The displayed lesson and its transcript stay untouched.
 PRONUNCIATION = {
     "Taipei 101": "Taipei one oh one",
