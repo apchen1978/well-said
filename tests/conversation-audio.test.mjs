@@ -8,7 +8,7 @@ const read = name => readFileSync(new URL("../codex/" + name, import.meta.url));
 const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
-test("every conversation take matches its text, speaker order and the listening bank's accent pair", () => {
+test("every conversation take matches its text, speaker order and accent", () => {
   assert.equal(Object.keys(manifest).length, lessons.length);
   for (const item of lessons) {
     const uk = cityOf(item.id)?.en === "London";
@@ -22,20 +22,22 @@ test("every conversation take matches its text, speaker order and the listening 
     assert.equal(transcript, createHash("sha256").update(JSON.stringify(text)).digest("hex"),item.id);
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
-    assert.deepEqual(voices, [first,other,first,other,"M"].map(role=>
+    const roles = item.id === "soma" ? ["M","W","M","W2","W","M","W2","M"] : [first,other,first,other,"M"];
+    assert.deepEqual(voices, roles.map(role=>role==="W2"?"en-US-JennyNeural":
       dialog.voices.find(v=>v.role===role).voice
     ));
     const hash = createHash("sha256");
     let turns = 0;
-    for (const key of ["0","1","2","3","example","all"]) {
+    for (const key of [...item.lines.keys(),"example","all"]) {
       const bytes = read(conversationRecording(item,key));
       assert.ok(bytes.length > 4000,item.id + " " + key);
       assert.equal(bytes[0],0xff);
       hash.update(bytes);
       if (key==="all") {
-        // 48 kbps, three audible turn gaps, no long trailing pauses.
+        // 48 kbps, one gap between turns, no long trailing pauses.
         const extra = (bytes.length-turns)/6000;
-        assert.ok(extra > 1.4 && extra < 2.1,item.id);
+        const gaps = item.lines.length - 1;
+        assert.ok(extra > (1.4/3)*gaps && extra < 0.7*gaps,item.id);
       } else if (key!=="example") turns+=bytes.length;
     }
     assert.equal(hash.digest("hex"),audio,item.id);
