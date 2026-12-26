@@ -22,8 +22,12 @@ test("every conversation take matches its text, speaker order and accent", () =>
     assert.equal(transcript, createHash("sha256").update(JSON.stringify(text)).digest("hex"),item.id);
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
-    const roles = item.id === "soma" ? ["M","W","M","W2","W","M","W2","M"] : [first,other,first,other,"M"];
-    assert.deepEqual(voices, roles.map(role=>role==="W2"?"en-US-JennyNeural":
+    const roles = {
+      soma:["M","W","M","W2","W","M","W2","M"],
+      mockroom:["M2","W","M","M2","W","M","M2","M","M2","M"],
+    }[item.id] ?? [first,other,first,other,"M"];
+    const guests = {W2:"en-US-JennyNeural", M2:"en-US-ChristopherNeural"};
+    assert.deepEqual(voices, roles.map(role=>guests[role] ??
       dialog.voices.find(v=>v.role===role).voice
     ));
     const hash = createHash("sha256");

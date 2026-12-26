@@ -1,5 +1,5 @@
-// A lesson has two conversational exchanges, a usage note and a transfer exercise.
-// Each pair is [English, Traditional Chinese]. Nothing here is scored as a test.
+// A lesson has a dialogue, a usage note and a transfer exercise.
+// Lines are [English, Traditional Chinese, optional voice role]. Nothing here is scored as a test.
 export const chapters = [
   { id: "cafe", first: "coffee", title: "吃喝與購物", en: "Out & about" },
   { id: "travel", first: "train", title: "旅行與交通", en: "On the move" },
@@ -157,13 +157,14 @@ export const cities = [
   { lesson: "singapore", locale: "en-US", preview: "沿濱海灣散步，到小販中心找位子，點一杯咖啡，再逛如切的彩色店屋。", topics: ["chope","kopi","joochiat"], name: "新加坡", en: "Singapore", art: "life-singapore-walk", alt: "新加坡濱海灣，兩位同事並肩散步，一同望向夕陽", intro: "會議剛結束，邀同事沿濱海灣散步，聊聊拍夕陽的好地方。" },
   { lesson: "seoul", locale: "en-US", preview: "在益善洞躲雨，到廣藏市場分一張煎餅。再去聖水洞看手工鞋，傍晚到漢江邊野餐。", topics: ["gwangjang","seongsu","hangang"], name: "首爾", en: "Seoul", art: "life-seoul-rain", alt: "兩位朋友共撐透明傘，走在首爾益善洞雨中的韓屋巷弄裡", intro: "在益善洞遇上大雨，邀朋友進韓屋喝杯茶，聊聊雨聲勾起的回憶。" },
   { lesson: "sf", locale: "en-US", preview: "搭纜車去漁人碼頭，看霧中的金門大橋。在市集挑麵包，再到咖啡館聊新產品。", topics: ["crissy","ferrybread","soma"], name: "舊金山", en: "SF", art: "life-sf-cable", alt: "舊金山海德街坡道上，旅客和在地人一起看地圖，身旁有紅色纜車，遠處是海灣和惡魔島", intro: "你想搭纜車去漁人碼頭，試著指著地圖說清楚想在哪裡下車。" },
+  { lesson: "dubai", locale: "en-US", preview: "搭木船過杜拜河，逛老市集挑布。噴泉旁見客戶，再和飯店談報價。", topics: ["souk","downtown","mockroom"], name: "杜拜", en: "Dubai", art: "life-dubai-creek", alt: "杜拜河畔，穿孔雀藍長袍的女子為旅客指引渡船，對岸可見沙色風塔", intro: "你想搭傳統木船過杜拜河。先問這艘船到哪裡，再確認下船後怎麼去布料市集。" },
 ];
 
 export function cityImage(city) {
   return `images/${city.art}-480.webp 480w, images/${city.art}.webp 960w`;
 }
 
-// City walks preserve the original lesson numbers. Here the learner opens the conversation.
+// City walks preserve the original lesson numbers. By default the learner opens the conversation.
 function localLesson(id, area, place, title, setting, lines, tip, cue, example) {
   return { ...lesson(id, title, setting, lines, tip, cue, example), area, place, speakFirst:true };
 }
@@ -300,6 +301,37 @@ lessons.push(
     ["So, three samples instead of twenty? I can work with that.", "所以，原本要訂二十款，現在挑三款就好？這樣我可以接受。", "W2"],
   ], "Jo 以為可以省掉布樣，Maya 卻在意手感。先用 Me too 接住 Maya 的顧慮，再用 narrow down your choices 說明工具能幫到哪一步。最後的數字是 Jo 舉的例子。", "Jo 問，用 Well Said 練過談價，就不用和同事演練了嗎？先說你還是會找同事練，再解釋這個工具能先幫上什麼忙。", "I’d still practice with a colleague. Well Said just helps me try out a few ways to talk about price first."),
     cast: {M:"你", W:"Maya · 設計師", W2:"Jo · 採購主管"},
+  },
+  localLesson("dubai", "travel", "Dubai Creek", "搭木船過杜拜河", "你在德拉老市集碼頭，想搭傳統木船 abra 去對岸逛布料市集。眼前停了好幾艘船。", [
+    ["Excuse me, does this boat go to Bur Dubai?", "不好意思，這艘船到布爾杜拜嗎？"],
+    ["Yes, this is the one. Are you heading to the textile market?", "對，就是這艘。你要去布料市集嗎？"],
+    ["I am. Is it far from where we get off?", "對。從下船的地方走過去遠嗎？"],
+    ["It’s a short walk. I’m going that way, too. We can walk over together.", "走一下就到了。我也往那邊去，可以一起走。"],
+  ], "杜拜河上的傳統木船叫 abra。就算不知道船名，指著船說 this boat 也行。問路時用 where we get off，就能說清楚你想從哪裡開始走。", "逛完市集，你想搭船回德拉。問船夫這艘船會不會停在香料市集附近。", "Does this boat stop near the spice market on the other side?"),
+  localLesson("souk", "cafe", "Textile Souk", "挑一塊布，談每公尺的價格", "在布爾杜拜的布料市集，你看中一卷藍綠色的布，想買六公尺做抱枕套。", [
+    ["Is this pure cotton or a blend?", "這是純棉，還是混紡？"],
+    ["It’s a cotton blend. It’s forty dirhams a meter.", "是棉混紡。每公尺四十迪拉姆。"],
+    ["If I take six meters, could you do thirty-five a meter?", "如果我買六公尺，每公尺可以算三十五嗎？"],
+    ["I can do thirty-eight. Would you like to see it in daylight before I cut it?", "我可以算三十八。剪之前，你要不要先在自然光下看看？"],
+  ], "在攤位上，Could you do…? 是詢問對方能否接受這個價格。加上 a meter，把單價說清楚。攤主回的是三十八，還要等你點頭才算談好。", "攤主拿來另一塊布。問他買四公尺能不能算一百四十迪拉姆，說清楚你指的是總價。", "Could you do a hundred and forty dirhams for all four meters?"),
+  localLesson("downtown", "friends", "Downtown Dubai", "噴泉旁碰面，能晚一點嗎？", "你和客戶約好六點在哈里發塔下的杜拜噴泉旁碰面。你還在路上，得改時間，也想確認在哪一邊等。", [
+    ["I’m running a little late. Could we meet at six fifteen instead?", "我會晚一點到。可以改成六點十五分見嗎？"],
+    ["Sure. I’m already by the fountain, but it’s getting crowded.", "可以。我已經在噴泉旁了，不過人愈來愈多。"],
+    ["Are you on the mall side or across the bridge?", "你在購物中心這一側，還是在橋的另一頭？"],
+    ["On the mall side, right by the bridge. I’ll send you a pin.", "在購物中心這一側，就在橋邊。我傳定位給你。"],
+  ], "I’m running late 表示你預計會遲到。接著提出新的時間，讓對方決定是否方便。約在噴泉旁還是可能找不到人，用 on the mall side 指出是哪一側。", "換成客戶說會晚到。告訴他不用急，你會到購物中心裡面等，再傳定位給他。", "No rush. I’ll wait inside the mall and send you a pin."),
+  { ...localLesson("mockroom", "work", "Hotel Project", "先做一間，還是八十間？", "杜拜一間飯店要翻新八十間客房。你負責供應窗簾。採購想壓低預算，設計師拿著布樣，兩人對「下一步」的想法相同嗎？", [
+    ["If you can come down five percent, I think we can move forward.", "如果你們能降百分之五，我想我們就能往下談。", "M2"],
+    ["Just to be clear, I’ve only approved the color so far.", "先說清楚，目前我只確認了顏色。", "W"],
+    ["When you say move forward, do you mean the sample room or all eighty rooms?", "你說往下談，是指先做一間樣品房，還是全部八十間？", "M"],
+    ["Just the sample room for now. Can you have the curtains up by Friday?", "目前先做樣品房。週五前能把窗簾裝好嗎？", "M2"],
+    ["I need to see how much light gets through before I sign off.", "我得先看看會透進多少光，才能核准。", "W"],
+    ["I’ll send a separate quote for that room today. Let me check with our installer about Friday.", "今天我會把那一間的報價單獨寄給你。週五能不能裝好，我先問一下安裝師傅。", "M"],
+    ["And the five percent?", "那降百分之五呢？", "M2"],
+    ["I can ask about a volume discount, but I can’t promise five percent.", "我可以問問大量訂購的折扣，但還不能答應降百分之五。", "M"],
+    ["Fair enough. Let’s see the quote for one room first.", "好，那就先看看一間的報價。", "M2"],
+  ], "move forward 沒說要做多少。用 When you say…, do you mean…? 問清楚範圍。採購只要先看一間的報價，設計師還要看遮光效果才會 sign off（正式核准）。你答應的是今天寄報價，折扣和安裝日都還要確認。", "採購改口問，能不能把八十間的價格鎖到月底？先問他要的是預估價還是正式報價，再說明你要先確認布料成本。", "Do you need an estimate or a firm quote? I’ll need to check fabric costs before I can hold that price through the end of the month."),
+    speakFirst:false, cast: {M:"你", M2:"Omar · 採購", W:"Leila · 設計師"},
   },
 );
 
