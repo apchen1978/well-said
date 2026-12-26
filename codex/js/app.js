@@ -1,4 +1,5 @@
 import {refreshCover, homeChapters} from "./conversation-progress.js";
+import {callCardHtml} from "./daily-call.js";
 import {coverReviewHtml} from "./conversation-review.js";
 import { HOME_LISTENING_MINUTES } from "./listening-times.js";
 import * as audio from "./audio.js";
@@ -1118,6 +1119,7 @@ function renderHome(keepGroups = false) {
         <button type="button" data-action="course-hub">課程地圖</button>
       </nav>
     </header>
+    ${callCardHtml()}
     ${homeChapters()}
     ${studioLink}
     ${courseHomeHtml()}
