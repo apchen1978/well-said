@@ -2117,6 +2117,7 @@ body {
 .cx-today { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 6px; }
 @media (max-width: 520px) { .cx-today { grid-template-columns: 1fr; } }
 .cx-today-card { position: relative; display: grid; align-content: start; gap: 3px; min-height: 96px; padding: 14px 44px 14px 16px; border-radius: 16px; border: 1px solid var(--cx-rule); background: var(--cx-paper); color: var(--cx-ink); font: inherit; text-align: left; }
+a.cx-today-card { text-decoration: none; }
 button.cx-today-card { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
 button.cx-today-card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(18, 26, 47, .08); }
 .cx-today-card b { font: 600 1.12rem/1.35 var(--cx-serif); overflow-wrap: anywhere; }
@@ -2502,6 +2503,17 @@ body:has(.home-nav) .cx-sheet { bottom: 84px; }
  .studio-faces i {width:30px;height:30px}
  .home-header .negotiation-feature-caption {font-size:.78rem}
  .study-start :is(button,a){font-size:13px}
+}
+
+/* Cover: conversations due today. */
+.cover-review { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding: 8px 14px; border: 1px solid var(--cx-gold, #b99a61); border-radius: 12px; color: inherit; background: color-mix(in srgb, #d7b774 16%, transparent); font-weight: 650; text-decoration: none; }
+.cover-review:hover { background: color-mix(in srgb, #d7b774 30%, transparent); }
+/* Phones: the practice areas read as a short list, with the picture as a small thumbnail. */
+@media (max-width: 640px) {
+  #business-path .row, #nav-tone .tone-preview { display: none; }
+  :is(#nav-ult, #nav-business, #nav-sw, #nav-meeting, #nav-tone) { padding: 16px; }
+  :is(#nav-ult, #nav-business, #nav-sw, #nav-meeting, #nav-tone) > :is(.area-art, .entry-art) { float: right; width: 104px; height: 88px; min-height: 0; max-height: none; margin: 0 0 8px 12px; border-radius: 12px; object-fit: cover; }
+  :is(#nav-ult, #nav-business, #nav-sw, #nav-meeting, #nav-tone) > .btn { clear: both; }
 }
 
 /* motion: quiet, short, one set of timings (0.5s, soft ease). Nothing is hidden unless motion.js is running (html.motion-ready). */

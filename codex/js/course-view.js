@@ -13,6 +13,7 @@ import { segment, keyWords, articleMetrics } from "./course-glossary.js";
 import { READING_SUMMARY } from "./reading-summaries.js";
 import { PLACEMENT_TRACKS, buildPlacement, placementResult, loadPlacement, savePlacement } from "./course-placement.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal, minutesOn, streak } from "./course-goal.js";
+import { dueTalks, talkCardHtml } from "./conversation-review.js";
 import { weekRecap, recapHtml, rangeLabel, saveRecapImage } from "./course-recap.js";
 import { mgReason, mgHtml, animateMg } from "./course-mg.js";
 import { backbarHtml } from "./backbar.js";
@@ -136,10 +137,11 @@ export function todayHtml(progress = loadProgress(), srs = loadSrs()) {
     : `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/vocab/placement"><span class="cx-eyebrow">選做 · 約 2 分鐘</span><b>單字程度測驗</b><small>12 題，找出該從哪一級開始；也可以直接進課程</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`;
   const due = [...REVIEW_TRACKS].map((id) => [id, dueKeys(srs, id).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   const total = due.reduce((sum, [, n]) => sum + n, 0);
+  const talks = dueTalks(srs).length;
   const review = total
     ? `<button type="button" class="cx-today-card cx-today-review" data-action="course-go" data-hash="#learn/${due[0][0]}/review"><span class="cx-eyebrow">今日複習</span><b>${total} 個到期</b><small>${due.map(([id, n]) => `${esc(trackById(id).title)} ${n}`).join(" · ")}</small><span class="cx-today-arrow" aria-hidden="true">↻</span></button>`
-    : `<div class="cx-today-card cx-today-idle"><span class="cx-eyebrow">今日複習</span><b>今天沒有到期的字</b><small>學完新課，答過的字和片語會自動排進複習</small></div>`;
-  return `<div class="cx-today">${resume}${review}</div>${goalHtml()}`;
+    : talks ? "" : `<div class="cx-today-card cx-today-idle"><span class="cx-eyebrow">今日複習</span><b>今天沒有到期的字</b><small>學完新課，單字、片語和會話都會自動排進複習</small></div>`;
+  return `<div class="cx-today">${resume}${talks ? talkCardHtml(talks) : ""}${review}</div>${goalHtml()}`;
 }
 
 // ---------- routing ----------

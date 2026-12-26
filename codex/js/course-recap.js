@@ -19,7 +19,7 @@ export function weekRecap(daily, progress, srs, now = Date.now()) {
     words: practised(["vocab:"]),
     phrases: practised(["phrase:"]),
     grammar: practised(["grammar:"]),
-    learned: Object.entries(srs).filter(([key, e]) => !key.startsWith("grammar:") && e.box >= 3).length,
+    learned: Object.entries(srs).filter(([key, e]) => !/^(?:grammar|talk):/.test(key) && e.box >= 3).length,
     streak: streak(daily, now).count,
     goal: daily.goal,
   };

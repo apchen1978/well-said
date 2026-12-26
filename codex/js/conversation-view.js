@@ -1,6 +1,7 @@
 import { chapters, lessons, cities, cityImage, cityOf, cityLessons, conversationLocale, conversationRecording } from "./conversations.js";
 import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.js";
+import { dueTalks, enrolTalk, rateTalk, daysIfGood, TALK_SIZE } from "./conversation-review.js";
 import * as audio from "./audio.js";
 
 const root = document.getElementById("conversation");
@@ -47,8 +48,10 @@ const myTurn = i => item.speakFirst ? i%2===0 : i%2===1;
 
 function index(chapter, review) {
   const state = progress();
+  const due = dueTalks().length;
   root.innerHTML = `<div class="shelf-title"><h1>生活會話</h1><span>已完成 ${state.done.length} / ${lessons.length} 課</span></div>
     <p>每課約 3 分鐘。挑一個今天會用到的情境，照自己的速度練。</p>
+    ${due?`<p><a class="primary" href="#recall">今日複習 · ${Math.min(due,TALK_SIZE)} 句 <span aria-hidden="true">→</span></a></p>`:""}
     ${cityNav()}
     <nav class="chapter-nav" aria-label="會話主題">${[["all","全部"],...chapters.map(c=>[c.id,c.title]),["review","再練 · "+state.revisit.length]].map(([id,title])=>
       `<a href="#${id}" ${id===(review?"review":chapter?.id||"all")?'aria-current="page"':""}>${title}</a>`).join("")}</nav>
@@ -78,6 +81,54 @@ function activity() {
     <label class="draft">想把自己的說法寫下來嗎？<textarea rows="2" lang="en" placeholder="選填，離開這一步就會清除"></textarea></label>
     <details id="check"><summary>說好了，對照例句</summary><p lang="en">${item.example}</p>${listen("example","聽例句")}
       <div class="takeaway"><b>比較你的說法</b><p>${item.tip}</p><p>把例句蓋起來，改用自己的話再說一次。</p></div></details></div>`;
+}
+
+// Spaced review: one situation at a time, speak first, then check and rate yourself.
+let recall;
+function startRecall() {
+  recall={queue:dueTalks().slice(0,TALK_SIZE),at:0,good:0};
+  if(!recall.queue.length){
+    item=null;
+    root.innerHTML=`${directory}<section class="celebrate"><h1>今天沒有到期的會話</h1>
+      <p>學完的課隔天會回來，說得越順，間隔越長。</p>
+      <div class="actions"><a href="./">回首頁</a>${lessonLink(nextLesson(progress())??lessons[0],"練一課會話")}</div></section>`;
+    focusTitle();
+    return;
+  }
+  started=document.hidden?null:Date.now();
+  showRecall();
+}
+function showRecall() {
+  stop();
+  item=recall.queue[recall.at];
+  const days=daysIfGood(item.id);
+  root.innerHTML=`${directory}
+    <div class="shelf-title recall"><h1>今日會話複習</h1><span>${recall.at+1} / ${recall.queue.length}</span></div>
+    <div class="challenge"><b>${item.title}</b><h2>${item.cue}</h2>
+      <p>先開口說一次，再對照例句。意思到了就算，不用逐字相同。</p>
+      <details id="check"><summary>說好了，對照例句</summary><p lang="en">${item.example}</p>${voiceTools()}${listen("example","聽例句")}
+        <div class="rate"><button data-do="again-tomorrow">還不順<small>明天再練</small></button>
+        <button data-do="good">說得出來<small>${days===1?"明天":days+" 天後"}再見</small></button></div></details></div>
+    <div id="voice-status" role="status"></div>
+    <p class="note"><a href="#${item.id}">忘了嗎？回到這一課 →</a></p>`;
+  focusTitle();
+}
+function rate(good) {
+  rateTalk(item.id,good);
+  if(good)recall.good++;
+  recall.at++;
+  if(recall.at<recall.queue.length){ showRecall(); return; }
+  stop();
+  if(started)active+=Date.now()-started;
+  started=null;
+  const now=Date.now(), total=recall.queue.length, left=dueTalks().length;
+  saveDaily(addMinutes(loadDaily(),lessonMinutes(now-active,now,3)));
+  item=null;
+  root.innerHTML=`${directory}<section class="celebrate"><b>今日會話複習</b>
+    <h1>${recall.good===total?total+" 句都說出來了":"說出 "+recall.good+" 句，其餘明天再見"}</h1>
+    <p>${left?"還有 "+left+" 句到期，想練再繼續。":"今天到期的都練完了。"}</p>
+    <div class="actions">${left?'<button data-do="more">再練一輪</button>':"<span></span>"}<a class="primary" href="./">回首頁 <span aria-hidden="true">→</span></a></div></section>`;
+  focusTitle();
 }
 
 function stop() {
@@ -170,6 +221,7 @@ function finish() {
   if(started)active+=Date.now()-started;
   started=null;
   if(saved){
+    enrolTalk(item.id);
     const now=Date.now();
     saveDaily(addMinutes(loadDaily(),lessonMinutes(now-active,now,3)));
   }
@@ -181,6 +233,7 @@ function finish() {
     <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
     <p lang="en">${item.example}</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
     <div><button data-do="mark" aria-pressed="${state.revisit.includes(item.id)}">${state.revisit.includes(item.id)?"已加入再練 · 移除":"＋ 加入再練"}</button></div>
+    ${saved?'<p class="note">這一句會排進「今日複習」，到期時在首頁提醒你。</p>':""}
     <div class="actions"><button data-do="again">重練本課</button>
     ${next?lessonLink(next,"下一課 · "+next.title):'<a class="primary" href="./">回首頁</a>'}</div>
     </section>`;
@@ -202,6 +255,7 @@ function route(){
   item=lessons.find(l=>l.id===id);
   active=0;
   started=null;
+  if(id==="recall")return startRecall();
   if(!item){
     const city=cities.find(c=>cityHash(c)==="#"+id);
     if(city)return cityPage(city);
@@ -220,7 +274,7 @@ document.addEventListener("visibilitychange",()=>{
   if(document.hidden){
     stop();
     if(started){ active+=Date.now()-started;started=null; }
-  } else if(item && root.querySelector(".steps"))started=Date.now();
+  } else if(item && root.querySelector(".steps,.recall"))started=Date.now();
 });
 root.addEventListener("change",e=>{
   if(e.target.id!=="slow")return;
@@ -244,6 +298,9 @@ root.addEventListener("click",e=>{
       break;
     }
     case "again":route();break;
+    case "good":rate(true);break;
+    case "again-tomorrow":rate(false);break;
+    case "more":active=0;startRecall();break;
     case "finish":finish();break;
   }
 });

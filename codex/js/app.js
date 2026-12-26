@@ -1,4 +1,5 @@
 import {refreshCover, homeChapters} from "./conversation-progress.js";
+import {coverReviewHtml} from "./conversation-review.js";
 import { HOME_LISTENING_MINUTES } from "./listening-times.js";
 import * as audio from "./audio.js";
 import { VOCABULARY } from "./vocabulary.js";
@@ -1204,6 +1205,7 @@ function renderHome(keepGroups = false) {
     ${homeFooter()}
   `;
   refreshCover(document.getElementById("cover-lesson"));
+  document.getElementById("cover-lesson")?.insertAdjacentHTML("afterend", coverReviewHtml());
   for (const id of expanded) {
     const group = document.getElementById(id);
     if (group?.tagName === "DETAILS") group.open = true;
