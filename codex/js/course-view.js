@@ -494,14 +494,15 @@ function renderCards() {
   if (st.phase === "learn") {
     const item = lesson.items[st.i];
     const inner = `<article class="cx-word-card" aria-live="polite">
-        <p class="cx-count">${st.i + 1} / ${n}</p>
-        <h2 class="cx-term" lang="en">${esc(item.term)}</h2>
-        ${item.pos ? `<span class="cx-pos">${esc(item.pos)}</span>` : ""}
+        <div class="cx-word-face"><p class="cx-count">${st.i + 1} / ${n}</p>
+        <h2 class="cx-term${item.term.length > 14 ? " is-long" : ""}" lang="en">${esc(item.term)}</h2>
+        ${item.pos ? `<span class="cx-pos">${esc(item.pos)}</span>` : ""}</div>
+        <div class="cx-word-body">
         <p class="cx-meaning">${esc(item.meaning)}</p>
         ${item.articleSense ? `<p class="cx-note"><span>在文章裡收藏的意思</span></p>` : ""}
         ${item.note ? `<p class="cx-note"><span>也可以說</span> <b lang="en">${esc(item.note)}</b></p>` : ""}
         ${item.example ? `<blockquote class="cx-example"><p lang="en">${esc(item.example)}</p>${item.exampleZh ? `<p class="cx-zh">${esc(item.exampleZh)}</p>` : ""}</blockquote>` : ""}
-        ${speakButtons(item)}
+        ${speakButtons(item)}</div>
       </article>
       <div class="cx-nav"><button type="button" class="cx-btn" data-action="course-prev" ${st.i === 0 ? "disabled" : ""}>← 上一個</button>
         ${st.i < n - 1 ? `<button type="button" class="cx-btn cx-primary" data-action="course-next">下一個 →</button>` : `<button type="button" class="cx-btn cx-primary" data-action="course-quiz">學完了，開始小測 →</button>`}</div>`;
