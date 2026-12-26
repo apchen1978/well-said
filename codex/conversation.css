@@ -247,9 +247,9 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 }
 
 /* Each destination opens its own lesson. No automatic image rotation. */
-.city-picker {display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px}
-.city-picker button {min-height:44px;padding:7px 11px;background:transparent;border:1px solid var(--rule);border-radius:9px;cursor:pointer;font:600 .94rem/1.35 system-ui;color:var(--ink-life)}
-.city-picker span {font:italic .93rem var(--book);margin-left:3px}
+.city-picker {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:26rem;gap:6px;margin:18px 0 12px}
+.city-picker button {min-height:44px;padding:6px 1px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;cursor:pointer;font:600 .94rem/1.35 system-ui;color:var(--ink-life)}
+.city-picker span {display:block;font:italic .92rem var(--book)}
 .city-picker button[aria-pressed=true] {color:var(--paper);background:var(--ink-life);border-color:var(--ink-life)}
 .city-picker button:hover {border-color:var(--sea)}
 .city-picker button:focus-visible {outline:3px solid #af6a35;outline-offset:2px}
@@ -257,9 +257,9 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 .city-scene img {display:block;object-fit:cover;width:100%;height:clamp(158px,50vw,312px);object-position:center 18%}
 .city-scene figcaption {position:absolute;bottom:10px;left:12px;padding:5px 12px;border-radius:6px;background:#102d45ef;color:#fff6e4;font:500 1rem/1.4 var(--book)}
 @media (max-width:960px) {
- .city-picker {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+ .city-picker {margin:12px 0}
  .city-picker button {padding:5px 2px}
- .city-picker span {display:block;margin:0;font-size:.85rem}
+ .city-picker span {font-size:.85rem}
 }
 @media (min-width:701px) and (max-width:960px){
  .cover-watercolor {object-fit:contain;width:59%;right:-3%}
@@ -267,4 +267,48 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 @media(max-width:700px){
  .home-header .cover-copy .home-intro {margin:6px 0 12px;min-height:3.3em}
  .cover-watercolor {object-position:center 24%}
+}
+
+/* City walks */
+.town-nav,.town-title {display:flex;align-items:center;gap:8px;margin:12px 0}
+.town-nav a {flex:1;min-width:0;justify-content:center;gap:6px;border:1px solid var(--rule);border-radius:10px}
+.town-nav i,.town-places small {font:italic 1rem/1.3 var(--book)}
+.town-nav a[aria-current] {background:var(--ink-life);color:var(--paper)}
+.town-nav a:hover,.town-places a:hover {border-color:var(--sea)}
+.town-title {justify-content:space-between;margin:24px 0 0}
+.town-title span {font-size:.9rem;color:var(--russet)}
+.town-places {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.town-places a {display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fffefa}
+.town-places img {width:100%;height:auto;aspect-ratio:1.58;object-fit:cover;object-position:center 12%}
+.town-places a div {display:flex;flex:1;flex-direction:column;align-items:start;padding:16px;gap:6px}
+.town-places small {color:var(--russet)}
+.town-places strong {font-size:1.15rem;line-height:1.45;color:var(--ink-life)}
+.town-places span {font:400 1.1rem/1.45 var(--book);color:var(--secondary);margin-bottom:8px}
+.town-places b {font-size:.9rem;margin-top:auto}
+.town-places a:focus-visible {outline-offset:-4px}
+.town-keepsake img {width:min(320px,100%);height:auto;border-radius:14px;margin:12px 0}
+.city-scene.local-view img {object-position:center 6%}
+@media(max-width:600px){
+  .town-nav a {flex-direction:column;gap:0;padding:5px 0;font-size:.94rem}
+  .town-nav i {font-size:.87rem}
+  .town-places {grid-template-columns:1fr;gap:12px}
+  .town-places a {display:grid;grid-template-columns:34% 1fr}
+  .town-places img {height:100%;min-height:136px;object-position:50% 50%}
+  .town-places a div {padding:12px;gap:4px}
+  .town-places strong {font-size:1rem;text-wrap:balance}
+  .town-places span {font-size:1rem;line-height:1.32}
+  .cover-start {gap:14px}
+  .cover-index {font-size:.92rem}
+  .cover-copy .cover-note {text-wrap:balance}
+  .cover-copy .home-intro {text-wrap:balance}
+}
+@media(prefers-color-scheme:dark){
+  .town-places a {background:#172f41}
+}
+
+@media (max-width:365px), (min-width:701px) and (max-width:805px) {
+  .city-picker,.town-nav {gap:4px}
+  .city-picker span,.town-nav i {font-size:.78rem}
+  .town-title h1 {font-size:1.4rem}
+  .town-title span {font-size:.8rem}
 }
