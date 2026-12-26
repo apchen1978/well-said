@@ -41,17 +41,44 @@ export function topic(s,i){
 export function commits(s,pattern,{bareAgreement=true}={}){
   const text=s.toLowerCase().replaceAll("’","'").trim();
   if(/^(?:yes|sure|ok(?:ay)?|deal)[.! ]*$/.test(text))return bareAgreement;
-  return text.split(/[.!?;\n]|\b(?:but|however|although|even if)\b|(?:,|\band\b)\s*(?=(?:we|i|the|you|all|our)\b)/)
+  return text.split(/[!?;\n]|\.(?!\d)|\b(?:but|however|although|even if)\b/)
+    // "Once finance approves, we can…" is still waiting for approval, whatever follows the comma.
+    .filter(part=>!/\b(?:if|once|after|when|until|as soon as)\s+(?!you\b)(?:[\w']+\s+){0,4}approv/.test(part))
+    .flatMap(part=>part.split(/(?:,|\band\b)\s*(?=(?:we|i|the|you|all|our)\b)/))
     .some(part=>{
-      const clause=part.trim();
+      // "If we could…" and "Could we…" explore; only what is stated counts.
+      const clause=part.trim().replace(/\bif\s+(?:i|we|the|that|your|\d).*$/,"").replace(/\b(?:could|can|shall|should|may) (?:we|i)\b/g,"");
       if(/\b(?:check|see|ask|confirm) (?:whether|if)\b/.test(clause))return false;
       if(/\b(?:cannot|can't|won't|isn't|aren't|not|never|unable to|don't|haven't|hasn't)\b/.test(clause))return false;
       if(/\b(?:subject to approval|pending approval|requires? approval|needs? approval)\b/.test(clause))return false;
       return pattern.test(clause);
     });
 }
+// People concede in many ways: "We could do 8%", "Fine, 10% it is", "I can go lower", "Yes, we can".
+// Questions ("Could we do 8%?") and "if we could…" are still exploring, so they do not count.
+const PERCENT=String.raw`(?:\d+(?:\.\d+)?|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\s*(?:%|percent\b|per cent\b)(?!\s*(?:deposit|advance|upfront|prepayment|down payment|more|larger|higher|increase|request|target|question|issue|gap))`;
+const WHO=String.raw`\b(?:i|we)\s*(?:'ll|'d|will|can|could|would|might|may)\s+(?:(?:probably|maybe|perhaps|also|still|only|just|happily|be able to|be happy to|be willing to)\s+)*`;
+const FILL=String.raw`(?:\s+(?:down|up|to|with|for|you|an?|the|your|our|that|about|around|another|extra|at|on|by|as|low|much|off|discount|of|unit|price|prices))*\s+`;
+const CONCEDES=new RegExp([
+  WHO+"(?:do|go|accept|agree|approve|allow|give|offer|come|drop|meet|manage|live|knock|take|make|reduce|cut|lower)"+FILL+PERCENT,
+  WHO+String.raw`(?:go|come) (?:down|lower)\b`,
+  String.raw`\b(?:i|we)\s+(?:accept|agree|approve|offer)`+FILL+PERCENT,
+  String.raw`\b(?:i'm|we're|i am|we are) (?:happy|fine|ok|okay|good|willing)`+FILL+PERCENT,
+  "(?:^|[^\\w.])"+PERCENT+String.raw`(?: off| discount)?(?: it is$| works\b|(?:'s| is) (?:fine|ok|okay|possible|acceptable|doable|agreed|approved|no problem|good (?:with|for))\b)`,
+  String.raw`\blet's (?:do|say|go with|settle (?:on|at))`+"\\s+"+PERCENT
+].join("|"));
+export const concedes=s=>commits(s,CONCEDES,{bareAgreement:false});
+// A short yes to the buyer's last request is an acceptance, even without repeating the terms.
+const ACCEPTS=/^(?:(?:yes|ok|okay|sure|fine|alright|all right),?\s*)?(?:(?:i|we) (?:can|will|accept|agree)|agreed|no problem|it's a deal|that's a deal|you(?:'ve| have) got a deal|(?:i|we)(?:'ll| will| can| could)? (?:do|accept|agree to|approve) (?:that|it|this|your (?:request|offer|price|terms|target))(?: (?:for you|today|now|this time))?|(?:that|this|it)(?:'s| is| sounds) (?:fine|ok|okay|good|acceptable)(?: (?:with|for|by) (?:us|me))?|(?:that|this|it) works(?: for (?:us|me))?)$/;
+export const accepts=s=>commits(s,{test:clause=>ACCEPTS.test(clause.replace(/[,\s]+$/,""))},{bareAgreement:false});
+// Promising a date the factory has not checked.
+const DATES=/\b(?:it|they|(?:the|your) (?:goods|order|shipment|curtains|replacements?|replacement panels|panels))\s*(?:'ll|will) (?:arrive|ship|be (?:there|delivered|shipped))\b[^.]*\b(?:by|on|before|within|tomorrow|today|next|in time)\b|\b(?:i|we)\s*(?:'ll|will|can) (?:still )?(?:keep|meet|hold|make|stick to) (?:to )?(?:the|that|your|this) (?:original )?(?:shipping |delivery |launch )?(?:date|schedule|deadline)\b|\b(?:the|that|your) (?:original )?(?:shipping |delivery )?(?:date|schedule) (?:is|stays|remains) (?:fine|ok|okay|no problem|the same|unchanged|safe)\b/;
+export const promisesDate=s=>commits(s,DATES,{bareAgreement:false});
+// Nothing in the line relates to the talk or to basic courtesy. The page asks once, then lets it through.
+const ON_TOPIC=/\d|\b(?:yes|no|not|ok|okay|sure|fine|deal|agreed?|thanks?|thank|please|sorry|apolog\w*|regret|hello|hi|understand|appreciate|afraid|unfortunately|can't|cannot|won't|could|would|may|let|price\w*|pric\w*|cost\w*|cheap\w*|expensive|budget|discount\w*|offer\w*|quot\w*|order\w*|volume\w*|quantit\w*|unit\w*|sampl\w*|fabric\w*|colou?r\w*|curtain\w*|panel\w*|wallcover\w*|material\w*|product\w*|collection|range|qualit\w*|spec\w*|test\w*|inspect\w*|standard\w*|defect\w*|aql|batch\w*|bulk|match\w*|photo\w*|picture\w*|replac\w*|refund\w*|compensat\w*|credit|pay\w*|paid|deposit|advance|invoice\w*|days?|weeks?|months?|dates?|time|today|tomorrow|friday|monday|tuesday|wednesday|thursday|ship\w*|deliver\w*|freight|courier|factory|mill|suppl\w*|customer\w*|client\w*|hotel\w*|buyer\w*|competitor\w*|market\w*|contract\w*|terms?|condition\w*|approv\w*|review\w*|check\w*|confirm\w*|compar\w*|manage\w*|boss|team|finance|colleague\w*|compan\w*|busines\w*|partner\w*|send|sent|email\w*|call|write|written|update\w*|plan\w*|propos\w*|suggest\w*|recommend\w*|discuss\w*|explain\w*|happen\w*|problem\w*|issue\w*|mistake\w*|delay\w*|late|soon|asap|help\w*|need\w*|ask\w*|know|look into|work\w*|possible|promise\w*|guarantee\w*|better|best|free|receipt|sign\w*|lading|risk\w*)\b/i;
+export const offTopic=s=>!ON_TOPIC.test(s.replaceAll("’","'"));
 export function risk(s){
-  return commits(s,/\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|shall|are able to|confirm)\s+(?:give\b(?! (?:you )?(?:an? )?(?:written )?update)|offer\b(?! (?:you )?(?:an? )?(?:update|review))|lower|reduce|take (?:off|\d)|match|cut|ship|deliver|guarantee|promise|confirm (?:the )?(?:discount|date))|\b(?:guaranteed|you can have|you get|you'll get|deal!|we agree|consider it done)\b/i);
+  return concedes(s) || accepts(s) || promisesDate(s) || commits(s,/\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|shall|are able to|confirm)\s+(?:give\b(?! (?:you )?(?:an? )?(?:written )?update)|offer\b(?! (?:you )?(?:an? )?(?:update|review))|lower|reduce|take (?:off|\d)|match|cut|ship|deliver|guarantee|promise|confirm (?:the )?(?:discount|date))|\b(?:guaranteed|you can have|you get|you'll get|deal!|we agree|consider it done)\b/i);
 }
 export function coach(s,i){
   const goal=topic(s,i);

@@ -215,6 +215,12 @@ $("submit").onclick=()=>{
   const input=room().draft.trim();
   if(!/[a-z]{2}/i.test(input)){say("notice","請試著用英文回答，或按 Time Out 取得提示。");return}
   if(mode){external(input);return}
+  // The scripted buyer cannot follow a stray topic. Ask once; the same line goes through if sent again.
+  if(one.offTopic(input)&&room().stray!==input){
+    room().stray=input;
+    say("notice","這句好像還沒回應買家的問題。先接住對方的話再說。想照原句送出，請再按一次。");
+    return;
+  }
   finishTurn(input,sc().nextBuyer(input,turn(),index),sc().coach(input,turn(),index));
 };
 $("save").onclick=()=>{
