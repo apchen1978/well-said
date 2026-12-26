@@ -1,0 +1,62 @@
+/* Buttons with a little depth: a solid lower edge that sinks when pressed.
+   Teal moves you forward. Coral is only ever your own voice. Everything else stays soft. */
+:root { --key-lip: rgba(22,53,80,.16); --key-soft: #e6efeb; --key-soft-lip: #c3d6cf; --key-soft-ink: #124f4b; --key-go: #0b625e; --key-go-lip: #063f3d; --key-go-ink: #fff; --key-voice: #ffd9cb; --key-voice-lip: #eba98f; --key-voice-ink: #7a2a10; }
+@media (prefers-color-scheme: dark) {
+  :root { --key-lip: rgba(0,0,0,.42); --key-soft: #28495a; --key-soft-lip: #142c3b; --key-soft-ink: #d5f3ec; --key-go: #98e1d5; --key-go-lip: #4f9e92; --key-go-ink: #102638; --key-voice: #ffb59b; --key-voice-lip: #c0694b; --key-voice-ink: #3d1204; }
+}
+
+/* Main action */
+.cover-go, .conversations .primary, .conversations .rate button:last-child {
+  border: 0; border-radius: 18px; background: var(--key-go); color: var(--key-go-ink); font-weight: 750; box-shadow: 0 5px 0 var(--key-go-lip);
+}
+.cover-go { min-height: 56px; padding-inline: 26px; }
+.conversations .primary { min-height: 54px; padding-inline: 22px; }
+.cover-go:hover, .conversations .primary:hover { background: var(--key-go); color: var(--key-go-ink); filter: brightness(1.07); }
+.conversations .primary:disabled { box-shadow: 0 5px 0 var(--key-lip); filter: none; }
+
+/* Supporting actions */
+.conversations .listen, .conversations .rate button, .conversations .key-soft, .conversations [data-do="mark"], .conversations [data-do="again"], .conversations [data-do="back"], .conversations [data-do="more"], .cover-review {
+  border: 0; border-radius: 14px; padding: 9px 15px; background: var(--key-soft); color: var(--key-soft-ink); font-weight: 700; box-shadow: 0 3px 0 var(--key-soft-lip);
+}
+.conversations .listen:hover, .conversations .key-soft:hover, .cover-review:hover { background: var(--key-soft); filter: brightness(1.04); }
+.conversations .rate button { min-height: 70px; border-radius: 18px; }
+.conversations .rate button:last-child { box-shadow: 0 5px 0 var(--key-go-lip); background: var(--key-go); color: var(--key-go-ink); }
+.conversations .rate button:first-child { box-shadow: 0 5px 0 var(--key-soft-lip); }
+.cover-review { margin-top: 14px; min-height: 48px; }
+
+.conversations [data-do="mark"] { margin: 16px 0 10px; }
+.cover-copy .cover-note { margin-top: 16px; }
+
+/* Your voice */
+.conversations .key-voice { justify-content: center; gap: 9px; min-height: 54px; padding: 10px 20px; border: 0; border-radius: 18px; background: var(--key-voice); color: var(--key-voice-ink); font-weight: 750; box-shadow: 0 5px 0 var(--key-voice-lip); }
+.take { margin: 18px 0 8px; }
+.take > .key-voice { width: 100%; }
+.take-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+.take-row .key-voice { grid-column: 1 / -1; }
+.take-row .key-soft { justify-content: center; min-height: 48px; }
+.take small { font-weight: 600; font-variant-numeric: tabular-nums; }
+.conversations .take .take-status:not(:empty) { margin-top: 12px; padding: 0; color: var(--secondary); }
+.take-dot { width: 12px; height: 12px; border-radius: 50%; background: #d5381b; animation: take-pulse 1.1s ease-in-out infinite; }
+@keyframes take-pulse { 50% { transform: scale(1.45); opacity: .55; } }
+
+/* Choices: cities, topics, chapters */
+.city-picker { gap: 10px 8px; }
+.city-picker button, .town-nav a, .chapter-nav a, .home-header .study-start :is(button, a) { border-radius: 14px; }
+.city-picker button { border: 0; background: var(--key-soft); box-shadow: 0 3px 0 var(--key-soft-lip); }
+.city-picker button[aria-pressed=true] { background: var(--ink-life); color: var(--paper); box-shadow: 0 3px 0 var(--key-lip); }
+
+/* Course, practice and quiz buttons keep their own colours and gain the same edge. */
+.btn, .cx-btn { border-radius: 14px; box-shadow: 0 3px 0 var(--key-lip); }
+.btn:hover:not(:disabled), .cx-btn:hover:not(:disabled) { box-shadow: 0 3px 0 var(--key-lip); }
+.btn.primary, .cx-btn.cx-primary, .btn.primary:hover:not(:disabled), .cx-btn.cx-primary:hover:not(:disabled) { box-shadow: 0 4px 0 color-mix(in srgb, currentColor 22%, color-mix(in srgb, var(--cx-accent, var(--brand)) 70%, #000)); }
+:is(#nav-ult, #nav-sw, #nav-tone, #nav-meeting, #nav-industry) .btn.primary, :is(#nav-ult, #nav-sw, #nav-tone, #nav-meeting, #nav-industry) .btn.primary:hover:not(:disabled) { box-shadow: 0 4px 0 color-mix(in srgb, currentColor 38%, transparent); }
+.cx-option { border-radius: 16px; box-shadow: 0 3px 0 var(--cx-rule); }
+.btn:disabled, .cx-btn:disabled { box-shadow: none; }
+
+/* The press */
+:is(.cover-go, .cover-review, .city-picker button, .btn, .cx-btn, .cx-option), .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]) { transition: transform .12s cubic-bezier(.3, 1.6, .6, 1), box-shadow .12s ease, filter .15s ease; -webkit-tap-highlight-color: transparent; }
+:is(.cover-go, .cover-review, .city-picker button, .btn:not(:disabled), .cx-btn:not(:disabled), .cx-option:not(:disabled)):active, .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]):not(:disabled):active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .take-dot { animation: none; }
+  :is(.cover-go, .cover-review, .city-picker button, .btn, .cx-btn, .cx-option), .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]) { transition: none; }
+}
