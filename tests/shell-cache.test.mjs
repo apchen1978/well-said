@@ -6,7 +6,7 @@ const worker = readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8");
 const shell = [...worker.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 
 test("install precache is the app shell and data, not photos or speech files", () => {
-  assert.match(worker, /const CACHE = "toeic950-codex-v204"/);
+  assert.match(worker, /const CACHE = "toeic950-codex-v205"/);
   for (const file of ["ai-guide.css","js/ai-guide.js"]) assert.ok(shell.includes(file), file);
   for (const file of ["negotiation.html","negotiation.css","js/negotiation.js","js/negotiation-rules.js"]) assert.ok(shell.includes(file), file);
   assert.match(worker, /const files = SHELL\.map\(.*cache: "no-cache"/);
@@ -49,7 +49,7 @@ test("vocabulary lists vacancy once and the home page has no internal asset note
 test("the first paint shows the home illustration and updates do not interrupt a lesson", () => {
   const page = readFileSync(new URL("../codex/index.html", import.meta.url), "utf8");
   assert.match(page, /class="brand-gold">Well Said/);
-  assert.match(page, /area-hero-480\.webp[^>]*fetchpriority="high"/);
+  assert.match(page, /life-london-cafe-480\.webp[^>]*fetchpriority="high"/);
   assert.doesNotMatch(page, /載入中|location\.reload|confirm\(/);
   assert.match(page, /registration\.update\(/);
   assert.match(worker, /await cache\.addAll\(files\);\s+await self\.skipWaiting\(\)/);
@@ -64,7 +64,7 @@ test("signature negotiation entrance is present on the initial home shell and po
   const css = readFileSync(new URL("../codex/styles.css", import.meta.url), "utf8");
   assert.match(css, /\.negotiation-feature:focus-visible/);
   for (const suffix of ["", "-480"]) {
-    const bytes = readFileSync(new URL(`../codex/images/life-area-hero${suffix}.webp`, import.meta.url));
+    const bytes = readFileSync(new URL(`../codex/images/life-london-cafe${suffix}.webp`, import.meta.url));
     assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
     assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
     assert.ok(bytes.length < 120_000, "cover image budget");
