@@ -3,20 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="生活英文從開口開始。22 堂三分鐘會話，練點餐、旅行、交朋友和職場溝通，再跟模擬買家練商務談判。">
   <title>Well Said · English for Life &amp; Work</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23215bd4'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23d4af37' stroke-width='1.2'/%3E%3Ctext x='15.4' y='21.6' font-size='15' font-family='Georgia,serif' font-style='italic' font-weight='700' text-anchor='middle' fill='%23e2c168'%3EW%3C/text%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <meta name="theme-color" content="#215bd4">
+  <meta name="theme-color" content="#163550">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Well Said">
-  <link rel="stylesheet" href="styles.css?v=201">
+  <link rel="stylesheet" href="styles.css?v=202">
+  <link rel="stylesheet" href="conversation.css">
 </head>
 <body>
   <nav class="portfolio-bar" aria-label="作品集導覽">
     <a class="portfolio-back" href="https://paulstradecraft.com/#portfolio">← 回作品集</a>
-    <span class="portfolio-kicker">WELL SAID · 商務英語實戰站</span>
+    <span class="portfolio-kicker"><span class="home-eyebrow">ENGLISH FOR LIFE &amp; WORK</span></span>
     <div class="portfolio-actions">
       <a class="portfolio-practice" href="https://apchen1978.github.io/signal-rift-typing-demo/wordforge.html" aria-label="WordForge 英文打字練習（前往另一個作品）">打字練習 ↗</a>
       <button type="button" class="portfolio-share" id="share-site" hidden>
@@ -36,10 +38,22 @@
   </dialog>
   <div id="app" aria-live="polite">
     <header class="home-header">
-      <img class="area-art" src="images/area-hero-480.webp" srcset="images/area-hero-480.webp 480w, images/area-hero.webp 960w" sizes="(max-width: 640px) calc(100vw - 28px), 400px" width="960" height="640" fetchpriority="high" alt="">
-      <p class="home-eyebrow">ENGLISH FOR LIFE <span aria-hidden="true">&amp;</span> WORK</p>
-      <h1><span class="brand-gold">Well Said</span><span class="brand-sub-zh" lang="zh-Hant">把英文說得自然、清楚、得體</span></h1>
-      <p class="home-intro">從日常對話、工作郵件到跨國商務協商，選一個今天用得上的情境。</p>
+      <div class="cover-page">
+        <img class="cover-watercolor" src="images/life-area-hero-480.webp" srcset="images/life-area-hero-480.webp 480w, images/life-area-hero.webp 960w" sizes="(max-width: 700px) 100vw, 600px" width="960" height="640" fetchpriority="high" alt="">
+        <div class="cover-copy">
+          <h1><span class="brand-gold">Well Said</span><span class="brand-sub-zh" lang="zh-Hant">把英文說得自然、清楚、得體</span></h1>
+          <div class="city-picker" role="group" aria-label="切換城市與會話情境">
+            <button type="button" data-action="switch-city" data-city="coffee" aria-pressed="true">倫敦 <span lang="en">London</span></button>
+            <button type="button" data-action="switch-city" data-city="taipei" aria-pressed="false">台北 <span lang="en">Taipei</span></button>
+            <button type="button" data-action="switch-city" data-city="shanghai" aria-pressed="false">上海 <span lang="en">Shanghai</span></button>
+          </div>
+          <p class="home-intro">從點咖啡到約開會，每天練三分鐘。<br>先聽懂對方，再試著接下一句。</p>
+          <div id="cover-lesson">
+            <div class="cover-start"><a class="cover-go" href="conversation.html#continue">開始學習 <span aria-hidden="true">→</span></a><a class="cover-index" href="conversation.html#all">選一堂會話</a></div>
+            <p class="cover-note">生活會話 · 每課約 3 分鐘</p>
+          </div>
+        </div>
+      </div>
       <a class="negotiation-feature" href="./negotiation.html">
         <span class="negotiation-feature-copy"><span class="negotiation-feature-kicker" lang="en">NEGOTIATION STUDIO</span><strong>商務談判實戰室</strong><span class="negotiation-feature-caption">18 位買家 · 4 場談判練習</span></span>
         <span class="studio-faces" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -49,7 +63,7 @@
     <noscript>請開啟 JavaScript 以使用互動課程。</noscript>
   </div>
   <footer class="disclaimer"><p>本站內容皆為原創的英語練習，僅供個人學習使用。 All material here is original and made for personal English practice.</p></footer>
-  <script type="module" src="js/app.js?v=201"></script>
+  <script type="module" src="js/app.js?v=202"></script>
   <script type="module" src="js/site-share.js"></script>
   <script>
     if ("serviceWorker" in navigator) {

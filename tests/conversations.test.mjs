@@ -1,0 +1,79 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {chapters, lessons, cities} from "../codex/js/conversations.js";
+import {KEY, inChapter, chapterOf, nextLesson, progress, remember, homeChapters, homeConversation} from "../codex/js/conversation-progress.js";
+
+test("four complete conversation topics with unique routes and bilingual exchanges",()=>{
+  assert.equal(chapters.length,4);
+  assert.equal(lessons.length,22);
+  assert.equal(new Set([...chapters,...lessons].map(x=>x.id)).size,26);
+  chapters.forEach((chapter,i)=>{
+    assert.equal(inChapter(i).length,[6,5,5,6][i]);
+    for(const lesson of inChapter(i)){
+      assert.equal(chapterOf(lesson),chapter);
+      assert.equal(lesson.lines.length,4);
+      for(const [en,zh] of lesson.lines){
+        assert.match(en,/[a-z]/i);
+        assert.match(zh,/\p{Script=Han}/u);
+      }
+      for(const field of ["cue","tip","example","setting","title"])assert.ok(lesson[field].trim());
+      assert.match(lesson.example,/[a-z]/i);
+    }
+  });
+});
+
+test("new, interrupted, completed, saved and returning learners",()=>{
+  const data=new Map([["toeic950.codex.history.v1","untouched"]]);
+  globalThis.localStorage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+  assert.match(homeConversation(),/#coffee/);
+  assert.equal(data.size,1);
+  remember({current:"train",step:1,done:["coffee","coffee","obsolete"],revisit:["coffee","unknown"]});
+  assert.deepEqual(progress().done,["coffee"]);
+  assert.equal(progress().step,1);
+  assert.match(homeConversation(),/繼續練習/);
+  assert.match(homeChapters(),/#review/);
+  remember({last:"train",done:["train"]});
+  assert.equal(nextLesson(progress()).id,"directions");
+  remember({last:lessons.at(-1).id,done:lessons.map(x=>x.id)});
+  assert.match(homeConversation(),/回顧全部會話/);
+  assert.equal(data.get("toeic950.codex.history.v1"),"untouched");
+  data.set(KEY,"{");
+  assert.equal(nextLesson(progress()).id,"coffee");
+  globalThis.localStorage={getItem(){throw Error()},setItem(){throw Error()}};
+  assert.equal(remember(progress()),false);
+  assert.equal(nextLesson(progress()).id,"coffee");
+});
+
+test("conversation routes work in the offline shell and artwork stays lightweight",()=>{
+  const read=f=>readFileSync(new URL("../codex/"+f,import.meta.url),"utf8");
+  const sw=read("sw.js");
+  for(const f of ["conversation.html","conversation.css","js/conversations.js","js/conversation-view.js","js/conversation-progress.js","js/course-goal.js","js/audio.js"]){
+    assert.ok(sw.includes('"'+f+'"'),f);
+    assert.ok(read(f).length);
+  }
+  assert.match(read("index.html"),/conversation\.html#continue/);
+  const img=readFileSync(new URL("../codex/images/everyday-scenes.webp",import.meta.url));
+  assert.equal(img.toString("ascii",8,12),"WEBP");
+  assert.ok(img.length<120000);
+});
+
+test("each cover opens its own bilingual lesson without changing course progress",()=>{
+  const data=new Map();
+  globalThis.localStorage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+  remember({current:"train",step:2,done:["coffee"]});
+  const before=data.get(KEY);
+  for(const city of cities){
+    const link=homeConversation(city.lesson);
+    assert.ok(link.includes("conversation.html#"+city.lesson));
+    assert.ok(lessons.some(l=>l.id===city.lesson));
+    for(const suffix of ["","-480"]){
+      const img=readFileSync(new URL(`../codex/images/${city.art}${suffix}.webp`,import.meta.url));
+      assert.equal(img.toString("ascii",8,12),"WEBP");
+      assert.ok(img.length<120000);
+    }
+  }
+  assert.equal(data.get(KEY),before);
+  assert.match(homeConversation(),/#train/);
+  assert.deepEqual(chapters.flatMap((_,i)=>inChapter(i)),lessons);
+});

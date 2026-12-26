@@ -1,3 +1,4 @@
+import {refreshCover, homeChapters} from "./conversation-progress.js";
 import { HOME_LISTENING_MINUTES } from "./listening-times.js";
 import * as audio from "./audio.js";
 import { VOCABULARY } from "./vocabulary.js";
@@ -289,7 +290,12 @@ const app = document.getElementById("app");
 // Where on the home page the visitor last left from, so "← 回上一層" can return there.
 let homeSpot = null;
 // The HTML shell already paints this illustration and title before modules load.
-const homeHero = app.querySelector(".home-header")?.innerHTML ?? "";
+const homeHero = app.querySelector(".cover-page")?.outerHTML ?? "";
+const studioLink = app.querySelector(".negotiation-feature")?.outerHTML ?? "";
+
+window.addEventListener("pageshow",e=>{
+  if(e.persisted && app.querySelector(".home-header"))renderHome(true);
+});
 function accentFilter() {
   const value = store.get(KEY_ACCENT, "all");
   return ACCENT_OPTIONS.some(([id]) => id === value) ? value : "all";
@@ -539,7 +545,7 @@ function todayStrip(wrongDue, history) {
 }
 
 // Words, phrases and grammar live in the course now; the old reference cards open as their own pages.
-const HOME_NAV = [["nav-course", "課程"], ["daily-path", "精選"], ["business-path", "商務"], ["toolkit-fold", "聽力・字彙包"], ["toeic", "TOEIC"]];
+const HOME_NAV = [["life-heading", "會話"], ["nav-course", "課程"], ["daily-path", "精選"], ["business-path", "商務"], ["toolkit-fold", "聽力"], ["toeic", "TOEIC"]];
 const HOME_NAV_EXTRA = new Set(["nav-practice"]);
 let entryTab = "words";
 let businessSceneId = "greeting";
@@ -1108,9 +1114,11 @@ function renderHome(keepGroups = false) {
       <nav class="study-start" aria-label="選擇學習目的">
         <button type="button" data-action="short-lesson">日常說一句</button>
         <a href="#learn/biz" data-action="course-open" data-track="biz">工作情境</a>
-        <button type="button" data-action="home-jump" data-target="toeic">考試練習</button>
+        <button type="button" data-action="course-hub">課程地圖</button>
       </nav>
     </header>
+    ${homeChapters()}
+    ${studioLink}
     ${courseHomeHtml()}
     ${resumeCardHtml(progressNow(), progressCtx())}
     ${homeNav(dueQuestions.length, focus)}
@@ -1195,6 +1203,7 @@ function renderHome(keepGroups = false) {
     </details>
     ${homeFooter()}
   `;
+  refreshCover(document.getElementById("cover-lesson"));
   for (const id of expanded) {
     const group = document.getElementById(id);
     if (group?.tagName === "DETAILS") group.open = true;
@@ -2614,6 +2623,10 @@ app.addEventListener("click", async (e) => {
   const t = e.target.closest("[data-action]");
   if (!t) return;
   const d = t.dataset;
+  if (d.action === "switch-city") {
+    refreshCover(document.getElementById("cover-lesson"), d.city);
+    return;
+  }
   if (app.querySelector(".home-header") && !d.action.startsWith("ws-")) {
     // The home area the click sits in: the last area marker that comes before it on the page.
     const area = HOME_NAV.filter(([id]) => { const m = document.getElementById(id); return m && (m === t || m.contains(t) || (m.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)); }).pop();

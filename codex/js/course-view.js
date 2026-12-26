@@ -120,7 +120,7 @@ export function courseHomeHtml() {
   }).join("");
   return `<section class="card cx-home" id="nav-course" aria-labelledby="cx-home-title">
     <p class="cx-eyebrow">TODAY · 今天</p>
-    <h2 id="cx-home-title" class="cx-h2">今天從這裡開始</h2>
+    <h2 id="cx-home-title" class="cx-h2">分級課程與複習</h2>
     ${todayHtml(progress, srs)}
     <h3 class="cx-home-sub">五條學習路線 <span class="cx-muted">單字、片語、文法、閱讀、商務情境各自分級；每課 3–10 分鐘，學完就小測</span></h3>
     <div class="cx-track-grid">${cards}</div>
@@ -133,7 +133,7 @@ export function todayHtml(progress = loadProgress(), srs = loadSrs()) {
   const last = progress.last && trackById(progress.last.track) ? progress.last : null;
   const resume = last
     ? `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/${esc(last.track)}/${esc(last.lesson)}"><span class="cx-eyebrow">繼續上次</span><b>${esc(last.title ?? "")}</b><small>${esc(trackById(last.track).title)}${last.level ? ` · ${esc(last.level)}` : ""}</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`
-    : `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/vocab/placement"><span class="cx-eyebrow">第一步 · 2 分鐘</span><b>單字程度測驗</b><small>12 題，找出該從哪一級開始；也可以直接進課程</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`;
+    : `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/vocab/placement"><span class="cx-eyebrow">選做 · 約 2 分鐘</span><b>單字程度測驗</b><small>12 題，找出該從哪一級開始；也可以直接進課程</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`;
   const due = [...REVIEW_TRACKS].map((id) => [id, dueKeys(srs, id).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   const total = due.reduce((sum, [, n]) => sum + n, 0);
   const review = total

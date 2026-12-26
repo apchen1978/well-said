@@ -1,0 +1,185 @@
+import { chapters, lessons, cities, cityImage } from "./conversations.js";
+import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
+import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.js";
+import * as audio from "./audio.js";
+
+const root = document.getElementById("conversation");
+const number = item => String(lessons.indexOf(item) + 1).padStart(2, "0");
+const steps = ["聽對話", "換你接話", "換個情境"];
+let item, step, started, active = 0, playing, slower = false;
+const listen = (key, title) => `<button data-play="${key}" class="listen"><span aria-hidden="true">▶</span> ${title}</button>`;
+const action = (key, text) => `<button class="primary" data-do="${key}">${text} <span aria-hidden="true">→</span></button>`;
+const lessonLink = (l,label) => `<a class="primary" href="#${l.id}">${label} <span aria-hidden="true">→</span></a>`;
+const directory = '<a class="directory" href="#all">← 全部生活會話</a>';
+
+function index(chapter, review) {
+  const state = progress();
+  root.innerHTML = `<div class="shelf-title"><h1>生活會話</h1><span>已完成 ${state.done.length} / ${lessons.length} 課</span></div>
+    <p>每課約 3 分鐘。挑一個今天會用到的情境，照自己的速度練。</p>
+    <nav class="chapter-nav" aria-label="會話主題">${[["all","全部"],...chapters.map(c=>[c.id,c.title]),["review","再練 · "+state.revisit.length]].map(([id,title])=>
+      `<a href="#${id}" ${id===(review?"review":chapter?.id||"all")?'aria-current="page"':""}>${title}</a>`).join("")}</nav>
+    ${review && !state.revisit.length ? "<p>完成一課後，按「加入再練」就能在這裡找到它。</p>" : ""}
+    ${chapters.map((c,i)=>(chapter && chapter!==c) || (review && !inChapter(i).some(l=>state.revisit.includes(l.id))) ? "" : `<section class="contents">
+      <div class="chapter-title"><span class="scene scene-${i}"></span><h2>${c.title} <i lang="en">${c.en}</i></h2></div>
+      ${inChapter(i).filter(l=>!review||state.revisit.includes(l.id)).map(l=>`<a href="#${l.id}"><span>${number(l)}</span><b>${l.title}</b><small>${state.current===l.id?"繼續":state.done.includes(l.id)?"已完成":""}</small> →</a>`).join("")}
+    </section>`).join("")}`;
+}
+
+// Only authored lesson data reaches the templates. Drafts stay in the learner's hands.
+function line(i,hidden=false) {
+  const [en,zh]=item.lines[i];
+  const mine=i%2===1;
+  const example=`<p lang="en">${en}</p>`;
+  return `<div class="exchange ${mine?"mine":""}"><div class="line"><b>${mine?"你":"對方"}</b>${hidden?"":listen(i,"聽這句")}</div>
+    ${hidden ? `<p>${zh}</p><details><summary>看英文說法</summary>${example}${listen(i,"聽這句")}</details>` : example+'<p>'+zh+'</p>'}</div>`;
+}
+function activity() {
+  if(step===0)return `<div class="tools">${listen("all","聽完整對話")}<label><input type="checkbox" id="slow" ${slower?"checked":""}> 慢速</label></div>
+    ${item.lines.map((_,i)=>line(i)).join("")}
+    <div class="takeaway"><b>這樣說的原因</b><p>${item.tip}</p></div>`;
+  if(step===1)return `<p class="instruction">先聽對方說，再看中文自己接話。說完展開英文，對照哪裡可以更自然。</p>
+    ${item.lines.map((_,i)=>line(i,i%2===1)).join("")}`;
+  return `<div class="challenge"><b>這次換你說</b><h2>${item.cue}</h2>
+    <p>先說出自己的版本，再看下面的例句。不用逐字相同。</p>
+    <label class="draft">想把自己的說法寫下來嗎？<textarea rows="2" lang="en" placeholder="選填，離開這一步就會清除"></textarea></label>
+    <details id="check"><summary>說好了，對照例句</summary><p lang="en">${item.example}</p>${listen("example","聽例句")}
+      <div class="takeaway"><b>比較你的說法</b><p>${item.tip}</p><p>把例句蓋起來，改用自己的話再說一次。</p></div></details></div>`;
+}
+
+function stop() {
+  if(!playing)return;
+  audio.stop();
+  playing.button.innerHTML=playing.original;
+  playing=null;
+}
+async function play(button) {
+  const repeat=playing?.button===button;
+  stop();
+  if(repeat)return;
+  const key=button.dataset.play;
+  const lines=item.lines.map(([text],i)=>({speaker:i%2?"M":"W",text,gap:350}));
+  const script=key==="all"?lines:key==="example"?[{speaker:"M",text:item.example}]:[lines[Number(key)]];
+  playing={button,original:button.innerHTML};
+  const run=playing;
+  const status=document.getElementById("voice-status");
+  status.textContent="";
+  button.textContent="■ 停止";
+  let ok=false;
+  try { ok=await audio.playScript(script,{rate:slower?0.78:audio.getRate()}); }
+  catch { /* The transcript remains available without a system voice. */ }
+  if(playing!==run)return;
+  if(!ok){
+    button.after(status);
+    status.textContent=audio.errorMessage()||"目前無法播放裝置語音，請先看文字跟讀。";
+  }
+  button.innerHTML=run.original;
+  playing=null;
+}
+function showStep() {
+  stop();
+  const chapter=chapterOf(item);
+  const city=cities.find(c=>c.lesson===item.id);
+  const state=progress();
+  const saved=remember({...state,current:item.id,step});
+  root.innerHTML=`${directory}
+    ${city && step===0 ? `<figure class="city-scene"><img src="images/${city.art}-480.webp" srcset="${cityImage(city)}" sizes="(max-width:760px) 100vw,740px" alt="${city.alt}"><figcaption>${city.name} · ${city.en}</figcaption></figure>` : ""}
+    <div class="lesson-head"><div><b>${chapter.title}　/　${number(item)}</b>
+    <h1>${item.title}</h1><p>${item.setting}</p></div>
+    ${city && step===0 ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
+    <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
+    <div id="voice-status" role="status"></div>
+    ${activity()}
+    <div class="actions">${step?'<button data-do="back">← 上一步</button>':"<span>裝置語音示範</span>"}
+    ${step===2?action("finish","完成這一課"):action("next",steps[step+1])}</div>
+    <p class="note">${saved?"進度保留在這台裝置。練習時請直接開口說，不會錄音或評分。":"目前無法保存進度，可以繼續練習。"}</p>`;
+  if(step===2){
+    const check=document.getElementById("check");
+    const finish=root.querySelector('[data-do="finish"]');
+    finish.disabled=true;
+    check.ontoggle=()=>{if(check.open)finish.disabled=false;};
+  }
+  focusTitle();
+}
+
+function finish() {
+  stop();
+  const state=progress();
+  if(!state.done.includes(item.id))state.done.push(item.id);
+  state.current=null;
+  state.last=item.id;
+  state.step=0;
+  const saved=remember(state);
+  if(started)active+=Date.now()-started;
+  started=null;
+  if(saved){
+    const now=Date.now();
+    saveDaily(addMinutes(loadDaily(),lessonMinutes(now-active,now,3)));
+  }
+  const next=nextLesson(state);
+  root.innerHTML=`${directory}<section class="celebrate">
+    <span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>
+    <b>${saved?"已完成 "+state.done.length+" / "+lessons.length+" 課":"這次的進度無法儲存"}</b>
+    <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
+    <p lang="en">${item.example}</p>${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
+    <div><button data-do="mark" aria-pressed="${state.revisit.includes(item.id)}">${state.revisit.includes(item.id)?"已加入再練 · 移除":"＋ 加入再練"}</button></div>
+    <div class="actions"><button data-do="again">重練本課</button>
+    ${next?lessonLink(next,"下一課 · "+next.title):'<a class="primary" href="./">回首頁</a>'}</div>
+    </section>`;
+  focusTitle();
+}
+function focusTitle(){
+  document.title=root.querySelector("h1").textContent+" · Well Said";
+  root.querySelector("h1").tabIndex=-1;
+  root.querySelector("h1").focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function route(){
+  stop();
+  let id=location.hash.slice(1);
+  if(id==="continue"){
+    id=nextLesson(progress())?.id || "all";
+    history.replaceState(null,"","#"+id);
+  }
+  item=lessons.find(l=>l.id===id);
+  active=0;
+  started=null;
+  if(!item){
+    index(chapters.find(c=>c.id===id),id==="review");
+    focusTitle();
+    return;
+  }
+  const state=progress();
+  step=state.current===item.id?state.step:0;
+  started=document.hidden?null:Date.now();
+  showStep();
+}
+window.addEventListener("hashchange",route);
+window.addEventListener("pagehide",stop);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    stop();
+    if(started){ active+=Date.now()-started;started=null; }
+  } else if(item && root.querySelector(".steps"))started=Date.now();
+});
+root.addEventListener("change",e=>{if(e.target.id==="slow")slower=e.target.checked;});
+root.addEventListener("click",e=>{
+  const button=e.target.closest("button");
+  if(!button)return;
+  if(button.dataset.play!==undefined)return play(button);
+  switch(button.dataset.do){
+    case "next":step++;showStep();break;
+    case "back":step--;showStep();break;
+    case "mark": {
+      const state=progress();
+      const marked=state.revisit.includes(item.id);
+      state.revisit=marked?state.revisit.filter(id=>id!==item.id):[...state.revisit,item.id];
+      if(!remember(state)){document.getElementById("voice-status").textContent="無法儲存再練清單。";break;}
+      button.setAttribute("aria-pressed",String(!marked));
+      button.textContent=marked?"＋ 加入再練":"已加入再練 · 移除";
+      break;
+    }
+    case "again":route();break;
+    case "finish":finish();break;
+  }
+});
+route();

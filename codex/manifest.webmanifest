@@ -1,13 +1,13 @@
 {
   "name": "Well Said · English for Life & Work",
   "short_name": "Well Said",
-  "description": "跟 Paul 一起練商務英文：四種口音（美、英、加、澳）的聽力，加上商務文章閱讀，每天一點點（原創練習，可離線使用）。",
+  "description": "從點餐、旅行、朋友聊天到職場協作，跟著中英對話練習開口。還有分級課程、四種口音聽力與商務談判。",
   "lang": "zh-Hant",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7faff",
-  "theme_color": "#215bd4",
+  "background_color": "#fbf8f1",
+  "theme_color": "#163550",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

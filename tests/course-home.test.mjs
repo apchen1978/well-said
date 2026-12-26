@@ -25,7 +25,7 @@ test("home today row resumes the last lesson and sends due reviews to the busies
 });
 
 test("course dashboard leads home; old word, phrase and grammar cards are not repeated there", () => {
-  assert.match(courseHomeHtml(), /今天從這裡開始/);
+  assert.match(courseHomeHtml(), /分級課程與複習/);
   const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
   const home = app.slice(app.indexOf("function renderHome("), app.indexOf("${homeFooter()}"));
   assert.ok(home.indexOf("${courseHomeHtml()}") < home.indexOf("${resumeCardHtml("), "dashboard sits above the old resume card");
