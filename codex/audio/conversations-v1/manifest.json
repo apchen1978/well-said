@@ -383,5 +383,49 @@
     ],
     "transcript": "14557325ffd4106b01e4479fa36115a0633b5895bfbcfb66befcf14c7466041b",
     "audio": "701c8712e5e87663a981f1535c87b43e54413718e35701e7c87611af5f3ebaec"
+  },
+  "seoul": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "d2525761aa7998f929bf9b8d67441ea201e68414c78599db013bca19ce39958a",
+    "audio": "98bc0be09f3c6f0ce2dab00c199ca6e810fef10df06b051c740cefecfaec3666"
+  },
+  "gwangjang": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "e5a2763075120cdf5413851bacf2b9e1fe68e3178e215b946a34d1f3acd5bcc0",
+    "audio": "deec830fc7077e6b6da114cd904d6c90719c74a17314dbf1c45cdd240b0256f0"
+  },
+  "seongsu": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "0e350927703f53ce722273e727935f4cb54c6026041dac71a9cf5e0f6f195c41",
+    "audio": "6448b9a8ed420e06b3bd60494011d145c16a9fdd3b701d2c2eff0b0e1a77a417"
+  },
+  "hangang": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "18b3c84bca1e2b4e023075f0fdc8ddb261ec229565d31a4d398c557ca17b437a",
+    "audio": "7bfe1fb989d80829cfb7a6727210e63283fdcf1f5d5d2425588c4e53486146e3"
   }
 }

@@ -6,10 +6,10 @@ import {KEY, inChapter, chapterOf, nextLesson, progress, remember, homeChapters,
 
 test("four complete conversation topics with unique routes and bilingual exchanges",()=>{
   assert.equal(chapters.length,4);
-  assert.equal(lessons.length,35);
+  assert.equal(lessons.length,39);
   assert.equal(new Set([...chapters,...lessons].map(x=>x.id)).size,lessons.length+chapters.length);
   chapters.forEach((chapter,i)=>{
-    assert.equal(inChapter(i).length,[10,9,9,7][i]);
+    assert.equal(inChapter(i).length,[11,10,10,8][i]);
     for(const lesson of inChapter(i)){
       assert.equal(chapterOf(lesson),chapter);
       assert.equal(lesson.lines.length,4);
@@ -95,7 +95,7 @@ test("city walks each contain four distinct illustrated topics and a learner-led
       assert.ok(bytes.length<100000);
     }
   }
-  assert.equal(ids.size,16);
+  assert.equal(ids.size,20);
 });
 
 test("Singapore appends four sessions without moving the original routes or losing progress",()=>{
@@ -107,5 +107,18 @@ test("Singapore appends four sessions without moving the original routes or losi
   assert.equal(nextLesson(state).id,"singapore");
   assert.deepEqual(cityLessons(cityOf("singapore")).map(l=>l.id),["singapore","chope","kopi","joochiat"]);
   assert.match(homeConversation("singapore"),/#city-singapore/);
-  assert.match(homeChapters(),/31 \/ 35/);
+  assert.match(homeChapters(),/31 \/ 39/);
+});
+
+test("Seoul follows the original 35 lessons and preserves saved review choices",()=>{
+  const prior=lessons.slice(0,35).map(l=>l.id);
+  const saved=JSON.stringify({done:prior,last:"joochiat",revisit:["chope","coffee"]});
+  globalThis.localStorage={getItem:k=>k===KEY?saved:null};
+  const state=progress();
+  assert.deepEqual(state.done,prior);
+  assert.deepEqual(state.revisit,["chope","coffee"]);
+  assert.equal(nextLesson(state).id,"seoul");
+  assert.deepEqual(cityLessons(cityOf("seoul")).map(l=>l.id),["seoul","gwangjang","seongsu","hangang"]);
+  assert.match(homeConversation("seoul"),/#city-seoul/);
+  assert.match(readFileSync(new URL("../codex/index.html",import.meta.url),"utf8"),/data-city="seoul"/);
 });
