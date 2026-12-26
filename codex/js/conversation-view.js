@@ -2,6 +2,7 @@ import { chapters, lessons, cities, cityImage, cityOf, cityLessons, conversation
 import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.js";
 import { dueTalks, enrolTalk, rateTalk, daysIfGood, TALK_SIZE } from "./conversation-review.js";
+import { takeHtml, dropTake, pauseTake, finishTake, onTakeClick } from "./conversation-take.js";
 import * as audio from "./audio.js";
 
 const root = document.getElementById("conversation");
@@ -78,6 +79,7 @@ function activity() {
     ${item.lines.map((_,i)=>line(i,myTurn(i))).join("")}`;
   return `<div class="challenge"><b>這次換你說</b><h2>${item.cue}</h2>
     <p>先說出自己的版本，再看下面的例句。不用逐字相同。</p>
+    ${takeHtml()}
     <label class="draft">想把自己的說法寫下來嗎？<textarea rows="2" lang="en" placeholder="選填，離開這一步就會清除"></textarea></label>
     <details id="check"><summary>說好了，對照例句</summary><p lang="en">${item.example}</p>${listen("example","聽例句")}
       <div class="takeaway"><b>比較你的說法</b><p>${item.tip}</p><p>把例句蓋起來，改用自己的話再說一次。</p></div></details></div>`;
@@ -100,12 +102,14 @@ function startRecall() {
 }
 function showRecall() {
   stop();
+  dropTake();
   item=recall.queue[recall.at];
   const days=daysIfGood(item.id);
   root.innerHTML=`${directory}
     <div class="shelf-title recall"><h1>今日會話複習</h1><span>${recall.at+1} / ${recall.queue.length}</span></div>
     <div class="challenge"><b>${item.title}</b><h2>${item.cue}</h2>
       <p>先開口說一次，再對照例句。意思到了就算，不用逐字相同。</p>
+      ${takeHtml()}
       <details id="check"><summary>說好了，對照例句</summary><p lang="en">${item.example}</p>${voiceTools()}${listen("example","聽例句")}
         <div class="rate"><button data-do="again-tomorrow">還不順<small>明天再練</small></button>
         <button data-do="good">說得出來<small>${days===1?"明天":days+" 天後"}再見</small></button></div></details></div>
@@ -119,6 +123,7 @@ function rate(good) {
   recall.at++;
   if(recall.at<recall.queue.length){ showRecall(); return; }
   stop();
+  dropTake();
   if(started)active+=Date.now()-started;
   started=null;
   const now=Date.now(), total=recall.queue.length, left=dueTalks().length;
@@ -132,6 +137,7 @@ function rate(good) {
 }
 
 function stop() {
+  pauseTake();
   if(!playing)return;
   audio.stop();
   playing.button.innerHTML=playing.original;
@@ -185,6 +191,7 @@ async function play(button) {
 }
 function showStep() {
   stop();
+  dropTake();
   const chapter=chapterOf(item);
   const city=cityOf(item.id);
   const state=progress();
@@ -200,7 +207,7 @@ function showStep() {
     ${activity()}
     <div class="actions">${step?'<button data-do="back">← 上一步</button>':"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",steps[step+1])}</div>
-    <p class="note">${saved?"進度保留在這台裝置。練習時請直接開口說，不會錄音或評分。":"目前無法保存進度，可以繼續練習。"}</p>`;
+    <p class="note">${saved?"進度保留在這台裝置。錄音只留在當下這個畫面，換頁就清除，不會上傳。":"目前無法保存進度，可以繼續練習。"}</p>`;
   if(step===2){
     const check=document.getElementById("check");
     const finish=root.querySelector('[data-do="finish"]');
@@ -212,6 +219,7 @@ function showStep() {
 
 function finish() {
   stop();
+  dropTake();
   const state=progress();
   if(!state.done.includes(item.id))state.done.push(item.id);
   state.current=null;
@@ -247,6 +255,7 @@ function focusTitle(){
 }
 function route(){
   stop();
+  dropTake();
   let id=location.hash.slice(1);
   if(id==="continue"){
     id=nextLesson(progress())?.id || "all";
@@ -269,10 +278,11 @@ function route(){
   showStep();
 }
 window.addEventListener("hashchange",route);
-window.addEventListener("pagehide",stop);
+window.addEventListener("pagehide",()=>{ stop(); dropTake(); });
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden){
     stop();
+    finishTake();
     if(started){ active+=Date.now()-started;started=null; }
   } else if(item && root.querySelector(".steps,.recall"))started=Date.now();
 });
@@ -285,6 +295,13 @@ root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
   if(button.dataset.play!==undefined)return play(button);
+  if(button.dataset.take){
+    if(playing)stop();
+    // Hearing the model answers the exercise, so show the example too.
+    const check=document.getElementById("check");
+    if(button.dataset.take==="compare"&&check)check.open=true;
+    return onTakeClick(button,()=>({url:conversationRecording(item,"example"),rate:lessonRate()}));
+  }
   switch(button.dataset.do){
     case "next":step++;showStep();break;
     case "back":step--;showStep();break;
