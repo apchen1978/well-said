@@ -7,6 +7,7 @@ import * as audio from "./audio.js";
 
 const root = document.getElementById("conversation");
 const number = item => String(lessons.indexOf(item) + 1).padStart(2, "0");
+const isGroup = l => l.cast && Object.keys(l.cast).length>2;
 const steps = ["聽對話", "換你接話", "換個情境"];
 let item, step, started, active = 0, playing, slower = false;
 const listen = (key, title) => `<button data-play="${key}" class="listen"><span aria-hidden="true">▶</span> ${title}</button>`;
@@ -37,8 +38,8 @@ function cityPage(city) {
     <p>挑個地方，聽聽在地人怎麼接話。每堂約 3 分鐘。</p>
     <div class="town-places">${group.map(l=>`<a href="#${l.id}"${l.cast || (l.id===city.lesson && l.id!=="taipei") ? ' class="wide-scene"' : ""}>
       ${illustration(l,city)}
-      <div><small lang="en">${l.place || city.landmark || city.en}</small><strong>${l.title}</strong>
-      <span lang="en">${l.lines.find((_,i)=>conversationRole(l,i)==="M")[0]}</span>
+      <div><small class="place-name"><i lang="en">${l.place || city.landmark || city.en}</i>${l.branches?'<em>分支對話</em>':""}</small><strong>${l.title}</strong>
+      <span lang="en">${(l.branches ? l.lines[0] : l.lines.find((_,i)=>conversationRole(l,i)==="M"))[0]}</span>
       <b>${state.current===l.id?"繼續練習":state.done.includes(l.id)?"已完成 · 再練":"開始對話"} →</b></div>
     </a>`).join("")}</div>`;
   focusTitle();
@@ -64,19 +65,56 @@ function index(chapter, review) {
 }
 
 // Only authored lesson data reaches the templates. Drafts stay in the learner's hands.
-function line(i,hidden=false) {
-  const [en,zh]=item.lines[i];
-  const who=item.cast?.[conversationRole(item,i)] ?? (myTurn(i)?"你":"對方");
+function line(i,hidden=false,script=item) {
+  const [en,zh]=script.lines[i];
+  const role=conversationRole(script,i);
+  const who=item.cast?.[role] ?? (role==="M"?"你":"對方");
   const example=`<p lang="en">${en}</p>`;
-  return `<div class="exchange ${myTurn(i)?"mine":""}"><div class="line"><b>${who}</b>${hidden?"":listen(i,"聽這句")}</div>
+  return `<div class="exchange ${role==="M"?"mine":""}"><div class="line"><b>${who}</b>${hidden?"":listen(i,"聽這句")}</div>
     ${hidden ? `<p>${zh}</p><details><summary>看英文說法</summary>${example}${listen(i,"聽這句")}</details>` : example+'<p>'+zh+'</p>'}</div>`;
 }
+// Only the lesson ID goes into progress. A learner can try either reply without leaving this step.
+function replyChoices() {
+  return `<div class="reply-picker">
+    <h2 tabindex="-1">你會怎麼回？</h2>
+    <p>先自己說一次，再選一句，聽聽兩位客戶怎麼接。</p>
+    ${item.branches.map(({id,label,lines})=>`<button class="reply-option" data-reply="${id}">
+      <b>${label} <span aria-hidden="true">→</span></b>
+      <span lang="en">${lines[0][0]}</span><span>${lines[0][1]}</span>
+    </button>`).join("")}
+  </div>`;
+}
+
+function chooseReply(id) {
+  const branch=item.branches.find(b=>b.id===id);
+  const host=root.querySelector("#reply");
+  stop();
+  root.querySelector('[data-do="next"]').disabled=!branch;
+  if(!branch){
+    host.innerHTML=replyChoices();
+  } else {
+    host.innerHTML=`<section data-script="${branch.id}">
+      <div class="line"><h2 tabindex="-1">${branch.label}</h2>${listen("all","重聽這段")}</div>
+      ${branch.lines.map((_,i)=>line(i,false,branch)).join("")}
+      <div class="takeaway"><b>這句問出了什麼？</b><p>${branch.tip}</p></div>
+      <div class="challenge"><b>再接一句</b><h2>${branch.cue}</h2>
+        <details><summary>看英文說法</summary><p lang="en">${branch.example}</p>${listen("example","聽例句")}</details>
+      </div>
+      <button data-reply="" class="key-soft">← 換個回應再試</button>
+    </section>`;
+    play(host.querySelector('[data-play="all"]'));
+  }
+  host.querySelector("h2").focus({preventScroll:true});
+  host.scrollIntoView({block:"start"});
+}
+
 function activity() {
   if(step===0)return `
     ${item.lines.map((_,i)=>line(i)).join("")}
-    <div class="takeaway"><b>這樣說的原因</b><p>${item.tip}</p></div>`;
+    <div class="takeaway"><b>${item.branches?"留意這句話":"這樣說的原因"}</b><p>${item.tip}</p></div>`;
   if(step===1){
-    const prompt=item.cast
+    if(item.branches)return `<div id="reply">${replyChoices()}</div>`;
+    const prompt=isGroup(item)
       ? (item.speakFirst?"你先開口。聽完兩人的不同想法，再用自己的話回應。":"先聽兩人各說一句，再問清楚他們想怎麼做。")
       : (item.speakFirst?"這次你先開口。看中文說一句，聽對方怎麼回答，再接著說。":"先聽對方說，再看中文自己接話。");
     return `<p class="instruction">${prompt}說完對照英文，看看哪裡可以更自然。</p>
@@ -161,7 +199,7 @@ function answered() {
   const button=root.querySelector('[data-do="turn"]');
   if(turn===item.lines.length-1){ talkDone(button); return; }
   button.dataset.ready="1";
-  button.innerHTML=(item.cast?"聽聽他們怎麼說":"聽對方怎麼回")+' <span aria-hidden="true">→</span>';
+  button.innerHTML=(isGroup(item)?"聽聽他們怎麼說":"聽對方怎麼回")+' <span aria-hidden="true">→</span>';
 }
 function talkDone(button) {
   button.hidden=true;
@@ -205,7 +243,7 @@ const lessonRate=()=>slower?0.86:1;
 function voiceTools(includeDialogue=false, includeOpening=false){
   const accent=conversationLocale(item)==="en-GB"?"英式":"美式";
   return `<div class="tools lesson-voice">
-    ${includeDialogue?listen("all","聽完整對話"):includeOpening?listen("opening","聽兩人開場"):""}
+    ${includeDialogue?listen("all",item.branches?"聽客戶開場":"聽完整對話"):includeOpening?listen("opening","聽兩人開場"):""}
     <span class="accent-name">${accent}英語</span>
     <label><input type="checkbox" id="slow" ${slower?"checked":""}> 慢速</label>
   </div>`;
@@ -216,7 +254,9 @@ async function play(button, key=button.dataset.play) {
   stop();
   if(repeat)return;
   const locale=conversationLocale(item);
-  const file=conversationRecording(item,key);
+  const branchId=button.closest("[data-script]")?.dataset.script;
+  const script=branchId ? item.branches.find(b=>b.id===branchId) : item;
+  const file=conversationRecording(script,key);
   const run=playing={button,original:button.innerHTML};
   const status=document.getElementById("voice-status");
   status.textContent="";
@@ -230,10 +270,10 @@ async function play(button, key=button.dataset.play) {
     if(fallback){
       button.after(status);
       status.textContent="音檔暫時無法播放，這次使用裝置語音。";
-      const lines=item.lines.map(([text],i)=>({speaker:conversationRole(item,i),text,gap:800}));
-      const script=key==="all"?lines:key==="example"?[{speaker:"M",text:item.example}]:[lines[Number(key)]];
+      const lines=script.lines.map(([text],i)=>({speaker:conversationRole(script,i),text,gap:800}));
+      const fallbackLines=key==="all"?lines:key==="example"?[{speaker:"M",text:script.example}]:[lines[Number(key)]];
       const rate=slower?0.72:0.85;
-      ok=await audio.playScript(script,{rate,locale});
+      ok=await audio.playScript(fallbackLines,{rate,locale});
     }
   } catch { /* Keep the transcript available when the browser blocks audio. */ }
   if(playing!==run)return;
@@ -256,15 +296,18 @@ function showStep() {
     ${city && step===0 ? `<figure class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.landmark || city.en}</figcaption></figure>` : ""}
     <div class="lesson-head"><div><b>${chapter.title}　/　${number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
-    ${city && step===0 ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
+    ${(city && step===0) || item.branches ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
     <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
     <div id="voice-status" role="status"></div>
-    ${voiceTools(step===0,step===1 && item.cast && !item.speakFirst)}
+    ${voiceTools(step===0,step===1 && isGroup(item) && !item.speakFirst)}
     ${activity()}
-    <div class="actions">${step?'<button data-do="back">← 上一步</button>':item.cast?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
-    ${step===2?action("finish","完成這一課"):action("next",steps[step+1])}</div>
+    <div class="actions">${step?'<button data-do="back">← 上一步</button>':isGroup(item)?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
+    ${step===2?action("finish","完成這一課"):action("next",item.branches && step===0?"選一句回應":steps[step+1])}</div>
     <p class="note">${saved?"進度保留在這台裝置。錄音只留在當下這個畫面，換頁就清除，不會上傳。":"目前無法保存進度，可以繼續練習。"}</p>`;
-  if(step===1)setUpTalk();
+  if(step===1){
+    if(item.branches)root.querySelector('[data-do="next"]').disabled=true;
+    else setUpTalk();
+  }
   if(step===2){
     const check=document.getElementById("check");
     const finish=root.querySelector('[data-do="finish"]');
@@ -352,6 +395,7 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.dataset.reply!==undefined)return chooseReply(button.dataset.reply);
   if(button.dataset.play==="opening")return playOpening(button);
   if(button.dataset.play!==undefined)return play(button);
   if(button.dataset.take){

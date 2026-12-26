@@ -2,15 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { lessons, cityOf, conversationLocale, conversationRecording } from "../codex/js/conversations.js";
+import { lessons, recordingScripts, cityOf, conversationLocale, conversationRecording } from "../codex/js/conversations.js";
 
 const read = name => readFileSync(new URL("../codex/" + name, import.meta.url));
 const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(Object.keys(manifest).length, lessons.length);
-  for (const item of lessons) {
+  assert.equal(recordingScripts.length, lessons.length+6);
+  assert.equal(Object.keys(manifest).length, recordingScripts.length);
+  for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
     assert.equal(conversationLocale(item), uk ? "en-GB" : "en-US");
     const dialog = Object.values(bank.groups).find(g =>
@@ -23,6 +24,11 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      tsukiji:["M","M2","M","M2","M"],
+      ginza:["W","M2","M"], kowloon:["W","M2","M"], heimtextil:["W","M2","M"],
+      "ginza-budget":["M","M2","W","M"], "ginza-keep":["M","W","M2","M"],
+      "kowloon-split":["M","W","M2","M"], "kowloon-pickup":["M","W","M2","M"],
+      "heimtextil-sample":["M","W","M2","M"], "heimtextil-spec":["M","M2","W","M"],
       soma:["M","W","M","W2","W","M","W2","M"],
       mockroom:["M2","W","M","M2","W","M","M2","M","M2","M"],
     }[item.id] ?? [first,other,first,other,"M"];

@@ -298,6 +298,7 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places {grid-template-columns:1fr;gap:12px}
   .town-places a {display:grid;grid-template-columns:34% 1fr}
   .town-places img {height:100%;min-height:136px;object-position:50% 50%}
+  .town-places a[href="#daikanyama"] img {object-position:84% center}
   /* Keep all speakers visible in the wide conversation scenes. */
   .town-places a.wide-scene {display:flex}
   .town-places a.wide-scene img {height:auto;aspect-ratio:2.4;object-position:center 16%}
@@ -305,8 +306,8 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a.wide-scene b {grid-area:1/2/3/3;align-self:center;margin:0}
   .town-places a.wide-scene span {grid-column:1/-1;margin:2px 0 0}
   .town-places a:is([href="#coffee"],[href="#singapore"],[href="#seoul"]) img {aspect-ratio:1.95;object-position:center 32%}
-  .town-places a:is([href="#soma"],[href="#mockroom"]) img {aspect-ratio:1.52;object-position:center}
-  .town-places a:is([href="#sf"],[href="#dubai"]) img {aspect-ratio:1.68;object-position:center 58%}
+  .town-places a:is([href="#soma"],[href="#mockroom"],[href="#ginza"],[href="#kowloon"],[href="#heimtextil"],[href="#tsukiji"]) img {aspect-ratio:1.52;object-position:center}
+  .town-places a:is([href="#sf"],[href="#dubai"],[href="#tokyo"],[href="#hk"],[href="#frankfurt"]) img {aspect-ratio:1.68;object-position:center 58%}
   .town-places a div {padding:12px;gap:4px}
   .town-places strong {font-size:1rem;text-wrap:balance}
   .town-places span {font-size:1rem;line-height:1.32}
@@ -318,15 +319,17 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a {background:#172f41}
 }
 
-/* Seven cities: four above three on the cover and narrow lesson directories. */
-.city-picker button {flex-basis:calc(25% - 10px)}
+/* Use two rows of five wherever the bilingual names fit. */
+.home-header .city-picker,.town-nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 5px}
+.city-picker button {min-width:0;padding-inline:0}
 .town-nav a {flex-direction:column;gap:0;padding-block:5px}
-@media(max-width:760px){
-  .town-nav a {flex-basis:calc(25% - 6px)}
+@media(max-width:389px), (min-width:701px) and (max-width:880px){
+  .home-header .city-picker {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .city-picker button:nth-last-child(-n+2) {grid-column:span 2}
 }
-@media(max-width:365px){
-  .city-picker,.town-nav {gap:4px}
-  .city-picker button {padding-inline:0}
+@media(max-width:389px){
+  .town-nav {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .town-nav a:nth-last-child(-n+2) {grid-column:span 2}
 }
 @media (max-width:380px) {
   .town-title h1 {font-size:1.4rem}
@@ -372,9 +375,22 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 }
 
 /* Keep the map below the faces visible on the Hyde Street cover and lesson. */
-.city-scene img[src*="city-mockroom"] {height:auto;aspect-ratio:1.58}
+.city-scene img:is([src*="city-mockroom"],[src*="city-ginza"],[src*="city-kowloon"],[src*="city-heimtextil"],[src*="city-tsukiji"]) {height:auto;aspect-ratio:1.58}
 .city-scene img[src*="life-sf-cable"] {height:auto;aspect-ratio:1.78;object-position:center 62%}
 @media(max-width:700px){
-  .cover-watercolor[src*="life-dubai-creek"] {object-position:center 45%;height:clamp(195px,62vw,316px)}
+  .cover-watercolor:is([src*="life-dubai-creek"],[src*="life-tokyo"],[src*="life-hk"],[src*="life-frankfurt"]) {object-position:center 45%;height:clamp(195px,62vw,316px)}
   .cover-watercolor[src*="life-sf-cable"] {object-position:center 63%;height:clamp(195px,62vw,316px)}
 }
+
+/* Choose a response, then hear only that conversation. */
+.place-name em {display:inline-block;font:600 .8rem/1.5 system-ui;color:var(--sea);margin-left:8px}
+#reply {scroll-margin-top:14px}
+#reply h2 {font-size:1.16rem;margin:0;line-height:1.5}
+#reply h2[tabindex]:focus {outline:none}
+#reply .reply-option {display:grid;gap:6px;width:100%;border:1px solid var(--key-soft-lip);border-radius:15px;background:var(--paper);padding:16px 18px;margin:14px 0;text-align:left;box-shadow:0 3px 0 var(--key-soft-lip);font:400 1rem/1.5 system-ui;color:var(--secondary)}
+#reply .reply-option b {display:flex;justify-content:space-between;color:var(--sea)}
+#reply .reply-option [lang=en] {font:500 1.25rem/1.4 var(--book);color:var(--ink-life)}
+#reply .reply-option:is(:hover,:focus-visible) {border-color:var(--sea)}
+#reply .reply-option:active {transform:translateY(2px);box-shadow:none}
+#reply .challenge h2 {margin-block:8px}
+#reply .challenge {padding:16px}

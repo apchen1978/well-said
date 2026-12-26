@@ -38,12 +38,13 @@ PRONUNCIATION = {
     "Suzhou": "Soo Joe",
     "dan bing": "dahn bing",
     "kopi O": "kopi oh",
+    "TST": "T S T",
 }
 
 def plan():
     source = """
-    import {lessons,conversationLocale,conversationRole} from './codex/js/conversations.js';
-    console.log(JSON.stringify(lessons.map(l=>({
+    import {recordingScripts,conversationLocale,conversationRole} from './codex/js/conversations.js';
+    console.log(JSON.stringify(recordingScripts.map(l=>({
       id:l.id,locale:conversationLocale(l),lines:[...l.lines.map(([en])=>en),l.example],
       roles:[...l.lines.map((_,i)=>conversationRole(l,i)), 'M']
     }))));

@@ -6,13 +6,13 @@ import {KEY, inChapter, chapterOf, nextLesson, progress, remember, homeChapters,
 
 test("four complete conversation topics with unique routes and bilingual exchanges",()=>{
   assert.equal(chapters.length,4);
-  assert.equal(lessons.length,47);
+  assert.equal(lessons.length,59);
   assert.equal(new Set([...chapters,...lessons].map(x=>x.id)).size,lessons.length+chapters.length);
   chapters.forEach((chapter,i)=>{
-    assert.equal(inChapter(i).length,[13,12,12,10][i]);
+    assert.equal(inChapter(i).length,[16,15,15,13][i]);
     for(const lesson of inChapter(i)){
       assert.equal(chapterOf(lesson),chapter);
-      assert.equal(lesson.lines.length,({soma:7,mockroom:9})[lesson.id]??4);
+      assert.equal(lesson.lines.length,({soma:7,mockroom:9,ginza:2,kowloon:2,heimtextil:2})[lesson.id]??4);
       for(const [en,zh] of lesson.lines){
         assert.match(en,/[a-z]/i);
         assert.match(zh,/\p{Script=Han}/u);
@@ -90,14 +90,14 @@ test("city walks each contain four distinct illustrated topics and a learner que
       if(l.id===city.lesson)continue;
       assert.ok(l.place);
       const first=l.lines.findIndex((_,i)=>conversationRole(l,i)==="M");
-      assert.equal(first,l.id==="mockroom"?2:0);
-      assert.match(l.lines[first][0],/\?/);
+      assert.equal(first,l.branches?-1:l.id==="mockroom"?2:0);
+      if(!l.branches)assert.match(l.lines[first][0],/\?/);
       const bytes=readFileSync(new URL("../codex/images/city-"+l.id+".webp",import.meta.url));
       assert.equal(bytes.toString("ascii",8,12),"WEBP");
       assert.ok(bytes.length<100000);
     }
   }
-  assert.equal(ids.size,28);
+  assert.equal(ids.size,40);
 });
 
 test("Singapore appends four sessions without moving the original routes or losing progress",()=>{
@@ -109,7 +109,7 @@ test("Singapore appends four sessions without moving the original routes or losi
   assert.equal(nextLesson(state).id,"singapore");
   assert.deepEqual(cityLessons(cityOf("singapore")).map(l=>l.id),["singapore","chope","kopi","joochiat"]);
   assert.match(homeConversation("singapore"),/#city-singapore/);
-  assert.match(homeChapters(),/31 \/ 47/);
+  assert.match(homeChapters(),/31 \/ 59/);
 });
 
 test("Seoul follows the original 35 lessons and preserves saved review choices",()=>{
@@ -159,4 +159,42 @@ test("Dubai follows SF, preserves progress and gives the floor to both hotel gue
   assert.equal(talk.speakFirst,false);
   assert.deepEqual(talk.lines.map((_,i)=>talk.cast[conversationRole(talk,i)]),
     ["Omar · 採購","Leila · 設計師","你","Omar · 採購","Leila · 設計師","你","Omar · 採購","你","Omar · 採購"]);
+});
+
+test("three city walks follow the original 47 lessons and preserve the review queue",()=>{
+  const done=lessons.slice(0,47).map(l=>l.id);
+  const saved=JSON.stringify({done,last:"mockroom",revisit:["soma","mockroom"]});
+  globalThis.localStorage={getItem:key=>key===KEY?saved:null};
+  assert.equal(nextLesson(progress()).id,"tokyo");
+  assert.deepEqual(progress().revisit,["soma","mockroom"]);
+  const html=readFileSync(new URL("../codex/index.html",import.meta.url),"utf8");
+  assert.deepEqual([...html.matchAll(/data-city="([^"]+)"/g)].map(m=>m[1]),cities.map(c=>c.lesson));
+  for (const [city,ids] of Object.entries({
+    tokyo:["tokyo","tsukiji","daikanyama","ginza"],
+    hk:["hk","dimsum","dingding","kowloon"],
+    frankfurt:["frankfurt","greensauce","romerberg","heimtextil"],
+  })){
+    assert.deepEqual(cityLessons(cityOf(city)).map(l=>l.id),ids);
+    assert.ok(homeConversation(city).includes("#city-"+city));
+  }
+});
+
+test("each choice leads to distinct guest replies and follow-up without adding a progress ID",()=>{
+  const talks=lessons.filter(l=>l.branches);
+  assert.deepEqual(talks.map(l=>l.id),["ginza","kowloon","heimtextil"]);
+  for(const talk of talks){
+    assert.deepEqual(talk.lines.map(l=>l[2]).sort(),["M2","W"]);
+    assert.equal(talk.branches.length,2);
+    const [a,b]=talk.branches;
+    for(const branch of talk.branches){
+      assert.ok(!lessons.some(l=>l.id===branch.id));
+      assert.ok(branch.cue && branch.tip && branch.example && branch.label);
+      assert.equal(branch.lines[0][2],"M");
+      assert.match(branch.lines[0][0],/\?/);
+      assert.deepEqual(branch.lines.slice(1).map(l=>l[2]).sort(),["M2","W"]);
+      branch.lines.forEach(([en,zh,role])=>{assert.match(en,/[a-z]/i);assert.match(zh,/\p{Script=Han}/u);assert.ok(talk.cast[role]);});
+    }
+    for(const role of ["M","M2","W"])assert.notEqual(a.lines.find(l=>l[2]===role)[0],b.lines.find(l=>l[2]===role)[0]);
+    assert.notEqual(a.example,b.example);
+  }
 });
