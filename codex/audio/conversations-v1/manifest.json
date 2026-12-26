@@ -427,5 +427,52 @@
     ],
     "transcript": "18b3c84bca1e2b4e023075f0fdc8ddb261ec229565d31a4d398c557ca17b437a",
     "audio": "7bfe1fb989d80829cfb7a6727210e63283fdcf1f5d5d2425588c4e53486146e3"
+  },
+  "sf": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "e7cdc32d2c1ca9432d3ec17ac57387a86131abebb2b7164951445f166e66c8b2",
+    "audio": "682ba4acf02f95e22146049fd3abb224c0bc34f42f01401e2caeaa2588af37bc"
+  },
+  "crissy": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "0e696ec0495ec2589b6e65ea898db4ba2231060af65775fc8bbd2621ea021c62",
+    "audio": "e0c876e7979d6fe820d082533ee4048952cc331cbca68d3273154264d0220712"
+  },
+  "ferrybread": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "f1f5eff516a7661fd62bb0055b0996e2bb229d85330fb49802d2492ee0a1d5b8",
+    "audio": "afd212e7423cb6991485cfca77e7491c56e21bde2c973d03bdf644a8fbb2d912"
+  },
+  "soma": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "ba99f69a800d41918d06302f2f63daffd57830728e2984e70554a66be93d9fe9",
+    "audio": "1c6c253a5dec9807ea5de6fa9c82bd6795942abcdb3ff93b224acb4220c15fc3"
   }
 }

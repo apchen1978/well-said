@@ -1,5 +1,5 @@
 """Produce only the public conversation lesson recordings; never read learner data.
-Run python scripts/generate-city-audio.py from a machine with Node, ffmpeg,
+Run python scripts/generate-conversation-audio.py from a machine with Node, ffmpeg,
 edge-tts and lameenc (same local tool folders as generate-dialogue-lesson-audio.py).
 Bump the asset folder in both producer and player if replacing published MP3s.
 """
@@ -23,11 +23,11 @@ DEST = ROOT / "codex" / "audio" / "conversations-v1"
 CACHE = Path(tempfile.gettempdir()) / "well-said-city-lines"
 VOICES = {
     "en-GB": {"M": "en-GB-RyanNeural", "W": "en-GB-SoniaNeural"},
-    "en-US": {"M": "en-US-GuyNeural", "W": "en-US-AriaNeural"},
+    "en-US": {"M": "en-US-GuyNeural", "W": "en-US-AriaNeural", "W2": "en-US-JennyNeural"},
 }
-# Measured active speech levels vary between the four voices. Use a small
+# Measured active speech levels vary between voices. Use a small
 # fixed trim per voice, preserving the dynamics within each line.
-GAIN_DB = {"en-GB": {"M": 1, "W": -1.5}, "en-US": {"M": -0.5, "W": 0.5}}
+GAIN_DB = {"en-GB": {"M": 1, "W": -1.5}, "en-US": {"M": -0.5, "W": 0.5, "W2": 0}}
 # Spoken spelling only. The displayed lesson and its transcript stay untouched.
 PRONUNCIATION = {
     "Taipei 101": "Taipei one oh one",
@@ -42,10 +42,10 @@ PRONUNCIATION = {
 
 def plan():
     source = """
-    import {lessons,conversationLocale} from './codex/js/conversations.js';
+    import {lessons,conversationLocale,conversationRole} from './codex/js/conversations.js';
     console.log(JSON.stringify(lessons.map(l=>({
       id:l.id,locale:conversationLocale(l),lines:[...l.lines.map(([en])=>en),l.example],
-      first:l.speakFirst?'M':'W'
+      roles:[...l.lines.map((_,i)=>conversationRole(l,i)), 'M']
     }))));
     """
     data = subprocess.check_output(["node", "--input-type=module", "-e", source], cwd=ROOT)
@@ -116,8 +116,6 @@ async def main():
     previous = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
     inventory = {}
     for lesson in tasks:
-        first = lesson["first"]
-        lesson["roles"] = [first, "W" if first == "M" else "M"] * 2 + ["M"]
         entry = previous.get(lesson["id"])
         if entry and reusable(lesson, entry):
             inventory[lesson["id"]] = entry
@@ -128,7 +126,7 @@ async def main():
     (DEST / "manifest.json").write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
 
 # Edge outputs 24 kHz mono 48 kbps MP3, 144 bytes per 24 ms frame.
-# Decode the five pieces together, then verify their boundaries before editing.
+# Decode the pieces together, then verify their boundaries before editing.
 def decode(files):
     data = b"".join(f.read_bytes() for f in files)
     pcm = subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-loglevel", "error",
@@ -171,7 +169,8 @@ def encode(pcm):
     enc.set_quality(2)
     return enc.encode(pcm) + enc.flush()
 
-KEYS = ("0","1","2","3","example","all")
+def clip_keys(lesson):
+    return [*range(len(lesson["lines"]) - 1), "example", "all"]
 
 def transcript_hash(lesson):
     script = json.dumps(lesson["lines"], ensure_ascii=False, separators=(",", ":"))
@@ -184,7 +183,7 @@ def reusable(lesson, entry):
     if entry["voices"] != [VOICES[lesson["locale"]][role] for role in lesson["roles"]]:
         return False
     digest = hashlib.sha256()
-    for key in KEYS:
+    for key in clip_keys(lesson):
         file = DEST / f"{lesson['id']}-{key}.mp3"
         if not file.exists():
             return False
@@ -197,9 +196,9 @@ def assemble(lesson, files):
     name = lesson["id"]
     # The complete take uses one play gesture on mobile. Leave about 0.85s
     # between speakers including the preserved lead-in and tail of each clip.
-    dialogue = silence(610).join(clips[:4])
+    dialogue = silence(610).join(clips[:-1])
     digest = hashlib.sha256()
-    for key,clip in zip(KEYS, clips + [dialogue]):
+    for key,clip in zip(clip_keys(lesson), clips + [dialogue]):
         data = encode(clip)
         digest.update(data)
         (DEST / f"{name}-{key}.mp3").write_bytes(data)

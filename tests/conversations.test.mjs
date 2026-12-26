@@ -1,18 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {chapters, lessons, cities, cityLessons, cityOf} from "../codex/js/conversations.js";
+import {chapters, lessons, cities, cityLessons, cityOf, conversationRole} from "../codex/js/conversations.js";
 import {KEY, inChapter, chapterOf, nextLesson, progress, remember, homeChapters, homeConversation} from "../codex/js/conversation-progress.js";
 
 test("four complete conversation topics with unique routes and bilingual exchanges",()=>{
   assert.equal(chapters.length,4);
-  assert.equal(lessons.length,39);
+  assert.equal(lessons.length,43);
   assert.equal(new Set([...chapters,...lessons].map(x=>x.id)).size,lessons.length+chapters.length);
   chapters.forEach((chapter,i)=>{
-    assert.equal(inChapter(i).length,[11,10,10,8][i]);
+    assert.equal(inChapter(i).length,[12,11,11,9][i]);
     for(const lesson of inChapter(i)){
       assert.equal(chapterOf(lesson),chapter);
-      assert.equal(lesson.lines.length,4);
+      assert.equal(lesson.lines.length,lesson.id==="soma"?7:4);
       for(const [en,zh] of lesson.lines){
         assert.match(en,/[a-z]/i);
         assert.match(zh,/\p{Script=Han}/u);
@@ -95,7 +95,7 @@ test("city walks each contain four distinct illustrated topics and a learner-led
       assert.ok(bytes.length<100000);
     }
   }
-  assert.equal(ids.size,20);
+  assert.equal(ids.size,24);
 });
 
 test("Singapore appends four sessions without moving the original routes or losing progress",()=>{
@@ -107,7 +107,7 @@ test("Singapore appends four sessions without moving the original routes or losi
   assert.equal(nextLesson(state).id,"singapore");
   assert.deepEqual(cityLessons(cityOf("singapore")).map(l=>l.id),["singapore","chope","kopi","joochiat"]);
   assert.match(homeConversation("singapore"),/#city-singapore/);
-  assert.match(homeChapters(),/31 \/ 39/);
+  assert.match(homeChapters(),/31 \/ 43/);
 });
 
 test("Seoul follows the original 35 lessons and preserves saved review choices",()=>{
@@ -121,4 +121,23 @@ test("Seoul follows the original 35 lessons and preserves saved review choices",
   assert.deepEqual(cityLessons(cityOf("seoul")).map(l=>l.id),["seoul","gwangjang","seongsu","hangang"]);
   assert.match(homeConversation("seoul"),/#city-seoul/);
   assert.match(readFileSync(new URL("../codex/index.html",import.meta.url),"utf8"),/data-city="seoul"/);
+});
+
+test("San Francisco adds four topics after Seoul without changing existing progress",()=>{
+  const prior=lessons.slice(0,39).map(l=>l.id);
+  const saved=JSON.stringify({done:prior,last:"hangang",revisit:["seoul","coffee"]});
+  globalThis.localStorage={getItem:k=>k===KEY?saved:null};
+  const state=progress();
+  assert.equal(nextLesson(state).id,"sf");
+  assert.deepEqual(state.revisit,["seoul","coffee"]);
+  assert.deepEqual(cityLessons(cityOf("sf")).map(l=>l.id),["sf","crissy","ferrybread","soma"]);
+  assert.match(homeConversation("sf"),/#city-sf/);
+  assert.match(readFileSync(new URL("../codex/index.html",import.meta.url),"utf8"),/data-city="sf"/);
+});
+
+test("SoMa gives both guests a turn before the learner addresses their concerns",()=>{
+  const talk=lessons.find(l=>l.id==="soma");
+  const roles=talk.lines.map((_,i)=>conversationRole(talk,i));
+  assert.deepEqual(roles,["M","W","M","W2","W","M","W2"]);
+  assert.deepEqual(roles.slice(3,6).map(r=>talk.cast[r]),["Jo · 採購主管","Maya · 設計師","你"]);
 });
