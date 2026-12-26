@@ -9,14 +9,14 @@ import * as four from "../codex/js/negotiation-ep4.js";
 const cases=[
   [one,"scene 1",[
     "We could do 8% off.","Fine, 10% it is.","I can go down to 5%.","OK, we can do 7.5%.","We'd accept 10 percent.","We’re happy with 10%.",
-    "10% is fine.","10% works for us.","Let's do 8%.","I can knock another 5% off.","We can go lower.","Yes, we can.","Yes we can do that.",
+    "10% is fine.","10% works for us.","Let's do 8%.","I can knock another 5% off.","We can go lower.","All right, I can go a little lower.","Yes, I can confirm it now.","Yes, we can.","Yes we can do that.",
     "That works for us.","Agreed.","You've got a deal.","We can keep the original shipping date.","The goods will arrive by Friday.",
     "I can't do 10%, but we could do 5%."
   ],[
     "Could we do 8%?","If we could do 8%, would you confirm the volume?","I can ask our team about 8%.","I can take the 10% request to management.",
     "We could give you an answer on the 10% by Friday.","We can't do 10%.","I understand you need 10% off.","Is 10% acceptable to your team?",
     "Could we agree on a 30% deposit?","We can accept a 30% deposit.","If finance approves it, we can do 5%.","Once approved, we could go lower.",
-    "I agree that quality matters.","I can check the shipping date.","We can compare the two offers.","That's a good question."
+    "I agree that quality matters.","I can check the shipping date.","I can confirm it with our team first.","Could we go a little lower?","We can compare the two offers.","That's a good question."
   ]],
   [two,"scene 2",["We'll take 20% off.","We could do a 15% discount.","The replacement will arrive by Friday."],
     ["Could we discuss a 15% discount?","I'll check when the replacement can ship.","We can't do 20%."]],

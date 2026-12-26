@@ -1,0 +1,117 @@
+import { BUYER_CALLS, buyerLine, result } from "./buyer-call.js";
+import { phoneIcon } from "./daily-call.js";
+import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.js";
+import * as audio from "./audio.js";
+
+const root = document.getElementById("call");
+const id = "david", call = BUYER_CALLS[id];
+const mood = { give: "open", hold: "open", stall: "skeptical" };
+const tag = { hold: "守住", give: "讓步", stall: "卡住" };
+let picks = [], began = 0, seconds = 0, clock = null, run = 0;
+
+const time = () => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+const face = (feeling = "") => `<div class="call-ring"><div class="call-face buyer-face ${feeling}" role="img" aria-label="${call.name}，示意肖像"></div></div>`;
+const heading = text => { document.title = text + " · Well Said"; const h = root.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); scrollTo(0, 0); };
+// What he last said: the opening, or his answer to the latest choice.
+const heard = () => {
+  if (!picks.length) return { key: "open", en: call.opening[0] };
+  const r = picks.length - 1, option = call.rounds[r].find(o => o[0] === picks[r]);
+  return { key: `${r}-${picks[r]}`, en: option[3] };
+};
+
+function ringing() {
+  root.className = "is-ringing";
+  root.innerHTML = `<p class="call-kicker">買家來電 · 模擬練習</p>${face()}<h1 lang="en">${call.name}</h1><p>${call.role}</p>
+    <p class="call-brief">${call.brief}</p>
+    <div class="call-keys"><a class="call-key is-off" href="negotiation.html"><span>${phoneIcon}</span>晚點再接</a>
+    <button class="call-key is-on" data-do="answer"><span>${phoneIcon}</span>接聽</button></div>
+    <p class="call-note">通話中沒有字幕。你的回答會改變他的態度。</p>`;
+  heading("買家來電");
+}
+function answer() {
+  picks = []; began = Date.now(); seconds = 0;
+  clearInterval(clock);
+  clock = setInterval(() => { seconds = Math.floor((Date.now() - began) / 1000); const el = document.getElementById("call-time"); if (el) el.textContent = time(); }, 500);
+  root.className = "is-live";
+  root.innerHTML = `<p class="call-kicker" id="call-time">0:00</p>${face()}<h1 lang="en">${call.name}</h1>
+    <p class="call-state" id="state" role="status"></p><div id="turn"></div>
+    <button class="call-key is-off call-hang" data-do="hang"><span>${phoneIcon}</span>掛斷</button>`;
+  heading("通話中");
+  hear(1);
+}
+async function hear(rate) {
+  const mark = ++run, state = document.getElementById("state"), turn = document.getElementById("turn"), line = heard();
+  root.classList.add("is-speaking");
+  state.textContent = "David 在說話…";
+  turn.innerHTML = "";
+  let ok = false;
+  try { ok = await audio.playFile(buyerLine(id, line.key), rate); } catch { /* shown as text below */ }
+  if (mark !== run) return;
+  root.classList.remove("is-speaking");
+  const text = ok ? "" : `<p class="call-fallback">語音沒有播出來，先看文字：<b lang="en">${line.en}</b></p>`;
+  const asks = `<div class="call-asks"><button data-ask="1">再說一次<small lang="en">Sorry, could you say that again?</small></button><button data-ask="0.8">說慢一點<small lang="en">Could you slow down a little?</small></button></div>`;
+  if (picks.length === call.rounds.length) {
+    state.textContent = "他說完了";
+    turn.innerHTML = `${text}<button class="call-say is-home" data-do="end">結束通話，看結果</button>${asks}`;
+    return;
+  }
+  state.textContent = "換你說";
+  turn.innerHTML = `${text}<button class="call-say" data-do="said">我用英文回答了</button>${asks}`;
+}
+// Speak first, then say which line was closest: the choices would give the answer away.
+function choose() {
+  document.getElementById("state").textContent = "你剛才的意思，最接近哪一句？";
+  const turn = document.getElementById("turn");
+  turn.innerHTML = `<div class="call-choices">${call.rounds[picks.length].map(o => `<button data-pick="${o[0]}">${o[1]}</button>`).join("")}</div>`;
+  turn.querySelector("button").focus({ preventScroll: true });
+}
+function pick(kind) {
+  picks.push(kind);
+  const photo = root.querySelector(".buyer-face");
+  photo.classList.remove("open", "skeptical");
+  photo.classList.add(mood[kind]);
+  hear(1);
+}
+function over() {
+  run++; audio.stop(); clearInterval(clock);
+  const now = Date.now(), [title, text] = result(picks);
+  saveDaily(addMinutes(loadDaily(), lessonMinutes(began, now, 2)));
+  const listen = (key, label) => `<button data-line="${key}" data-label="▶ ${label}">▶ ${label}</button>`;
+  root.className = "is-over";
+  root.innerHTML = `<p class="call-kicker">通話結束 · ${time()}</p>${face(mood[picks.at(-1)])}<h1>${title}</h1><p class="call-brief">${text}</p>
+    <div class="call-log"><div><b>David</b><p lang="en">${call.opening[0]}</p><p>${call.opening[1]}</p>${listen("open", "聽這句")}</div>
+    ${call.rounds.map((round, r) => {
+      const chosen = round.find(o => o[0] === picks[r]), best = round.find(o => o[0] === "hold"), held = chosen === best;
+      return `<div class="is-mine"><b>你 · ${tag[picks[r]]}</b><p lang="en">${chosen[2]}</p><p>${chosen[5]}</p>
+        ${held ? listen(`${r}-say`, "聽示範") : `<div class="call-better"><b>可以改說</b><p lang="en">${best[2]}</p><p>${best[1]}。</p>${listen(`${r}-say`, "聽示範")}</div>`}</div>
+        <div><b>David</b><p lang="en">${chosen[3]}</p><p>${chosen[4]}</p>${listen(`${r}-${picks[r]}`, "聽這句")}</div>`;
+    }).join("")}</div>
+    <button class="call-say is-home" data-do="answer">再接一次，換個說法</button>
+    <div class="call-asks"><a href="negotiation.html">到談判室練文字版</a><a href="./">回首頁</a></div>
+    <p class="call-note">人物、報價與對話都是虛構的練習情境，語音為合成配音。</p>`;
+  heading("通話結束");
+}
+
+root.addEventListener("click", async event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const { line, ask } = button.dataset;
+  if (line) {
+    const mark = ++run;
+    root.querySelectorAll("[data-line]").forEach(b => { b.textContent = b.dataset.label; });
+    button.textContent = "播放中…";
+    const ok = await audio.playFile(buyerLine(id, line), 1);
+    if (mark === run) button.textContent = ok ? button.dataset.label : "無法播放，再試一次";
+    return;
+  }
+  if (ask) { hear(Number(ask)); return; }
+  if (button.dataset.pick) { pick(button.dataset.pick); return; }
+  switch (button.dataset.do) {
+    case "answer": answer(); break;
+    case "said": choose(); break;
+    case "end": over(); break;
+    case "hang": run++; audio.stop(); clearInterval(clock); ringing(); break;
+  }
+});
+addEventListener("pagehide", () => { run++; audio.stop(); });
+ringing();

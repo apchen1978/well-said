@@ -63,3 +63,12 @@
 .week-strip .is-today i { outline:2px solid #f0bd76; outline-offset:2px; }
 .week-strip p { font-size:.92rem; text-wrap:balance; }
 .week-strip .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+/* Buyer calls: the face follows what the learner said */
+.call-face.buyer-face { background:#dfe7ea url(images/negotiation-buyers.webp) 0 0/300% 200%; }
+.call-face.buyer-face.open { background-image:url(images/negotiation-buyers-open.webp); }
+.call-face.buyer-face.skeptical { background-image:url(images/negotiation-buyers-skeptical.webp); }
+.call-choices { display:grid; gap:12px; }
+.call-choices button { min-height:62px; padding:12px 18px; border:0; border-radius:18px; background:#28495a; color:#fff3d8; box-shadow:0 4px 0 #0c2231; font:650 1.04rem/1.5 system-ui,"Microsoft JhengHei",sans-serif; text-align:left; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; }
+.call-choices button:active { transform:translateY(4px); box-shadow:0 0 0 transparent; }
+.call-better { margin-top:12px; padding-top:12px; border-top:1px solid #8a6a5e; }
+.call-better b { color:#98e1d5; }

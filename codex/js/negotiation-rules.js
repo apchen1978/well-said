@@ -68,7 +68,7 @@ const WHO=String.raw`\b(?:i|we)\s*(?:'ll|'d|will|can|could|would|might|may)\s+(?
 const FILL=String.raw`(?:\s+(?:down|up|to|with|for|you|an?|the|your|our|that|about|around|another|extra|at|on|by|as|low|much|off|discount|of|unit|price|prices))*\s+`;
 const CONCEDES=new RegExp([
   WHO+"(?:do|go|accept|agree|approve|allow|give|offer|come|drop|meet|manage|live|knock|take|make|reduce|cut|lower)"+FILL+PERCENT,
-  WHO+String.raw`(?:go|come) (?:down|lower)\b`,
+  WHO+String.raw`(?:go|come) (?:(?:a (?:little|bit)|slightly|even) )?(?:down|lower)\b`,
   String.raw`\b(?:i|we)\s+(?:accept|agree|approve|offer)`+FILL+PERCENT,
   String.raw`\b(?:i'm|we're|i am|we are) (?:happy|fine|ok|okay|good|willing)`+FILL+PERCENT,
   "(?:^|[^\\w.])"+PERCENT+String.raw`(?: off| discount)?(?: it is$| works\b|(?:'s| is) (?:fine|ok|okay|possible|acceptable|doable|agreed|approved|no problem|good (?:with|for))\b)`,
@@ -76,7 +76,7 @@ const CONCEDES=new RegExp([
 ].join("|"));
 export const concedes=s=>commits(s,CONCEDES,{bareAgreement:false});
 // A short yes to the buyer's last request is an acceptance, even without repeating the terms.
-const ACCEPTS=/^(?:(?:yes|ok|okay|sure|fine|alright|all right),?\s*)?(?:(?:i|we) (?:can|will|accept|agree)|agreed|no problem|it's a deal|that's a deal|you(?:'ve| have) got a deal|(?:i|we)(?:'ll| will| can| could)? (?:do|accept|agree to|approve) (?:that|it|this|your (?:request|offer|price|terms|target))(?: (?:for you|today|now|this time))?|(?:that|this|it)(?:'s| is| sounds) (?:fine|ok|okay|good|acceptable)(?: (?:with|for|by) (?:us|me))?|(?:that|this|it) works(?: for (?:us|me))?)$/;
+const ACCEPTS=/^(?:(?:yes|ok|okay|sure|fine|alright|all right),?\s*)?(?:(?:i|we) (?:can|will|accept|agree)|agreed|no problem|it's a deal|that's a deal|you(?:'ve| have) got a deal|(?:i|we)(?:'ll| will| can| could)? (?:do|accept|agree to|approve|confirm) (?:that|it|this|your (?:request|offer|price|terms|target))(?: (?:for you|today|now|this time))?|(?:that|this|it)(?:'s| is| sounds) (?:fine|ok|okay|good|acceptable)(?: (?:with|for|by) (?:us|me))?|(?:that|this|it) works(?: for (?:us|me))?)$/;
 export const accepts=s=>commits(s,{test:clause=>ACCEPTS.test(clause.replace(/[,\s]+$/,""))},{bareAgreement:false});
 // Promising a date the factory has not checked.
 const DATES=/\b(?:it|they|(?:the|your) (?:goods|order|shipment|curtains|replacements?|replacement panels|panels))\s*(?:'ll|will) (?:arrive|ship|be (?:there|delivered|shipped))\b[^.]*\b(?:by|on|before|within|tomorrow|today|next|in time)\b|\b(?:i|we)\s*(?:'ll|will|can) (?:still )?(?:keep|meet|hold|make|stick to) (?:to )?(?:the|that|your|this) (?:original )?(?:shipping |delivery |launch )?(?:date|schedule|deadline)\b|\b(?:the|that|your) (?:original )?(?:shipping |delivery )?(?:date|schedule) (?:is|stays|remains) (?:fine|ok|okay|no problem|the same|unchanged|safe)\b/;
