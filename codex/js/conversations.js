@@ -1,0 +1,161 @@
+// A lesson has two conversational exchanges, a usage note and a transfer exercise.
+// Each pair is [English, Traditional Chinese]. Nothing here is scored as a test.
+export const chapters = [
+  { id: "cafe", first: "coffee", title: "吃喝與購物", en: "Out & about" },
+  { id: "travel", first: "train", title: "旅行與交通", en: "On the move" },
+  { id: "friends", first: "weekend", title: "朋友與生活", en: "Staying in touch" },
+  { id: "work", first: "introduce", title: "職場日常", en: "At work" },
+];
+
+function lesson(id, title, setting, lines, tip, cue, example) {
+  return { id, title, setting, lines, tip, cue, example };
+}
+
+export const lessons = [
+  lesson("coffee", "點一杯喜歡的咖啡", "你在咖啡館點餐，想換成燕麥奶，坐下來慢慢喝。", [
+    ["What can I get you?", "想喝點什麼？"],
+    ["Could I get a latte with oat milk, please?", "我想要一杯燕麥奶拿鐵，謝謝。"],
+    ["Of course. For here or to go?", "好的，內用還是外帶？"],
+    ["For here, please. Could I also get a croissant?", "內用，謝謝。可以再加一個可頌嗎？"],
+  ], "Could I get…? 是點餐時很自然的請求。用 with 加上想要的配料，再用 to go 說明要外帶。", "換成外帶一杯加牛奶的紅茶。", "Could I get a black tea with milk to go, please?"),
+  lesson("table", "沒訂位，還有位子嗎？", "你和朋友臨時走進餐廳，希望能坐窗邊。", [
+    ["Do you have a reservation?", "有訂位嗎？"],
+    ["No, we don’t. Do you have a table for two?", "沒有，請問還有兩人桌嗎？"],
+    ["We have one outside, or you can wait ten minutes.", "外面有位子，或是你們可以等十分鐘。"],
+    ["We can wait. Could we sit by the window?", "我們可以等。能坐窗邊嗎？"],
+  ], "a table for two 指兩個人的座位。by the window 是靠窗，outside 是戶外，兩者不一定相同。", "你們有四個人，希望坐室內。", "Do you have a table for four inside?"),
+  lesson("order", "餐點送錯了", "你點了沙拉，桌上卻多了一份薯條。", [
+    ["Here’s your burger with fries.", "這是你的漢堡和薯條。"],
+    ["Sorry, I think I ordered a salad instead of fries.", "不好意思，我記得我點的是沙拉，不是薯條。"],
+    ["Let me check. You’re right. I’ll fix that.", "我確認一下。沒錯，我幫你換。"],
+    ["Thanks. Could I have the dressing on the side?", "謝謝，沙拉醬可以另外放嗎？"],
+  ], "I think I ordered… 讓對方有機會核對。instead of 後面接你不想要的那一項。", "你點的是冰茶，送來的卻是熱茶。", "Sorry, I think I ordered iced tea instead of hot tea."),
+  lesson("size", "試穿後換尺寸", "這件外套肩膀太緊，想試大一號。", [
+    ["How does it fit?", "穿起來合身嗎？"],
+    ["It’s a little tight across the shoulders.", "肩膀這裡有點緊。"],
+    ["Would you like to try a different size?", "想試別的尺寸嗎？"],
+    ["Yes, please. Do you have this in a larger size?", "好，請問這件有大一號的嗎？"],
+  ], "fit 說的是尺寸是否合身。問其他尺寸或顏色，可以用 Do you have this in…?，手指著商品就能問。", "想問同款有沒有深藍色。", "Do you have this in navy blue?"),
+  lesson("return", "退換有問題的商品", "昨天買的耳機只有一邊有聲音。你想換一副。", [
+    ["How can I help?", "需要什麼協助？"],
+    ["Only one side works. Could I exchange these?", "只有一邊有聲音，可以換貨嗎？"],
+    ["Do you have the receipt?", "有收據嗎？"],
+    ["Yes, here it is. I bought them yesterday.", "有，在這裡。我昨天買的。"],
+  ], "exchange 是換貨，refund 是退款。先說明問題，再講希望怎麼處理，店員比較容易接話。", "店裡沒貨了，改問能否退款。", "Could I get a refund instead?"),
+
+  lesson("taipei", "台北早餐店，怎麼介紹蛋餅？", "台北巷口的早餐店裡，一位旅客指著煎台上的蛋餅，好奇你點了什麼。", [
+    ["That looks good. What’s it called?", "那個看起來很好吃。它叫什麼？"],
+    ["It’s called dan bing. It’s a thin pancake rolled up with egg.", "這叫蛋餅，是把薄餅和蛋一起捲起來。"],
+    ["What would you recommend with it?", "你建議搭配什麼？"],
+    ["I usually have it with a cup of warm soy milk.", "我通常配一杯溫豆漿。"],
+  ], "介紹在地食物，可以先用 It’s called… 說原名，再用對方熟悉的食物形容口感或做法。have it with… 就是「搭配……一起吃」。", "旅客想喝冰的，也不想加糖。建議他用無糖冰豆漿配蛋餅。", "You could have it with a glass of cold, unsweetened soy milk."),
+
+  lesson("train", "確認月台和班次", "開往牛津的列車換了月台，你想再確認一次。", [
+    ["Where are you headed?", "要去哪裡？"],
+    ["Oxford. Is this the right platform for the ten fifteen?", "牛津。十點十五分那班是在這個月台嗎？"],
+    ["That train now leaves from platform six.", "那班車現在改從第六月台開。"],
+    ["Platform six, right? How do I get there?", "第六月台，對嗎？要怎麼走？"],
+  ], "時間前加 the，可以指那個時間的班次。把聽到的數字重複一遍，比只說 OK 更能避免聽錯。", "確認十一點半的車是不是從第三月台開。", "Does the eleven thirty leave from platform three?"),
+  lesson("directions", "問路，確認轉彎處", "你在車站外找美術館，對方正在指路。", [
+    ["Are you looking for something?", "你在找什麼地方嗎？"],
+    ["Yes. Could you tell me how to get to the gallery?", "對，可以告訴我美術館怎麼走嗎？"],
+    ["Go straight for two blocks and turn left at the bank.", "直走兩個街口，在銀行左轉。"],
+    ["So I turn left at the bank, right?", "所以是在銀行左轉，對嗎？"],
+  ], "Could you tell me how to get to…? 可以禮貌問路。用 So I… right? 把關鍵一步說回去確認。", "確認是不是要在郵局右轉。", "So I turn right at the post office, right?"),
+  lesson("luggage", "提早到飯店寄放行李", "你早上就到了，房間還沒準備好。", [
+    ["Your room won’t be ready until three.", "你的房間要到三點才會準備好。"],
+    ["Could I leave my luggage here until then?", "在那之前可以把行李寄放在這裡嗎？"],
+    ["Certainly. Here’s your claim ticket.", "當然。這是你的領取憑證。"],
+    ["Thanks. Where do I pick it up?", "謝謝，我要去哪裡領呢？"],
+  ], "until then 承接前面提到的時間。luggage 在這裡是不可數名詞，用 it 指代，不加 s。", "退房後想把兩個行李箱寄放到下午五點。", "Could I leave these two suitcases here until five?"),
+  lesson("ride", "和司機約碰面地點", "你在機場等接送，出口人很多。", [
+    ["I’m outside. Can you see my car?", "我在外面了。你看得到我的車嗎？"],
+    ["Not yet. I’m standing by exit three.", "還沒。我站在三號出口旁。"],
+    ["I’m at exit five, next to the taxi stand.", "我在五號出口，計程車招呼站旁。"],
+    ["I’ll walk over. Could you wait there for two minutes?", "我走過去。可以在那裡等我兩分鐘嗎？"],
+  ], "by 和 next to 都能指出附近的地標。walk over 表示走到對方所在的位置。", "你在旅客服務台旁，請對方過來。", "I’m by the information desk. Could you meet me here?"),
+  lesson("connection", "航班延誤，擔心轉機", "第一段航班延誤，你需要確認下一步。", [
+    ["Your flight has been delayed by two hours.", "你的航班延誤了兩小時。"],
+    ["I’m worried I might miss my connection.", "我擔心可能趕不上轉機。"],
+    ["Let me check the next available flight.", "我查一下下一班還有位子的航班。"],
+    ["Thank you. Would I need to collect my bags first?", "謝謝。那我需要先領行李嗎？"],
+  ], "might 表示還不確定，適合描述可能發生的問題。miss my connection 是趕不上銜接的班次。", "你可能趕不上末班車，想問還有什麼選擇。", "I might miss the last train. What are my options?"),
+
+  lesson("weekend", "把寒暄聊下去", "週一巧遇鄰居，試著多說一點，再把話題交回去。", [
+    ["How was your weekend?", "週末過得如何？"],
+    ["Pretty good. I tried a new bakery near the park.", "很不錯。我去試了公園附近新開的麵包店。"],
+    ["Oh, what did you get?", "喔，你買了什麼？"],
+    ["A cinnamon roll. How about you? Did you do anything fun?", "肉桂捲。你呢？有做什麼好玩的事嗎？"],
+  ], "Pretty good 後補一個小細節，對方就有東西可以追問。How about you? 能把話題自然交還給對方。", "你過了一個安靜的週末，讀完一本書，再問問對方。", "It was quiet. I finished a book. How about you?"),
+  lesson("invite", "婉拒邀約，留下下次", "朋友約你週五晚餐，但你已經有安排。", [
+    ["Are you free for dinner on Friday?", "週五有空吃晚餐嗎？"],
+    ["I’d love to, but I already have plans.", "很想去，但我已經有安排了。"],
+    ["No worries. Maybe another time?", "沒關係，改天嗎？"],
+    ["How about brunch on Sunday instead?", "不然週日吃早午餐如何？"],
+  ], "I’d love to, but… 先回應對方的好意。提出另一個具體時間，對方就知道你仍想見面。", "今天無法喝咖啡，改約明天下午。", "I’d love to, but I can’t today. How about tomorrow afternoon?"),
+  lesson("late", "快遲到了，先通知", "朋友已到餐廳，你還在路上。", [
+    ["I’m here. Are you close?", "我到了。你快到了嗎？"],
+    ["Sorry, I’m running about ten minutes late.", "抱歉，我大概會晚十分鐘。"],
+    ["Should I wait outside?", "要在外面等你嗎？"],
+    ["Go ahead and grab a table. I’ll meet you inside.", "你先進去找位子吧。我進去找你。"],
+  ], "I’m running late 適合在途中預告遲到。加上 about 和分鐘數，讓對方好安排。", "你會晚十五分鐘，請朋友先點餐。", "I’m running about fifteen minutes late. Go ahead and order."),
+  lesson("repeat", "沒聽清楚，請對方重說", "通話中斷了一下，你只漏聽了地址。", [
+    ["Let’s meet at the entrance on King Street.", "我們在國王街那邊的入口見。"],
+    ["Sorry, I didn’t catch the street name.", "不好意思，我沒聽清楚街名。"],
+    ["King Street. That’s K, I, N, G.", "國王街。拼法是 K、I、N、G。"],
+    ["Got it. Thanks for spelling that out.", "聽懂了，謝謝你拼給我聽。"],
+  ], "I didn’t catch… 點出漏聽的部分，對方就不用把整段重講。catch 在這裡是聽清楚。", "你只漏聽了最後一個數字。", "Sorry, I didn’t catch the last number. Could you repeat it?"),
+  lesson("thanks", "讓道謝更具體", "朋友在你搬家時特地開車來幫忙。", [
+    ["Did you get everything unpacked?", "東西都拆箱了嗎？"],
+    ["Almost. Thanks for helping me move.", "快了。謝謝你幫我搬家。"],
+    ["Of course. It was no trouble.", "當然，小事一樁。"],
+    ["You saved me a lot of time. Let me buy you lunch.", "你幫我省了好多時間。讓我請你吃午餐。"],
+  ], "Thanks for 後面接動名詞。再補上一句具體的幫助，聽起來比只說 Thank you 更有心。", "感謝朋友替你照顧貓，讓你能放心出門。", "Thanks for looking after my cat. I could relax while I was away."),
+
+  lesson("introduce", "第一天認識新同事", "你剛加入團隊，和隔壁座位的同事打招呼。", [
+    ["Hi, I’m Sam. Are you new here?", "嗨，我是 Sam。你剛來嗎？"],
+    ["Yes, it’s my first day. I’m Alex from the sales team.", "對，今天是第一天。我是業務團隊的 Alex。"],
+    ["Welcome! What will you be working on?", "歡迎！你會負責什麼？"],
+    ["I’ll be working with our customers in Japan. How about you?", "我會和日本的客戶合作。你呢？"],
+  ], "I’m from… 可以介紹部門。I’ll be working with… 強調合作對象，不必先背很長的職稱。", "你叫 Kai，在設計團隊，接下來會和行銷團隊合作。", "I’m Kai from the design team. I’ll be working with marketing."),
+  lesson("meeting", "協調開會時間", "對方提議的時間你已有會議，需要改約。", [
+    ["Can we meet at two tomorrow?", "明天兩點能開會嗎？"],
+    ["I have a conflict at two. Would three work for you?", "我兩點有別的安排。三點方便嗎？"],
+    ["Three works. Shall we meet online?", "三點可以。線上開嗎？"],
+    ["Sounds good. I’ll send you a link.", "好，我會把連結傳給你。"],
+  ], "a conflict 在行程裡表示時間撞期。Would … work for you? 可以確認某個時間對對方是否方便。", "你週一沒空，試著改約週二早上。", "I can’t make it on Monday. Would Tuesday morning work for you?"),
+  lesson("priority", "同時被交辦兩件事", "手上有一份今天要交的報告，主管又請你更新簡報。", [
+    ["Could you update the slides this morning?", "今天早上可以更新簡報嗎？"],
+    ["I’m finishing the report. Which should I prioritize?", "我正在完成報告。哪一件要優先？"],
+    ["The slides, please. The report can wait.", "先做簡報，報告可以晚點交。"],
+    ["Got it. I’ll send the slides first, then finish the report.", "了解。我先寄簡報，再完成報告。"],
+  ], "先交代正在做的事，再用 Which should I prioritize? 讓對方決定順序。最後把順序說回去，避免各自理解不同。", "主管要你先做報價單，之後再回覆郵件。請確認順序。", "I’ll prepare the quote first, then reply to the emails."),
+  lesson("clarify", "把模糊的期限問清楚", "同事提到週五前需要資料，兩人卻在不同時區。", [
+    ["Can you get this to me by Friday?", "週五前可以把這份資料給我嗎？"],
+    ["Just to clarify, what time on Friday do you need it?", "想確認一下，週五幾點需要呢？"],
+    ["By noon, London time.", "倫敦時間中午以前。"],
+    ["Thanks. I’ll check with the team and get back to you today.", "謝謝。我跟團隊確認後今天回覆你。"],
+  ], "by noon 指最晚中午。get back to you 是回覆對方，並沒有承諾資料一定能在期限前交付。", "想確認對方說的下午三點是否指台北時間。", "Just to clarify, do you mean three p.m. Taipei time?"),
+  lesson("shanghai", "上海外灘，和客戶約碰面", "你和同事走在上海外灘，客戶來電說找不到你們。你們決定用鐘樓和路燈當地標。", [
+    ["I’m on the Bund, but I can’t see you. Where are you?", "我到外灘了，但沒看到你們。你們在哪裡？"],
+    ["We’re on the riverside promenade, across from the clock tower.", "我們在江邊步道上，就在鐘樓對面。"],
+    ["I can see the clock tower. Should I cross the street?", "我看得到鐘樓。我需要過馬路嗎？"],
+    ["If you’re already by the river, stay there. We’ll meet you by the nearest lamppost.", "如果你已經在江邊，就留在那裡。我們到離你最近的路燈旁找你。"],
+  ], "on the Bund 指在外灘一帶，across from 是「在……對面」，by 則是「在……旁邊」。先說自己在路的哪一側，再補一個近處地標，對方更容易找到你。", "客戶在江邊等你。請他留在長椅旁，你會在五分鐘內走到那裡。", "Could you wait by the bench? I’ll be there in five minutes."),
+  lesson("pushback", "有不同意見，怎麼接話", "同事希望今天就把提案寄出去，但最新的成本還沒確認。", [
+    ["I think we should send the proposal today.", "我認為今天就該寄出提案。"],
+    ["I see your point. My concern is that the costs may have changed.", "我懂你的考量。我擔心的是成本可能已經變動了。"],
+    ["What do you suggest?", "你建議怎麼做？"],
+    ["Could we check the figures before we send it?", "可以在寄出前先核對數字嗎？"],
+  ], "I see your point 表示理解對方的理由，不等於同意。My concern is that… 能把討論帶回具體風險。", "你認同要趕進度，但想先跟工廠確認交期。", "I see your point. Could we check the delivery date with the factory first?"),
+];
+
+export const cities = [
+  { lesson: "coffee", name: "倫敦", en: "London", art: "life-area-hero", alt: "倫敦街頭，兩人在咖啡館聊天", intro: "在倫敦點一杯燕麥奶拿鐵。內用還是外帶，你會怎麼回答？" },
+  { lesson: "taipei", name: "台北", en: "Taipei", art: "life-taipei", alt: "遠處是台北 101，旅客在巷口早餐店買蛋餅和豆漿", intro: "台北巷口，旅客好奇你點了什麼。試著用英文介紹蛋餅和豆漿。" },
+  { lesson: "shanghai", name: "上海", en: "Shanghai", art: "life-shanghai", alt: "上海外灘江邊的兩位同事，對岸是浦東天際線", intro: "上海外灘，客戶已經到了卻找不到你。用鐘樓和路燈約好碰面地點。" },
+];
+
+export function cityImage(city) {
+  return `images/${city.art}-480.webp 480w, images/${city.art}.webp 960w`;
+}
