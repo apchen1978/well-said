@@ -1,4 +1,4 @@
-import { chapters, lessons, cities, cityImage, cityOf, cityLessons, conversationLocale, conversationRecording } from "./conversations.js";
+import { chapters, lessons, cities, cityImage, cityOf, cityLessons, conversationRole, conversationLocale, conversationRecording } from "./conversations.js";
 import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, weekStripHtml } from "./course-goal.js";
 import { dueTalks, enrolTalk, rateTalk, daysIfGood, TALK_SIZE } from "./conversation-review.js";
@@ -45,7 +45,7 @@ function cityPage(city) {
 }
 
 // City questions start with the learner. Keep the hidden line and its voice in sync.
-const myTurn = i => item.speakFirst ? i%2===0 : i%2===1;
+const myTurn = i => conversationRole(item,i)==="M";
 
 function index(chapter, review) {
   const state = progress();
@@ -66,16 +66,16 @@ function index(chapter, review) {
 // Only authored lesson data reaches the templates. Drafts stay in the learner's hands.
 function line(i,hidden=false) {
   const [en,zh]=item.lines[i];
-  const mine=myTurn(i);
+  const who=item.cast?.[conversationRole(item,i)] ?? (myTurn(i)?"你":"對方");
   const example=`<p lang="en">${en}</p>`;
-  return `<div class="exchange ${mine?"mine":""}"><div class="line"><b>${mine?"你":"對方"}</b>${hidden?"":listen(i,"聽這句")}</div>
+  return `<div class="exchange ${myTurn(i)?"mine":""}"><div class="line"><b>${who}</b>${hidden?"":listen(i,"聽這句")}</div>
     ${hidden ? `<p>${zh}</p><details><summary>看英文說法</summary>${example}${listen(i,"聽這句")}</details>` : example+'<p>'+zh+'</p>'}</div>`;
 }
 function activity() {
   if(step===0)return `
     ${item.lines.map((_,i)=>line(i)).join("")}
     <div class="takeaway"><b>這樣說的原因</b><p>${item.tip}</p></div>`;
-  if(step===1)return `<p class="instruction">${item.speakFirst?"這次你先開口。看中文問一句，聽對方怎麼回答，再接著問。":"先聽對方說，再看中文自己接話。"}說完對照英文，看看哪裡可以更自然。</p>
+  if(step===1)return `<p class="instruction">${item.cast?"你先開口。聽完兩人的不同想法，再用自己的話回應。":item.speakFirst?"這次你先開口。看中文問一句，聽對方怎麼回答，再接著問。":"先聽對方說，再看中文自己接話。"}說完對照英文，看看哪裡可以更自然。</p>
     <div id="talk">${item.lines.map((_,i)=>line(i,myTurn(i))).join("")}</div>
     <button class="primary turn" data-do="turn">說完了，看英文</button>`;
   return `<div class="challenge"><b>這次換你說</b><h2>${item.cue}</h2>
@@ -152,28 +152,33 @@ function setUpTalk() {
   // The way out is always open; it becomes the main button once the exchange is done.
   next.className="key-soft";
 }
-const lastTurn=()=>!item.lines.some((_,i)=>i>turn&&myTurn(i));
 function answered() {
   const button=root.querySelector('[data-do="turn"]');
-  if(!lastTurn()){ button.dataset.ready="1"; button.innerHTML='聽對方怎麼回 <span aria-hidden="true">→</span>'; return; }
-  const rows=[...document.getElementById("talk").children];
-  rows.forEach(row=>{ row.hidden=false; });
+  if(turn===item.lines.length-1){ talkDone(button); return; }
+  button.dataset.ready="1";
+  button.innerHTML=(item.cast?"聽聽他們怎麼說":"聽對方怎麼回")+' <span aria-hidden="true">→</span>';
+}
+function talkDone(button) {
   button.hidden=true;
   const next=root.querySelector('[data-do="next"]');
   next.className="primary";
-  if(document.activeElement===button||document.activeElement===document.body)next.focus({preventScroll:true});
+  next.focus({preventScroll:true});
 }
-function takeTurn(button) {
+async function takeTurn(button) {
   const rows=[...document.getElementById("talk").children];
   if(!button.dataset.ready){ rows[turn].querySelector("details").open=true; answered(); return; }
-  const reply=turn+1;
-  turn=item.lines.findIndex((_,i)=>i>turn&&myTurn(i));
-  for(let i=reply;i<=turn;i++){ rows[i].hidden=false; rows[i].classList.add("arrive"); }
-  delete button.dataset.ready;
-  button.textContent="說完了，看英文";
+  // Everyone else speaks until it is the learner's turn again, or the talk ends.
+  const from=turn+1, mine=item.lines.findIndex((_,i)=>i>turn&&myTurn(i));
+  const until=mine<0?rows.length:mine;
+  rows.slice(from,until+1).forEach(row=>{ row.hidden=false; row.classList.add("arrive"); });
+  if(mine<0)talkDone(button);
+  else { turn=mine; delete button.dataset.ready; button.textContent="說完了，看英文"; }
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  rows[reply].scrollIntoView({block:"center",behavior:calm?"auto":"smooth"});
-  play(rows[reply].querySelector(".listen"));
+  rows[from].scrollIntoView({block:"center",behavior:calm?"auto":"smooth"});
+  for(const row of rows.slice(from,until)){
+    // Stopping a line, or leaving the page, ends the sequence.
+    if(!row.isConnected || !await play(row.querySelector(".listen")))break;
+  }
 }
 
 function stop() {
@@ -215,7 +220,7 @@ async function play(button) {
     if(fallback){
       button.after(status);
       status.textContent="音檔暫時無法播放，這次使用裝置語音。";
-      const lines=item.lines.map(([text],i)=>({speaker:myTurn(i)?"M":"W",text,gap:800}));
+      const lines=item.lines.map(([text],i)=>({speaker:conversationRole(item,i),text,gap:800}));
       const script=key==="all"?lines:key==="example"?[{speaker:"M",text:item.example}]:[lines[Number(key)]];
       const rate=slower?0.72:0.85;
       ok=await audio.playScript(script,{rate,locale});
@@ -228,6 +233,7 @@ async function play(button) {
   }
   button.innerHTML=run.original;
   playing=null;
+  return ok;
 }
 function showStep() {
   stop();
@@ -245,7 +251,7 @@ function showStep() {
     <div id="voice-status" role="status"></div>
     ${voiceTools(step===0)}
     ${activity()}
-    <div class="actions">${step?'<button data-do="back">← 上一步</button>':"<span>雙人合成配音</span>"}
+    <div class="actions">${step?'<button data-do="back">← 上一步</button>':item.cast?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",steps[step+1])}</div>
     <p class="note">${saved?"進度保留在這台裝置。錄音只留在當下這個畫面，換頁就清除，不會上傳。":"目前無法保存進度，可以繼續練習。"}</p>`;
   if(step===1)setUpTalk();

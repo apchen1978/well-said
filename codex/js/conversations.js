@@ -156,6 +156,7 @@ export const cities = [
   { lesson: "shanghai", locale: "en-US", preview: "在外灘碰面，到新天地看石庫門。吃完生煎，再沿著蘇州河散步。", topics: ["xintiandi","shengjian","creek"], name: "上海", en: "Shanghai", landmark: "The Bund", art: "life-shanghai-bund", alt: "兩位上海同事在外灘江邊交談，身後是黃浦江和浦東天際線", intro: "客戶到了外灘，卻找不到你。試著用鐘樓和路燈說清楚碰面地點。" },
   { lesson: "singapore", locale: "en-US", preview: "沿濱海灣散步，到小販中心找位子，點一杯咖啡，再逛如切的彩色店屋。", topics: ["chope","kopi","joochiat"], name: "新加坡", en: "Singapore", art: "life-singapore-walk", alt: "新加坡濱海灣，兩位同事並肩散步，一同望向夕陽", intro: "會議剛結束，邀同事沿濱海灣散步，聊聊拍夕陽的好地方。" },
   { lesson: "seoul", locale: "en-US", preview: "在益善洞躲雨，到廣藏市場分一張煎餅。再去聖水洞看手工鞋，傍晚到漢江邊野餐。", topics: ["gwangjang","seongsu","hangang"], name: "首爾", en: "Seoul", art: "life-seoul-rain", alt: "兩位朋友共撐透明傘，走在首爾益善洞雨中的韓屋巷弄裡", intro: "在益善洞遇上大雨，邀朋友進韓屋喝杯茶，聊聊雨聲勾起的回憶。" },
+  { lesson: "sf", locale: "en-US", preview: "搭纜車去漁人碼頭，看霧中的金門大橋。在市集挑麵包，再到咖啡館聊新產品。", topics: ["crissy","ferrybread","soma"], name: "舊金山", en: "SF", art: "life-sf-cable", alt: "舊金山海德街坡道上，旅客和在地人一起看地圖，身旁有紅色纜車，遠處是海灣和惡魔島", intro: "你想搭纜車去漁人碼頭，試著指著地圖說清楚想在哪裡下車。" },
 ];
 
 export function cityImage(city) {
@@ -271,6 +272,35 @@ lessons.push(
     ["Could you send me a pin? I’ll pick up some fried chicken on the way.", "可以傳個定位給我嗎？我會順路買炸雞。"],
     ["Sure. I’ll bring a picnic mat and some cold drinks.", "好，我帶野餐墊和冷飲。"],
   ], "在漢江邊野餐，光說「橋邊」可能還是找不到人。send me a pin 是傳地圖定位，pick up 是順路去買或取東西。", "你已經到河邊，卻沒看到朋友。請他傳目前的位置，告訴他你在橋下等。", "I’m by the river, but I can’t see you. Could you send me your location? I’ll wait under the bridge."),
+  localLesson("sf", "travel", "Powell–Hyde", "搭纜車去漁人碼頭", "你在鮑威爾街和市場街交叉口攤開地圖。想搭纜車去漁人碼頭，還想在海德街靠海的那一頭下車。", [
+    ["Excuse me, which cable car should I take to Fisherman’s Wharf?", "不好意思，去漁人碼頭應該搭哪一條纜車線？"],
+    ["That depends. Which part of the wharf are you heading to?", "要看你想去碼頭的哪一帶。"],
+    ["Right here on the map, where Hyde Street meets Beach Street.", "地圖上這裡，海德街和海灘街的交叉口。"],
+    ["Then take the Powell-Hyde line and ride it all the way to the end.", "那就搭鮑威爾海德線，一路坐到終點。"],
+  ], "在舊金山，沿著街道爬坡的纜車叫 cable car。只說漁人碼頭，對方還得猜你要去哪一頭。用 where A meets B 說出兩條街的交叉口，能把目的地講得更準。", "換你向路人確認，這班車會不會到海德街和海灘街的交叉口。", "Does this cable car go to the corner of Hyde and Beach?"),
+  localLesson("crissy", "friends", "Crissy Field", "金門大橋藏進霧裡了", "你和住在舊金山的朋友走到克里西菲爾德海濱步道。橋塔只露出一小截，你想等等看，又怕耽誤朋友的時間。", [
+    ["Do you think the fog will lift if we wait a little?", "你覺得我們等一下，霧會散嗎？"],
+    ["Hard to say. Yesterday I could see the whole bridge from this very spot.", "很難說。昨天我站在同一個地方，整座橋都看得見。"],
+    ["Would you mind sticking around for ten more minutes?", "你介意再留十分鐘嗎？"],
+    ["Not at all. I actually like the way the towers peek through the fog.", "不介意。其實我很喜歡橋塔從霧裡若隱若現的樣子。"],
+  ], "舊金山灣邊的霧剛好能當開場白。the fog lifts 是「霧散了」，stick around 是口語的「再待一會兒」。聽到 Not at all，在這裡是說完全不介意。", "朋友覺得冷了。提議先走一走，等霧散了再回來。", "How about we keep walking and come back if the fog lifts?"),
+  localLesson("ferrybread", "cafe", "Ferry Plaza", "渡輪大廈市集，挑一條酸種麵包", "在渡輪大廈旁的農夫市集，你想挑一條麵包，晚上帶去朋友家配湯。攤位上有好幾種酸種麵包。", [
+    ["Which of these would go well with clam chowder?", "這幾種裡，哪一種適合搭蛤蜊濃湯？"],
+    ["I’d go with the round sourdough. It’s got a nice tang to it.", "我會選圓形酸種麵包。它帶點很舒服的酸味。"],
+    ["Is the crust thick enough to make a bread bowl?", "外皮夠厚，可以做成麵包碗嗎？"],
+    ["It is. Just leave enough bread at the bottom so the soup doesn’t leak out.", "可以。記得底部留厚一點，湯才不會漏出來。"],
+  ], "在舊金山聊酸種麵包，可以用 tang 形容那股鮮明的微酸味。go well with 是「搭配起來很合」，I’d go with… 則是「我會選……」。", "朋友不太喜歡酸味。請攤主推薦一款味道溫和、適合配湯的麵包。", "Could you recommend a milder loaf that would go well with soup?"),
+  { ...localLesson("soma", "work", "SoMa", "三人聊產品，接住採購的追問", "舊金山 SoMa 的咖啡館裡，你拿出平板，向飯店設計師 Maya 和採購主管 Jo 介紹一款選窗簾的工具。", [
+    ["Can I run something by you both?", "可以跟你們倆聊個想法嗎？", "M"],
+    ["Sure. Who’s it for?", "當然。這是給誰用的？", "W"],
+    ["It lets hotel designers see how different curtains would look in the same room.", "飯店設計師可以看到同一間房換上不同窗簾的效果。", "M"],
+    ["Oh, so we can skip ordering samples?", "喔，那我們就不用訂布樣了？", "W2"],
+    ["Hang on. I’d still want to feel the fabric.", "等一下，我還是想摸摸布料的手感。", "W"],
+    ["Me too. It just helps you narrow down your choices before you order.", "我也是。它只是幫你在訂布樣前先縮小選擇範圍。", "M"],
+    ["So, three samples instead of twenty? I can work with that.", "所以，原本要訂二十款，現在挑三款就好？這樣我可以接受。", "W2"],
+  ], "Jo 以為可以省掉布樣，Maya 卻在意手感。先用 Me too 接住 Maya 的顧慮，再用 narrow down your choices 說明工具能幫到哪一步。最後的數字是 Jo 舉的例子。", "Jo 問，用 Well Said 練過談價，就不用和同事演練了嗎？先說你還是會找同事練，再解釋這個工具能先幫上什麼忙。", "I’d still practice with a colleague. Well Said just helps me try out a few ways to talk about price first."),
+    cast: {M:"你", W:"Maya · 設計師", W2:"Jo · 採購主管"},
+  },
 );
 
 export function cityOf(id) {
@@ -279,6 +309,11 @@ export function cityOf(id) {
 
 export function cityLessons(city) {
   return [city.lesson,...city.topics].map(id => lessons.find(l => l.id === id));
+}
+
+// The learner is M. Group discussions can give each line an explicit voice.
+export function conversationRole(item, i) {
+  return item.lines[i][2] ?? (i % 2 === (item.speakFirst ? 0 : 1) ? "M" : "W");
 }
 
 export const conversationLocale = item => cityOf(item.id)?.locale ?? "en-US";
