@@ -222,3 +222,5 @@ dialog blockquote{background:#f0f5f9;color:#153753;padding:15px 19px;margin:15px
 #funding .cash-note{clear:both;line-height:1.5;border-top:1px solid #cadcde;padding-top:7px}
 #funding #terms{text-wrap:balance}
 @media(max-width:360px){#pause{white-space:nowrap;padding-inline:10px}.chair label small{display:none}}
+
+.coaches #commitment{color:#ffdfa9;font-size:14px;font-weight:600;line-height:1.55;margin-bottom:6px}

@@ -1,4 +1,4 @@
-import { chapters, lessons, cities, cityImage, cityOf, cityLessons } from "./conversations.js";
+import { chapters, lessons, cities, cityImage, cityOf, cityLessons, conversationLocale, conversationRecording } from "./conversations.js";
 import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.js";
 import * as audio from "./audio.js";
@@ -68,7 +68,7 @@ function line(i,hidden=false) {
     ${hidden ? `<p>${zh}</p><details><summary>看英文說法</summary>${example}${listen(i,"聽這句")}</details>` : example+'<p>'+zh+'</p>'}</div>`;
 }
 function activity() {
-  if(step===0)return `<div class="tools">${listen("all","聽完整對話")}<label><input type="checkbox" id="slow" ${slower?"checked":""}> 慢速</label></div>
+  if(step===0)return `
     ${item.lines.map((_,i)=>line(i)).join("")}
     <div class="takeaway"><b>這樣說的原因</b><p>${item.tip}</p></div>`;
   if(step===1)return `<p class="instruction">${item.speakFirst?"這次你先開口。看中文問一句，聽對方怎麼回答，再接著問。":"先聽對方說，再看中文自己接話。"}說完展開英文，對照哪裡可以更自然。</p>
@@ -86,25 +86,48 @@ function stop() {
   playing.button.innerHTML=playing.original;
   playing=null;
 }
+// Fixed takes are already paced for learners. The optional slow mode never
+// writes to the user's exam or device-voice preferences.
+const lessonRate=()=>slower?0.86:1;
+function voiceTools(includeDialogue=false){
+  const accent=conversationLocale(item)==="en-GB"?"英式":"美式";
+  return `<div class="tools lesson-voice">
+    ${includeDialogue?listen("all","聽完整對話"):""}
+    <span class="accent-name">${accent}英語</span>
+    <label><input type="checkbox" id="slow" ${slower?"checked":""}> 慢速</label>
+  </div>`;
+}
+
 async function play(button) {
   const repeat=playing?.button===button;
   stop();
   if(repeat)return;
   const key=button.dataset.play;
-  const lines=item.lines.map(([text],i)=>({speaker:myTurn(i)?"M":"W",text,gap:350}));
-  const script=key==="all"?lines:key==="example"?[{speaker:"M",text:item.example}]:[lines[Number(key)]];
-  playing={button,original:button.innerHTML};
-  const run=playing;
+  const locale=conversationLocale(item);
+  const file=conversationRecording(item,key);
+  const run=playing={button,original:button.innerHTML};
   const status=document.getElementById("voice-status");
   status.textContent="";
   button.textContent="■ 停止";
   let ok=false;
-  try { ok=await audio.playScript(script,{rate:slower?0.78:audio.getRate()}); }
-  catch { /* The transcript remains available without a system voice. */ }
+  try {
+    ok=await audio.playFile(file,lessonRate());
+    if(playing!==run)return;
+    const fallback=!ok && audio.shouldFallbackFromRecording(audio.lastErrorCode())
+      && audio.availableVoices().some(v=>v.lang.replace("_","-").toLowerCase()===locale.toLowerCase());
+    if(fallback){
+      button.after(status);
+      status.textContent="音檔暫時無法播放，這次使用裝置語音。";
+      const lines=item.lines.map(([text],i)=>({speaker:myTurn(i)?"M":"W",text,gap:800}));
+      const script=key==="all"?lines:key==="example"?[{speaker:"M",text:item.example}]:[lines[Number(key)]];
+      const rate=slower?0.72:0.85;
+      ok=await audio.playScript(script,{rate,locale});
+    }
+  } catch { /* Keep the transcript available when the browser blocks audio. */ }
   if(playing!==run)return;
   if(!ok){
     button.after(status);
-    status.textContent=audio.errorMessage()||"目前無法播放裝置語音，請先看文字跟讀。";
+    status.textContent=audio.errorMessage()||"目前無法播放，請先看文字跟讀。";
   }
   button.innerHTML=run.original;
   playing=null;
@@ -122,8 +145,9 @@ function showStep() {
     ${city && step===0 ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
     <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
     <div id="voice-status" role="status"></div>
+    ${voiceTools(step===0)}
     ${activity()}
-    <div class="actions">${step?'<button data-do="back">← 上一步</button>':"<span>裝置語音示範</span>"}
+    <div class="actions">${step?'<button data-do="back">← 上一步</button>':"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",steps[step+1])}</div>
     <p class="note">${saved?"進度保留在這台裝置。練習時請直接開口說，不會錄音或評分。":"目前無法保存進度，可以繼續練習。"}</p>`;
   if(step===2){
@@ -155,7 +179,7 @@ function finish() {
     ${city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
     <b>${saved?"已完成 "+state.done.length+" / "+lessons.length+" 課":"這次的進度無法儲存"}</b>
     <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
-    <p lang="en">${item.example}</p>${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
+    <p lang="en">${item.example}</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
     <div><button data-do="mark" aria-pressed="${state.revisit.includes(item.id)}">${state.revisit.includes(item.id)?"已加入再練 · 移除":"＋ 加入再練"}</button></div>
     <div class="actions"><button data-do="again">重練本課</button>
     ${next?lessonLink(next,"下一課 · "+next.title):'<a class="primary" href="./">回首頁</a>'}</div>
@@ -198,7 +222,11 @@ document.addEventListener("visibilitychange",()=>{
     if(started){ active+=Date.now()-started;started=null; }
   } else if(item && root.querySelector(".steps"))started=Date.now();
 });
-root.addEventListener("change",e=>{if(e.target.id==="slow")slower=e.target.checked;});
+root.addEventListener("change",e=>{
+  if(e.target.id!=="slow")return;
+  slower=e.target.checked;
+  if(playing)audio.setRecordingRate(lessonRate());
+});
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;

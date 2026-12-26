@@ -26,6 +26,12 @@ export function errorMessage() {
   };
   return messages[lastError] ?? ('語音播放失敗（' + (lastError || 'unknown') + '），請重新點擊播放或試用其他音色。');
 }
+let activeRecording = null;
+// Change only the current file, without restarting a line or changing saved rates.
+export function setRecordingRate(rate) {
+  if (activeRecording && Number.isFinite(rate) && rate > 0) activeRecording.playbackRate = rate;
+}
+
 let releaseSpeech = null;
 let releasePause = null;
 export function getRate() { const r=Number(prefs().rate); return [0.85,1,1.1].includes(r)?r:1; }
@@ -157,6 +163,7 @@ function playRecording(url, myToken, rate) {
   lastError = '';
   return new Promise((resolve) => {
     const player = new Audio(url);
+    activeRecording = player;
     player.playbackRate = rate;
     player.preservesPitch = true;
     player.webkitPreservesPitch = true;
@@ -167,6 +174,7 @@ function playRecording(url, myToken, rate) {
       settled = true;
       clearTimeout(timer);
       player.onended = player.onerror = player.onplaying = player.ontimeupdate = null;
+      if (activeRecording === player) activeRecording = null;
       player.pause();
       if (releaseSpeech === done) releaseSpeech = null;
       if (myToken === token) lastError = reason;

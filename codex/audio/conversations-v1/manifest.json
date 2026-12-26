@@ -1,0 +1,387 @@
+{
+  "coffee": {
+    "voices": [
+      "en-GB-SoniaNeural",
+      "en-GB-RyanNeural",
+      "en-GB-SoniaNeural",
+      "en-GB-RyanNeural",
+      "en-GB-RyanNeural"
+    ],
+    "transcript": "cc9a7e7f0ea84329a57689d4f0859c58d2ce2e08e62b0a6bc64de0723cd32922",
+    "audio": "12d4d8456fcb29afeef0702121c9ee363f232834de28d166659af532d21f7019"
+  },
+  "table": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "f33986e9c0d6db92221ef1946f7f65640e4f8ab26dc6a3b0c5e79ee5db61c87b",
+    "audio": "1498acdc6c0890004f33995d98dcfdde3bd3a16a2f058e815b910356a259dc4d"
+  },
+  "order": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "9ceb2cd3c910bf154b6f8530d088f0b3cf1a173498885562a196fa6f66977483",
+    "audio": "e1b38190d0776702cc4b66c11bf4a26a7cab3b349dd2d1d1e916e8a9cc9529d3"
+  },
+  "size": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "558b05e0fa7bf004cdc7aa17098b7ab2c92585f476e42b6d464579d24d86bda0",
+    "audio": "dc9d3fcbbccb915275c5978b56b7ae56d5774cfea576ea6b8ea99a6a1c372715"
+  },
+  "return": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "02a53d52f3217bc5133880b2b2d4d2ac1356cf4dd58f5294014e7c1dd6be6259",
+    "audio": "820eb6529b42eef3c037fb63c77990fc2d92065b7481a5181a5d25544253b672"
+  },
+  "taipei": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "2099029330775c3839d14600c05579234b41e0eb797ff4ce39830562780f9733",
+    "audio": "884fddf17646bc5a32d4683e86badddbf7d9884f64c8b864ffe0a59a66a2c1a6"
+  },
+  "train": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "509c5fb4325745166a7d81d1173d3e750cdf8bae177f13b8cc3cea105e7b7870",
+    "audio": "a8e7bb8b05f0f1751f4ee4fbb7f66318d579c8b94f8dc082c3f03b4e8fe52703"
+  },
+  "directions": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "87e57c91fd85a9d9bf4290169c8442fa0e33dd0abc80ffa244d9a2806b85d83d",
+    "audio": "f3abed7736a30844dfc5c5ba4052075f30cead49328b9d459cbea9636e794bb4"
+  },
+  "luggage": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "71a428a59e78bd1587c3af152e17b01dbf3297d2562b8badd4663b88f36d7727",
+    "audio": "aeb1215c3b0836cee39ffcef001dbf3110f10c33131ea19a8e0ee708c2225ea4"
+  },
+  "ride": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "abbc4040c24bba5a44688bc92995079e9b802cd07cc1249e55d946473f025048",
+    "audio": "ca688162ada92719b306bc7193e779e20e165582511b181973ad1a68980f954c"
+  },
+  "connection": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "22875c5f348f34af5682cdeeb0fea07b273dedfae8ed9e576c47f679e22b2e43",
+    "audio": "9d62bed03bb131cb96e555534708fbcf7739642334038f164ff1b5ab38f14e31"
+  },
+  "weekend": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "3d92e726d6bbe569d0656e968b69d98b5f8b6e02799ec7001cd473e64b316c25",
+    "audio": "7c4933d7ccbf5f0adff9202853d233d4d156ea2593bf366f32e2cdb00faff5d9"
+  },
+  "invite": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "fe0ddbb25c602e71156021bf275e639b6ef68e0031fd4459514d330dcee08987",
+    "audio": "8f5a55e7af861b21fccf5adcb2494e52a212e6328b356d0c3810d3c47cde7e7e"
+  },
+  "late": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6fc5709ee333f814c6ba32664cd82144b626d49c09d2eb7495ff0732703cdb67",
+    "audio": "3afe3146e3d71748f7d8ce8596b67aec06cfda9f24d180cbc2a170e13594f159"
+  },
+  "repeat": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "b453f68d177136bef2f5965521cf9ee736c4ac5424e158c4a105454b402e50a5",
+    "audio": "31940be9933a7ce2cac2cde5831ed5a5b43dff078d2fc5295de96cdb723ef352"
+  },
+  "thanks": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "5d43100c1b7b53b7f8b8df32e138f6f9da3d72ff2e5a8b3fe9d86b37622078b2",
+    "audio": "c7cefcc0e958b346e5c18dfbf9175d18cf3e73b281fbcb37eaeb2f68f9f0589a"
+  },
+  "introduce": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "bf83c8850827ac9297d0228b29fd5fa09f0c12dd812978340e9d9c3fc1462db6",
+    "audio": "4f3100b71e571c5cd508b5e92fc8f59f1effcd90edb8c03692e30c65baa7df0c"
+  },
+  "meeting": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "a588eff4640c2ca603154a7893e05c04405e54886a49d05f3b71464723932be1",
+    "audio": "d0cce66d0baa6ca22d393cb1894bc3c267e1547be31976c637281db39a3c2795"
+  },
+  "priority": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "b17cd31fd9806205393e2f317519d526aeb931b65ed9b9bd77df03c43d7b9ff5",
+    "audio": "bbd7d342104c93df1391bf387995bf1a10538586cf9c0a0cc73e511479de8a6b"
+  },
+  "clarify": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "581cfa3798cd7ab7d4b37f2f7d30c5307aaa99d1b21c783d73eea346283e1e9d",
+    "audio": "d05bffa0c503a08c4836433568ead1aa54fd46f35936e5aff45df3db35f8ac62"
+  },
+  "shanghai": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "86b7c7a9aa6fcd8c6a5f71f013a33fece937714b28a344d3cd8461b4180da789",
+    "audio": "053fc464b511a9db8340bb82e4aa457e97171141eebfc3be7ad54e53493d90a5"
+  },
+  "pushback": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "5c5548ff9b39d42de6250a167760bd7a3bd7603ee1707a43ff1c501027f1f1ea",
+    "audio": "57694d70c0d403a9cc1624f4462c6c8c48650c903630e7cc62702cfa401dbde3"
+  },
+  "tate": {
+    "voices": [
+      "en-GB-RyanNeural",
+      "en-GB-SoniaNeural",
+      "en-GB-RyanNeural",
+      "en-GB-SoniaNeural",
+      "en-GB-RyanNeural"
+    ],
+    "transcript": "0eb7d3fd1ae0479ad28315dda928426d516ce12737df2da3665e5de562c8b25d",
+    "audio": "72b766febf4662c55f46d78a03e0f1375814ec4bd5df9a010d0844b97246fa46"
+  },
+  "borough": {
+    "voices": [
+      "en-GB-RyanNeural",
+      "en-GB-SoniaNeural",
+      "en-GB-RyanNeural",
+      "en-GB-SoniaNeural",
+      "en-GB-RyanNeural"
+    ],
+    "transcript": "5fe539bce6c93858a4d020569e85716e950cf69b0abbb690ce6a7ec9fa3c0e4b",
+    "audio": "0429f1c52851efe8b8167f30e59d7866a29697fadb6f0f66a0b67d8845eede99"
+  },
+  "thames": {
+    "voices": [
+      "en-GB-RyanNeural",
+      "en-GB-SoniaNeural",
+      "en-GB-RyanNeural",
+      "en-GB-SoniaNeural",
+      "en-GB-RyanNeural"
+    ],
+    "transcript": "161dd3641200e25af45baecce9969596dd534be755ccbdccf8a9f6149e21f7b3",
+    "audio": "0ad52edf3477426307cd67b275dcbda0d5921e90ee102973168c180152e1bd60"
+  },
+  "taipei101": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "ff6ab36c1d574ba3686ee974bbccdbf2a900cc3b5faf311fa7914c2abbc24878",
+    "audio": "73142dfa91ee787ba85d1df5694e04ef34c08322faf3fbc4da4f831bbb8c81db"
+  },
+  "raohe": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "8b32604d42a592ac453376d57ff29138abb99d526d6234bcb317007f39ee0b51",
+    "audio": "0047aa228b27812f715940eb9928f6695d66a80a489efc08b78a852a121c2dde"
+  },
+  "dihua": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "a028248b2bf45d1d53b1a69b2781d62b8debe682687b53e82862bba91fecc799",
+    "audio": "d400f60fa96ae0ca9e1682042d23870fa8d5568c53125fad6b92473404dc875e"
+  },
+  "xintiandi": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6afb6d996a22b347d6d38fcac2d62ecdbc32ef917b2da253755074902b9943db",
+    "audio": "1c80ebaf1922a1df2bc898cfe41bacf3c7e04ef220c6966748d78861cd793a4e"
+  },
+  "shengjian": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6ed7b6dc5652c51cdc5c7ba3419fe29f5ee5f72332ba4084bbe0169781bb95b4",
+    "audio": "5ac1d364a6154a811022e79b5e6ebebeed76ffbc8c1c1162832b16a03adfa5f7"
+  },
+  "creek": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6dd92c29c5cb3ed62c812cdc8423a8e1f4b0c4b2edaf302b8554b5b40a434a3f",
+    "audio": "9fc3cdf58c02ffa1fb98bf906ab1f5ae2b0bc08e86a1c4b292ef89f8dab1c955"
+  },
+  "singapore": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "ce979e413de1a61604f64575647c5f166423dc40e3993768f349702601fd1c79",
+    "audio": "b5c8e7493c6a49515bce0fe6ad8011c0da4dbcf06466154f800744f8a445a78b"
+  },
+  "chope": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "fa0f4c254b561ec506d9cdb253468733394f0cacc917043a1717bbd5e154db24",
+    "audio": "213bc38f5cbb008ff98d8146bd885f098cf6e277a9e4c4db0997218bb71b638a"
+  },
+  "kopi": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "eb5d9c5118d0ccccd28d8c8b6d2c68b912353f6299a94ec24b252b6bb2395b0d",
+    "audio": "c59c753a204da168994669dc8ae4dbe8fab5e5d8400fd373741a4248385d0037"
+  },
+  "joochiat": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "14557325ffd4106b01e4479fa36115a0633b5895bfbcfb66befcf14c7466041b",
+    "audio": "701c8712e5e87663a981f1535c87b43e54413718e35701e7c87611af5f3ebaec"
+  }
+}

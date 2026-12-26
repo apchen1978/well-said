@@ -52,3 +52,48 @@ test("no lookbehind in the rules: older iPhones would fail to open the page",()=
     assert.doesNotMatch(readFileSync(new URL("../codex/js/"+f+".js",import.meta.url),"utf8"),/\(\?<[!=]/,f);
   }
 });
+
+test("approval qualifiers apply to the intended offer, not later promises",()=>{
+  for(const line of [
+    "We can accept 90 days if finance approves.",
+    "We can accept 90 days, subject to finance approval.",
+    "Subject to our finance team's approval, you can have 90 days.",
+    "We don't need a deposit, pending internal approval.",
+    "Waiving the deposit requires written approval.",
+  ]){
+    assert.equal(four.risk(line),false,line);
+    assert.match(one.commitmentNote(line,four.risk(line)),/待核准/);
+    assert.match(four.coach(line,0)[2],/保留/);
+    assert.match(four.nextBuyer(line,0)[0],/update/);
+  }
+  for(const line of ["You can have 90 days.", "You may have sixty days.",
+    "You can have 90 days without finance approval.",
+    "If finance approves, we can accept 90 days. We don't need a deposit.",
+    "We can accept 90 days subject to approval, but you can have 60 days now."]){
+    assert.equal(four.risk(line),true,line);
+    assert.equal(four.mood(line),"skeptical");
+    assert.match(one.commitmentNote(line,true),/可能已承諾/);
+  }
+  assert.equal(four.risk("Can you confirm whether we can accept 90 days?"),false);
+  assert.equal(four.risk("Could we discuss 90 days?"),false);
+  assert.match(one.commitmentNote("Could we discuss 90 days?",false),/探詢/);
+  assert.equal(one.risk("We can do 10% off, subject to management approval."),false);
+  assert.equal(two.risk("We can reimburse you, subject to finance approval."),false);
+  assert.equal(three.risk("The samples are free, subject to our manager’s approval."),false);
+});
+
+test("a buyer obligation still exposes a seller who commits to a discount",()=>{
+  const line="We can give you 10% off if you double the order.";
+  assert.equal(one.risk(line),true);
+  assert.match(one.commitmentNote(line,one.risk(line)),/附條件承諾/);
+  assert.equal(one.risk("We can give you 10% off if finance approves."),false);
+});
+
+test("time words alone do not turn small talk into a commercial reply",()=>{
+  assert.equal(one.offTopic("The weather is lovely today."),true);
+  assert.equal(one.offTopic("The weather delayed the shipment today."),false);
+  assert.equal(one.offTopic("By Friday."),false);
+  assert.equal(one.offTopic("Who else is bidding?"),false);
+  assert.match(one.coach("Who else is bidding?",0)[1],/bids/);
+  assert.match(one.nextBuyer("Who else is bidding?",0,0)[0],/names/);
+});

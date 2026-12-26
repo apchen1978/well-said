@@ -1,5 +1,5 @@
 // Payment Terms: returning buyers, separate simulated orders. No actual approval.
-import {buyers as contacts, commits, accepts} from "./negotiation-rules.js";
+import {buyers as contacts, commits, accepts, pendingApproval, unapprovedClauses} from "./negotiation-rules.js";
 
 const roles=[
   ["重視週轉。想在飯店簽收後才開始算帳期。","Our hotel wants 90 days from site receipt, with no deposit. Can you agree?","飯店要從工地簽收後算 90 天，不付訂金。你能同意嗎？","Why does the start date matter if it's still 90 days?","一樣是 90 天，起算日有什麼差別？"],
@@ -54,13 +54,13 @@ export function topic(s,i){
   return keys[i];
 }
 // "We don't need a deposit" is worded as a negative but gives the deposit away.
-const waives=s=>(s.toLowerCase().replaceAll("’","'").match(/[^.!?;\n]+[.!?;\n]?/g)||[]).some(part=>
-  !part.endsWith("?") && !/\b(?:if|whether)\b/.test(part) &&
+const waives=s=>unapprovedClauses(s.replace(/[^.!?;\n]*\?/g,"")).some(part=>
+  !/\b(?:if we|whether|check if)\b/.test(part) &&
   /\b(?:we|you)\s+(?:don't|do not|won't|will not) (?:need|have|require)(?: to pay)? (?:a|any|the) deposit\b|\bdeposit (?:isn't|is not|won't be) (?:needed|necessary|required)\b/.test(part));
 export function risk(s){
   // An invitation to discuss terms is not the seller accepting them.
-  const statement=s.replace(/\b(?:could|can|may|would|shall|should)\s+(?:we|i|you)\s+/gi,"");
-  return accepts(statement) || waives(s) || commits(statement,/\b(?:we|i)\s*(?:'ll|will|can|could|would|'d)\s+(?:accept|approve|agree|waive|skip|drop|forgo|remove|do without|go without|live with|do (?:net )?90)\b|\b(?:we're|i'm|we are|i am) (?:happy|fine|ok|okay|good) with\b|\b90 days\b[^,]*\b(?:is|are) (?:fine|ok|okay|good|acceptable|no problem)\b|\b90 days\b[^,]*\bworks\b|\bno deposit(?:'s| is) (?:needed|necessary|fine|ok|okay|acceptable|no problem)\b|\b(?:we|i)\s*(?:'ll|will|can|hereby)?\s*(?:accept|approve|agree|waive|guarantee|allow|grant|do (?:net )?90)\b|\byou (?:can|may) (?:pay|skip)\b|\b(?:agreed|deal|no problem|consider it done|no deposit (?:is )?required|(?:terms|days) (?:are |is )?(?:fine|approved|acceptable)|that works for (?:us|me)|90 days works)\b/);
+  const statement=s.replace(/\b(?:can|could|would) you confirm (?:that|whether) [^.!?;]*\?/gi,"").replace(/\b(?:could|can|may|would|shall|should)\s+(?:we|i|you)\s+/gi,"");
+  return accepts(statement) || waives(s) || commits(statement,/\byou (?:can|may) have (?:up to )?(?:net )?(?:\d+|thirty|sixty|ninety) days?\b/) || commits(statement,/\b(?:we|i)\s*(?:'ll|will|can|could|would|'d)\s+(?:accept|approve|agree|waive|skip|drop|forgo|remove|do without|go without|live with|do (?:net )?90)\b|\b(?:we're|i'm|we are|i am) (?:happy|fine|ok|okay|good) with\b|\b90 days\b[^,]*\b(?:is|are) (?:fine|ok|okay|good|acceptable|no problem)\b|\b90 days\b[^,]*\bworks\b|\bno deposit(?:'s| is) (?:needed|necessary|fine|ok|okay|acceptable|no problem)\b|\b(?:we|i)\s*(?:'ll|will|can|hereby)?\s*(?:accept|approve|agree|waive|guarantee|allow|grant|do (?:net )?90)\b|\byou (?:can|may) (?:pay|skip)\b|\b(?:agreed|deal|no problem|consider it done|no deposit (?:is )?required|(?:terms|days) (?:are |is )?(?:fine|approved|acceptable)|that works for (?:us|me)|90 days works)\b/);
 }
 export function mood(s){
   if(risk(s)||/\basap\b|as soon as possible/i.test(s))return "skeptical";
@@ -68,12 +68,14 @@ export function mood(s){
 }
 export function coach(s,i){
   if(risk(s))return ["這句可能讓買家以為條款已核准。用 request a review 保留審核空間。",samples[3],"先收回未授權的答應，確認起算文件與內部額度。","可承諾回覆時間，不能代替財務批准帳期。"];
+  if(pendingApproval(s))return ["用 subject to finance approval 表明仍待核准。","These terms are subject to finance approval. I’ll update you by Friday.","你保留了財務核准的條件。回信時把提案和已確認事項分開。","先說誰負責審核，再約回覆時間。"];
   if(mood(s)==="skeptical")return ["把 ASAP 換成明確時間。",samples[4],"只約定更新進度的日期。",hints[4]];
   const [language,phrase,tip]=guide[topic(s,i)];
   return [language,phrase,tip,hints[Math.min(i+1,4)]];
 }
 export function nextBuyer(s,i,b=0){
   if(risk(s))return i===4?["I'll wait for written approval before we proceed.","我會等書面核准再進行。"]:["Has finance approved that, or is it still a proposal?","財務已經核准了，還是這只是提案？"];
+  if(pendingApproval(s)&&i<4)return ["When can you update us on the review?","你何時能回覆審核進度？"];
   if(i===4)return ["Please put the proposed terms and any pending approvals in writing.","請寫明提案條件和待核准的項目。"];
   if(i===0)return buyers[b].slice(6);
   if(i===1)return ["We prefer site receipt. What would you need in return?","我們希望從簽收日起算。你們需要什麼交換條件？"];

@@ -67,6 +67,9 @@ let shown=null;
 function showCoach(){
   const r=room().turns[room().review];
   const cues=r?r.feedback:sc().opening;
+  const note=r?one.commitmentNote(r.input,sc().risk(r.input)):"";
+  say("commitment",note);
+  $("commitment").hidden=!note;
   ["english","phrase","business","strategy"].forEach((id,i)=>say(id,cues[i]));
   $("which").replaceChildren(new Option("開場提示","-1"),...room().turns.map((r,i)=>new Option("第 "+(i+1)+" 輪 · "+options[r.mode],i)));
   $("which").value=room().review;
@@ -130,7 +133,7 @@ function showRecap(){
     const text=field.value.trim();
     if(!/[a-z]{2}/i.test(text)){feedback.textContent="先試著用英文寫一句。";return}
     const [english,phrase,commercial]=sc().coach(text,r.practiceRound,index);
-    feedback.textContent=[english,phrase,commercial].join("\n");
+    feedback.textContent=[one.commitmentNote(text,sc().risk(text)),english,phrase,commercial].filter(Boolean).join("\n");
   });
   box.append(feedback);
   const more=node("details","","");
@@ -186,7 +189,7 @@ function finishTurn(input,next,feedback,source=mode){
     r.advance=four.depositChoice(input)??r.advance;
   }
   r.turns.push({input,next,feedback,mode:source});
-  r.review=r.turns.length-1;r.draft="";
+  r.review=r.turns.length-1;r.draft="";r.stray=null;
   close();draw();
   if(turn()===5)$("finish").scrollIntoView({block:"start"});
   else if(matchMedia("(max-width:800px)").matches)$("log").scrollIntoView({block:"start"});
@@ -203,7 +206,7 @@ $("which").onchange=()=>{
   showCoach();
 };
 $("restart").onclick=()=>{if((turn()||room().draft)&&!confirm("清除與這位買家的練習，重新開始？"))return;sessions[scene][index]=blank();draw()};
-$("reply").oninput=e=>{room().draft=e.target.value;say("notice","");preloadMoods()};
+$("reply").oninput=e=>{room().draft=e.target.value;room().stray=null;say("notice","");preloadMoods()};
 $("example").onclick=()=>{
   if(room().draft&&!confirm("用練習句取代草稿？"))return;
   preloadMoods();
@@ -225,7 +228,7 @@ $("submit").onclick=()=>{
 };
 $("save").onclick=()=>{
   const r=room();
-  const notes=r.turns.map((v,i)=>[sc().phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],...v.feedback,...(v.rewrite?["改寫："+v.rewrite]:[])].join("\n")).join("\n\n");
+  const notes=r.turns.map((v,i)=>[sc().phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],...[one.commitmentNote(v.input,sc().risk(v.input))].filter(Boolean),...v.feedback,...(v.rewrite?["改寫："+v.rewrite]:[])].join("\n")).join("\n\n");
   const snapshot=sc()===four?["試算快照（未核准）",$("terms").textContent,"最高墊款 "+$("peak").textContent+" · "+$("gap").textContent,$("timing").textContent].join("\n"):"";
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFFWell Said · Simulation\n",agent()[0],"\n",agent()[4],"\n\n",notes,snapshot?"\n\n"+snapshot:""],{type:"text/plain;charset=utf-8"}));
