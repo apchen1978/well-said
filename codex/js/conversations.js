@@ -151,11 +151,107 @@ export const lessons = [
 ];
 
 export const cities = [
-  { lesson: "coffee", name: "倫敦", en: "London", art: "life-area-hero", alt: "倫敦街頭，兩人在咖啡館聊天", intro: "在倫敦點一杯燕麥奶拿鐵。內用還是外帶，你會怎麼回答？" },
-  { lesson: "taipei", name: "台北", en: "Taipei", art: "life-taipei", alt: "遠處是台北 101，旅客在巷口早餐店買蛋餅和豆漿", intro: "台北巷口，旅客好奇你點了什麼。試著用英文介紹蛋餅和豆漿。" },
-  { lesson: "shanghai", name: "上海", en: "Shanghai", art: "life-shanghai", alt: "上海外灘江邊的兩位同事，對岸是浦東天際線", intro: "上海外灘，客戶已經到了卻找不到你。用鐘樓和路燈約好碰面地點。" },
+  { lesson: "coffee", preview: "從咖啡館聊到泰特現代藝術館，逛逛波羅市場，再沿泰晤士河散步。", topics: ["tate","borough","thames"], name: "倫敦", en: "London", art: "life-area-hero", alt: "倫敦街頭，兩人在咖啡館聊天", intro: "在倫敦點一杯燕麥奶拿鐵。內用還是外帶，你會怎麼回答？" },
+  { lesson: "taipei", preview: "介紹蛋餅、問路去台北 101，或是聊聊饒河夜市的胡椒餅和迪化街的年貨。", topics: ["taipei101","raohe","dihua"], name: "台北", en: "Taipei", art: "life-taipei", alt: "遠處是台北 101，旅客在巷口早餐店買蛋餅和豆漿", intro: "台北巷口，旅客好奇你點了什麼。試著用英文介紹蛋餅和豆漿。" },
+  { lesson: "shanghai", preview: "在外灘碰面，問問新天地石庫門的故事，聊生煎和蘇州河畔的散步路線。", topics: ["xintiandi","shengjian","creek"], name: "上海", en: "Shanghai", art: "life-shanghai", alt: "上海外灘江邊的兩位同事，對岸是浦東天際線", intro: "上海外灘，客戶已經到了卻找不到你。用鐘樓和路燈約好碰面地點。" },
+  { lesson: "singapore", preview: "沿濱海灣散步，到小販中心找位子，點一杯咖啡，再逛如切的彩色店屋。", topics: ["chope","kopi","joochiat"], name: "新加坡", en: "Singapore", art: "life-singapore", alt: "新加坡濱海灣夕陽下，兩位同事沿水岸散步，對岸是金沙酒店與藝術科學博物館", intro: "會議剛結束，邀同事沿濱海灣散步，聊聊拍夕陽的好地方。" },
 ];
 
 export function cityImage(city) {
   return `images/${city.art}-480.webp 480w, images/${city.art}.webp 960w`;
+}
+
+// City walks preserve the original lesson numbers. Here the learner opens the conversation.
+function localLesson(id, area, place, title, setting, lines, tip, cue, example) {
+  return { ...lesson(id, title, setting, lines, tip, cue, example), area, place, speakFirst:true };
+}
+lessons.push(
+  localLesson("tate", "travel", "Tate Modern", "在倫敦，問最近有什麼展", "在泰晤士河邊，你和一位常去泰特現代藝術館的倫敦人聊了起來。你只有一個小時，想聽聽他的私房建議。", [
+    ["Have you seen anything good at Tate Modern lately?", "你最近在泰特現代藝術館有看到什麼好看的嗎？"],
+    ["I spent ages in the Turbine Hall last time. I love the scale of it.", "我上次在渦輪大廳待了好久。我特別喜歡那裡的空間感。"],
+    ["I’ve only got an hour. What would you make time for?", "我只有一個小時。換成你，會特地留時間看什麼？"],
+    ["I’d start in the hall, then pick just one gallery upstairs.", "我會先逛大廳，再上樓挑一個展間慢慢看。"],
+  ], "What’s on? 是問現在有什麼活動或展覽。Have you seen anything good lately? 則是邀請對方聊自己的觀展經驗。對方說 spent ages，意思是待了很久。", "你喜歡攝影，想問對方最近有沒有看過值得推薦的攝影展。", "Have you seen any good photography exhibitions in London lately?"),
+  localLesson("borough", "cafe", "Borough Market", "在波羅市場請攤主挑起司", "在 Borough Market，你想買一小塊英國起司，和朋友到河邊野餐。", [
+    ["I’m after a British cheese for a picnic. What would you go for?", "我想找款適合野餐的英國起司。你自己會挑哪一款？"],
+    ["I’d go for this Cheddar. Do you like a strong flavour?", "我會挑這款切達。你喜歡味道濃一點的嗎？"],
+    ["Something a bit milder, actually. Could I try a little of that one?", "其實我喜歡溫和一點的。可以試一小口那款嗎？"],
+    ["Of course. Try it with a slice of apple.", "當然。搭一片蘋果吃吃看。"],
+  ], "在英國逛市集，I’m after… 就是「我想找……」。說出用途，再問 What would you go for?，對方比較容易按你的需求推薦。", "改成找一款搭麵包的溫和起司，請攤主推薦。", "I’m after a mild cheese to go with some bread. What would you recommend?"),
+  localLesson("thames", "friends", "Tower Bridge", "沿泰晤士河散步，聊私房風景", "朋友住在倫敦。傍晚走到塔橋附近，你想知道他下班後最愛去哪裡放鬆。", [
+    ["Do you ever get tired of this view?", "這個景色你會看膩嗎？"],
+    ["Never. Tower Bridge looks different every time the light changes.", "不會。光線一變，塔橋看起來就不一樣了。"],
+    ["Where do you go when you want a bit of peace and quiet?", "你想找個清靜的地方時，通常會去哪裡？"],
+    ["There’s a bench further along the river. Shall I show you?", "沿河再走一段有張長椅。要不要帶你去看看？"],
+  ], "用眼前的風景開場，再問對方平常的習慣。a bit of peace and quiet 是一點清靜，英式口語裡也常聽到 Shall I…? 來主動提議。", "你想沿河拍夕陽，問朋友平常都在哪裡拍照。", "Where do you usually go to take photos of the sunset along the Thames?"),
+
+  localLesson("taipei101", "travel", "Taipei 101", "從台北車站去台北 101", "你在台北車站的捷運月台，想去台北 101 逛街。先問方向，再確認哪個出口方便。", [
+    ["Excuse me, how do I get to Taipei 101 from here?", "不好意思，從這裡要怎麼去台北 101？"],
+    ["Take the Red Line towards Xiangshan. Get off at Taipei 101 World Trade Center.", "搭紅線往象山方向，在台北 101／世貿站下車。"],
+    ["Thanks! Which exit should I take for the mall?", "謝謝！去購物中心應該走哪個出口？"],
+    ["Take Exit Four. It takes you straight to the mall.", "走四號出口，可以直接到購物中心。"],
+  ], "台北捷運的路線顏色和行車方向要一起聽。take the Red Line 是搭紅線，get off at 後接下車站名，take Exit Four 才是走四號出口。", "你聽到要往象山方向，想確認這班車是不是往那裡開。", "Just to check, is this train going towards Xiangshan?"),
+  localLesson("raohe", "cafe", "Raohe Night Market", "饒河夜市，排隊買的是什麼？", "走進饒河街夜市，你聞到烤餅香。前面的人似乎很熟這一攤，你想問問餡料和辣度。", [
+    ["What’s everyone lining up for?", "大家在排什麼呀？"],
+    ["Pepper buns. They bake them against the inside wall of a hot oven.", "胡椒餅。餅是貼在熱爐內壁烤的。"],
+    ["What’s in them? Are they very spicy?", "裡面包什麼？會很辣嗎？"],
+    ["These have pork and spring onions. You can really taste the black pepper.", "這家的內餡是豬肉和青蔥，黑胡椒味很明顯。"],
+  ], "先問 What’s everyone lining up for? 就能從排隊聊起。spicy 可能指辣椒的辣，peppery 則能更精確地形容胡椒的辛香。各攤餡料不同，直接問攤主最清楚。", "換成你帶朋友逛夜市。用英文介紹胡椒餅的酥脆外皮和多汁內餡。", "It’s a pepper bun. It’s crispy on the outside and juicy on the inside."),
+  localLesson("dihua", "friends", "Dihua Street", "迪化街，聊過年採買的回憶", "和台北朋友走過迪化街的紅磚拱廊，看到店家擺出一袋袋乾貨。你想知道這條街對他有什麼意義。", [
+    ["Did you come here much when you were little?", "你小時候常來這裡嗎？"],
+    ["Every year before Lunar New Year. My grandma used to bring me here.", "每年過年前都來。我阿嬤以前都會帶我來。"],
+    ["What did you two usually buy?", "你們兩個通常會買些什麼？"],
+    ["Dried mushrooms for her soup, and she’d always let me pick a sweet.", "買乾香菇讓她煮湯，然後她總會讓我挑一顆糖。"],
+  ], "迪化街的年貨和乾貨是很好的聊天線索。used to 後接原形動詞，能帶出以前的習慣。再用 you two 接住對方剛提到的家人。", "朋友提到以前會和爸爸來買茶，問他們以前都買哪種茶。", "What kind of tea did you and your dad use to buy here?"),
+
+  localLesson("xintiandi", "travel", "Xintiandi", "上海新天地，石庫門有什麼故事？", "你在新天地的露天座位喝咖啡，注意到巷子裡一道道石頭門框。同行的上海朋友也停下來看。", [
+    ["What do you call these houses with the stone doorframes?", "這些有石頭門框的房子叫什麼？"],
+    ["They’re called shikumen. These lanes used to be full of families.", "叫石庫門。這些弄堂以前住了很多人家。"],
+    ["If I wanted to see a quieter side of Xintiandi, where would you take me?", "如果想看看新天地比較安靜的一面，你會帶我去哪裡？"],
+    ["I’d start with the little lane behind this café. Look up at the brickwork.", "我會從這間咖啡館後面的小巷開始。抬頭看看那些磚砌的細節。"],
+  ], "新天地把石庫門建築和現代商店放在同一片街區。先用 What do you call…? 問在地名稱，再加 quieter 或 livelier，說出自己喜歡的氣氛。", "你想拍老建築，請朋友推薦一條適合拍照的弄堂。", "Which lane would you recommend for photos of the old buildings?"),
+  localLesson("shengjian", "cafe", "Shengjian", "上海生煎，怎麼吃才不狼狽？", "一盤生煎剛端上桌，朋友提醒你別急著一口咬下。", [
+    ["Are these the same as soup dumplings?", "這跟小籠包一樣嗎？"],
+    ["Not quite. These are shengjian. They’re pan-fried, so the bottoms get crispy.", "不太一樣。這是生煎，用鍋煎的，所以底部會變脆。"],
+    ["How do you eat one without getting soup everywhere?", "怎麼吃才不會讓湯汁噴得到處都是？"],
+    ["I let it cool a little, then take a tiny bite on the side.", "我會先放涼一點，再從側面咬一小口。"],
+  ], "用 pan-fried 描述煎法，crispy 描述口感。How do you… without 加動名詞，可以輕鬆請教對方的小訣竅。", "換你向第一次吃生煎的朋友解釋，底部是脆的，裡面有熱湯。", "The bottom is crispy, and there’s hot broth inside. Let it cool a bit first."),
+  localLesson("creek", "friends", "Suzhou Creek", "外灘逛過了，上海還能去哪裡？", "傍晚和上海同事喝完咖啡，你想找一段能慢慢走、邊走邊聊的路。", [
+    ["I’ve already been to the Bund. Where else would you go for an evening walk?", "我已經去過外灘了。想傍晚散步，你還會去哪裡？"],
+    ["I like walking along Suzhou Creek, especially around sunset.", "我喜歡沿著蘇州河走，尤其是日落前後。"],
+    ["What do you like most about it?", "你最喜歡那裡的哪一點？"],
+    ["The old bridges and the lights on the water. I always slow down there.", "老橋和水面上的燈影。我每次到那裡都會不自覺放慢腳步。"],
+  ], "英文裡上海的蘇州河常叫 Suzhou Creek。先交代去過哪裡，再問 Where else…?，最後用 What do you like most about it? 從景點聊到個人感受。", "你只有半小時，問同事最推薦沿蘇州河走哪一段。", "If I only have half an hour, which part of Suzhou Creek would you recommend?"),
+  localLesson("singapore", "work", "Marina Bay", "濱海灣，散步還是直接回飯店？", "會議結束了，離晚餐還有半小時。你想邀新加坡同事沿著濱海灣走一小段，也給對方先回飯店休息的選擇。", [
+    ["We’ve got half an hour before dinner. Fancy a walk along the waterfront?", "晚餐前還有半小時。想沿著水邊走走嗎？"],
+    ["Sure. We could head towards the Helix Bridge.", "好啊，我們可以往螺旋橋那邊走。"],
+    ["Sounds good. Is there a spot you like for sunset photos?", "好啊。你有沒有喜歡拍夕陽的地方？"],
+    ["I like the view from the bridge. You get the whole skyline in the shot.", "我喜歡橋上的景色。整片天際線都能拍進去。"],
+  ], "從濱海灣的散步路線聊到對方喜歡的風景。Fancy a walk? 適合熟悉的同事。第一次見面的客戶可以改用 Would you like to…?，再讓對方選擇。", "你第一次接待這位客戶。問他想沿著濱海灣走走，還是直接回飯店。", "Would you like to take a walk around Marina Bay, or would you prefer to head straight back to the hotel?"),
+  localLesson("chope", "friends", "Hawker Centre", "小販中心，這包面紙是誰的？", "午餐時間，你和朋友端著餐盤找位子。桌邊沒有人，桌上卻放著一包面紙。你先問問隔壁桌的人。", [
+    ["Excuse me, is anyone sitting here?", "不好意思，這裡有人坐嗎？"],
+    ["See that packet of tissues? I think someone’s saving this table.", "有看到那包面紙嗎？我想這桌有人留位了。"],
+    ["Oh, is that what people mean when they say “chope a table”?", "喔，這就是大家說的「chope a table」嗎？"],
+    ["That’s right. You can join us if you like. We’ve got two seats here.", "對呀。你們願意的話可以跟我們併桌，這裡有兩個位子。"],
+  ], "在新加坡，chope 是口語的「佔位」。看到面紙包，可能有人先留了位置。拿不準時，用 Is this seat taken? 問一句，比直接挪開東西更有禮貌。", "你和朋友找到兩張空椅子。先確認位子有沒有人，再問能不能併桌。", "Are these two seats taken? Would you mind if we joined you?"),
+  localLesson("kopi", "cafe", "Kopitiam", "咖椰吐司配什麼咖啡？", "在新加坡的傳統咖啡店，你點好咖椰吐司，想喝一杯不加奶、也不另外加糖的黑咖啡。", [
+    ["How do I order black coffee without sugar here?", "在這裡，無糖黑咖啡怎麼點？"],
+    ["Ask for kopi O kosong.", "點 kopi O kosong 就可以了。"],
+    ["So if I just say kopi O, does it come with sugar?", "所以如果我只說 kopi O，會加糖嗎？"],
+    ["Yes, usually. Just add “kosong” if you don’t want any sugar.", "對，通常會。不想加糖就再說一聲 kosong。"],
+  ], "kopi O 通常是加糖的黑咖啡，kopi O kosong 則不另外加糖。聽到陌生的點餐用語，可以用 Does it come with…? 確認店家通常會加什麼。", "改點外帶。先用在地說法點一杯咖啡，再用英文確認不加奶、不加糖。", "One kopi O kosong to go, please. That’s black coffee with no added sugar, right?"),
+  localLesson("joochiat", "travel", "Joo Chiat", "如切街區，看懂彩色店屋", "你和朋友走在加東、如切一帶。粉彩外牆和花磚很吸睛，你想多了解店屋，也想拍張照片。", [
+    ["What do you call these colourful buildings?", "這些色彩繽紛的建築叫什麼？"],
+    ["They’re shophouses. Look at the floral tiles below the windows.", "這些是店屋。你看窗戶下方那些花磚。"],
+    ["Do people still live here, or are they all shops now?", "這裡現在還有人住嗎？還是都改成店面了？"],
+    ["Some are still homes. Let’s take a photo from across the street.", "有些還是住家。我們到街對面拍張照吧。"],
+  ], "shophouse 是「店屋」。加東、如切一帶可以看到土生華人風格的裝飾，也有居民在這裡生活。拍照時留在公共空間，別擋住出入口。", "你想拍整排店屋，又不想擋到門口，邀朋友到對街拍。", "Shall we take a photo of the whole row from across the street? I don’t want to block the doorway."),
+);
+
+export function cityOf(id) {
+  return cities.find(c => c.lesson === id || c.topics.includes(id));
+}
+
+export function cityLessons(city) {
+  return [city.lesson,...city.topics].map(id => lessons.find(l => l.id === id));
 }

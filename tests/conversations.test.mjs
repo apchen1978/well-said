@@ -1,15 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {chapters, lessons, cities} from "../codex/js/conversations.js";
+import {chapters, lessons, cities, cityLessons, cityOf} from "../codex/js/conversations.js";
 import {KEY, inChapter, chapterOf, nextLesson, progress, remember, homeChapters, homeConversation} from "../codex/js/conversation-progress.js";
 
 test("four complete conversation topics with unique routes and bilingual exchanges",()=>{
   assert.equal(chapters.length,4);
-  assert.equal(lessons.length,22);
-  assert.equal(new Set([...chapters,...lessons].map(x=>x.id)).size,26);
+  assert.equal(lessons.length,35);
+  assert.equal(new Set([...chapters,...lessons].map(x=>x.id)).size,lessons.length+chapters.length);
   chapters.forEach((chapter,i)=>{
-    assert.equal(inChapter(i).length,[6,5,5,6][i]);
+    assert.equal(inChapter(i).length,[10,9,9,7][i]);
     for(const lesson of inChapter(i)){
       assert.equal(chapterOf(lesson),chapter);
       assert.equal(lesson.lines.length,4);
@@ -75,5 +75,37 @@ test("each cover opens its own bilingual lesson without changing course progress
   }
   assert.equal(data.get(KEY),before);
   assert.match(homeConversation(),/#train/);
-  assert.deepEqual(chapters.flatMap((_,i)=>inChapter(i)),lessons);
+  assert.deepEqual(new Set(chapters.flatMap((_,i)=>inChapter(i))),new Set(lessons));
+});
+
+test("city walks each contain four distinct illustrated topics and a learner-led exchange",()=>{
+  const ids=new Set();
+  for(const city of cities){
+    const group=cityLessons(city);
+    assert.equal(group.length,4);
+    assert.ok(homeConversation(city.lesson).includes('#city-'+city.en.toLowerCase()+'" class="cover-go"'));
+    for(const l of group){
+      assert.equal(cityOf(l.id),city);
+      ids.add(l.id);
+      if(l.id===city.lesson)continue;
+      assert.ok(l.speakFirst && l.place);
+      assert.match(l.lines[0][0],/\?/);
+      const bytes=readFileSync(new URL("../codex/images/city-"+l.id+".webp",import.meta.url));
+      assert.equal(bytes.toString("ascii",8,12),"WEBP");
+      assert.ok(bytes.length<100000);
+    }
+  }
+  assert.equal(ids.size,16);
+});
+
+test("Singapore appends four sessions without moving the original routes or losing progress",()=>{
+  const saved=JSON.stringify({done:lessons.slice(0,31).map(l=>l.id),last:"creek",revisit:["taipei101"]});
+  globalThis.localStorage={getItem:k=>k===KEY?saved:null};
+  const state=progress();
+  assert.equal(state.done.length,31);
+  assert.deepEqual(state.revisit,["taipei101"]);
+  assert.equal(nextLesson(state).id,"singapore");
+  assert.deepEqual(cityLessons(cityOf("singapore")).map(l=>l.id),["singapore","chope","kopi","joochiat"]);
+  assert.match(homeConversation("singapore"),/#city-singapore/);
+  assert.match(homeChapters(),/31 \/ 35/);
 });

@@ -1,4 +1,4 @@
-import { chapters, lessons, cities, cityImage } from "./conversations.js";
+import { chapters, lessons, cities, cityImage, cityOf, cityLessons } from "./conversations.js";
 import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.js";
 import * as audio from "./audio.js";
@@ -12,10 +12,44 @@ const action = (key, text) => `<button class="primary" data-do="${key}">${text} 
 const lessonLink = (l,label) => `<a class="primary" href="#${l.id}">${label} <span aria-hidden="true">→</span></a>`;
 const directory = '<a class="directory" href="#all">← 全部生活會話</a>';
 
+const cityHash = city => "#city-" + city.en.toLowerCase();
+const cityBack = city => city
+  ? `<a class="directory" href="${cityHash(city)}">← ${city.name}的話題</a>`
+  : directory;
+function cityNav(city) {
+  return `<nav class="town-nav" aria-label="選擇城市">${cities.map(c=>`
+    <a href="${cityHash(c)}" ${c===city?'aria-current="page"':""}>${c.name} <i lang="en">${c.en}</i></a>`).join("")}</nav>`;
+}
+
+function illustration(l, city) {
+  if(l.id!==city.lesson)return `<img src="images/city-${l.id}.webp" width="504" height="332" alt="">`;
+  return `<img src="images/${city.art}-480.webp" srcset="${cityImage(city)}" sizes="(max-width:760px) 100vw,740px" alt="${city.alt}">`;
+}
+
+function cityPage(city) {
+  const state=progress();
+  const group=cityLessons(city);
+  root.innerHTML=`${directory}
+    ${cityNav(city)}
+    <div class="town-title"><h1>${city.name}街頭會話</h1><span>已完成 ${group.filter(l=>state.done.includes(l.id)).length} / ${group.length}</span></div>
+    <p>挑個地方，聽聽在地人怎麼接話。每堂約 3 分鐘。</p>
+    <div class="town-places">${group.map(l=>`<a href="#${l.id}">
+      ${illustration(l,city)}
+      <div><small lang="en">${l.place || city.en}</small><strong>${l.title}</strong>
+      <span lang="en">${l.lines[l.speakFirst?0:1][0]}</span>
+      <b>${state.current===l.id?"繼續練習":state.done.includes(l.id)?"已完成 · 再練":"開始對話"} →</b></div>
+    </a>`).join("")}</div>`;
+  focusTitle();
+}
+
+// City questions start with the learner. Keep the hidden line and its voice in sync.
+const myTurn = i => item.speakFirst ? i%2===0 : i%2===1;
+
 function index(chapter, review) {
   const state = progress();
   root.innerHTML = `<div class="shelf-title"><h1>生活會話</h1><span>已完成 ${state.done.length} / ${lessons.length} 課</span></div>
     <p>每課約 3 分鐘。挑一個今天會用到的情境，照自己的速度練。</p>
+    ${cityNav()}
     <nav class="chapter-nav" aria-label="會話主題">${[["all","全部"],...chapters.map(c=>[c.id,c.title]),["review","再練 · "+state.revisit.length]].map(([id,title])=>
       `<a href="#${id}" ${id===(review?"review":chapter?.id||"all")?'aria-current="page"':""}>${title}</a>`).join("")}</nav>
     ${review && !state.revisit.length ? "<p>完成一課後，按「加入再練」就能在這裡找到它。</p>" : ""}
@@ -28,7 +62,7 @@ function index(chapter, review) {
 // Only authored lesson data reaches the templates. Drafts stay in the learner's hands.
 function line(i,hidden=false) {
   const [en,zh]=item.lines[i];
-  const mine=i%2===1;
+  const mine=myTurn(i);
   const example=`<p lang="en">${en}</p>`;
   return `<div class="exchange ${mine?"mine":""}"><div class="line"><b>${mine?"你":"對方"}</b>${hidden?"":listen(i,"聽這句")}</div>
     ${hidden ? `<p>${zh}</p><details><summary>看英文說法</summary>${example}${listen(i,"聽這句")}</details>` : example+'<p>'+zh+'</p>'}</div>`;
@@ -37,8 +71,8 @@ function activity() {
   if(step===0)return `<div class="tools">${listen("all","聽完整對話")}<label><input type="checkbox" id="slow" ${slower?"checked":""}> 慢速</label></div>
     ${item.lines.map((_,i)=>line(i)).join("")}
     <div class="takeaway"><b>這樣說的原因</b><p>${item.tip}</p></div>`;
-  if(step===1)return `<p class="instruction">先聽對方說，再看中文自己接話。說完展開英文，對照哪裡可以更自然。</p>
-    ${item.lines.map((_,i)=>line(i,i%2===1)).join("")}`;
+  if(step===1)return `<p class="instruction">${item.speakFirst?"這次你先開口。看中文問一句，聽對方怎麼回答，再接著問。":"先聽對方說，再看中文自己接話。"}說完展開英文，對照哪裡可以更自然。</p>
+    ${item.lines.map((_,i)=>line(i,myTurn(i))).join("")}`;
   return `<div class="challenge"><b>這次換你說</b><h2>${item.cue}</h2>
     <p>先說出自己的版本，再看下面的例句。不用逐字相同。</p>
     <label class="draft">想把自己的說法寫下來嗎？<textarea rows="2" lang="en" placeholder="選填，離開這一步就會清除"></textarea></label>
@@ -57,7 +91,7 @@ async function play(button) {
   stop();
   if(repeat)return;
   const key=button.dataset.play;
-  const lines=item.lines.map(([text],i)=>({speaker:i%2?"M":"W",text,gap:350}));
+  const lines=item.lines.map(([text],i)=>({speaker:myTurn(i)?"M":"W",text,gap:350}));
   const script=key==="all"?lines:key==="example"?[{speaker:"M",text:item.example}]:[lines[Number(key)]];
   playing={button,original:button.innerHTML};
   const run=playing;
@@ -78,11 +112,11 @@ async function play(button) {
 function showStep() {
   stop();
   const chapter=chapterOf(item);
-  const city=cities.find(c=>c.lesson===item.id);
+  const city=cityOf(item.id);
   const state=progress();
   const saved=remember({...state,current:item.id,step});
-  root.innerHTML=`${directory}
-    ${city && step===0 ? `<figure class="city-scene"><img src="images/${city.art}-480.webp" srcset="${cityImage(city)}" sizes="(max-width:760px) 100vw,740px" alt="${city.alt}"><figcaption>${city.name} · ${city.en}</figcaption></figure>` : ""}
+  root.innerHTML=`${cityBack(city)}
+    ${city && step===0 ? `<figure class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.en}</figcaption></figure>` : ""}
     <div class="lesson-head"><div><b>${chapter.title}　/　${number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${city && step===0 ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
@@ -115,9 +149,10 @@ function finish() {
     const now=Date.now();
     saveDaily(addMinutes(loadDaily(),lessonMinutes(now-active,now,3)));
   }
-  const next=nextLesson(state);
-  root.innerHTML=`${directory}<section class="celebrate">
-    <span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>
+  const city=cityOf(item.id);
+  const next=(city && cityLessons(city).find(l=>!state.done.includes(l.id))) || nextLesson(state);
+  root.innerHTML=`${cityBack(city)}<section class="celebrate">
+    ${city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
     <b>${saved?"已完成 "+state.done.length+" / "+lessons.length+" 課":"這次的進度無法儲存"}</b>
     <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
     <p lang="en">${item.example}</p>${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
@@ -144,6 +179,8 @@ function route(){
   active=0;
   started=null;
   if(!item){
+    const city=cities.find(c=>cityHash(c)==="#"+id);
+    if(city)return cityPage(city);
     index(chapters.find(c=>c.id===id),id==="review");
     focusTitle();
     return;
