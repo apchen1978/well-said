@@ -246,8 +246,8 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 }
 
 /* Each destination opens its own lesson. No automatic image rotation. */
-.city-picker {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:26rem;gap:6px;margin:18px 0 12px}
-.city-picker button {min-height:44px;padding:6px 1px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;cursor:pointer;font:600 .94rem/1.35 system-ui;color:var(--ink-life)}
+.city-picker {display:flex;flex-wrap:wrap;max-width:27rem;gap:6px;margin:18px 0 12px}
+.city-picker button {flex:1 1 auto;min-height:44px;padding:6px 1px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;cursor:pointer;font:600 .94rem/1.35 system-ui;color:var(--ink-life)}
 .city-picker span {display:block;font:italic .92rem var(--book)}
 .city-picker button[aria-pressed=true] {color:var(--paper);background:var(--ink-life);border-color:var(--ink-life)}
 .city-picker button:hover {border-color:var(--sea)}
@@ -261,7 +261,7 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
  .city-picker span {font-size:.85rem}
 }
 @media (min-width:701px) and (max-width:960px){
- .cover-watercolor {object-fit:contain;width:59%;right:-3%}
+ .cover-watercolor {object-fit:contain;width:59%;right:max(-3%, -24px)}
 }
 @media(max-width:700px){
  .home-header .cover-copy .home-intro {margin:6px 0 12px;min-height:3.3em}
@@ -270,7 +270,8 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 
 /* City walks */
 .town-nav,.town-title {display:flex;align-items:center;gap:8px;margin:12px 0}
-.town-nav a {flex:1;min-width:0;justify-content:center;gap:6px;border:1px solid var(--rule);border-radius:10px}
+.town-nav a {flex:1;min-width:min-content;justify-content:center;gap:6px;border:1px solid var(--rule);border-radius:10px}
+.town-nav {flex-wrap:wrap}
 .town-nav i,.town-places small {font:italic 1rem/1.3 var(--book)}
 .town-nav a[aria-current] {background:var(--ink-life);color:var(--paper)}
 .town-nav a:hover,.town-places a:hover {border-color:var(--sea)}
@@ -288,19 +289,22 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 .town-places a:focus-visible {outline-offset:-4px}
 .town-keepsake img {width:min(320px,100%);height:auto;border-radius:14px;margin:12px 0}
 .city-scene.local-view img {object-position:center 6%}
-@media(max-width:600px){
+@media(max-width:760px){
+  .town-nav {gap:6px}
   .town-nav a {flex-direction:column;gap:0;padding:5px 0;font-size:.94rem}
-  .town-nav i {font-size:.87rem}
+  .town-nav i {font-size:.85rem}
+}
+@media(max-width:600px){
   .town-places {grid-template-columns:1fr;gap:12px}
   .town-places a {display:grid;grid-template-columns:34% 1fr}
   .town-places img {height:100%;min-height:136px;object-position:50% 50%}
   /* Keep both people visible in the wide conversation scenes. */
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"]) {display:flex}
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"]) img {height:auto;aspect-ratio:2.4;object-position:center 16%}
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"]) div {display:grid;grid-template-columns:1fr auto;column-gap:6px}
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"]) b {grid-area:1/2/3/3;align-self:center;margin:0}
-  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"]) span {grid-column:1/-1;margin:2px 0 0}
-  .town-places a:is([href="#coffee"],[href="#singapore"]) img {aspect-ratio:1.95;object-position:center 32%}
+  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"]) {display:flex}
+  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"]) img {height:auto;aspect-ratio:2.4;object-position:center 16%}
+  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"]) div {display:grid;grid-template-columns:1fr auto;column-gap:6px}
+  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"]) b {grid-area:1/2/3/3;align-self:center;margin:0}
+  .town-places a:is([href="#shanghai"],[href="#coffee"],[href="#singapore"],[href="#seoul"]) span {grid-column:1/-1;margin:2px 0 0}
+  .town-places a:is([href="#coffee"],[href="#singapore"],[href="#seoul"]) img {aspect-ratio:1.95;object-position:center 32%}
   .town-places a div {padding:12px;gap:4px}
   .town-places strong {font-size:1rem;text-wrap:balance}
   .town-places span {font-size:1rem;line-height:1.32}
@@ -312,9 +316,16 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a {background:#172f41}
 }
 
-@media (max-width:365px), (min-width:701px) and (max-width:805px) {
-  .city-picker,.town-nav {gap:4px}
-  .city-picker span,.town-nav i {font-size:.78rem}
+/* Leave enough room for bilingual names. Five cities wrap 3 + 2, six wrap 3 + 3. */
+.city-picker:has(:nth-child(6)) button {flex-basis:calc(33.333% - 6px)}
+@media(max-width:440px), (min-width:701px) and (max-width:960px) {
+  .city-picker button,.town-nav a {flex-basis:calc(33.333% - 6px)}
+  .city-picker span,.town-nav i {font-size:.87rem}
+}
+@media(min-width:441px) and (max-width:760px) {
+  .town-nav:has(:nth-child(6)) a {flex-basis:calc(33.333% - 6px)}
+}
+@media (max-width:380px) {
   .town-title h1 {font-size:1.4rem}
   .town-title span {font-size:.8rem}
 }
