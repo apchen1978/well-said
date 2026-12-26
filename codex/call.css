@@ -1,0 +1,65 @@
+/* The daily phone call. Green answers, red ends, coral is the learner's turn to speak. */
+.call-page { --ink-life:#fff3d8; --secondary:#c9dae3; --russet:#ffd1a0; --rule:#47627a; margin:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; background:radial-gradient(120% 70% at 50% 18%, #2a5b70, #102b40 62%, #0b2030); color:#fff3d8; font:1rem/1.65 system-ui,"Microsoft JhengHei",sans-serif; }
+.call-page * { box-sizing:border-box; }
+.call-page header { padding:14px 20px 0; }
+.call-page header a { display:inline-flex; align-items:center; min-height:44px; color:inherit; font:italic 700 1.5rem/1 Georgia,serif; text-decoration:none; }
+#call { flex:1; width:100%; max-width:480px; margin:0 auto; padding:8px 20px max(28px, env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; text-align:center; }
+#call h1 { margin:18px 0 4px; font:600 2.1rem/1.3 Georgia,"Songti TC","PMingLiU",serif; text-wrap:balance; }
+#call h1:focus { outline:0; }
+#call p { margin:4px 0; }
+.call-kicker { color:#c9dae3; font-variant-numeric:tabular-nums; letter-spacing:.06em; }
+.call-brief { max-width:22em; color:#dbe7ed; text-wrap:balance; }
+.call-note { color:#c9dae3; font-size:.92rem; text-wrap:balance; }
+.call-ring { position:relative; width:148px; height:148px; margin:28px 0 6px; }
+.call-ring::before, .call-ring::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid #98e1d5; opacity:0; }
+.call-face { position:relative; z-index:1; width:100%; height:100%; border-radius:50%; border:4px solid #fff3d8; background:url(images/everyday-scenes.webp) no-repeat 8% 0/300% 200%; }
+.call-face.scene-1 { background-position:92% 0; }
+.call-face.scene-2 { background-position:12% 100%; }
+.call-face.scene-3 { background-position:88% 100%; }
+.call-keys { display:flex; justify-content:space-around; width:100%; margin:auto 0 20px; padding-top:32px; }
+.call-key { display:grid; justify-items:center; gap:10px; min-width:96px; border:0; background:none; color:inherit; font:600 1rem/1.3 system-ui,sans-serif; text-decoration:none; cursor:pointer; }
+.call-key span { display:grid; place-items:center; width:74px; height:74px; border-radius:50%; color:#fff; background:#c8402b; box-shadow:0 5px 0 #862413; transition:transform .12s cubic-bezier(.3,1.6,.6,1), box-shadow .12s; }
+.call-key.is-off svg { transform:rotate(135deg); }
+.call-key.is-on span { background:#16804f; box-shadow:0 5px 0 #0a5232; }
+.call-key:active span { transform:translateY(4px); box-shadow:0 0 0 transparent; }
+.call-hang { margin-top:auto; padding-top:26px; }
+.call-hang span { width:62px; height:62px; }
+.call-state { min-height:1.7em; color:#98e1d5; font-size:1.1rem; font-weight:650; }
+#turn { width:100%; min-height:236px; margin-top:12px; }
+.call-say { display:flex; align-items:center; justify-content:center; width:100%; min-height:58px; margin:6px 0 16px; padding:10px 20px; border:0; border-radius:18px; background:#ffb59b; color:#3d1204; box-shadow:0 5px 0 #c0694b; font:750 1.08rem/1.4 system-ui,sans-serif; text-decoration:none; cursor:pointer; }
+.call-say.is-home { background:#98e1d5; color:#102638; box-shadow:0 5px 0 #4f9e92; }
+.call-asks { display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; }
+.call-asks > * { display:grid; place-content:center; gap:3px; min-height:62px; padding:10px 8px; border:0; border-radius:16px; background:#28495a; color:#e4f6f1; box-shadow:0 3px 0 #0c2231; font:650 1rem/1.35 system-ui,sans-serif; text-decoration:none; text-align:center; cursor:pointer; }
+.call-asks small { font:500 .84rem/1.35 Georgia,serif; color:#c9dae3; }
+:is(.call-say, .call-asks > *):active { transform:translateY(3px); box-shadow:0 0 0 transparent; }
+#turn summary { min-height:44px; margin-top:14px; padding:10px; color:#c9dae3; cursor:pointer; }
+.call-fallback { padding:10px 14px; border-radius:14px; background:#28495a; }
+.call-log { width:100%; margin:18px 0 6px; display:grid; gap:12px; text-align:left; }
+.call-log > div { padding:14px 16px; border-radius:18px 18px 18px 6px; background:#1b3f54; margin-right:20px; }
+.call-log .is-mine { margin:0 0 0 20px; border-radius:18px 18px 6px 18px; background:#4a3232; }
+.call-log b { color:#ffd1a0; font-size:.88rem; }
+.call-log p[lang=en] { font:500 1.24rem/1.42 Georgia,serif; }
+.call-log p:not([lang]) { color:#dbe7ed; }
+.call-log button { min-height:44px; padding:6px 0 0; border:0; background:none; color:#98e1d5; font:650 .95rem/1.4 system-ui; cursor:pointer; }
+.call-page :is(a, button, summary):focus-visible { outline:3px solid #ffd1a0; outline-offset:4px; border-radius:14px; }
+@media (prefers-reduced-motion:no-preference) {
+  .is-ringing .call-ring::before, .is-ringing .call-ring::after { animation:call-wave 2s ease-out infinite; }
+  .is-ringing .call-ring::after { animation-delay:.7s; }
+  .is-ringing .call-face { animation:call-shake 2s ease-in-out infinite; }
+  .is-ringing .is-on span { animation:call-hop 2s ease-in-out infinite; }
+  .is-speaking .call-ring::before, .is-speaking .call-ring::after { animation:call-wave 1.3s ease-out infinite; }
+  .is-speaking .call-ring::after { animation-delay:.45s; }
+}
+@media (prefers-reduced-motion:reduce) { .is-speaking .call-ring::before { opacity:1; inset:-8px; } }
+@keyframes call-wave { 0% { opacity:.75; transform:scale(1); } 100% { opacity:0; transform:scale(1.55); } }
+@keyframes call-shake { 0%,40%,100% { transform:rotate(0); } 8%,24% { transform:rotate(-4deg); } 16%,32% { transform:rotate(4deg); } }
+@keyframes call-hop { 0%,50%,100% { transform:translateY(0); } 12%,36% { transform:translateY(-6px); } }
+/* Seven days */
+.week-strip { width:100%; margin:18px 0; padding:16px 12px 12px; border-radius:18px; background:#1b3f54; }
+.week-strip ol { display:flex; justify-content:space-between; list-style:none; margin:0 0 10px; padding:0 4px; }
+.week-strip li { display:grid; justify-items:center; gap:4px; color:#c9dae3; }
+.week-strip i { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#2f5468; color:#102638; font:700 .95rem/1 system-ui; }
+.week-strip .is-on i { background:#f0bd76; }
+.week-strip .is-today i { outline:2px solid #f0bd76; outline-offset:2px; }
+.week-strip p { font-size:.92rem; text-wrap:balance; }
+.week-strip .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }

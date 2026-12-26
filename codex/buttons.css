@@ -60,3 +60,18 @@
   .take-dot { animation: none; }
   :is(.cover-go, .cover-review, .city-picker button, .btn, .cx-btn, .cx-option), .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]) { transition: none; }
 }
+
+/* Home: today's phone call */
+.call-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; margin: 18px 0 4px; padding: 14px 16px; border-radius: 20px; background: #123a4c; color: #fff3d8; text-decoration: none; box-shadow: 0 5px 0 #0a2431; transition: transform .12s ease, box-shadow .12s ease; }
+.call-card:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
+.call-card:hover { color: #fff3d8; filter: brightness(1.08); }
+.call-card-icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #16804f; color: #fff; }
+.call-card strong { display: block; font-size: 1.1rem; line-height: 1.4; }
+.call-card small { display: block; color: #d3e2e9; font-size: .88rem; line-height: 1.5; }
+.call-card > b { padding: 9px 15px; border-radius: 14px; background: #fff3d8; color: #123a4c; font-size: .96rem; white-space: nowrap; }
+.call-card.is-done .call-card-icon { background: #2f5468; }
+.call-card.is-done > b { background: #2f5468; color: #fff3d8; }
+@media (prefers-reduced-motion: no-preference) {
+  .call-card:not(.is-done) .call-card-icon svg { animation: call-buzz 2.4s ease-in-out 3; }
+}
+@keyframes call-buzz { 0%, 40%, 100% { transform: rotate(0); } 8%, 24% { transform: rotate(-14deg); } 16%, 32% { transform: rotate(14deg); } }
