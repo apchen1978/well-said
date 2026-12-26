@@ -35,7 +35,7 @@ function cityPage(city) {
     <p>挑個地方，聽聽在地人怎麼接話。每堂約 3 分鐘。</p>
     <div class="town-places">${group.map(l=>`<a href="#${l.id}">
       ${illustration(l,city)}
-      <div><small lang="en">${l.place || city.en}</small><strong>${l.title}</strong>
+      <div><small lang="en">${l.place || city.landmark || city.en}</small><strong>${l.title}</strong>
       <span lang="en">${l.lines[l.speakFirst?0:1][0]}</span>
       <b>${state.current===l.id?"繼續練習":state.done.includes(l.id)?"已完成 · 再練":"開始對話"} →</b></div>
     </a>`).join("")}</div>`;
@@ -116,7 +116,7 @@ function showStep() {
   const state=progress();
   const saved=remember({...state,current:item.id,step});
   root.innerHTML=`${cityBack(city)}
-    ${city && step===0 ? `<figure class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.en}</figcaption></figure>` : ""}
+    ${city && step===0 ? `<figure class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.landmark || city.en}</figcaption></figure>` : ""}
     <div class="lesson-head"><div><b>${chapter.title}　/　${number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${city && step===0 ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
