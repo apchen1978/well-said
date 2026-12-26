@@ -136,7 +136,7 @@ export const lessons = [
     ["By noon, London time.", "倫敦時間中午以前。"],
     ["Thanks. I’ll check with the team and get back to you today.", "謝謝。我跟團隊確認後今天回覆你。"],
   ], "by noon 指最晚中午。get back to you 是回覆對方，並沒有承諾資料一定能在期限前交付。", "想確認對方說的下午三點是否指台北時間。", "Just to clarify, do you mean three p.m. Taipei time?"),
-  lesson("shanghai", "上海外灘，和客戶約碰面", "你和同事走在上海外灘，客戶來電說找不到你們。你們決定用鐘樓和路燈當地標。", [
+  lesson("shanghai", "在外灘和客戶會合", "你和同事在外灘等客戶。對方來電問路，請用鐘樓和路燈說明你們在哪裡。", [
     ["I’m on the Bund, but I can’t see you. Where are you?", "我到外灘了，但沒看到你們。你們在哪裡？"],
     ["We’re on the riverside promenade, across from the clock tower.", "我們在江邊步道上，就在鐘樓對面。"],
     ["I can see the clock tower. Should I cross the street?", "我看得到鐘樓。我需要過馬路嗎？"],
@@ -153,7 +153,7 @@ export const lessons = [
 export const cities = [
   { lesson: "coffee", preview: "從咖啡館聊到泰特現代藝術館，逛逛波羅市場，再沿泰晤士河散步。", topics: ["tate","borough","thames"], name: "倫敦", en: "London", art: "life-area-hero", alt: "倫敦街頭，兩人在咖啡館聊天", intro: "在倫敦點一杯燕麥奶拿鐵。內用還是外帶，你會怎麼回答？" },
   { lesson: "taipei", preview: "介紹蛋餅、問路去台北 101，或是聊聊饒河夜市的胡椒餅和迪化街的年貨。", topics: ["taipei101","raohe","dihua"], name: "台北", en: "Taipei", art: "life-taipei", alt: "遠處是台北 101，旅客在巷口早餐店買蛋餅和豆漿", intro: "台北巷口，旅客好奇你點了什麼。試著用英文介紹蛋餅和豆漿。" },
-  { lesson: "shanghai", preview: "在外灘碰面，問問新天地石庫門的故事，聊生煎和蘇州河畔的散步路線。", topics: ["xintiandi","shengjian","creek"], name: "上海", en: "Shanghai", art: "life-shanghai", alt: "上海外灘江邊的兩位同事，對岸是浦東天際線", intro: "上海外灘，客戶已經到了卻找不到你。用鐘樓和路燈約好碰面地點。" },
+  { lesson: "shanghai", preview: "在外灘碰面，到新天地看石庫門。吃完生煎，再沿著蘇州河散步。", topics: ["xintiandi","shengjian","creek"], name: "上海", en: "Shanghai", landmark: "The Bund", art: "life-shanghai-bund", alt: "兩位上海同事在外灘江邊交談，身後是黃浦江和浦東天際線", intro: "客戶到了外灘，卻找不到你。試著用鐘樓和路燈說清楚碰面地點。" },
   { lesson: "singapore", preview: "沿濱海灣散步，到小販中心找位子，點一杯咖啡，再逛如切的彩色店屋。", topics: ["chope","kopi","joochiat"], name: "新加坡", en: "Singapore", art: "life-singapore", alt: "新加坡濱海灣夕陽下，兩位同事沿水岸散步，對岸是金沙酒店與藝術科學博物館", intro: "會議剛結束，邀同事沿濱海灣散步，聊聊拍夕陽的好地方。" },
 ];
 
@@ -204,19 +204,19 @@ lessons.push(
     ["Dried mushrooms for her soup, and she’d always let me pick a sweet.", "買乾香菇讓她煮湯，然後她總會讓我挑一顆糖。"],
   ], "迪化街的年貨和乾貨是很好的聊天線索。used to 後接原形動詞，能帶出以前的習慣。再用 you two 接住對方剛提到的家人。", "朋友提到以前會和爸爸來買茶，問他們以前都買哪種茶。", "What kind of tea did you and your dad use to buy here?"),
 
-  localLesson("xintiandi", "travel", "Xintiandi", "上海新天地，石庫門有什麼故事？", "你在新天地的露天座位喝咖啡，注意到巷子裡一道道石頭門框。同行的上海朋友也停下來看。", [
+  localLesson("xintiandi", "travel", "Xintiandi", "新天地，石庫門的故事", "你在新天地的露天座位喝咖啡，注意到巷子裡一道道石頭門框。同行的上海朋友也停下來看。", [
     ["What do you call these houses with the stone doorframes?", "這些有石頭門框的房子叫什麼？"],
     ["They’re called shikumen. These lanes used to be full of families.", "叫石庫門。這些弄堂以前住了很多人家。"],
     ["If I wanted to see a quieter side of Xintiandi, where would you take me?", "如果想看看新天地比較安靜的一面，你會帶我去哪裡？"],
     ["I’d start with the little lane behind this café. Look up at the brickwork.", "我會從這間咖啡館後面的小巷開始。抬頭看看那些磚砌的細節。"],
   ], "新天地把石庫門建築和現代商店放在同一片街區。先用 What do you call…? 問在地名稱，再加 quieter 或 livelier，說出自己喜歡的氣氛。", "你想拍老建築，請朋友推薦一條適合拍照的弄堂。", "Which lane would you recommend for photos of the old buildings?"),
-  localLesson("shengjian", "cafe", "Shengjian", "上海生煎，怎麼吃才不狼狽？", "一盤生煎剛端上桌，朋友提醒你別急著一口咬下。", [
+  localLesson("shengjian", "cafe", "Shengjian", "生煎怎麼吃才不狼狽？", "一盤生煎剛端上桌，朋友提醒你別急著一口咬下。", [
     ["Are these the same as soup dumplings?", "這跟小籠包一樣嗎？"],
     ["Not quite. These are shengjian. They’re pan-fried, so the bottoms get crispy.", "不太一樣。這是生煎，用鍋煎的，所以底部會變脆。"],
     ["How do you eat one without getting soup everywhere?", "怎麼吃才不會讓湯汁噴得到處都是？"],
     ["I let it cool a little, then take a tiny bite on the side.", "我會先放涼一點，再從側面咬一小口。"],
   ], "用 pan-fried 描述煎法，crispy 描述口感。How do you… without 加動名詞，可以輕鬆請教對方的小訣竅。", "換你向第一次吃生煎的朋友解釋，底部是脆的，裡面有熱湯。", "The bottom is crispy, and there’s hot broth inside. Let it cool a bit first."),
-  localLesson("creek", "friends", "Suzhou Creek", "外灘逛過了，上海還能去哪裡？", "傍晚和上海同事喝完咖啡，你想找一段能慢慢走、邊走邊聊的路。", [
+  localLesson("creek", "friends", "Suzhou Creek", "逛過外灘，接著去哪裡？", "傍晚和上海同事喝完咖啡，你想找一段能慢慢走、邊走邊聊的路。", [
     ["I’ve already been to the Bund. Where else would you go for an evening walk?", "我已經去過外灘了。想傍晚散步，你還會去哪裡？"],
     ["I like walking along Suzhou Creek, especially around sunset.", "我喜歡沿著蘇州河走，尤其是日落前後。"],
     ["What do you like most about it?", "你最喜歡那裡的哪一點？"],
