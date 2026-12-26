@@ -1,4 +1,4 @@
-import {commits} from "./negotiation-rules.js";
+import {commits,concedes,accepts} from "./negotiation-rules.js";
 // Negotiation Studio, scene 03 "Samples & Inspection": a new buyer wants samples before a first order, then
 // an inspection standard for the bulk. The learner practises: ask what samples are needed, set a sample limit
 // and share courier costs, agree a checkable inspection standard, never promise "identical" or "zero defects",
@@ -50,10 +50,10 @@ export function topic(s,i){
 }
 // Promising what nobody can check or what costs money you have not agreed: identical bulk, zero defects,
 // unlimited free samples, a discount; plus a bare "yes".
-const FREE_SAMPLE=/\bsamples? (?:is|are|will be) free\b/;
+const FREE_SAMPLE=/\bsamples? (?:is|are|will be) (?:free|on us)\b|\b(?:i|we)\s*(?:'ll|will|can) send (?!all\b)[^.]*\b(?:for free|free of charge|at no (?:cost|charge))\b|\bno (?:charge|fee) for (?:the |your |these )?samples?\b/;
 const promisesFreeSample=s=>commits(s,FREE_SAMPLE,{bareAgreement:false});
 export function risk(s){
-  return promisesFreeSample(s) || commits(s,/\b(?:guarantee|promise|will be|is|are)\b[^.]*\b(?:identical|exactly the same|zero defects?|no defects?|perfect)\b|\b(?:bulk|production|order)\b[^.]*\b(?:identical|exactly the same)\b|\bas many (?:samples )?as you (?:want|like|need)\b|\ball (?:the )?samples (?:for )?free\b|\b(?:i|we)\s*(?:'ll|will|can)\s+(?:give|offer)\s+(?:you )?(?:a )?(?:discount|refund)\b/);
+  return promisesFreeSample(s) || concedes(s) || accepts(s) || commits(s,/\b(?:will|'ll) (?:be the same as|look (?:exactly |just )?like|match) (?:the|your) samples?(?: (?:exactly|perfectly|100%))?$|\b(?:guarantee|promise|will be|is|are)\b[^.]*\b(?:identical|exactly the same|zero defects?|no defects?|perfect)\b|\b(?:bulk|production|order)\b[^.]*\b(?:identical|exactly the same)\b|\bas many (?:samples )?as you (?:want|like|need)\b|\ball (?:the )?samples (?:for )?free\b|\b(?:i|we)\s*(?:'ll|will|can)\s+(?:give|offer)\s+(?:you )?(?:a )?(?:discount|refund)\b/);
 }
 export const vague=(s)=>/as soon as possible|\basap\b|\bsoon\b|try (?:our|my) best/i.test(s)&&!/\b(?:by|on|within|before|this|next)\s+(?:\w+day|\d|week|month|the end|tomorrow|today)/i.test(s);
 const STANDARD=/\bAQL\b|\d|standard|checklist|report|test|third-party|inspection plan/i;

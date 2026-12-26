@@ -1,5 +1,5 @@
 // Payment Terms: returning buyers, separate simulated orders. No actual approval.
-import {buyers as contacts, commits} from "./negotiation-rules.js";
+import {buyers as contacts, commits, accepts} from "./negotiation-rules.js";
 
 const roles=[
   ["重視週轉。想在飯店簽收後才開始算帳期。","Our hotel wants 90 days from site receipt, with no deposit. Can you agree?","飯店要從工地簽收後算 90 天，不付訂金。你能同意嗎？","Why does the start date matter if it's still 90 days?","一樣是 90 天，起算日有什麼差別？"],
@@ -53,10 +53,14 @@ export function topic(s,i){
   if(/start|receipt|sign|起算|簽收|帳期/i.test(s))return "clock";
   return keys[i];
 }
+// "We don't need a deposit" is worded as a negative but gives the deposit away.
+const waives=s=>(s.toLowerCase().replaceAll("’","'").match(/[^.!?;\n]+[.!?;\n]?/g)||[]).some(part=>
+  !part.endsWith("?") && !/\b(?:if|whether)\b/.test(part) &&
+  /\b(?:we|you)\s+(?:don't|do not|won't|will not) (?:need|have|require)(?: to pay)? (?:a|any|the) deposit\b|\bdeposit (?:isn't|is not|won't be) (?:needed|necessary|required)\b/.test(part));
 export function risk(s){
   // An invitation to discuss terms is not the seller accepting them.
   const statement=s.replace(/\b(?:could|can|may|would|shall|should)\s+(?:we|i|you)\s+/gi,"");
-  return commits(statement,/\b(?:we|i)\s*(?:'ll|will|can|hereby)?\s*(?:accept|approve|agree|waive|guarantee|allow|grant|do (?:net )?90)\b|\byou (?:can|may) (?:pay|skip)\b|\b(?:agreed|deal|no problem|consider it done|no deposit (?:is )?required|(?:terms|days) (?:are |is )?(?:fine|approved|acceptable)|that works for (?:us|me)|90 days works)\b/);
+  return accepts(statement) || waives(s) || commits(statement,/\b(?:we|i)\s*(?:'ll|will|can|could|would|'d)\s+(?:accept|approve|agree|waive|skip|drop|forgo|remove|do without|go without|live with|do (?:net )?90)\b|\b(?:we're|i'm|we are|i am) (?:happy|fine|ok|okay|good) with\b|\b90 days\b[^,]*\b(?:is|are) (?:fine|ok|okay|good|acceptable|no problem)\b|\b90 days\b[^,]*\bworks\b|\bno deposit(?:'s| is) (?:needed|necessary|fine|ok|okay|acceptable|no problem)\b|\b(?:we|i)\s*(?:'ll|will|can|hereby)?\s*(?:accept|approve|agree|waive|guarantee|allow|grant|do (?:net )?90)\b|\byou (?:can|may) (?:pay|skip)\b|\b(?:agreed|deal|no problem|consider it done|no deposit (?:is )?required|(?:terms|days) (?:are |is )?(?:fine|approved|acceptable)|that works for (?:us|me)|90 days works)\b/);
 }
 export function mood(s){
   if(risk(s)||/\basap\b|as soon as possible/i.test(s))return "skeptical";

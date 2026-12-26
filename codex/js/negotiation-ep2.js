@@ -1,4 +1,4 @@
-import {commits} from "./negotiation-rules.js";
+import {commits,concedes,promisesDate} from "./negotiation-rules.js";
 // Negotiation Studio, scene 02 "Late & Off-Color": the curtains arrived five days late and batch B does not
 // match the approved color. The learner practises owning the problem: acknowledge, get the facts, propose a
 // remedy, keep compensation and dates within authority, and close with a written next step.
@@ -51,7 +51,7 @@ export function topic(s,i){
 }
 // Promising money or dates you are not authorised to give.
 export function risk(s){
-  return commits(s,/\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|are able to)\s+(?:give\b(?! (?:you )?(?:an? )?(?:written )?update)|offer(?! (?:you )?(?:an? )?(?:update|review))|refund|pay|cover|credit|compensate|reimburse|absorb|guarantee|promise)\b|\b(?:i|we)\s*(?:'ll|will|can)\s+(?:deliver|ship|send (?:you )?(?:the )?(?:replacement|panels|curtains|goods|order|shipment))\b[^.]*\b(?:by|on|before|within|tomorrow|today|next)\b|\b(?:(?:you'll get|you get|we owe you|you'll receive) a full refund|(?:a )?full refund (?:is approved|will be issued)|^full refund$|free of charge|at no cost|you'll get|you get|guaranteed|we agree|no problem|consider it done)\b/i);
+  return concedes(s) || promisesDate(s) || commits(s,/\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|are able to)\s+(?:give\b(?! (?:you )?(?:an? )?(?:written )?update)|offer(?! (?:you )?(?:an? )?(?:update|review))|refund|pay|cover|credit|compensate|reimburse|absorb|guarantee|promise)\b|\b(?:i|we)\s*(?:'ll|will|can)\s+(?:deliver|ship|send (?:you )?(?:the )?(?:replacement|panels|curtains|goods|order|shipment))\b[^.]*\b(?:by|on|before|within|tomorrow|today|next)\b|\b(?:(?:you'll get|you get|we owe you|you'll receive) a full refund|(?:a )?full refund (?:is approved|will be issued)|^full refund$|free of charge|at no cost|you'll get|you get|guaranteed|we agree|no problem|consider it done)\b/i);
 }
 export const blame=(s)=>/not our fault|isn't our fault|your fault|(?:shipping|forwarding|logistics) company(?:'s| was| is)|forwarder's fault|blame/i.test(s.replaceAll("’","'"));
 export const vague=(s)=>/try (?:our|my) best|as soon as possible|\basap\b/i.test(s)&&!/\b(?:by|on|within|before)\s+(?:\w+day|\d|the end|next|tomorrow|today)/i.test(s);
