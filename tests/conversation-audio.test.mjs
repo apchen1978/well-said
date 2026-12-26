@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { lessons, cityOf, conversationLocale, conversationRecording } from "../codex/js/conversations.js";
+
+const read = name => readFileSync(new URL("../codex/" + name, import.meta.url));
+const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
+const bank = JSON.parse(read("audio/manifest.json"));
+
+test("every conversation take matches its text, speaker order and the listening bank's accent pair", () => {
+  assert.equal(Object.keys(manifest).length, lessons.length);
+  for (const item of lessons) {
+    const uk = cityOf(item.id)?.en === "London";
+    assert.equal(conversationLocale(item), uk ? "en-GB" : "en-US");
+    const dialog = Object.values(bank.groups).find(g =>
+      g.accent === (uk ? "UK" : "US") && g.roles.includes("W") && g.roles.includes("M")
+    );
+    assert.ok(dialog);
+    const { voices, transcript, audio } = manifest[item.id];
+    const text = [...item.lines.map(([en])=>en), item.example];
+    assert.equal(transcript, createHash("sha256").update(JSON.stringify(text)).digest("hex"),item.id);
+    const first = item.speakFirst ? "M" : "W";
+    const other = first === "M" ? "W" : "M";
+    assert.deepEqual(voices, [first,other,first,other,"M"].map(role=>
+      dialog.voices.find(v=>v.role===role).voice
+    ));
+    const hash = createHash("sha256");
+    let turns = 0;
+    for (const key of ["0","1","2","3","example","all"]) {
+      const bytes = read(conversationRecording(item,key));
+      assert.ok(bytes.length > 4000,item.id + " " + key);
+      assert.equal(bytes[0],0xff);
+      hash.update(bytes);
+      if (key==="all") {
+        // 48 kbps, three audible turn gaps, no long trailing pauses.
+        const extra = (bytes.length-turns)/6000;
+        assert.ok(extra > 1.4 && extra < 2.1,item.id);
+      } else if (key!=="example") turns+=bytes.length;
+    }
+    assert.equal(hash.digest("hex"),audio,item.id);
+  }
+});
+
+test("slowing a conversation recording changes only the live clip",async()=>{
+  const players=[];
+  globalThis.Audio=class {
+    constructor(){players.push(this);}
+    play(){return Promise.resolve();}
+    pause(){}
+  };
+  globalThis.localStorage={getItem:()=>null};
+  const audio=await import("../codex/js/audio.js?city-rate");
+  const first=audio.playFile("clip.mp3",1);
+  audio.setRecordingRate(.86);
+  assert.equal(players[0].playbackRate,.86);
+  assert.equal(players[0].preservesPitch,true);
+  players[0].onended();
+  assert.equal(await first,true);
+  audio.setRecordingRate(1);
+  assert.equal(players[0].playbackRate,.86);
+  const second=audio.playFile("next.mp3");
+  assert.equal(players[1].playbackRate,1);
+  audio.stop();
+  assert.equal(await second,false);
+});

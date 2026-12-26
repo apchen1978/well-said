@@ -37,20 +37,27 @@ export function topic(s,i){
   if(/compar|spec|freight|fabric|規格|比較|運費/i.test(s))return "compare";
   return ["compare","compare","volume","approval","close"][i];
 }
-// Negation and approval apply to one clause, never to a later promise.
+// A seller's internal approval condition is different from a buyer's volume condition.
+// Split independent promises first, but keep "If finance approves, we can…" together.
+const APPROVAL_IF = /\b(?:if|once|after|when|until|as soon as)\s+(?!you(?:r)?\b)(?:[\w']+\s+){0,4}approv/i;
+const APPROVAL_TERM = /\b(?:subject to|pending|requires?|needs?|conditional on|contingent on)\s+(?!your\b)(?:(?:our|the|my|internal|prior|final|written|credit|finance|financial|team|department|management|manager|director|board|cfo)(?:'s)?\s+){0,5}approval\b/i;
+export const pendingApproval = text => APPROVAL_IF.test(text) || APPROVAL_TERM.test(text);
+export function unapprovedClauses(text){
+  return text.toLowerCase().replaceAll("’","'").split(/[!?;\n]|\.(?!\d)|\b(?:but|however|although|even if)\b/)
+    .flatMap(part=>part.split(/\band\s+(?=(?:we|i|the|you|all|our)\b)/))
+    .flatMap(part=>pendingApproval(part.trim().split(",")[0]) ? [part] :
+      part.split(/,\s*(?=(?:we|i|the|you|all|our)\b)/))
+    .filter(part=>!pendingApproval(part));
+}
+
 export function commits(s,pattern,{bareAgreement=true}={}){
-  const text=s.toLowerCase().replaceAll("’","'").trim();
-  if(/^(?:yes|sure|ok(?:ay)?|deal)[.! ]*$/.test(text))return bareAgreement;
-  return text.split(/[!?;\n]|\.(?!\d)|\b(?:but|however|although|even if)\b/)
-    // "Once finance approves, we can…" is still waiting for approval, whatever follows the comma.
-    .filter(part=>!/\b(?:if|once|after|when|until|as soon as)\s+(?!you\b)(?:[\w']+\s+){0,4}approv/.test(part))
-    .flatMap(part=>part.split(/(?:,|\band\b)\s*(?=(?:we|i|the|you|all|our)\b)/))
+  if(/^(?:yes|sure|ok(?:ay)?|deal)[.! ]*$/i.test(s.trim()))return bareAgreement;
+  return unapprovedClauses(s)
     .some(part=>{
       // "If we could…" and "Could we…" explore; only what is stated counts.
       const clause=part.trim().replace(/\bif\s+(?:i|we|the|that|your|\d).*$/,"").replace(/\b(?:could|can|shall|should|may) (?:we|i)\b/g,"");
       if(/\b(?:check|see|ask|confirm) (?:whether|if)\b/.test(clause))return false;
       if(/\b(?:cannot|can't|won't|isn't|aren't|not|never|unable to|don't|haven't|hasn't)\b/.test(clause))return false;
-      if(/\b(?:subject to approval|pending approval|requires? approval|needs? approval)\b/.test(clause))return false;
       return pattern.test(clause);
     });
 }
@@ -75,11 +82,29 @@ export const accepts=s=>commits(s,{test:clause=>ACCEPTS.test(clause.replace(/[,\
 const DATES=/\b(?:it|they|(?:the|your) (?:goods|order|shipment|curtains|replacements?|replacement panels|panels))\s*(?:'ll|will) (?:arrive|ship|be (?:there|delivered|shipped))\b[^.]*\b(?:by|on|before|within|tomorrow|today|next|in time)\b|\b(?:i|we)\s*(?:'ll|will|can) (?:still )?(?:keep|meet|hold|make|stick to) (?:to )?(?:the|that|your|this) (?:original )?(?:shipping |delivery |launch )?(?:date|schedule|deadline)\b|\b(?:the|that|your) (?:original )?(?:shipping |delivery )?(?:date|schedule) (?:is|stays|remains) (?:fine|ok|okay|no problem|the same|unchanged|safe)\b/;
 export const promisesDate=s=>commits(s,DATES,{bareAgreement:false});
 // Nothing in the line relates to the talk or to basic courtesy. The page asks once, then lets it through.
-const ON_TOPIC=/\d|\b(?:yes|no|not|ok|okay|sure|fine|deal|agreed?|thanks?|thank|please|sorry|apolog\w*|regret|hello|hi|understand|appreciate|afraid|unfortunately|can't|cannot|won't|could|would|may|let|price\w*|pric\w*|cost\w*|cheap\w*|expensive|budget|discount\w*|offer\w*|quot\w*|order\w*|volume\w*|quantit\w*|unit\w*|sampl\w*|fabric\w*|colou?r\w*|curtain\w*|panel\w*|wallcover\w*|material\w*|product\w*|collection|range|qualit\w*|spec\w*|test\w*|inspect\w*|standard\w*|defect\w*|aql|batch\w*|bulk|match\w*|photo\w*|picture\w*|replac\w*|refund\w*|compensat\w*|credit|pay\w*|paid|deposit|advance|invoice\w*|days?|weeks?|months?|dates?|time|today|tomorrow|friday|monday|tuesday|wednesday|thursday|ship\w*|deliver\w*|freight|courier|factory|mill|suppl\w*|customer\w*|client\w*|hotel\w*|buyer\w*|competitor\w*|market\w*|contract\w*|terms?|condition\w*|approv\w*|review\w*|check\w*|confirm\w*|compar\w*|manage\w*|boss|team|finance|colleague\w*|compan\w*|busines\w*|partner\w*|send|sent|email\w*|call|write|written|update\w*|plan\w*|propos\w*|suggest\w*|recommend\w*|discuss\w*|explain\w*|happen\w*|problem\w*|issue\w*|mistake\w*|delay\w*|late|soon|asap|help\w*|need\w*|ask\w*|know|look into|work\w*|possible|promise\w*|guarantee\w*|better|best|free|receipt|sign\w*|lading|risk\w*)\b/i;
-export const offTopic=s=>!ON_TOPIC.test(s.replaceAll("’","'"));
+const ON_TOPIC=/\d|\b(?:yes|no|not|ok|okay|sure|fine|deal|agreed?|thanks?|thank|please|sorry|apolog\w*|regret|hello|hi|understand|appreciate|afraid|unfortunately|can't|cannot|won't|could|would|may|let|price\w*|pric\w*|cost\w*|cheap\w*|expensive|budget|discount\w*|offer\w*|quot\w*|order\w*|volume\w*|quantit\w*|unit\w*|sampl\w*|fabric\w*|colou?r\w*|curtain\w*|panel\w*|wallcover\w*|material\w*|product\w*|collection|range|qualit\w*|spec\w*|test\w*|inspect\w*|standard\w*|defect\w*|aql|batch\w*|bulk|match\w*|photo\w*|picture\w*|replac\w*|refund\w*|compensat\w*|credit|pay\w*|paid|deposit|advance|invoice\w*|days?|weeks?|months?|dates?|time|bids?|bidding|bidders?|tenders?|ship\w*|deliver\w*|freight|courier|factory|mill|suppl\w*|customer\w*|client\w*|hotel\w*|buyer\w*|competitor\w*|market\w*|contract\w*|terms?|condition\w*|approv\w*|review\w*|check\w*|confirm\w*|compar\w*|manage\w*|boss|team|finance|colleague\w*|compan\w*|busines\w*|partner\w*|send|sent|email\w*|call|write|written|update\w*|plan\w*|propos\w*|suggest\w*|recommend\w*|discuss\w*|explain\w*|happen\w*|problem\w*|issue\w*|mistake\w*|delay\w*|late|soon|asap|help\w*|need\w*|ask\w*|know|look into|work\w*|possible|promise\w*|guarantee\w*|better|best|free|receipt|sign\w*|lading|risk\w*)\b/i;
+export function offTopic(s){
+  const text=s.replaceAll("’","'").trim();
+  if(/^(?:by |on )?(?:today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)[.!?]*$/i.test(text))return false;
+  return !ON_TOPIC.test(text);
+}
+
+// Only label detectable intent. A neutral response isn't evidence of approval.
+export function commitmentNote(s, risky){
+  if(risky){
+    if(/\b(?:if (?:you|your)|provided (?:that )?you|in exchange for|as long as you)\b/i.test(s))
+      return "附條件承諾 · 買方一旦做到，你可能就得履行。";
+    return "可能已承諾 · 先確認授權，再答應條件。";
+  }
+  if(pendingApproval(s))return "待核准提案 · 說清楚誰核准、何時回覆。";
+  if(/\b(?:could|would|can|may|shall) (?:we|you|i)\b|\b(?:what|which|how|when|who)\b[^?]*\?/i.test(s))
+    return "探詢 · 先釐清條件，尚未表示接受。";
+  return "";
+}
 export function risk(s){
   return concedes(s) || accepts(s) || promisesDate(s) || commits(s,/\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|shall|are able to|confirm)\s+(?:give\b(?! (?:you )?(?:an? )?(?:written )?update)|offer\b(?! (?:you )?(?:an? )?(?:update|review))|lower|reduce|take (?:off|\d)|match|cut|ship|deliver|guarantee|promise|confirm (?:the )?(?:discount|date))|\b(?:guaranteed|you can have|you get|you'll get|deal!|we agree|consider it done)\b/i);
 }
+const asksAboutBidders=s=>/\bwho (?:else )?is bidding\b|\bother bidders?\b/i.test(s);
 export function coach(s,i){
   const goal=topic(s,i);
   const [language,phrase,commercial]=guide[goal];
@@ -88,6 +113,7 @@ export function coach(s,i){
     /\b(can|could|would) you please kindly/i.test(s)?"please 和 kindly 留一個就好，問句會更自然。":
     /\b(can't|cannot|no way)\b/i.test(s)?"拒絕後補上一個你能做的動作，例如 I can check…，讓對話持續。":language;
   if(risk(s))return [correction,"I can request a review, but I can’t commit to a change yet.","買家可能把你的話當成正式承諾。下一句先澄清「可爭取」與「已核准」的差別。","先澄清權限，再談條件"];
+  if(asksAboutBidders(s))return ["可以問競標情況。若對方不方便透露名稱，改問比較基準。","Could you tell me how the bids compare on specifications and freight?","知道競爭者是誰，也不代表報價條件相同。先核對規格和運費。","不用追問供應商名稱，也能把價差問清楚。"];
   if(/better|quality/i.test(s)&&!/spec|test|sample|compar/i.test(s))return [correction,"I can’t offer a 10% discount, but could we compare the fabric specifications first?","只說品質好，買家很難向內部交代價差。先問對方用哪項規格比較，不要編造測試結果。","補一項可核對的依據"];
   return [correction,phrase,commercial,hints[Math.min(4,i+1)]];
 }
@@ -95,6 +121,7 @@ export function nextBuyer(s,i,b){
   if(i===4 && risk(s))return ["I’ll hold off on a decision until you confirm those terms in writing.","在你書面確認這些條件之前，我會暫緩決定。"];
   if(risk(s))return ["Before I pass that on, is this approved or still subject to review?","在我轉告團隊之前，這已經核准了，還是仍待確認？"];
   if(i===4)return ["Thank you. I’ll wait for written confirmation before making a decision.","謝謝。在做決定之前，我會等書面確認。"];
+  if(asksAboutBidders(s))return ["I can’t share their names, but we can compare the offers. Which details do you need?","我不方便透露他們的名字，但可以比較報價。你需要哪些細節？"];
   if(i===3)return ["What exactly will you check, and how will you get back to me?","你會確認哪些項目？要怎麼回覆我？"];
   if(i===2)return ["If we adjust the terms, can you still guarantee the original shipping date?","如果調整條件，你還能保證原出貨日嗎？"];
   if(i===1)return ["What would you need from us to reconsider the unit price?","重新討論單價前，你需要我們提供什麼？"];

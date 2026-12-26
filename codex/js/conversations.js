@@ -151,10 +151,10 @@ export const lessons = [
 ];
 
 export const cities = [
-  { lesson: "coffee", preview: "從咖啡館聊到泰特現代藝術館，逛逛波羅市場，再沿泰晤士河散步。", topics: ["tate","borough","thames"], name: "倫敦", en: "London", art: "life-london-cafe", alt: "倫敦街頭，一位女子托腮說話，對面的男子端著咖啡聆聽", intro: "在倫敦點一杯燕麥奶拿鐵。內用還是外帶，你會怎麼回答？" },
-  { lesson: "taipei", preview: "介紹蛋餅、問路去台北 101，或是聊聊饒河夜市的胡椒餅和迪化街的年貨。", topics: ["taipei101","raohe","dihua"], name: "台北", en: "Taipei", art: "life-taipei", alt: "遠處是台北 101，旅客在巷口早餐店買蛋餅和豆漿", intro: "台北巷口，旅客好奇你點了什麼。試著用英文介紹蛋餅和豆漿。" },
-  { lesson: "shanghai", preview: "在外灘碰面，到新天地看石庫門。吃完生煎，再沿著蘇州河散步。", topics: ["xintiandi","shengjian","creek"], name: "上海", en: "Shanghai", landmark: "The Bund", art: "life-shanghai-bund", alt: "兩位上海同事在外灘江邊交談，身後是黃浦江和浦東天際線", intro: "客戶到了外灘，卻找不到你。試著用鐘樓和路燈說清楚碰面地點。" },
-  { lesson: "singapore", preview: "沿濱海灣散步，到小販中心找位子，點一杯咖啡，再逛如切的彩色店屋。", topics: ["chope","kopi","joochiat"], name: "新加坡", en: "Singapore", art: "life-singapore-walk", alt: "新加坡濱海灣，兩位同事並肩散步，一同望向夕陽", intro: "會議剛結束，邀同事沿濱海灣散步，聊聊拍夕陽的好地方。" },
+  { lesson: "coffee", locale: "en-GB", preview: "從咖啡館聊到泰特現代藝術館，逛逛波羅市場，再沿泰晤士河散步。", topics: ["tate","borough","thames"], name: "倫敦", en: "London", art: "life-london-cafe", alt: "倫敦街頭，一位女子托腮說話，對面的男子端著咖啡聆聽", intro: "在倫敦點一杯燕麥奶拿鐵。內用還是外帶，你會怎麼回答？" },
+  { lesson: "taipei", locale: "en-US", preview: "介紹蛋餅、問路去台北 101，或是聊聊饒河夜市的胡椒餅和迪化街的年貨。", topics: ["taipei101","raohe","dihua"], name: "台北", en: "Taipei", art: "life-taipei", alt: "遠處是台北 101，旅客在巷口早餐店買蛋餅和豆漿", intro: "台北巷口，旅客好奇你點了什麼。試著用英文介紹蛋餅和豆漿。" },
+  { lesson: "shanghai", locale: "en-US", preview: "在外灘碰面，到新天地看石庫門。吃完生煎，再沿著蘇州河散步。", topics: ["xintiandi","shengjian","creek"], name: "上海", en: "Shanghai", landmark: "The Bund", art: "life-shanghai-bund", alt: "兩位上海同事在外灘江邊交談，身後是黃浦江和浦東天際線", intro: "客戶到了外灘，卻找不到你。試著用鐘樓和路燈說清楚碰面地點。" },
+  { lesson: "singapore", locale: "en-US", preview: "沿濱海灣散步，到小販中心找位子，點一杯咖啡，再逛如切的彩色店屋。", topics: ["chope","kopi","joochiat"], name: "新加坡", en: "Singapore", art: "life-singapore-walk", alt: "新加坡濱海灣，兩位同事並肩散步，一同望向夕陽", intro: "會議剛結束，邀同事沿濱海灣散步，聊聊拍夕陽的好地方。" },
 ];
 
 export function cityImage(city) {
@@ -254,4 +254,11 @@ export function cityOf(id) {
 
 export function cityLessons(city) {
   return [city.lesson,...city.topics].map(id => lessons.find(l => l.id === id));
+}
+
+export const conversationLocale = item => cityOf(item.id)?.locale ?? "en-US";
+
+// The offline media cache keys files by pathname. Change the folder when replacing published takes.
+export function conversationRecording(item, key) {
+  return `audio/conversations-v1/${item.id}-${key}.mp3`;
 }
