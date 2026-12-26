@@ -474,5 +474,54 @@
     ],
     "transcript": "ba99f69a800d41918d06302f2f63daffd57830728e2984e70554a66be93d9fe9",
     "audio": "1c6c253a5dec9807ea5de6fa9c82bd6795942abcdb3ff93b224acb4220c15fc3"
+  },
+  "dubai": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "67a96a18ea6999f48fed540335809fa5cc8845ec0cae835f0ffbd18af1e3d99d",
+    "audio": "0ae0fc210918d717323527c4dc1bbe6caa1eff7ae4d1091e7cb9418e55ed214d"
+  },
+  "souk": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "0d4b63144b5308f7fd299b95e37362e34f0ae44821116d4ec19c0f6f02ca3b84",
+    "audio": "68acd9e60a96d3a67674ffb1a5d1dc39fca5256e9e12332c351639b06b7f2d16"
+  },
+  "downtown": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "01a6c030767dbedfe9f7857e93386c30eb483c2a78b7277dafb88061e32c1a3c",
+    "audio": "864a7002bc880cdcd193381fb5a5d316a705d82e9d5482beca00991a51e78f67"
+  },
+  "mockroom": {
+    "voices": [
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "dbfdbe15a50931391bdae0dc831d1106ff78ddd6aba31e37a8ba37f7d05c0a71",
+    "audio": "05a648d65943034ea7460188412fb580d509b86c6810f5b0c86e56225e536221"
   }
 }
