@@ -165,6 +165,7 @@ export const cities = [
   { lesson:"shenzhen", locale:"en-US", preview:"在深圳灣看無人機，喝機器手臂做的咖啡。逛完華強北，到智慧客房試三種模式。", topics:["robocafe","huaqiang","smartsuite"], name:"深圳", en:"Shenzhen", art:"life-shenzhen-bay", alt:"深圳灣暮色中，兩位朋友抬頭看無人機在春筍大樓旁排成海豚", intro:"海邊的人群突然抬起頭。和朋友猜一猜，空中的光點會變成什麼？" },
   { lesson:"sydney", locale:"en-US", preview:"搭渡輪去曼利，點杯馥列白。從邦迪海岸聊到岩石區的露台聚會。", topics:["flatwhite","bondi","rocks"], name:"雪梨", en:"Sydney", art:"life-sydney-ferry", alt:"開往曼利的渡輪上，兩位乘客坐在木椅上聊天，船外是雪梨歌劇院的白色帆頂", intro:"在環形碼頭搭上往曼利的渡輪。你想拍歌劇院，怎麼跟旁邊的人開口？" },
   { lesson:"saopaulo", slug:"saopaulo", locale:"en-US", preview:"沿保利斯塔大道找美術館，分一個市場三明治。湖邊散步後，和家飾店主談試賣。", topics:["mercadao","ibirapuera","vila"], name:"聖保羅", en:"São Paulo", art:"life-saopaulo-paulista", alt:"保利斯塔大道上，兩位朋友走過聖保羅藝術博物館的紅色支柱，廣場上有人彈吉他", intro:"保利斯塔大道上，你和朋友都到了美術館。一個人在入口，一個人在樓下的露天廣場。" },
+  { lesson:"capetown", slug:"capetown", locale:"en-US", preview:"桌山起風，先去港邊吃烤魚。逛完美術館，再為海景客房挑織品。", topics:["waterfront","zeitz","watershed"], name:"開普敦", en:"Cape Town", art:"life-capetown-harbour", alt:"桌山頂上浮著一層白雲，兩位朋友在開普敦港邊迎風交談", intro:"在港邊望向桌山，山頂已經罩上一層雲。你和朋友想搭纜車，先確認今天的安排。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -618,6 +619,52 @@ lessons.push(
         ["Would those two weeks include delivery to our store?", "那兩週會包含送到我們店裡的時間嗎？","M2"],
       ],"within two weeks 是店主希望的時程。先查庫存與運送時間，再回答能否準時補到店。","向採購說明你要先查庫存和運送時間，才能確認到店日。","I’ll need to check stock and transit time before I can confirm a delivery date."),
     ],"slow sellers 是賣得慢的商品。聽到這個顧慮，可以問顧客喜歡什麼、先試多少，或賣完多久需要補貨。","另一間店想先試賣一個月。問店主打算用什麼標準決定是否再訂。","At the end of the month, how will you decide whether to place another order?"),
+  localLesson("capetown","travel","Table Mountain","桌山起風了，還搭得到纜車嗎？","你和朋友在開普敦港邊看見白雲漫過桌山。風愈來愈大，你們正打算出發。",[
+    ["Is the cable car still running in this wind?", "風這麼大，纜車還有開嗎？"],
+    ["Let me check. See that cloud spilling over the top? We call it the tablecloth.", "我查一下。看到那片從山頂垂下來的雲嗎？我們叫它桌布。"],
+    ["I can see why! If the wind picks up, shall we stay down here for lunch?", "真的很像！要是風再大一點，我們就留在港邊吃午餐好嗎？"],
+    ["Sounds good. We can check again after lunch.", "好啊。吃完午餐再查一次。"],
+  ],"桌山上的雲像一塊垂下來的桌布。朋友說 tablecloth，你可以用 I can see why! 接話。問交通工具是否仍在運行，可以說 Is it still running?", "朋友準備叫車上山。請她先等一下，讓你確認纜車是否已經恢復運行。", "Could you hold off on booking the ride? Let me check if the cable car is running again."),
+  localLesson("waterfront","cafe","V&A Waterfront","港邊的魚，烤的還是炸的？","維多利亞與阿爾弗雷德碼頭旁，隔壁桌剛送來一盤魚和薯條。你想吃魚本身的味道，打算問問服務生。",[
+    ["What’s the catch of the day?", "今天的當日鮮魚是什麼？"],
+    ["It’s hake. Would you like it grilled or fried?", "是無鬚鱈。你想吃烤的還是炸的？"],
+    ["Grilled, please. Could I have the sauce on the side?", "烤的，謝謝。醬可以另外放嗎？"],
+    ["Of course. I’ll bring you some extra lemon, too.", "當然。我也會多拿幾片檸檬給你。"],
+  ],"the catch of the day 是餐廳今天供應的鮮魚。on the side 可以請店家把醬分開放，留著自己調味。","服務生說烤魚要多等十分鐘。告訴他你可以等，請他先上薯條。","I don’t mind waiting. Could you bring the chips out first?"),
+  localLesson("zeitz","friends","Zeitz MOCAA","以前裝穀物，現在裝什麼？","走進蔡茨非洲當代藝術博物館，朋友停下來仰望挑高的中庭。你第一次知道這裡曾經是穀倉。",[
+    ["What do those openings remind you of?", "那些開口讓你想到什麼？"],
+    ["A cathedral, almost. It’s hard to believe they used to store grain here.", "有點像大教堂。很難相信這裡以前是放穀物的。"],
+    ["I keep looking up. I love how the light moves across the concrete.", "我一直抬頭看。我很喜歡光線在混凝土上移動的樣子。"],
+    ["Me too. Shall we go upstairs and see it from another angle?", "我也是。要不要上樓換個角度看？"],
+  ],"What does it remind you of? 邀對方談自己的聯想。接著用 I love how… 說出你看到的光影，兩個人就有了不同的觀察。","朋友想知道你喜歡這裡哪一點。說說從樓上往下看，這個空間讓你想到什麼。","From up here, it reminds me of a canyon. I love how narrow it looks from this angle."),
+  { ...discussion("watershed","Watershed","海景客房，床尾鋪什麼？","在開普敦的 Watershed 市集，你和織品設計師、精品旅館採購一起看樣品。桌上有一條綠色手織毯，窗外的海景也得留在視線裡。",
+    {W:"Zola · 織品設計師", W2:"Nina · 旅館採購"},[
+      ["I wove this throw in small batches here in Cape Town.", "這款蓋毯是我在開普敦小批量手織的。","W"],
+      ["I love it. We’re fitting out twenty rooms, and we need something we can reorder.", "我很喜歡。我們要布置二十間客房，得選一款以後能補貨的。","W2"],
+    ],[
+      reply("watershed-weave","在地手織",[
+        ["Could we start with your handwoven throws in just two suites?", "可不可以先在兩間套房用你的手織毯？","M"],
+        ["Yes. The green may vary a little from one batch to the next.", "可以。不同批次的綠色可能會有一點差異。","W"],
+        ["Could we see the lightest and darkest shades before we decide?", "決定之前，可以先看看最淺和最深的色樣嗎？","W2"],
+      ],"small batches 是小批量。把範圍縮到兩間，設計師才有機會說明每批的色差。採購還在等色樣。","請設計師把兩塊色樣放到窗邊，讓採購在自然光下比較。","Could we put both swatches by the window and compare them in daylight?"),
+      reply("watershed-pattern","幾何配色",[
+        ["What if we picked up the blue of the bay in a geometric pattern?", "把海灣的藍色帶進幾何圖案裡，怎麼樣？","M"],
+        ["I could pair indigo with ochre and leave some of the fabric unprinted.", "我可以把靛藍配上赭黃，留一部分布面不印花。","W"],
+        ["It’s striking. Would the pattern compete with the view?", "很搶眼。圖案會不會搶走窗外海景的風采？","W2"],
+      ],"pick up a color 指呼應空間裡已有的顏色。採購說 striking，接著卻擔心搶走焦點。可以提議縮小圖案面積。","提議只在靠墊上保留那個圖案，讓床面保持素色。","How about keeping the pattern on the cushions and leaving the bedspread plain?"),
+      reply("watershed-runner","換洗與成本",[
+        ["Could we compare the cost of a narrow bed runner with a full throw?", "能不能比較窄版床尾巾和整條蓋毯的成本？","M"],
+        ["Please include a spare for each room. We change them between guests.", "每間請多算一條備品。房客退房後我們會換洗。","W2"],
+        ["I’ll quote for forty runners. Can we test one in your laundry first?", "我會報四十條床尾巾的價格。能先在你們的洗衣房試洗一條嗎？","W"],
+      ],"a spare 是備品。二十間客房各一條，再各備一條，詢價量就成了四十條。還要試洗，不能先答應耐洗程度。","請對方把運費分開列，試洗後再確認尺寸有沒有變。","Could you list shipping separately? Let’s check the measurements again after the wash test."),
+    ],"旅館採購提到 reorder，重點在於後續補貨。先問清楚色差、樣品和備品的需求，才能把提案變成可比較的報價。","另一間旅館想採用同款織品。先問房間數，再確認每間是否要多備一條。","How many rooms are you furnishing, and would you like a spare for each one?"),
+    room:{
+      watershed:["The ocean suite","白色床面襯著木質床頭，落地窗外是大西洋"],
+      "watershed-weave":["Handwoven in Cape Town","鼠尾草綠條紋蓋毯，手織流蘇垂在床尾"],
+      "watershed-pattern":["Indigo & ochre","靛藍與赭黃的幾何圖案呼應海岸線"],
+      "watershed-runner":["A tailored bed runner","窄幅陶土色床尾巾，保留白色枕套與床面"],
+    },
+  },
 );
 
 export function cityOf(id) {
