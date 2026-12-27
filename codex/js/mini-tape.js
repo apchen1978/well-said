@@ -89,6 +89,7 @@ export class MiniTape {
     this.stream = null;
   }
   cancel(message = "") {
+    clearTimeout(this.deadline);
     ++this.epoch;
     if (this.recorder) {
       this.recorder.onstop = this.recorder.ondataavailable = this.recorder.onerror = null;
@@ -106,6 +107,7 @@ export class MiniTape {
     if (this.busy || !canRecordTape()) return;
     const epoch = ++this.epoch;
     this.phase = "asking"; this.target = index; this.message = ""; this.update();
+    this.deadline = setTimeout(() => this.cancel("等候權限逾時，請重試或直接繼續。"), 20000);
     let stream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
@@ -120,6 +122,7 @@ export class MiniTape {
       if (epoch === this.epoch) this.cancel("頁面已切到背景，錄音取消。");
       return;
     }
+    clearTimeout(this.deadline);
     this.stream = stream;
     const chunks = [];
     try {
@@ -133,10 +136,13 @@ export class MiniTape {
         this.releaseMic();
         this.recorder = null;
         this.phase = "finishing"; this.update();
+        clearTimeout(this.deadline);
+        this.deadline = setTimeout(() => this.cancel("讀取錄音逾時，請重試。"), 10000);
         const blob = new Blob(chunks, { type: recorder.mimeType || chunks[0]?.type || "" });
         const quality = await inspectTake(blob);
         if (epoch !== this.epoch) return;
-        if (quality === "usable" || quality === "unverified") {
+        clearTimeout(this.deadline);
+        if (quality === "usable" || (quality === "unverified" && !this.takes.has(index))) {
           const previous = this.takes.get(index);
           if (previous) URL.revokeObjectURL(previous.url);
           this.takes.set(index, { blob, url: URL.createObjectURL(blob) });
@@ -158,6 +164,7 @@ export class MiniTape {
     if (this.phase !== "recording" || !this.recorder) return;
     clearInterval(this.timer);
     this.phase = "finishing"; this.update();
+    this.deadline = setTimeout(() => this.cancel("錄音未完成，請重試。"), 10000);
     try { this.recorder.stop(); } catch { this.cancel("錄音未完成，請再試一次。"); }
     // Mic release cannot be postponed by a blocked event queue.
     this.releaseMic();
@@ -168,6 +175,7 @@ export class MiniTape {
     const epoch = ++this.epoch;
     this.phase = "mixing"; this.message = "正在組合音檔…"; this.update();
     try {
+      this.deadline = setTimeout(() => this.cancel("合成逾時，請檢查連線後重試。"), 40000);
       const wav = await mixTape(sources);
       if (epoch !== this.epoch) return null;
       this.wavUrl = URL.createObjectURL(wav);
@@ -176,6 +184,7 @@ export class MiniTape {
       if (epoch !== this.epoch) return null;
       this.message = "目前無法合成 WAV。仍可逐句聽自己的錄音，請確認對方音檔已載入。";
     }
+    clearTimeout(this.deadline);
     this.phase = "idle"; this.update();
     return this.wavUrl;
   }

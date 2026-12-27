@@ -29,13 +29,17 @@ export default async function miniTape(page, baseURL, width) {
   const first=page.locator('[data-tape-controls="1"]');
   await record.click();
   await page.getByRole("button",{name:/完成錄音/}).waitFor();
-  await page.waitForTimeout(600);
-  await page.getByRole("button",{name:/完成錄音/}).click();
+  // A timer tick must not replace the control between pointerdown and pointerup.
+  const box=await page.locator('[data-tape="finish"]').boundingBox();
+  await page.mouse.move(box.x+18,box.y+18);
+  await page.mouse.down();
+  await page.waitForTimeout(1250);
+  await page.mouse.up();
   await first.getByRole("button",{name:/聽我的聲音/}).waitFor();
   check(await page.evaluate(()=>window.__tapeQA.streams.every(s=>s.getTracks().every(t=>t.readyState==="ended"))),"first take mic left open");
   await first.getByRole("button",{name:/聽我的聲音/}).click();
   await page.waitForFunction(()=>document.querySelector("#tape-status")?.textContent==="播放完畢。");
-  await page.getByRole("button",{name:"我說完了",exact:true}).click();
+  await page.getByRole("button",{name:/Next/}).click();
   await record.waitFor({timeout:20000});
   const second=page.locator('[data-tape-controls="3"]');
   await record.click();
@@ -43,8 +47,19 @@ export default async function miniTape(page, baseURL, width) {
   await page.waitForTimeout(1100);
   await page.getByRole("button",{name:/完成錄音/}).click();
   await second.getByRole("button",{name:/聽我的聲音/}).waitFor();
-  await page.getByRole("button",{name:"我說完了，結束通話"}).click();
-  check((await page.locator("#tape-info").innerText())==="已錄 2 / 2 句","must show both takes");
+  const later=[];
+  for(const i of [5,7,9]){
+    await page.getByRole("button",{name:/Next/}).click();
+    await record.click();
+    await page.locator('[data-tape="finish"]').waitFor();
+    await page.waitForTimeout(250+i*80);
+    await page.locator('[data-tape="finish"]').click();
+    await page.locator('[data-tape="listen"]').waitFor();
+    later.push(await page.evaluate(()=>[...window.__tapeQA.blobs.keys()].at(-1)));
+  }
+  await page.getByRole("button",{name:/我說完了，結束通話/}).click();
+  check(await page.locator("#tape-tracks button").count()===10,"missing timeline slots");
+  check((await page.locator("#tape-info").innerText())==="已錄 5 / 5 句","must show five takes");
   await first.getByRole("button",{name:/聽我的聲音/}).click();
   await page.waitForFunction(()=>document.querySelector("#tape-status")?.textContent==="播放完畢。");
   const oldFirst=await page.evaluate(()=>window.__tapeQA.played.filter(u=>u.startsWith("blob:")).at(-1));
@@ -64,12 +79,15 @@ export default async function miniTape(page, baseURL, width) {
   const download=page.getByRole("link",{name:/下載 WAV/});
   await download.waitFor({timeout:20000});
   // Compare the real combined WAV with independently decoded actual partner + mic clips.
-  const result=await page.evaluate(async ({currentFirst,currentSecond})=>{
+  const result=await page.evaluate(async ({currentFirst,currentSecond,later})=>{
     const href=document.querySelector("a[download]").href;
     const combined=await (await fetch(href)).arrayBuffer(), v=new DataView(combined);
     const rate=v.getUint32(24,true), c=new AudioContext({sampleRate:rate});
     const blobs=window.__tapeQA.blobs;
-    const sources=[await fetch("audio/conversations-v1/ride-0.mp3").then(r=>r.blob()),blobs.get(currentFirst),await fetch("audio/conversations-v1/ride-2.mp3").then(r=>r.blob()),blobs.get(currentSecond)];
+    const sources=[];
+    for(const [n,url] of [currentFirst,currentSecond,...later].entries()){
+      sources.push(await fetch("audio/conversations-v1/ride-"+2*n+".mp3").then(r=>r.blob()),blobs.get(url));
+    }
     const clips=[];
     for(const b of sources) clips.push(await c.decodeAudioData(await b.arrayBuffer()));
     const gap=Math.round(rate*.22);
@@ -90,7 +108,7 @@ export default async function miniTape(page, baseURL, width) {
     }
     await c.close();
     return {header:String.fromCharCode(...new Uint8Array(combined.slice(0,4))),rate,format:v.getUint16(20,true),channels:v.getUint16(22,true),size:combined.byteLength,offset,errors,maxDiff,rms,lengths:clips.map(b=>b.length),allPlayed:window.__tapeQA.played.includes(href)};
-  },{currentFirst,currentSecond});
+  },{currentFirst,currentSecond,later});
   check(result.header==="RIFF"&&result.format===1&&result.channels===1&&result.offset===result.size&&result.errors===0&&result.allPlayed,"invalid/out-of-order WAV: "+JSON.stringify(result));
   check(result.rms.every(x=>x>.0001),"missing audio: "+JSON.stringify(result));
   const [downloaded]=await Promise.all([page.waitForEvent("download",{timeout:15000}),download.click()]);
@@ -100,16 +118,27 @@ export default async function miniTape(page, baseURL, width) {
   await page.evaluate(()=>window.__denyMic=true);
   await second.getByRole("button",{name:"重錄"}).click();
   await page.waitForFunction(()=>document.querySelector("#tape-status")?.textContent.includes("沒有麥克風權限"));
-  check((await page.locator("#tape-info").innerText())==="已錄 2 / 2 句","denial lost previous take");
+  check((await page.locator("#tape-info").innerText())==="已錄 5 / 5 句","denial lost previous take");
   await page.evaluate(()=>window.__denyMic=false);
   await second.getByRole("button",{name:"重錄"}).click();
   await page.getByRole("button",{name:/完成錄音/}).waitFor();
   await page.evaluate(()=>{Object.defineProperty(document,"hidden",{value:true,configurable:true});document.dispatchEvent(new Event("visibilitychange"));});
   check(await page.evaluate(()=>window.__tapeQA.streams.every(s=>s.getTracks().every(t=>t.readyState==="ended"))),"background mic left open");
-  check((await page.locator("#tape-info").innerText())==="已錄 2 / 2 句","cancel lost valid takes");
+  check((await page.locator("#tape-info").innerText())==="已錄 5 / 5 句","cancel lost valid takes");
   check(await page.evaluate(key=>localStorage.getItem("wellsaid.call.v1")===key,prior),"fixed practice marked daily call");
   check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
   check(requests.every(([method,url])=>["GET","HEAD"].includes(method) && (url.startsWith(baseURL)||url.startsWith("blob:")||url.startsWith("data:"))),"unexpected request: "+JSON.stringify(requests.filter(([method,url])=>!["GET","HEAD"].includes(method)||(!url.startsWith(baseURL)&&!url.startsWith("blob:")&&!url.startsWith("data:")))));
   check(errors.length===0,"page error: "+errors.join("; "));
+  await page.evaluate(()=>{
+    delete document.hidden;
+    window.dispatchEvent(new PageTransitionEvent("pagehide",{persisted:true}));
+    window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true}));
+  });
+  await page.locator('[data-do="answer"]').click();
+  await page.evaluate(()=>{
+    window.dispatchEvent(new PageTransitionEvent("pagehide",{persisted:true}));
+    window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true}));
+  });
+  await page.locator('[data-do="answer"]').waitFor();
   return result;
 }
