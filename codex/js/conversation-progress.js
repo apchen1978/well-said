@@ -33,14 +33,14 @@ export function nextLesson({ done, current, last }) {
     [...lessons.slice(offset), ...lessons.slice(0,offset)].find(item => !done.includes(item.id));
 }
 
-export function homeConversation(selected, state=progress()) {
+export function homeConversation(selected, state=progress(), {directLesson=false}={}) {
   const requested = cities.find(city => city.lesson === selected);
   const record = requested && cityRecord(requested, state);
   const lesson = requested ? record.next ?? cityLessons(requested)[0] : nextLesson(state);
   const location = cityOf(lesson?.id)?.name;
   const current = lesson && lesson.id===state.current;
-  const destination = requested ? cityHash(requested) : lesson ? "#"+lesson.id : "#all";
-  const action = requested ? "選"+requested.name+"話題"
+  const destination = requested && !directLesson ? cityHash(requested) : lesson ? "#"+lesson.id : "#all";
+  const action = requested && directLesson ? (current ? "繼續練習" : record.earned ? "再練一次" : "練這一課") : requested ? "選"+requested.name+"話題"
     : !lesson ? "回顧全部會話" : current ? "繼續練習" : state.done.length ? "開始下一課" : "開始學習";
   const [en,zh] = lesson ? (lesson.branches?.[0].lines[0] ?? lesson.lines.find((_,i)=>conversationRole(lesson,i)==="M"))
     : ["Well said!","全部都練過了，挑一段再說一次。"];
@@ -52,7 +52,7 @@ export function homeConversation(selected, state=progress()) {
       <a href="conversation.html${destination}" class="cover-go">${action}<span aria-hidden="true">→</span></a>
       ${guideButton("passport")}
     </div>
-    ${requested?`<a class="cover-index" href="conversation.html#${lesson.id}">${current?"繼續練習":record.earned?"再練一次":"直接開始"} · ${lesson.title} →</a>`:""}`;
+    ${requested && !directLesson?`<a class="cover-index" href="conversation.html#${lesson.id}">${current?"繼續練習":record.earned?"再練一次":"直接開始"} · ${lesson.title} →</a>`:""}`;
 }
 
 export function homeChapters() {

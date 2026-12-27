@@ -18,7 +18,7 @@ export function mountCover(cover) {
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const connection=navigator.connection;
   let running=!paused && !reduced.matches && !connection?.saveData;
-  // The static postcard sets the opening city. Progress only selects the lesson.
+  // The postcard, quote and lesson action always commit as one city.
   let current=cities.find(city=>cityHash(city)===link.hash) ?? cities[0];
   let wanted=current, visible=true, hovering=false, choosing=false, timer, pending=0;
   const events=new AbortController();
@@ -56,6 +56,9 @@ export function mountCover(cover) {
       <span class="destination"><b>${city.name}</b><i lang="en">${cityName(city)}</i></span>
       <span class="destination-go">看話題 <span aria-hidden="true">↗</span></span>`;
     deck.querySelector(".postcard-count").textContent=two(cities.indexOf(city)+1)+" / "+two(cities.length);
+    const hadFocus=slot.contains(document.activeElement);
+    slot.innerHTML=homeConversation(city.lesson,state,{directLesson:true});
+    if(hadFocus)slot.querySelector(".cover-go").focus({preventScroll:true});
   }
 
   // Decode the new artwork before changing its link, caption or stamp.
@@ -98,7 +101,7 @@ export function mountCover(cover) {
     change(cities[(cities.indexOf(wanted)+amount+cities.length)%cities.length],auto);
   }
 
-  // The gallery rotates independently of the lesson. Only an explicit pick changes the study action.
+  // Manual selection, rotation and playback all use the same atomic city update.
   listen(cover,"click",event=>{
     const button=event.target.closest("button");
     if(!button)return;
@@ -109,8 +112,7 @@ export function mountCover(cover) {
         paused=true;
         playback(false);
         change(cityOf(id));
-        slot.innerHTML=homeConversation(id,state);
-        if(!button.isConnected)slot.querySelector(".cover-go").focus({preventScroll:true});
+
       });
       dialog.addEventListener("close",()=>{choosing=false;schedule()},{once:true});
     } else if(button.dataset.slide==="play"){
@@ -122,11 +124,11 @@ export function mountCover(cover) {
       move(button.dataset.slide==="prev"?-1:1);
     }
   });
-  listen(deck,"focusin",e=>{
+  listen(cover,"focusin",e=>{
     if(e.target.matches(":focus-visible") && e.target!==toggle)playback(false);
   });
-  listen(link,"pointerenter",e=>{if(e.pointerType==="mouse"){hovering=true;schedule()}});
-  listen(link,"pointerleave",()=>{hovering=false;schedule()});
+  listen(cover,"pointerenter",e=>{if(e.pointerType==="mouse"){hovering=true;schedule()}});
+  listen(cover,"pointerleave",()=>{hovering=false;schedule()});
   listen(document,"visibilitychange",schedule);
   listen(reduced,"change",()=>{if(reduced.matches)playback(false)});
   const observer=window.IntersectionObserver && new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()});
@@ -149,6 +151,10 @@ export function mountCover(cover) {
   image.srcset=cityImage(current);
   image.src="images/"+current.art+"-480.webp";
   show(current);
-  slot.innerHTML=homeConversation(undefined,state);
+  // Keep an unfinished lesson available independently of the rotating postcard.
+  if(state.current){
+    const resume=cover.querySelector(".cover-resume");
+    if(resume){resume.href="conversation.html#"+state.current;resume.hidden=false;}
+  }
   playback(running);
 }
