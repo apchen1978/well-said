@@ -37,6 +37,6 @@ export function callCardHtml(now = Date.now()) {
   return `<a class="call-card${done ? " is-done" : ""}" href="call.html">
     <span class="call-card-icon" aria-hidden="true">${phoneIcon}</span>
     <span><strong>${done ? "今天的電話接完了" : `${callFor(now).from}打電話給你`}</strong><small>${done ? "明天會有另一通，也可以再接一次" : "沒有字幕，用聽的接一通英文電話 · 約 1 分鐘"}</small></span>
-    <b>${done ? "再接一次" : "接聽"}</b></a>`;
+    <b>${done ? "再接一次" : "接聽"}</b></a><a class="call-practice-link" href="call.html?practice=ride">Mini Tape · 接機司機情境練習 ↗</a>`;
 }
 export const phoneIcon = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>';
