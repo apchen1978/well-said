@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {MiniTape,tapeWav} from "../codex/js/mini-tape.js";
+import {MiniTape,tapeWav,inspectTake} from "../codex/js/mini-tape.js";
 import {CALLS,callFor,callCardHtml} from "../codex/js/daily-call.js";
 
 test("Mini Tape interleaves decoded clips as a single PCM WAV with explicit gaps", async () => {
@@ -55,5 +55,52 @@ test("a late microphone grant after cancel immediately releases its tracks",asyn
     for(const [key,descriptor] of [["navigator",oldNav],["MediaRecorder",oldRecorder],["document",oldDoc]]){
       if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];
     }
+  }
+});
+test("stale recorder stop cannot release a newer attempt; silent replacement preserves old take",async()=>{
+  const keys=["navigator","MediaRecorder","document","AudioContext"];
+  const originals=Object.fromEntries(keys.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
+  const streams=[], recorders=[];
+  Object.defineProperty(globalThis,"navigator",{configurable:true,value:{mediaDevices:{getUserMedia:async()=>{
+    const track={readyState:"live",stop(){this.readyState="ended";}};
+    const stream={getTracks:()=>[track]};streams.push(track);return stream;
+  }}}});
+  Object.defineProperty(globalThis,"MediaRecorder",{configurable:true,value:class {
+    constructor(){this.state="inactive";this.mimeType="audio/webm";recorders.push(this);}
+    start(){this.state="recording";}
+    stop(){this.state="inactive";}
+  }});
+  Object.defineProperty(globalThis,"document",{configurable:true,value:{hidden:false}});
+  class FakeAudio {
+    async decodeAudioData(){return {length:8000,duration:1,numberOfChannels:1,getChannelData:()=>new Float32Array(8000)};}
+    async close(){}
+  }
+  Object.defineProperty(globalThis,"AudioContext",{configurable:true,value:FakeAudio});
+  const tape=new MiniTape(()=>{});
+  try{
+    await tape.record(1);
+    const stale=recorders[0].onstop;
+    tape.cancel();
+    await tape.record(3);
+    const currentTimer=tape.timer;
+    await stale();
+    assert.equal(streams[1].readyState,"live");
+    assert.equal(tape.timer,currentTimer);
+    assert.equal(tape.phase,"recording");
+    tape.cancel();
+    const prior={blob:new Blob(["prior"]),url:URL.createObjectURL(new Blob(["prior"]))};
+    tape.takes.set(3,prior);
+    await tape.record(3);
+    const recorder=recorders[2];
+    recorder.ondataavailable({data:new Blob(["container with only silence"])});
+    recorder.stop();
+    await recorder.onstop();
+    assert.equal(await inspectTake(new Blob(["silence"])),"silent");
+    assert.equal(tape.takes.get(3),prior);
+    assert.match(tape.message,/之前的錄音仍保留/);
+    assert.equal(streams[2].readyState,"ended");
+  }finally{
+    tape.clear();
+    for(const key of keys){const descriptor=originals[key];if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
   }
 });

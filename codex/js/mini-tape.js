@@ -35,6 +35,25 @@ function mono(buffer) {
   }
   return samples;
 }
+// A MediaRecorder container can hold only headers, or silence. Do not replace
+// a working take with an unusable one. This is a signal check, not speech/AI scoring.
+export async function inspectTake(blob) {
+  if (!blob.size) return "empty";
+  const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
+  if (!Context) return "unverified";
+  let context;
+  try { context = new Context(); } catch { return "unverified"; }
+  try {
+    const clip = await context.decodeAudioData(await blob.arrayBuffer());
+    if (!clip.length || clip.duration < .08) return "empty";
+    for (let n = 0; n < clip.numberOfChannels; n++) {
+      const data = clip.getChannelData(n);
+      if (data.some(value => Math.abs(value) > .00001)) return "usable";
+    }
+    return "silent";
+  } catch { return "undecodable"; }
+  finally { await context.close().catch(() => {}); }
+}
 export async function mixTape(sources) {
   const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
   if (!Context) throw Error("Audio decoding unavailable");
@@ -107,18 +126,23 @@ export class MiniTape {
       const recorder = this.recorder = new MediaRecorder(stream);
       recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
       recorder.onerror = () => { if (epoch === this.epoch) this.cancel("錄音失敗，保留之前的錄音。"); };
-      recorder.onstop = () => {
-        this.releaseMic();
+      recorder.onstop = async () => {
+        // Cancellation already released the old attempt. Never touch a newer
+        // attempt's stream/timer if a delayed stop event arrives.
         if (epoch !== this.epoch) return;
+        this.releaseMic();
         this.recorder = null;
+        this.phase = "finishing"; this.update();
         const blob = new Blob(chunks, { type: recorder.mimeType || chunks[0]?.type || "" });
-        if (blob.size) {
+        const quality = await inspectTake(blob);
+        if (epoch !== this.epoch) return;
+        if (quality === "usable" || quality === "unverified") {
           const previous = this.takes.get(index);
           if (previous) URL.revokeObjectURL(previous.url);
           this.takes.set(index, { blob, url: URL.createObjectURL(blob) });
           this.invalidate();
-          this.message = "已錄下你的聲音。";
-        } else this.message = "這次沒有錄到聲音，之前的錄音仍保留。";
+          this.message = quality === "usable" ? "錄音檔已儲存，請回聽確認。" : "錄音檔已儲存，無法檢查音訊；請回聽確認。";
+        } else this.message = "這次錄音太短、沒有有效聲音或無法解碼，之前的錄音仍保留。";
         this.phase = "idle"; this.target = null; this.update();
       };
       recorder.start();
