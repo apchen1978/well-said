@@ -153,7 +153,7 @@ body:has(.city-guide[open]) {overflow:hidden}
 .guide-switch .guide-open {color:#e2efeb;min-height:50px;border-bottom:3px solid transparent;border-radius:0;gap:8px}
 .guide-switch .guide-open[aria-pressed=true] {border-color:#f0b869;color:#ffdc99}
 .guide-body {padding:24px 26px 26px;overflow:auto;overscroll-behavior:contain}
-.atlas-grid,.stamp-album {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 14px}
+.atlas-grid,.stamp-album {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}
 .city-guide .atlas-card,.city-guide .stamp-slot {
   position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;
   color:var(--ink-life);text-decoration:none;text-align:center;min-width:0;
@@ -197,14 +197,19 @@ body:has(.city-guide[open]) {overflow:hidden}
   .guide-head > div:first-child {font-size:1.48rem;gap:12px}
   .guide-switch {justify-content:center;gap:30px;margin-top:4px}
   .guide-body {padding:16px 12px calc(20px + env(safe-area-inset-bottom))}
-  .atlas-grid,.stamp-album {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+  .atlas-grid,.stamp-album {grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
   .stamp-album {gap:0}
   .city-guide .atlas-card {padding:3px 3px 7px}
-  .atlas-card i {font-size:.88rem}
+  .atlas-card i {font-size:.86rem;overflow-wrap:anywhere}
+  .atlas-card strong {font-size:.91rem}
+  .stamp-slot strong {font-size:.9rem}
   .passport-tally {font-size:.9rem;margin-bottom:14px}
   .town-nav {gap:12px}
   .town-top a,.town-nav .guide-open {font-size:.87rem}
   .town-top .guide-open svg {display:none}
+}
+@media(max-width:365px) {
+  .atlas-grid,.stamp-album {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-color-scheme:dark) {
   .city-postcard,.city-guide {--mount:#172f41}

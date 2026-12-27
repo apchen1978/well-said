@@ -5,7 +5,7 @@ const inks = {
   coffee:"#ab4432", taipei:"#107368", shanghai:"#974368", singapore:"#236a87",
   seoul:"#ad4d2a", sf:"#ad3927", dubai:"#925520", tokyo:"#a84063", hk:"#006b64",
   frankfurt:"#37588c", milan:"#8d4c31", shenzhen:"#3956a1", sydney:"#117183",
-  saopaulo:"#386939", capetown:"#a33c2c",
+  saopaulo:"#386939", capetown:"#a33c2c", paris:"#932844",
 };
 const svg = path => `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 const icons = {

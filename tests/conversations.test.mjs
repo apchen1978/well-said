@@ -7,13 +7,13 @@ import {KEY, inChapter, chapterOf, nextLesson, progress, remember, homeChapters,
 
 test("four complete conversation topics with unique routes and bilingual exchanges",()=>{
   assert.equal(chapters.length,4);
-  assert.equal(lessons.length,79);
+  assert.equal(lessons.length,83);
   assert.equal(new Set([...chapters,...lessons].map(x=>x.id)).size,lessons.length+chapters.length);
   chapters.forEach((chapter,i)=>{
-    assert.equal(inChapter(i).length,[21,19,20,19][i]);
+    assert.equal(inChapter(i).length,[22,20,21,20][i]);
     for(const lesson of inChapter(i)){
       assert.equal(chapterOf(lesson),chapter);
-      assert.equal(lesson.lines.length,({soma:7,mockroom:9,ginza:2,kowloon:2,heimtextil:2,studio:2,smartsuite:2,rocks:2,vila:2,watershed:2})[lesson.id]??4);
+      assert.equal(lesson.lines.length,({soma:7,mockroom:9,ginza:2,kowloon:2,heimtextil:2,studio:2,smartsuite:2,rocks:2,vila:2,watershed:2,maison:2})[lesson.id]??4);
       for(const [en,zh] of lesson.lines){
         assert.match(en,/[a-z]/i);
         assert.match(zh,/\p{Script=Han}/u);
@@ -99,7 +99,7 @@ test("city walks each contain four distinct illustrated topics and a learner que
       assert.ok(bytes.length<100000);
     }
   }
-  assert.equal(ids.size,60);
+  assert.equal(ids.size,64);
 });
 
 test("Singapore appends four sessions without moving the original routes or losing progress",()=>{
@@ -111,7 +111,7 @@ test("Singapore appends four sessions without moving the original routes or losi
   assert.equal(nextLesson(state).id,"singapore");
   assert.deepEqual(cityLessons(cityOf("singapore")).map(l=>l.id),["singapore","chope","kopi","joochiat"]);
   assert.match(homeConversation("singapore"),/#city-singapore/);
-  assert.match(homeChapters(),/31 \/ 79/);
+  assert.match(homeChapters(),/31 \/ 83/);
 });
 
 test("Seoul follows the original 35 lessons and preserves saved review choices",()=>{
@@ -183,7 +183,7 @@ test("three city walks follow the original 47 lessons and preserve the review qu
 
 test("each choice leads to distinct guest replies and follow-up without adding a progress ID",()=>{
   const talks=lessons.filter(l=>l.branches);
-  assert.deepEqual(talks.map(l=>l.id),["ginza","kowloon","heimtextil","studio","smartsuite","rocks","vila","watershed"]);
+  assert.deepEqual(talks.map(l=>l.id),["ginza","kowloon","heimtextil","studio","smartsuite","rocks","vila","watershed","maison"]);
   for(const talk of talks){
     const guests=talk.id==="watershed"?["W","W2"]:["M2","W"];
     assert.deepEqual(talk.lines.map(l=>l[2]).sort(),guests);
@@ -306,4 +306,15 @@ test("the primary lesson preview and the city gallery have separate controls",()
     assert.ok(current.includes('data-guide="passport"'));
     assert.doesNotMatch(current,/undefined/);
   }
+});
+
+test("Paris follows Cape Town and has three different displays of one wool throw",()=>{
+  assert.equal(nextLesson({done:lessons.slice(0,79).map(l=>l.id),last:"watershed"}).id,"paris");
+  const group=cityLessons(cityOf("maison"));
+  assert.deepEqual(group.map(l=>l.id),["paris","orsay","marais","maison"]);
+  const talk=group.at(-1);
+  assert.equal(talk.displayLabels.before,"單品");
+  const ids=[talk.id,...talk.branches.map(b=>b.id)];
+  assert.deepEqual(Object.keys(talk.room),ids);
+  assert.equal(new Set(ids.map(id=>readFileSync(new URL("../codex/images/room-"+id+".webp",import.meta.url)).toString("base64"))).size,4);
 });

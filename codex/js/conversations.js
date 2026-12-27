@@ -166,6 +166,7 @@ export const cities = [
   { lesson:"sydney", locale:"en-US", preview:"搭渡輪去曼利，點杯馥列白。從邦迪海岸聊到岩石區的露台聚會。", topics:["flatwhite","bondi","rocks"], name:"雪梨", en:"Sydney", art:"life-sydney-ferry", alt:"開往曼利的渡輪上，兩位乘客坐在木椅上聊天，船外是雪梨歌劇院的白色帆頂", intro:"在環形碼頭搭上往曼利的渡輪。你想拍歌劇院，怎麼跟旁邊的人開口？" },
   { lesson:"saopaulo", slug:"saopaulo", locale:"en-US", preview:"沿保利斯塔大道找美術館，分一個市場三明治。湖邊散步後，和家飾店主談試賣。", topics:["mercadao","ibirapuera","vila"], name:"聖保羅", en:"São Paulo", art:"life-saopaulo-paulista", alt:"保利斯塔大道上，兩位朋友走過聖保羅藝術博物館的紅色支柱，廣場上有人彈吉他", intro:"保利斯塔大道上，你和朋友都到了美術館。一個人在入口，一個人在樓下的露天廣場。" },
   { lesson:"capetown", slug:"capetown", locale:"en-US", preview:"桌山起風，先去港邊吃烤魚。逛完美術館，再為海景客房挑織品。", topics:["waterfront","zeitz","watershed"], name:"開普敦", en:"Cape Town", art:"life-capetown-harbour", alt:"桌山頂上浮著一層白雲，兩位朋友在開普敦港邊迎風交談", intro:"在港邊望向桌山，山頂已經罩上一層雲。你和朋友想搭纜車，先確認今天的安排。" },
+  { lesson:"paris", locale:"en-US", preview:"左岸喝咖啡，去奧賽看光影。逛完瑪黑區，再到展場介紹一條羊毛毯。", topics:["orsay","marais","maison"], name:"巴黎", en:"Paris", art:"life-paris-leftbank", alt:"左岸咖啡座的紅色遮棚下，兩位朋友翻看展覽摺頁，街道盡頭露出艾菲爾鐵塔", intro:"聖日耳曼的咖啡座裡，朋友攤開一張展覽摺頁。你們只有一個下午，想一起挑個展。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -663,6 +664,53 @@ lessons.push(
       "watershed-weave":["Handwoven in Cape Town","鼠尾草綠條紋蓋毯，手織流蘇垂在床尾"],
       "watershed-pattern":["Indigo & ochre","靛藍與赭黃的幾何圖案呼應海岸線"],
       "watershed-runner":["A tailored bed runner","窄幅陶土色床尾巾，保留白色枕套與床面"],
+    },
+  },
+  localLesson("paris","travel","Saint-Germain","咖啡喝完，去哪裡看展？","左岸的咖啡座裡，朋友拿出一張摺頁。你下午只有兩小時，想聽聽她會怎麼安排。",[
+    ["Have you seen any good exhibitions lately?", "最近有看到什麼好展覽嗎？"],
+    ["I saw a lovely one on gardens. I’d go back just for the watercolors.", "我看了一個很棒的花園展。光是為了那些水彩，我就願意再去一次。"],
+    ["I’ve got two hours before my train. Is that enough time?", "離我的火車發車還有兩小時。這樣來得及嗎？"],
+    ["That might be cutting it close. How about the little gallery across the street?", "可能會有點趕。街對面那間小畫廊怎麼樣？"],
+  ],"I’d go back just for… 能說出最吸引你的地方。cutting it close 表示時間抓得太緊，可能來不及。","朋友想再多逛一間畫廊。告訴她你怕趕不上火車，提議明早再來。","That might be cutting it close. Could we come back tomorrow morning?"),
+  localLesson("orsay","friends","Musée d’Orsay","站在大鐘下，你先看見什麼？","在奧賽美術館，你和朋友透過巨大的鐘面看巴黎。你注意到的是光，她卻一直在看人。",[
+    ["What caught your eye first?", "你第一眼注意到什麼？"],
+    ["Those two people by the clock. They look like they’re waiting for a train.", "鐘旁邊那兩個人。看起來好像在等火車。"],
+    ["Funny you should say that. This used to be a station.", "你這麼一說真巧。這裡以前就是車站。"],
+    ["Really? Now I can almost hear the trains coming in.", "真的嗎？我現在彷彿都聽得到火車進站的聲音了。"],
+  ],"catch your eye 是吸引目光。Funny you should say that 常用來接一個巧合，這裡的 funny 是「真巧」。","朋友說最喜歡窗外的屋頂。告訴她你先注意到的是逆光下的人影。","What caught my eye first was the way those people stood out against the light."),
+  localLesson("marais","cafe","Le Marais","幫朋友挑一個家的味道","在瑪黑區的家飾店，你想買一款香氛蠟燭當入厝禮。朋友喜歡木質氣味，卻怕香味太濃。",[
+    ["Do you have anything woody but not too strong?", "有沒有木質調、但不會太濃的？"],
+    ["Try this one. It starts out fresh, then you get a hint of cedar.", "試試這款。一開始很清新，接著會聞到一點雪松香。"],
+    ["I like how subtle it is. Does it come in a smaller size?", "我喜歡它淡淡的味道。有小一點的尺寸嗎？"],
+    ["Yes, and the small one comes in a gift box.", "有，小顆的還附禮盒。"],
+  ],"想描述若有似無的味道，可以用 a hint of 加上氣味。It comes in… 能介紹尺寸、顏色或包裝。","你看上一個刺繡靠墊。問店員有沒有酒紅色的，能不能只買靠墊套。","Does this come in burgundy? And could I buy just the cover?"),
+  { ...discussion("maison","Maison&Objet","同一條蓋毯，怎麼讓人記住？","巴黎家飾展上，你向選品店買家介紹一條酒紅色羊毛蓋毯。聽聽買家和零售主管的顧慮，再選一個切入點。",
+    {W:"Claire · 買家", M2:"Marc · 零售主管"},[
+      ["I like the color, but we already carry two wool throws in burgundy.", "我喜歡這個顏色，但店裡已經有兩款酒紅色羊毛蓋毯了。","W"],
+      ["What would make someone pick this one up?", "什麼會讓客人想拿起這一條？","M2"],
+    ],[
+      reply("maison-craft","織紋與手感",[
+        ["Can you feel the little ridges in the herringbone weave?", "你摸得到人字紋微微凸起的地方嗎？","M"],
+        ["I can. I barely noticed the pattern until I ran my hand over it.", "摸得到。用手摸過之前，我幾乎沒注意到這個紋路。","W"],
+        ["Could we get a swatch for each store so customers can feel it too?", "能不能每間店都給一塊布樣，讓客人也摸得到？","M2"],
+      ],"run your hand over 是用手輕輕摸過。買家現在要的是展示用布樣，先確認門市數量。","問有幾間門市，並提議附一張說明織法的小卡。","How many stores do you have? We could include a little card explaining the weave."),
+      reply("maison-home","居家情境",[
+        ["What if we draped it over a reading chair instead of folding it on a shelf?", "與其摺在架上，試著把它搭在閱讀椅上好嗎？","M"],
+        ["I can picture that in our window, with a lamp and a book.", "我能想像它放在我們櫥窗裡，旁邊有盞燈和一本書。","M2"],
+        ["Our window is quite narrow. Could you show us how it looks on a smaller chair?", "我們的櫥窗滿窄的。能讓我們看看搭在小一點的椅子上是什麼樣子嗎？","W"],
+      ],"drape it over 是順著家具自然垂放。買家開始想像自家櫥窗，下一步要確認的是陳列尺寸。","先問櫥窗有多寬，再提議用窄扶手椅試擺。","How wide is your window? We could try a chair with slimmer arms."),
+      reply("maison-retail","禮盒與毛利",[
+        ["Would a gift box help this stand out during the holidays?", "節慶期間加個禮盒，會不會讓這款更醒目？","M"],
+        ["It would. We could put it on the gift table by the entrance.", "會。我們可以把它放在入口旁的禮品桌上。","W"],
+        ["Could you quote it both ways? We need to see what the box does to our margin.", "有盒和沒盒都報個價好嗎？我們得看看包裝對毛利的影響。","M2"],
+      ],"quote it both ways 是同一件商品分兩個方案報價。要比較禮盒對毛利的影響，先確認兩款的預計售價。","確認兩種報價會用相同數量，再問禮盒版的預計零售價。","I’ll use the same quantity for both quotes. What retail price do you have in mind for the boxed version?"),
+    ],"carry 在選品店是「有販售」。兩位買家已經有相近商品，試著讓他們摸到差別、想像陳列，或比較兩種包裝。","換一位買家問這條蓋毯適不適合送禮。先問他是要放在禮品區，還是搭配家具陳列。","Would you display it in the gift section or pair it with furniture?"),
+    displayLabels:{before:"單品",after:"陳列提案",prompt:"選一句介紹蓋毯，看看買家接著想知道什麼。"},
+    room:{
+      maison:["The burgundy throw","酒紅羊毛、象牙白細條紋與短流蘇"],
+      "maison-craft":["The herringbone weave","近看人字織紋、梭子和紗線"],
+      "maison-home":["A reading corner in Paris","蓋毯搭在窗邊單椅上，燈下放著書和咖啡"],
+      "maison-retail":["Ready to give","深藍禮盒裡露出象牙白細條紋，緞帶呼應毯色"],
     },
   },
 );

@@ -1069,5 +1069,77 @@
     ],
     "transcript": "b711e4c63dcc365924b4fda6b31c46b3533e61d47bdfea15f0f2475354e05ad9",
     "audio": "a32081d696e96b8de17d7be07580f8428c36aa8628de51c0a5308199be68940b"
+  },
+  "paris": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "7715535e978294b88c0ca9437e12d2a6188624917fb1291c41620e5f181fa94b",
+    "audio": "e712328ff27892d4c9fdc104113c9487287bfd27fb6210b969a5700b62f67e6c"
+  },
+  "orsay": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "b0dd387bdc3c27f821deb6992cab50d2de54c997cfe11e9ccdc3d7c741f60f3a",
+    "audio": "2bc4a5737ea77c551a109143b98b0589856c90d45ec24b533a1ee56596baad9c"
+  },
+  "marais": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "5ace14a89cd61f49156a46740c073453de87148a8e2e1310c6f08a8e05362b39",
+    "audio": "c3671da644a509457df689baa5dbdfb8bdb6802f6da4de9a340a21c523fdcd5a"
+  },
+  "maison": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "18a77c1eba62da42e29cddd56a5667062ddc7a2efe12a63184926e4bc6dde73a",
+    "audio": "62911d6cdd0d069d1f441dcdca65299ed6bb1b3a166583265b821cfb9ec9387f"
+  },
+  "maison-craft": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "457435846fdf4b6b301fcdf46f2ef4390efa73d52300ef59d2e589d7ba3c73fb",
+    "audio": "fe22f46e2567487e3b0b98f0f07bb33872fdd0a35cb517b5a454ba6a75cdc040"
+  },
+  "maison-home": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "67488594e8105b6b257d538c5e2a4e202486a4a154b4a56b8f6b525f7f7eaf14",
+    "audio": "4b530e8ec5cef4748061d94b15f1d47907acb572f5aa6a404768e93aa9b013fd"
+  },
+  "maison-retail": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "ec676061997275bc800aef24eb22db0448bb36059e6d43d513017cde720cc94b",
+    "audio": "9b159204ac9be855de9aac85088c9bb0aea3d05635c9aee8a77e271f53e9c1e1"
   }
 }

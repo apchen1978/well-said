@@ -235,8 +235,8 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a.wide-scene b {grid-area:1/2/3/3;align-self:center;margin:0}
   .town-places a.wide-scene span {grid-column:1/-1;margin:2px 0 0}
   .town-places a:is([href="#coffee"],[href="#singapore"],[href="#seoul"]) img {aspect-ratio:1.95;object-position:center 32%}
-  .town-places a:is([href="#soma"],[href="#mockroom"],[href="#ginza"],[href="#kowloon"],[href="#heimtextil"],[href="#brera"],[href="#salone"],[href="#studio"],[href="#smartsuite"],[href="#rocks"],[href="#vila"],[href="#watershed"],[href="#huaqiang"],[href="#tsukiji"]) img {aspect-ratio:1.52;object-position:center}
-  .town-places a:is([href="#sf"],[href="#dubai"],[href="#tokyo"],[href="#hk"],[href="#frankfurt"],[href="#milan"],[href="#shenzhen"],[href="#sydney"],[href="#saopaulo"],[href="#capetown"]) img {aspect-ratio:1.68;object-position:center 58%}
+  .town-places a:is([href="#soma"],[href="#mockroom"],[href="#ginza"],[href="#kowloon"],[href="#heimtextil"],[href="#brera"],[href="#salone"],[href="#studio"],[href="#smartsuite"],[href="#rocks"],[href="#vila"],[href="#watershed"],[href="#maison"],[href="#huaqiang"],[href="#tsukiji"]) img {aspect-ratio:1.52;object-position:center}
+  .town-places a:is([href="#sf"],[href="#dubai"],[href="#tokyo"],[href="#hk"],[href="#frankfurt"],[href="#milan"],[href="#shenzhen"],[href="#sydney"],[href="#saopaulo"],[href="#capetown"],[href="#paris"]) img {aspect-ratio:1.68;object-position:center 58%}
   .town-places a div {padding:12px;gap:4px}
   .town-places strong {font-size:1rem;text-wrap:balance}
   .town-places span {font-size:1rem;line-height:1.32}
@@ -286,7 +286,7 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 }
 
 /* Keep the map below the faces visible on the Hyde Street cover and lesson. */
-.city-scene img:is([src*="city-mockroom"],[src*="city-ginza"],[src*="city-kowloon"],[src*="city-heimtextil"],[src*="city-studio"],[src*="city-smartsuite"],[src*="city-rocks"],[src*="city-vila"],[src*="city-watershed"],[src*="city-huaqiang"],[src*="city-salone"],[src*="city-tsukiji"]) {height:auto;aspect-ratio:1.58}
+.city-scene img:is([src*="city-mockroom"],[src*="city-ginza"],[src*="city-kowloon"],[src*="city-heimtextil"],[src*="city-studio"],[src*="city-smartsuite"],[src*="city-rocks"],[src*="city-vila"],[src*="city-watershed"],[src*="city-maison"],[src*="city-huaqiang"],[src*="city-salone"],[src*="city-tsukiji"]) {height:auto;aspect-ratio:1.58}
 .city-scene img[src*="life-sf-cable"] {height:auto;aspect-ratio:1.78;object-position:center 62%}
 
 

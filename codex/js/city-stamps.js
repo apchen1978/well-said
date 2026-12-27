@@ -61,6 +61,13 @@ function lettering(name, frame) {
 }
 
 const marks = {
+  // Eiffel Tower above the Seine.
+  paris: ["rosette",
+    star(47,70,.82) + star(113,70,.82)
+    + ink("M78 46h4v10h3q1 37 29 58H99a20 20 0 0 0-38 0H46q28-21 29-58h3Z M80 68l-6 22h12Z")
+    + line("M73 57h14M69 80h22M60 97h40M40 114h80",3.4)
+    + line("M48 119h24m6 0h33M61 124h37",2.2)],
+
   // Westminster, seen across the Thames.
   coffee: ["round",
     line("M35 110h90M80 40v9M70 61h20M69 69h22M69 93h22")
