@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Mia Lawson · Negotiation Studio — Well Said</title>
+<link rel="stylesheet" href="mia.css">
+<script type="module" src="js/mia.js"></script>
+</head>
+<body>
+<header><nav>
+<a href="negotiation.html" class="brand"><svg width="33" height="33" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 29A15 15 0 1 1 14 33L5 35Z"/><path d="M11 17v5m5-11v16m5-13v10m5-8v5"/></svg>Well Said</a>
+<span class="crumb">Negotiation Studio</span>
+<button id="mode" aria-haspopup="dialog"></button><button id="lang"></button>
+</nav></header>
+<main>
+<section class="mast">
+  <small>TRADE RADAR　 /　 SYDNEY</small>
+  <h1 id="headline"></h1>
+  <p id="deck"></p>
+</section>
+<div class="toolbar">
+  <a id="back"></a>
+  <div id="progress"><small id="round"></small><span id="ticks"></span></div>
+  <button id="reset"></button>
+</div>
+<p id="connection" role="status" hidden></p>
+<div class="grid">
+  <section class="profile">
+    <div class="portrait"><img src="images/mia-neutral.webp" alt="Mia Lawson" id="face"><div><small>WATTLE DISPATCH</small><h2>Mia Lawson</h2><p id="buyerRole"></p></div></div>
+    <div id="deal"></div>
+  </section>
+  <section class="table">
+    <div class="bar"><h2 id="room"></h2><button id="history"></button></div>
+    <div id="talk" aria-live="polite"></div>
+    <div id="compose">
+      <div class="bar"><label for="draft" id="your"></label><button id="timeout" aria-haspopup="dialog"><span aria-hidden="true">Ⅱ</span> Time Out</button></div>
+      <textarea id="draft" maxlength="540" rows="3" lang="en" spellcheck="true" autocomplete="off"></textarea>
+      <div class="actions"><button id="suggest"></button><button id="send" class="primary"></button></div>
+    </div>
+    <div id="end" hidden></div>
+    <p id="notice" role="status"></p>
+    <p id="disclosure"></p>
+    <a class="mobile" id="seeCoach" href="#coach"></a>
+  </section>
+  <aside id="coach" tabindex="-1">
+    <div class="bar"><h2 id="coachTitle"></h2><small id="private"></small></div>
+    <div id="analysis"></div>
+    <section id="playbook"></section>
+    <div id="ledger"></div>
+  </aside>
+</div>
+<footer><span id="disclaimer"></span><a href="negotiation.html" id="more"></a></footer>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <div class="top"><div><small id="eyebrow"></small><h2 id="heading"></h2></div><button id="close">×</button></div>
+  <div id="body"></div><p id="note" role="status"></p>
+</dialog>
+</body></html>
