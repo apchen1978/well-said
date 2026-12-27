@@ -224,3 +224,11 @@ dialog blockquote{background:#f0f5f9;color:#153753;padding:15px 19px;margin:15px
 @media(max-width:360px){#pause{white-space:nowrap;padding-inline:10px}.chair label small{display:none}}
 
 .coaches #commitment{color:#ffdfa9;font-size:14px;font-weight:600;line-height:1.55;margin-bottom:6px}
+.howto{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;padding:0;list-style:none;counter-reset:step;font-size:15px;color:#e4ecf3}
+.howto li{counter-increment:step;display:flex;align-items:center;gap:8px}
+.howto li:before{content:counter(step);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font:700 12px/1 "Segoe UI",system-ui}
+.intro .howto-note{margin-top:7px;font-size:13px;color:#aebfce;letter-spacing:.03em}
+.starter{margin-top:14px;padding:10px 16px;border:1px dashed #aebfce;border-radius:12px;background:#f6f9fb;color:#466680}
+.starter b{display:block;font-size:13px;letter-spacing:.08em;color:#142e47}
+.starter p{margin-top:3px;font-size:14px;line-height:1.55}
+@media(max-width:800px){.howto{font-size:13px;gap:4px 12px;margin-top:9px}.howto li:before{width:20px;height:20px;font-size:11px}.intro .howto-note{font-size:12px;margin-top:5px}.starter{display:none}}
