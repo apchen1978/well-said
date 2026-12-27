@@ -1,4 +1,4 @@
-import { chapters, lessons, cities, cityImage, cityOf } from "./conversations.js";
+import { chapters, lessons, cities, cityHash, cityImage, cityOf } from "./conversations.js";
 
 export const KEY = "wellsaid.conversations.v1";
 export function inChapter(index) {
@@ -39,7 +39,7 @@ export function homeConversation(selected) {
     const current = cityOf(state.current)===requested ? state.current : requested.lesson;
     const first = lessons.find(l=>l.id===current);
     return `<div class="cover-start">
-      <a href="conversation.html#city-${requested.en.toLowerCase()}" class="cover-go">選${requested.name}話題<span aria-hidden="true">→</span></a>
+      <a href="conversation.html${cityHash(requested)}" class="cover-go">選${requested.name}話題<span aria-hidden="true">→</span></a>
       <a href="conversation.html#${current}" class="cover-index">${current===state.current?"繼續練習":"直接開始"}</a>
     </div>
     <p class="cover-note">${current===state.current?"繼續":"直接練"}「${first.title}」· 約 3 分鐘</p>`;
@@ -49,7 +49,7 @@ export function homeConversation(selected) {
   const city = cityOf(next?.id) || cities[0];
   return `<div class="cover-start">
     <a href="conversation.html${next ? "#" + next.id : "#all"}" class="cover-go">${action}<span aria-hidden="true">→</span></a>
-    <a href="conversation.html#city-${city.en.toLowerCase()}" class="cover-index">${city.name}的 4 個話題</a>
+    <a href="conversation.html${cityHash(city)}" class="cover-index">${city.name}的 4 個話題</a>
   </div>
   <p class="cover-note">${next ? `第 ${lessons.indexOf(next)+1} 課 · ${next.title}　約 3 分鐘` : "全部都練過了，挑一段再說一次。"} </p>`;
 }

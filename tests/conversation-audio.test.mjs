@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+9);
+  assert.equal(recordingScripts.length, lessons.length+18);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,12 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      vila:["W","M2","M"], "vila-taste":["M","W","M2","M"],
+      "vila-trial":["M","M2","W","M"], "vila-restock":["M","W","M2","M"],
+      rocks:["W","M2","M"], "rocks-walk":["M","M2","W","M"],
+      "rocks-project":["M","M2","W","M"], "rocks-coffee":["M","W","M2","M"],
+      huaqiang:["M","M2","M","M2","M"], smartsuite:["W","M2","M"],
+      "smartsuite-call":["M","M2","W","M"], "smartsuite-sleep":["M","W","M2","M"], "smartsuite-arrival":["M","W","M2","M"],
       salone:["M","M2","M","M2","M"], studio:["M2","W","M"],
       "studio-linen":["M","M2","W","M"], "studio-color":["M","W","M2","M"], "studio-life":["M","M2","W","M"],
       tsukiji:["M","M2","M","M2","M"],

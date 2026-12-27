@@ -1,4 +1,4 @@
-import { chapters, lessons, cities, cityImage, cityOf, cityLessons, conversationRole, conversationLocale, conversationRecording } from "./conversations.js";
+import { chapters, lessons, cities, cityHash, cityImage, cityOf, cityLessons, conversationRole, conversationLocale, conversationRecording } from "./conversations.js";
 import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, weekStripHtml } from "./course-goal.js";
 import { dueTalks, enrolTalk, rateTalk, daysIfGood, TALK_SIZE } from "./conversation-review.js";
@@ -15,7 +15,6 @@ const action = (key, text) => `<button class="primary" data-do="${key}">${text} 
 const lessonLink = (l,label) => `<a class="primary" href="#${l.id}">${label} <span aria-hidden="true">→</span></a>`;
 const directory = '<a class="directory" href="#all">← 全部生活會話</a>';
 
-const cityHash = city => "#city-" + city.en.toLowerCase();
 const cityBack = city => city
   ? `<a class="directory" href="${cityHash(city)}">← ${city.name}的話題</a>`
   : directory;
@@ -77,10 +76,12 @@ function line(i,hidden=false,script=item) {
 function roomStudy(branch) {
   if(!item.room)return "";
   const frames=branch?[item.id,branch.id]:[item.id];
-  return `<figure class="room-study">
-    ${branch?`<div role="group" aria-label="比較客廳設計">
-      <button data-frame="0" aria-pressed="false">原始空間</button>
-      <button data-frame="1" aria-pressed="true">設計提案</button>
+  const smart=item.id==="smartsuite";
+  return `<figure class="room-study${smart?" smart":""}">
+    ${smart?'<div class="suite-label">SHENZHEN BAY <span>智慧客房示範</span></div>':""}
+    ${branch?`<div role="group" aria-label="比較空間變化">
+      <button data-frame="0" aria-pressed="false">${smart?"待機":"原始空間"}</button>
+      <button data-frame="1" aria-pressed="true">${smart?branch.label:"設計提案"}</button>
     </div>`:""}
     ${frames.map((id,i)=>{
       const [en,zh]=item.room[id];
@@ -95,7 +96,7 @@ function roomStudy(branch) {
 function replyChoices() {
   return `<div class="reply-picker">
     <h2 tabindex="-1">你會怎麼回？</h2>
-    <p>${item.room?"選一句，看客廳怎麼變，聽兩人怎麼回。":"先自己說一次，再選一句，聽聽兩位客戶怎麼接。"}</p>
+    <p>${item.id==="smartsuite"?"選一句，試試燈光和窗簾如何連動。":item.room?"選一句，看客廳怎麼變，聽兩人怎麼回。":"先自己說一次，再選一句，聽聽對方怎麼接。"}</p>
     ${item.branches.map(({id,label,lines})=>`<button class="reply-option" data-reply="${id}">
       <b>${label} <span aria-hidden="true">→</span></b>
       <span lang="en">${lines[0][0]}</span><span>${lines[0][1]}</span>
@@ -114,7 +115,7 @@ function chooseReply(id) {
     host.innerHTML=`<section data-script="${branch.id}">
       <div class="line"><h2 tabindex="-1">${branch.label}</h2>${listen("all","重聽這段")}</div>
       ${roomStudy(branch)}
-      ${item.room?`<div class="room-options" role="group" aria-label="切換提案並播放對話">
+      ${item.room?`<div class="room-options" role="group" aria-label="切換情境並播放對話">
         ${item.branches.map(b=>`<button data-reply="${b.id}" aria-pressed="${b===branch}" ${b===branch?"disabled":""}>${b.label}</button>`).join("")}
       </div>`:""}
       ${branch.lines.map((_,i)=>line(i,false,branch)).join("")}

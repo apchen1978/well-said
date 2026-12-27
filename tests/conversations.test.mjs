@@ -6,13 +6,13 @@ import {KEY, inChapter, chapterOf, nextLesson, progress, remember, homeChapters,
 
 test("four complete conversation topics with unique routes and bilingual exchanges",()=>{
   assert.equal(chapters.length,4);
-  assert.equal(lessons.length,63);
+  assert.equal(lessons.length,75);
   assert.equal(new Set([...chapters,...lessons].map(x=>x.id)).size,lessons.length+chapters.length);
   chapters.forEach((chapter,i)=>{
-    assert.equal(inChapter(i).length,[17,15,16,15][i]);
+    assert.equal(inChapter(i).length,[20,18,19,18][i]);
     for(const lesson of inChapter(i)){
       assert.equal(chapterOf(lesson),chapter);
-      assert.equal(lesson.lines.length,({soma:7,mockroom:9,ginza:2,kowloon:2,heimtextil:2,studio:2})[lesson.id]??4);
+      assert.equal(lesson.lines.length,({soma:7,mockroom:9,ginza:2,kowloon:2,heimtextil:2,studio:2,smartsuite:2,rocks:2,vila:2})[lesson.id]??4);
       for(const [en,zh] of lesson.lines){
         assert.match(en,/[a-z]/i);
         assert.match(zh,/\p{Script=Han}/u);
@@ -83,7 +83,7 @@ test("city walks each contain four distinct illustrated topics and a learner que
   for(const city of cities){
     const group=cityLessons(city);
     assert.equal(group.length,4);
-    assert.ok(homeConversation(city.lesson).includes('#city-'+city.en.toLowerCase()+'" class="cover-go"'));
+    assert.ok(homeConversation(city.lesson).includes('#city-'+(city.slug ?? city.en.toLowerCase())+'" class="cover-go"'));
     for(const l of group){
       assert.equal(cityOf(l.id),city);
       ids.add(l.id);
@@ -97,7 +97,7 @@ test("city walks each contain four distinct illustrated topics and a learner que
       assert.ok(bytes.length<100000);
     }
   }
-  assert.equal(ids.size,44);
+  assert.equal(ids.size,56);
 });
 
 test("Singapore appends four sessions without moving the original routes or losing progress",()=>{
@@ -109,7 +109,7 @@ test("Singapore appends four sessions without moving the original routes or losi
   assert.equal(nextLesson(state).id,"singapore");
   assert.deepEqual(cityLessons(cityOf("singapore")).map(l=>l.id),["singapore","chope","kopi","joochiat"]);
   assert.match(homeConversation("singapore"),/#city-singapore/);
-  assert.match(homeChapters(),/31 \/ 63/);
+  assert.match(homeChapters(),/31 \/ 75/);
 });
 
 test("Seoul follows the original 35 lessons and preserves saved review choices",()=>{
@@ -181,10 +181,10 @@ test("three city walks follow the original 47 lessons and preserve the review qu
 
 test("each choice leads to distinct guest replies and follow-up without adding a progress ID",()=>{
   const talks=lessons.filter(l=>l.branches);
-  assert.deepEqual(talks.map(l=>l.id),["ginza","kowloon","heimtextil","studio"]);
+  assert.deepEqual(talks.map(l=>l.id),["ginza","kowloon","heimtextil","studio","smartsuite","rocks","vila"]);
   for(const talk of talks){
     assert.deepEqual(talk.lines.map(l=>l[2]).sort(),["M2","W"]);
-    assert.equal(talk.branches.length,talk.id==="studio"?3:2);
+    assert.equal(talk.branches.length,talk.room || ["rocks","vila"].includes(talk.id) ? 3 : 2);
 
     for(const branch of talk.branches){
       assert.ok(!lessons.some(l=>l.id===branch.id));
@@ -215,4 +215,30 @@ test("Milan follows the previous 59 lessons and each studio response has its own
     return bytes.toString("base64");
   });
   assert.equal(new Set(images).size,4);
+});
+
+test("Shenzhen follows Milan and shows four distinct states of one suite",()=>{
+  assert.equal(nextLesson({done:lessons.slice(0,63).map(l=>l.id),last:"studio"}).id,"shenzhen");
+  const group=cityLessons(cityOf("shenzhen"));
+  assert.deepEqual(group.map(l=>l.id),["shenzhen","robocafe","huaqiang","smartsuite"]);
+  const suite=group.at(-1);
+  const ids=[suite.id,...suite.branches.map(b=>b.id)];
+  assert.deepEqual(Object.keys(suite.room),ids);
+  const images=ids.map(id=>readFileSync(new URL("../codex/images/room-"+id+".webp",import.meta.url)).toString("base64"));
+  assert.equal(new Set(images).size,4);
+});
+
+test("Sydney follows Shenzhen and three introductions count as one conversation",()=>{
+  assert.equal(nextLesson({done:lessons.slice(0,67).map(l=>l.id),last:"smartsuite"}).id,"sydney");
+  const group=cityLessons(cityOf("sydney"));
+  assert.deepEqual(group.map(l=>l.id),["sydney","flatwhite","bondi","rocks"]);
+  assert.deepEqual(group.at(-1).branches.map(b=>b.id),["rocks-walk","rocks-project","rocks-coffee"]);
+});
+
+test("São Paulo keeps its accents on screen and uses a stable ASCII city link",()=>{
+  assert.equal(nextLesson({done:lessons.slice(0,71).map(l=>l.id),last:"rocks"}).id,"saopaulo");
+  const city=cityOf("vila");
+  assert.equal(city.en,"São Paulo");
+  assert.match(homeConversation("saopaulo"),/#city-saopaulo"/);
+  assert.deepEqual(cityLessons(city).map(l=>l.id),["saopaulo","mercadao","ibirapuera","vila"]);
 });
