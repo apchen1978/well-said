@@ -4,7 +4,7 @@ import { chapters, lessons, cities, cityHash, cityImage, cityOf, cityLessons, co
 import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, weekStripHtml } from "./course-goal.js";
 import { dueTalks, enrolTalk, rateTalk, daysIfGood, TALK_SIZE } from "./conversation-review.js";
-import { takeHtml, dropTake, pauseTake, finishTake, onTakeClick } from "./conversation-take.js";
+import { takeHtml, dropTake, pauseTake, onTakeClick } from "./conversation-take.js";
 import * as audio from "./audio.js";
 
 const root = document.getElementById("conversation");
@@ -134,6 +134,7 @@ function chooseReply(id) {
   const branch=item.branches.find(b=>b.id===id);
   const host=root.querySelector("#reply");
   stop();
+  dropTake();
   root.querySelector('[data-do="next"]').disabled=!branch;
   if(!branch){
     host.innerHTML=replyChoices();
@@ -148,6 +149,7 @@ function chooseReply(id) {
       ${branch.lines.map((_,i)=>line(i,false,branch)).join("")}
       <div class="takeaway"><b>這句帶來什麼回應？</b><p>${branch.tip}</p></div>
       <div class="challenge"><b>再接一句</b><h2>${branch.cue}</h2>
+        ${takeHtml()}
         <details><summary>看英文說法</summary><p lang="en">${branch.example}</p>${listen("example","聽例句")}</details>
       </div>
       <button data-reply="" class="key-soft">← 換個回應再試</button>
@@ -170,6 +172,7 @@ function activity() {
       : (item.speakFirst?"這次你先開口。看中文說一句，聽對方怎麼回答，再接著說。":"先聽對方說，再看中文自己接話。");
     return `<p class="instruction">${prompt}說完對照英文，看看哪裡可以更自然。</p>
     <div id="talk">${item.lines.map((_,i)=>line(i,myTurn(i))).join("")}</div>
+    <div id="turn-take-slot"></div>
     <button class="primary turn" data-do="turn">說完了，看英文</button>`;
   }
   return `<div class="challenge"><b>這次換你說</b><h2>${item.cue}</h2>
@@ -234,6 +237,15 @@ function rate(good) {
 
 // Step two is a real exchange: the other person only answers once you have had your turn.
 let turn=0;
+function showTurnTake(){
+  const host=root.querySelector("#turn-take-slot");
+  if(host)host.innerHTML=takeHtml();
+}
+function clearTurnTake(){
+  dropTake();
+  const host=root.querySelector("#turn-take-slot");
+  if(host)host.innerHTML="";
+}
 function setUpTalk() {
   const rows=[...document.getElementById("talk").children];
   const next=root.querySelector('[data-do="next"]');
@@ -245,6 +257,7 @@ function setUpTalk() {
   });
   // The way out is always open; it becomes the main button once the exchange is done.
   next.className="key-soft";
+  showTurnTake();
 }
 function answered() {
   const button=root.querySelector('[data-do="turn"]');
@@ -268,6 +281,7 @@ async function takeTurn(button) {
   const rows=[...document.getElementById("talk").children];
   if(!button.dataset.ready){ rows[turn].querySelector("details").open=true; answered(); return; }
   // Everyone else speaks until it is the learner's turn again, or the talk ends.
+  clearTurnTake();
   const from=turn+1, mine=item.lines.findIndex((_,i)=>i>turn&&myTurn(i));
   const until=mine<0?rows.length:mine;
   rows.slice(from,until+1).forEach(row=>{ row.hidden=false; row.classList.add("arrive"); });
@@ -279,6 +293,7 @@ async function takeTurn(button) {
     // Stopping a line, or leaving the page, ends the sequence.
     if(!row.isConnected || !await play(row.querySelector(".listen")))break;
   }
+  if(mine>=0 && turn===mine && rows[mine].isConnected)showTurnTake();
 }
 
 function stop() {
@@ -438,7 +453,7 @@ document.addEventListener("visibilitychange",()=>{
   if(document.hidden){
     rehearsal?.pause();
     stop();
-    finishTake();
+    dropTake();
     if(started){ active+=Date.now()-started;started=null; }
   } else if(item && root.querySelector(".steps,.recall"))started=Date.now();
 });
@@ -466,9 +481,13 @@ root.addEventListener("click",e=>{
   if(button.dataset.take){
     if(playing)stop();
     // Hearing the model answers the exercise, so show the example too.
-    const check=document.getElementById("check");
+    const inTurn=Boolean(button.closest("#turn-take-slot"));
+    const branchId=button.closest("[data-script]")?.dataset.script;
+    const script=branchId ? item.branches.find(b=>b.id===branchId) : item;
+    const key=inTurn ? String(turn) : "example";
+    const check=inTurn ? document.getElementById("talk")?.children[turn]?.querySelector("details") : button.closest(".challenge")?.querySelector("details") ?? document.getElementById("check");
     if(button.dataset.take==="compare"&&check)check.open=true;
-    return onTakeClick(button,()=>({url:conversationRecording(item,"example"),rate:lessonRate()}));
+    return onTakeClick(button,()=>({url:conversationRecording(script,key),rate:lessonRate()}));
   }
   switch(button.dataset.do){
     case "next":step++;showStep();break;

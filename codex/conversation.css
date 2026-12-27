@@ -338,3 +338,33 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 .pitch-clock [data-timer] {padding-inline:10px;color:#fff;font-size:.95rem}
 .pitch-clock [data-timer=toggle] {color:#112e49;background:#ffc257;border-radius:10px;padding-inline:14px}
 .pitch-clock [role=status]:not(:empty) {color:white;padding:5px 0 0}
+
+/* Optional local voice loop — aligned with Well Said's paper/ink language, not a score. */
+.conversations .voice-rehearsal { margin:14px 0 12px; padding:14px 16px; border:1px solid var(--rule); border-left:3px solid var(--russet); border-radius:6px; background:#f4ebdf; }
+.conversations .rehearsal-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; margin-bottom:10px; color:var(--russet); }
+.conversations .rehearsal-head b { font:700 .79rem/1.4 system-ui,sans-serif; letter-spacing:.045em; }
+.conversations .rehearsal-head span { font:600 .75rem/1.4 system-ui,sans-serif; color:var(--secondary); }
+.conversations .voice-rehearsal :is(.key-voice,.key-soft) { min-height:48px; border-radius:6px; box-shadow:none; font-size:.92rem; }
+.conversations .voice-rehearsal .key-voice { background:#984833; color:#fffaf1; border:1px solid #984833; }
+.conversations .voice-rehearsal .key-soft { color:var(--sea); background:transparent; border:1px solid #9eafb0; }
+.conversations .voice-rehearsal .key-voice.is-live { background:#743323; color:white; }
+.conversations .voice-rehearsal .take-row { gap:8px; }
+.conversations .voice-rehearsal .rehearsal-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.conversations .voice-rehearsal .rehearsal-row .key-voice { flex:1 1 13rem; }
+.conversations .voice-rehearsal .rehearsal-row .key-soft { flex:none; }
+.conversations .voice-rehearsal .rehearsal-row > span { flex:1; font-weight:650; color:var(--secondary); }
+.conversations .voice-rehearsal .rehearsal-note { margin:8px 0 0; color:var(--secondary); font:.8rem/1.55 system-ui,sans-serif; }
+.conversations .voice-rehearsal .take-status { margin:8px 0 0; color:var(--russet); font:.82rem/1.5 system-ui,sans-serif; }
+.conversations .voice-rehearsal .take-status:empty { display:none; }
+.conversations .voice-rehearsal :is(button,a):focus-visible { outline:3px solid var(--sea); outline-offset:3px; }
+.conversations #turn-take-slot:empty { display:none; }
+@media (prefers-color-scheme:dark) {
+  .conversations .voice-rehearsal { background:#203c45; }
+  .conversations .voice-rehearsal .key-voice { background:#ffb59b; color:#3d1204; border-color:#ffb59b; }
+  .conversations .voice-rehearsal .key-voice.is-live { background:#e5a080; color:#3d1204; }
+  .conversations .voice-rehearsal .key-soft { border-color:#70928e; }
+}
+@media (max-width:400px) {
+  .conversations .voice-rehearsal { padding:12px; }
+  .conversations .voice-rehearsal .rehearsal-head b { font-size:.74rem; }
+}
