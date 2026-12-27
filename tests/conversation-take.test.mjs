@@ -60,3 +60,23 @@ test("nothing is uploaded or stored, and the new files work offline",()=>{
   for(const f of ["index.html","conversation.html"])assert.match(read(f),/href="buttons\.css"/);
   assert.match(read("buttons.css"),/prefers-reduced-motion/);
 });
+
+test("capture can be cancelled, or interrupted by other voice playback without opening a second mic",async()=>{
+  allow=true;take.dropTake();
+  const before=stopped;
+  press("record");await wait();
+  assert.match(el.innerHTML,/data-take="cancel"/);
+  press("cancel");await wait();
+  assert.equal(stopped,before+1);
+  assert.match(el.innerHTML,/已取消/);
+  press("record");await wait();
+  take.pauseTake();await wait();
+  assert.equal(stopped,before+2);
+  assert.match(el.innerHTML,/錄音已取消/);
+  assert.match(el.innerHTML,/data-take="record"/);
+});
+test("unsupported recording stays explicit and does not block speech or examples",()=>{
+  const old=globalThis.MediaRecorder;
+  try { globalThis.MediaRecorder=undefined;assert.match(take.takeHtml(),/此瀏覽器不支援錄音/);assert.doesNotMatch(take.takeHtml(),/data-take="record"/); }
+  finally { globalThis.MediaRecorder=old; }
+});
