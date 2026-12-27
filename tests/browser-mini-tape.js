@@ -1,6 +1,7 @@
 // Browser QA, intentionally driven through visible controls and real MediaRecorder.
 // Use a Chromium context with --use-fake-device-for-media-stream and microphone permission.
-export default async function miniTape(page, baseURL, width) {
+export default async function miniTape(page, baseURL, width, capture = async () => {}) {
+  page.setDefaultTimeout(90000); // loaded-device tolerance; assertions remain unchanged.
   const check=(test,message)=>{if(!test) throw Error(message);};
   await page.setViewportSize({width,height:width===390?844:900});
   await page.addInitScript(() => {
@@ -22,13 +23,18 @@ export default async function miniTape(page, baseURL, width) {
   await page.getByRole("link",{name:/Mini Tape · 接機司機/}).click();
   await page.waitForURL("**/call.html?practice=ride");
   await page.getByRole("heading",{name:"接機司機"}).waitFor();
+  await capture("ringing");
   const prior=await page.evaluate(()=>localStorage.getItem("wellsaid.call.v1"));
   await page.getByRole("button",{name:"接聽"}).click();
+  await page.getByText("對方在說話… · Listen",{exact:true}).waitFor();
+  await capture("listening");
   const record=page.getByRole("button",{name:/錄下我的回覆/});
-  await record.waitFor({timeout:20000});
+  await record.waitFor({timeout:60000});
+  await capture("your-turn");
   const first=page.locator('[data-tape-controls="1"]');
   await record.click();
   await page.getByRole("button",{name:/完成錄音/}).waitFor();
+  await capture("recording");
   // A timer tick must not replace the control between pointerdown and pointerup.
   const box=await page.locator('[data-tape="finish"]').boundingBox();
   await page.mouse.move(box.x+18,box.y+18);
@@ -40,7 +46,7 @@ export default async function miniTape(page, baseURL, width) {
   await first.getByRole("button",{name:/聽我的聲音/}).click();
   await page.waitForFunction(()=>document.querySelector("#tape-status")?.textContent==="播放完畢。");
   await page.getByRole("button",{name:/Next/}).click();
-  await record.waitFor({timeout:20000});
+  await record.waitFor({timeout:60000});
   const second=page.locator('[data-tape-controls="3"]');
   await record.click();
   await page.getByRole("button",{name:/完成錄音/}).waitFor();
@@ -59,6 +65,16 @@ export default async function miniTape(page, baseURL, width) {
   }
   await page.getByRole("button",{name:/我說完了，結束通話/}).click();
   check(await page.locator("#tape-tracks button").count()===10,"missing timeline slots");
+  check(await page.locator("#tape-tracks .tape-round").count()===5,"timeline no longer pairs caller/learner by round");
+  for(const round of await page.locator("#tape-tracks .tape-round").all()){
+    const beats=await round.locator("button").evaluateAll(bs=>bs.map(b=>[b.dataset.line!==undefined,b.dataset.tape]));
+    check(beats[0][0]&&beats[1][1]==="listen","timeline beats not in caller/learner order");
+  }
+  check(await page.locator(".tape-example[open]").count()===0,"example transcripts should be collapsed by default");
+  await page.locator(".tape-example summary").first().click();
+  check(await page.locator(".tape-example[open]").count()===1,"example is not accessible");
+  await page.locator(".tape-example summary").first().click();
+  await capture("recap");
   check((await page.locator("#tape-info").innerText())==="已錄 5 / 5 句","must show five takes");
   await first.getByRole("button",{name:/聽我的聲音/}).click();
   await page.waitForFunction(()=>document.querySelector("#tape-status")?.textContent==="播放完畢。");
@@ -77,7 +93,8 @@ export default async function miniTape(page, baseURL, width) {
   const currentSecond=await page.evaluate(()=>window.__tapeQA.played.filter(u=>u.startsWith("blob:")).at(-1));
   await page.getByRole("button",{name:/播放完整對話/}).click();
   const download=page.getByRole("link",{name:/下載 WAV/});
-  await download.waitFor({timeout:20000});
+  await download.waitFor({timeout:60000});
+  await capture("wav-ready");
   // Compare the real combined WAV with independently decoded actual partner + mic clips.
   const result=await page.evaluate(async ({currentFirst,currentSecond,later})=>{
     const href=document.querySelector("a[download]").href;
@@ -111,7 +128,7 @@ export default async function miniTape(page, baseURL, width) {
   },{currentFirst,currentSecond,later});
   check(result.header==="RIFF"&&result.format===1&&result.channels===1&&result.offset===result.size&&result.errors===0&&result.allPlayed,"invalid/out-of-order WAV: "+JSON.stringify(result));
   check(result.rms.every(x=>x>.0001),"missing audio: "+JSON.stringify(result));
-  const [downloaded]=await Promise.all([page.waitForEvent("download",{timeout:15000}),download.click()]);
+  const [downloaded]=await Promise.all([page.waitForEvent("download",{timeout:60000}),download.click()]);
   check(downloaded.suggestedFilename()==="well-said-ride-mini-tape.wav","wrong WAV download filename");
   // Verify denied permission does not remove previous recording and visibility releases an in-progress mic.
   if(await page.getByRole("button",{name:"■ 停止回播"}).count()) await page.getByRole("button",{name:"■ 停止回播"}).click();

@@ -112,3 +112,17 @@ test("stale recorder stop cannot release a newer attempt; silent replacement pre
     for(const key of keys){const descriptor=originals[key];if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
   }
 });
+test("voice studio paper text and accent colors meet AA contrast; buyer calls remain out of scope",()=>{
+  const css=readFileSync(new URL("../codex/call.css",import.meta.url),"utf8");
+  const page=readFileSync(new URL("../codex/call.html",import.meta.url),"utf8");
+  const buyer=readFileSync(new URL("../codex/buyer-call.html",import.meta.url),"utf8");
+  assert.match(page,/class="call-page voice-studio"/);
+  assert.doesNotMatch(buyer,/voice-studio/);
+  const palette=css.match(/\.voice-studio\s*\{([\s\S]*?)\}/)[1];
+  const rgb=key=>palette.match(new RegExp("--"+key+":#([0-9a-f]{6})"))[1];
+  const lum=hex=>hex.match(/../g).map(s=>parseInt(s,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+  for(const bg of ["paper","card"])for(const fg of ["ink","mute","gold","teal","terracotta"]){
+    const a=lum(rgb(bg)),b=lum(rgb(fg)),contrast=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    assert.ok(contrast>=4.5,fg+" on "+bg+": "+contrast);
+  }
+});
