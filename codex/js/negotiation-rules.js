@@ -1,3 +1,4 @@
+import {voice,reaction} from "./negotiation-voices.js";
 export const buyers = [
   ["David Miller","Purchasing Director","New York","想控制進貨成本，會直接追問你憑什麼比別人貴。","We like your curtain samples, but we have a lower offer. Can you take 10% off your price?","樣品我們喜歡，但另一家報價更低。你們能降價 10% 嗎？","What would justify paying more for your curtains?","你們的窗簾為什麼值得多付這筆錢？"],
   ["Charlotte Bennett","Category Manager","London","看重系列定位，希望你解釋價差和陳列價值。","The collection looks promising. Could you bring the price down by 10% to fit our range?","這個系列很有潛力。能降價 10% 以符合我們的價格帶嗎？","What makes this collection worth the extra shelf space?","為什麼值得為這個系列多留陳列空間？"],
@@ -120,15 +121,15 @@ export function coach(s,i){
 export function nextBuyer(s,i,b){
   if(i===4 && risk(s))return ["I’ll hold off on a decision until you confirm those terms in writing.","在你書面確認這些條件之前，我會暫緩決定。"];
   if(risk(s))return ["Before I pass that on, is this approved or still subject to review?","在我轉告團隊之前，這已經核准了，還是仍待確認？"];
-  if(i===4)return ["Thank you. I’ll wait for written confirmation before making a decision.","謝謝。在做決定之前，我會等書面確認。"];
+  if(i===4)return voice(1,b,4,mood(s)==="open")??["Thank you. I’ll wait for written confirmation before making a decision.","謝謝。在做決定之前，我會等書面確認。"];
   if(asksAboutBidders(s))return ["I can’t share their names, but we can compare the offers. Which details do you need?","我不方便透露他們的名字，但可以比較報價。你需要哪些細節？"];
-  if(i===3)return ["What exactly will you check, and how will you get back to me?","你會確認哪些項目？要怎麼回覆我？"];
-  if(i===2)return ["If we adjust the terms, can you still guarantee the original shipping date?","如果調整條件，你還能保證原出貨日嗎？"];
-  if(i===1)return ["What would you need from us to reconsider the unit price?","重新討論單價前，你需要我們提供什麼？"];
-  if(/quality|better/i.test(s))return ["Every supplier says that. What exactly would I be paying more for?","每家供應商都這樣說。我多付的錢究竟買到什麼？"];
-  if(topic(s,i)==="payment")return ["Are you asking us to pay sooner? How would that affect the price review?","你的意思是要提早付款？這會如何影響價格審核？"];
-  if(topic(s,i)==="volume")return ["Would you base the review on our first order or our annual forecast?","你會依首單數量還是全年預估量評估？"];
-  if(/spec|freight|compare|fabric/i.test(s))return ["I don’t have the full breakdown. Which details would you need to compare?","我沒有完整明細，你需要哪些資料來比較？"];
+  if(i===3)return voice(1,b,3,mood(s)==="open")??["What exactly will you check, and how will you get back to me?","你會確認哪些項目？要怎麼回覆我？"];
+  if(i===2)return voice(1,b,2,mood(s)==="open")??["If we adjust the terms, can you still guarantee the original shipping date?","如果調整條件，你還能保證原出貨日嗎？"];
+  if(i===1)return voice(1,b,1,mood(s)==="open")??["What would you need from us to reconsider the unit price?","重新討論單價前，你需要我們提供什麼？"];
+  if(/quality|better/i.test(s))return reaction("quality",b)??["Every supplier says that. What exactly would I be paying more for?","每家供應商都這樣說。我多付的錢究竟買到什麼？"];
+  if(topic(s,i)==="payment")return reaction("payment",b)??["Are you asking us to pay sooner? How would that affect the price review?","你的意思是要提早付款？這會如何影響價格審核？"];
+  if(topic(s,i)==="volume")return reaction("volume",b)??["Would you base the review on our first order or our annual forecast?","你會依首單數量還是全年預估量評估？"];
+  if(/spec|freight|compare|fabric/i.test(s))return reaction("spec",b)??["I don’t have the full breakdown. Which details would you need to compare?","我沒有完整明細，你需要哪些資料來比較？"];
   return buyers[b].slice(6);
 }
 export function safeText(text){
