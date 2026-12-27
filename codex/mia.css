@@ -200,3 +200,33 @@ dialog small:not(:first-child){margin-top:22px}
   .portrait p{font-size:12px}
 }
 @media(max-width:374px){#deal{display:none}}
+
+body[data-market=ae]{--pine:#694634}
+body[data-market=ae] .mast:before{background-image:url(images/ae-desk.webp)}
+body[data-market=de]{--pine:#24535a}
+body[data-market=de] .mast:before{background-image:url(images/de-desk.webp)}
+body[data-market=us]{--pine:#843735}
+body[data-market=us] .mast:before{background-image:url(images/us-desk.webp)}
+body[data-market=sg]{--pine:#795027}
+body[data-market=sg] .mast:before{background-image:url(images/sg-desk.webp)}
+body[data-market=jp]{--pine:#235c78}
+body[data-market=jp] .mast:before{background-image:url(images/jp-desk.webp)}
+body[data-market=uk]{--pine:#254363}
+body[data-market=uk] .mast:before{background-image:url(images/uk-desk.webp)}
+#routes{margin:7px 0}
+#routes button{flex:auto;font-size:13px;padding:7px}
+#explain{margin:13px 0!important}
+body:not([data-market=au]) .mast:before{background-size:90% auto}
+@media(max-width:760px){body:not([data-market=au]) .mast:before{background-size:cover;background-position:center}
+body:not([data-market=au]) .mast h1{max-width:75%;text-wrap:balance}
+body:not([data-market=au]) .mast p{max-width:68%}
+.portrait h2{font-size:21px}}
+
+@media(max-width:760px){
+  body:not([data-market=au]) .mast{min-height:184px;display:flex;flex-direction:column;justify-content:center}
+  body:not([data-market=au]) .mast:after{background:linear-gradient(93deg,#0b2539fa 0%,#0a2037da 40%,#0b1b2b55 72%,transparent)}
+  body:not([data-market=au]) .mast p{max-width:64%;text-wrap:pretty}
+  body:not([data-market=au]) .mast h1{word-break:keep-all;line-height:1.24}
+  html[lang=en] body:not([data-market=au]) .mast h1{font-size:clamp(24px,7.2vw,31px)}
+  .profile #deal h3{text-wrap:balance}
+}

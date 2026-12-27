@@ -1,9 +1,14 @@
+import {ranges,validScenario} from './radar-terms.js'
+const wanted=new URLSearchParams(location.search).get('buyer')
+export const market=Object.hasOwn(ranges,wanted)?wanted:'au'
 // Only the explicit opener gets a readiness signal. Detach it after the one-off transfer.
-const local=location.origin==='http://127.0.0.1:49732'
-export const radar=local?'http://127.0.0.1:49731':'https://paulstradecraft.com'
+const local=location.origin==='http://127.0.0.1:49742'
+export const radar=local?'http://127.0.0.1:49741':'https://paulstradecraft.com'
 export function checked(b){
-  if(!b||!['0','5','10'].includes(b.cut)||!Number.isInteger(b.share)||b.share<0||b.share>100)return null
-  const copy={cut:b.cut,share:b.share}
+  if(!b)return null
+  const other=market!=='au'
+  if(other?(!validScenario(b)||b.caseId!==market):b.caseId!==undefined||!['0','5','10'].includes(b.cut)||!Number.isInteger(b.share)||b.share<0||b.share>100)return null
+  const copy=other?{caseId:b.caseId,mode:b.mode,value:b.value}:{cut:b.cut,share:b.share}
   for(const key of ['when','check','hold','question']){
     if(typeof b[key]!=='string'||b[key].length>360||(key!=='question'&&!b[key].trim()))return null
     copy[key]=b[key]
