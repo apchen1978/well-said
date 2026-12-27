@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {chapters, lessons, cities, cityLessons, cityOf, conversationRole} from "../codex/js/conversations.js";
+import {cityCards, cityRecord, passport, stamp} from "../codex/js/city-guide.js";
 import {KEY, inChapter, chapterOf, nextLesson, progress, remember, homeChapters, homeConversation} from "../codex/js/conversation-progress.js";
 
 test("four complete conversation topics with unique routes and bilingual exchanges",()=>{
@@ -48,7 +49,7 @@ test("new, interrupted, completed, saved and returning learners",()=>{
 test("conversation routes work in the offline shell and artwork stays lightweight",()=>{
   const read=f=>readFileSync(new URL("../codex/"+f,import.meta.url),"utf8");
   const sw=read("sw.js");
-  for(const f of ["conversation.html","conversation.css","js/conversations.js","js/conversation-view.js","js/conversation-progress.js","js/course-goal.js","js/audio.js"]){
+  for(const f of ["js/city-guide.js","js/city-stamps.js","js/city-cover.js","city.css","conversation.html","conversation.css","js/conversations.js","js/conversation-view.js","js/conversation-progress.js","js/course-goal.js","js/audio.js"]){
     assert.ok(sw.includes('"'+f+'"'),f);
     assert.ok(read(f).length);
   }
@@ -65,7 +66,8 @@ test("each cover opens its own bilingual lesson without changing course progress
   const before=data.get(KEY);
   for(const city of cities){
     const link=homeConversation(city.lesson);
-    assert.ok(link.includes("conversation.html#"+city.lesson));
+    assert.ok(homeConversation(city.lesson,{done:[]}).includes("conversation.html#"+city.lesson));
+    assert.ok(link.includes("conversation.html#"+(city.lesson==="coffee"?"tate":city.lesson)));
     assert.ok(lessons.some(l=>l.id===city.lesson));
     for(const suffix of ["","-480"]){
       const img=readFileSync(new URL(`../codex/images/${city.art}${suffix}.webp`,import.meta.url));
@@ -122,7 +124,7 @@ test("Seoul follows the original 35 lessons and preserves saved review choices",
   assert.equal(nextLesson(state).id,"seoul");
   assert.deepEqual(cityLessons(cityOf("seoul")).map(l=>l.id),["seoul","gwangjang","seongsu","hangang"]);
   assert.match(homeConversation("seoul"),/#city-seoul/);
-  assert.match(readFileSync(new URL("../codex/index.html",import.meta.url),"utf8"),/data-city="seoul"/);
+  assert.match(cityCards(progress(),null,true),/data-city="seoul"/);
 });
 
 test("San Francisco adds four topics after Seoul without changing existing progress",()=>{
@@ -134,7 +136,7 @@ test("San Francisco adds four topics after Seoul without changing existing progr
   assert.deepEqual(state.revisit,["seoul","coffee"]);
   assert.deepEqual(cityLessons(cityOf("sf")).map(l=>l.id),["sf","crissy","ferrybread","soma"]);
   assert.match(homeConversation("sf"),/#city-sf/);
-  assert.match(readFileSync(new URL("../codex/index.html",import.meta.url),"utf8"),/data-city="sf"/);
+  assert.match(cityCards(progress(),null,true),/data-city="sf"/);
 });
 
 test("SoMa gives both guests a turn before the learner addresses their concerns",()=>{
@@ -154,7 +156,7 @@ test("Dubai follows SF, preserves progress and gives the floor to both hotel gue
   const group=cityLessons(cityOf("dubai"));
   assert.deepEqual(group.map(l=>l.id),["dubai","souk","downtown","mockroom"]);
   assert.match(homeConversation("dubai"),/#city-dubai/);
-  assert.match(readFileSync(new URL("../codex/index.html",import.meta.url),"utf8"),/data-city="dubai"/);
+  assert.match(cityCards(progress(),null,true),/data-city="dubai"/);
   const talk=group.at(-1);
   assert.equal(talk.speakFirst,false);
   assert.deepEqual(talk.lines.map((_,i)=>talk.cast[conversationRole(talk,i)]),
@@ -167,7 +169,7 @@ test("three city walks follow the original 47 lessons and preserve the review qu
   globalThis.localStorage={getItem:key=>key===KEY?saved:null};
   assert.equal(nextLesson(progress()).id,"tokyo");
   assert.deepEqual(progress().revisit,["soma","mockroom"]);
-  const html=readFileSync(new URL("../codex/index.html",import.meta.url),"utf8");
+  const html=cityCards(progress(),null,true);
   assert.deepEqual([...html.matchAll(/data-city="([^"]+)"/g)].map(m=>m[1]),cities.map(c=>c.lesson));
   for (const [city,ids] of Object.entries({
     tokyo:["tokyo","tsukiji","daikanyama","ginza"],
@@ -255,4 +257,53 @@ test("Cape Town adds four lessons after São Paulo and three independent suite p
   const ids=[suite.id,...suite.branches.map(b=>b.id)];
   assert.deepEqual(Object.keys(suite.room),ids);
   assert.equal(new Set(ids.map(id=>readFileSync(new URL("../codex/images/room-"+id+".webp",import.meta.url)).toString("base64"))).size,4);
+});
+
+test("one original stamp per city, derived from the four existing lessons",()=>{
+  const stamps=new Set();
+  for(const city of cities){
+    const ids=cityLessons(city).map(l=>l.id);
+    const partial={done:[...ids.slice(0,3),ids[0],"unknown"]};
+    assert.equal(cityRecord(city,partial).count,3);
+    assert.equal(cityRecord(city,partial).earned,false);
+    assert.equal(cityRecord(city,partial).next.id,ids[3]);
+    assert.equal(cityRecord(city,{done:ids}).earned,true);
+    assert.equal(cityRecord(city,{done:ids,current:ids[2]}).next.id,ids[2]);
+    assert.equal((passport({done:ids},true).match(/stamp-slot collected/g)||[]).length,1);
+    assert.match(stamp(city),/class="city-stamp"/);
+    stamps.add(stamp(city));
+  }
+  assert.equal(stamps.size,cities.length);
+  const all={done:lessons.map(l=>l.id)};
+  assert.equal((passport(all,false).match(/stamp-slot collected/g)||[]).length,cities.length);
+});
+
+test("city picker and passport preserve the full route list, without storing progress",()=>{
+  const data=new Map([[KEY,JSON.stringify({done:["coffee","tate"],current:"train",step:1,revisit:["coffee"]})]]);
+  globalThis.localStorage={getItem:k=>data.get(k),setItem:()=>assert.fail("unexpected write")};
+  const state=progress();
+  for(const city of cities){
+    const route="#city-"+(city.slug??city.en.toLowerCase());
+    assert.ok(cityCards(state,city,false).includes('href="'+route+'"'));
+    assert.ok(passport(state,true).includes('href="conversation.html'+route+'"'));
+    assert.ok(passport(state,false).includes('href="'+route+'"'));
+  }
+  assert.match(homeConversation("coffee"),/#borough/);
+  assert.match(homeConversation(),/#train/);
+  assert.equal(progress().step,1);
+  assert.equal(data.size,1);
+});
+
+test("the primary lesson preview and the city gallery have separate controls",()=>{
+  const html=readFileSync(new URL("../codex/index.html",import.meta.url),"utf8");
+  const app=readFileSync(new URL("../codex/js/app.js",import.meta.url),"utf8");
+  assert.match(html,/class="city-postcard".*aria-live="off"/);
+  assert.match(html,/class="postcard-link"/);
+  assert.match(app,/mountCover\(app.querySelector/);
+  for(const lesson of lessons){
+    const current=homeConversation(undefined,{current:lesson.id,done:[]});
+    assert.ok(current.includes("conversation.html#"+lesson.id+'" class="cover-go"'));
+    assert.ok(current.includes('data-guide="passport"'));
+    assert.doesNotMatch(current,/undefined/);
+  }
 });

@@ -1,3 +1,4 @@
+import {cityRecord, cityName, guideButton, openGuide, stamp} from "./city-guide.js";
 import { chapters, lessons, cities, cityHash, cityImage, cityOf, cityLessons, conversationRole, conversationLocale, conversationRecording } from "./conversations.js";
 import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, weekStripHtml } from "./course-goal.js";
@@ -19,8 +20,8 @@ const cityBack = city => city
   ? `<a class="directory" href="${cityHash(city)}">← ${city.name}的話題</a>`
   : directory;
 function cityNav(city) {
-  return `<nav class="town-nav" aria-label="選擇城市">${cities.map(c=>`
-    <a href="${cityHash(c)}" ${c===city?'aria-current="page"':""}>${c.name} <i lang="en">${c.en}</i></a>`).join("")}</nav>`;
+  return `<nav class="town-nav" aria-label="城市會話">
+    ${guideButton("cities",city?"換城市":"選城市")}${guideButton("passport")}</nav>`;
 }
 
 function illustration(l, city) {
@@ -31,10 +32,15 @@ function illustration(l, city) {
 function cityPage(city) {
   const state=progress();
   const group=cityLessons(city);
-  root.innerHTML=`${directory}
-    ${cityNav(city)}
-    <div class="town-title"><h1>${city.name}街頭會話</h1><span>已完成 ${group.filter(l=>state.done.includes(l.id)).length} / ${group.length}</span></div>
-    <p>挑個地方，聽聽在地人怎麼接話。每堂約 3 分鐘。</p>
+  const record=cityRecord(city,state);
+  const phrase=group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
+  root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
+    <div class="town-intro">
+      <div><i lang="en">${cityName(city)}</i><h1>${city.name}街頭會話</h1>
+        <span>${record.earned?"已集章 · ":""}已完成 ${record.count} / ${record.total} 課</span></div>
+      ${stamp(city)}
+    </div>
+    ${record.earned?`<div class="city-keepsake"><b>${city.name} · 收藏這一句</b><p lang="en">${phrase[0]}</p><p>${phrase[1]}</p></div>`:`<p>${city.preview}</p>`}
     <div class="town-places">${group.map(l=>`<a href="#${l.id}"${l.wide || l.cast || (l.id===city.lesson && l.id!=="taipei") ? ' class="wide-scene"' : ""}>
       ${illustration(l,city)}
       <div><small class="place-name"><i lang="en">${l.place || city.landmark || city.en}</i>${l.branches?'<em>分支對話</em>':""}</small><strong>${l.title}</strong>
@@ -358,9 +364,10 @@ function finish() {
     saveDaily(addMinutes(loadDaily(),lessonMinutes(now-active,now,3)));
   }
   const city=cityOf(item.id);
+  const collected=saved && city && cityRecord(city,state).earned;
   const next=(city && cityLessons(city).find(l=>!state.done.includes(l.id))) || nextLesson(state);
   root.innerHTML=`${cityBack(city)}<section class="celebrate">
-    ${city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
+    ${collected ? `<div class="stamp-award">${stamp(city)}${guideButton("passport",city.name+"已集章 · 看護照")}</div>` : city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
     <b>${saved?"已完成 "+state.done.length+" / "+lessons.length+" 課":"這次的進度無法儲存"}</b>
     <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
     <p lang="en">${item.example}</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
@@ -419,6 +426,10 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.dataset.guide){
+    const city=cityOf(item?.id) ?? cities.find(c=>cityHash(c)===location.hash);
+    return openGuide(button.dataset.guide, progress(), city);
+  }
   if(button.dataset.frame!==undefined){
     const study=button.closest(".room-study");
     study.querySelectorAll("[data-frame]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));

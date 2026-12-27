@@ -1,4 +1,5 @@
-import {refreshCover, homeChapters} from "./conversation-progress.js";
+import {mountCover} from "./city-cover.js";
+import {homeChapters} from "./conversation-progress.js";
 import {callCardHtml} from "./daily-call.js";
 import {coverReviewHtml} from "./conversation-review.js";
 import { HOME_LISTENING_MINUTES } from "./listening-times.js";
@@ -1206,7 +1207,7 @@ function renderHome(keepGroups = false) {
     </details>
     ${homeFooter()}
   `;
-  refreshCover(document.getElementById("cover-lesson"));
+  mountCover(app.querySelector(".cover-page"));
   document.getElementById("cover-lesson")?.insertAdjacentHTML("afterend", coverReviewHtml());
   for (const id of expanded) {
     const group = document.getElementById(id);
@@ -2627,10 +2628,6 @@ app.addEventListener("click", async (e) => {
   const t = e.target.closest("[data-action]");
   if (!t) return;
   const d = t.dataset;
-  if (d.action === "switch-city") {
-    refreshCover(document.getElementById("cover-lesson"), d.city);
-    return;
-  }
   if (app.querySelector(".home-header") && !d.action.startsWith("ws-")) {
     // The home area the click sits in: the last area marker that comes before it on the page.
     const area = HOME_NAV.filter(([id]) => { const m = document.getElementById(id); return m && (m === t || m.contains(t) || (m.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)); }).pop();
