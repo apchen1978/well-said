@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+24);
+  assert.equal(recordingScripts.length, lessons.length+27);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,8 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      hudson:["M2","W","M"], "hudson-touch":["M","W","M2","M"],
+      "hudson-stock":["M","M2","W","M"], "hudson-needs":["M","W","M2","M"],
       maison:["W","M2","M"], "maison-craft":["M","W","M2","M"],
       "maison-home":["M","M2","W","M"], "maison-retail":["M","W","M2","M"],
       watershed:["W","W2","M"], "watershed-weave":["M","W","W2","M"],

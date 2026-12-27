@@ -235,8 +235,8 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a.wide-scene b {grid-area:1/2/3/3;align-self:center;margin:0}
   .town-places a.wide-scene span {grid-column:1/-1;margin:2px 0 0}
   .town-places a:is([href="#coffee"],[href="#singapore"],[href="#seoul"]) img {aspect-ratio:1.95;object-position:center 32%}
-  .town-places a:is([href="#soma"],[href="#mockroom"],[href="#ginza"],[href="#kowloon"],[href="#heimtextil"],[href="#brera"],[href="#salone"],[href="#studio"],[href="#smartsuite"],[href="#rocks"],[href="#vila"],[href="#watershed"],[href="#maison"],[href="#huaqiang"],[href="#tsukiji"]) img {aspect-ratio:1.52;object-position:center}
-  .town-places a:is([href="#sf"],[href="#dubai"],[href="#tokyo"],[href="#hk"],[href="#frankfurt"],[href="#milan"],[href="#shenzhen"],[href="#sydney"],[href="#saopaulo"],[href="#capetown"],[href="#paris"]) img {aspect-ratio:1.68;object-position:center 58%}
+  .town-places a:is([href="#soma"],[href="#mockroom"],[href="#ginza"],[href="#kowloon"],[href="#heimtextil"],[href="#brera"],[href="#salone"],[href="#studio"],[href="#smartsuite"],[href="#rocks"],[href="#vila"],[href="#watershed"],[href="#maison"],[href="#hudson"],[href="#soho"],[href="#huaqiang"],[href="#tsukiji"]) img {aspect-ratio:1.52;object-position:center}
+  .town-places a:is([href="#sf"],[href="#dubai"],[href="#tokyo"],[href="#hk"],[href="#frankfurt"],[href="#milan"],[href="#shenzhen"],[href="#sydney"],[href="#saopaulo"],[href="#capetown"],[href="#paris"],[href="#nyc"]) img {aspect-ratio:1.68;object-position:center 58%}
   .town-places a div {padding:12px;gap:4px}
   .town-places strong {font-size:1rem;text-wrap:balance}
   .town-places span {font-size:1rem;line-height:1.32}
@@ -286,7 +286,7 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 }
 
 /* Keep the map below the faces visible on the Hyde Street cover and lesson. */
-.city-scene img:is([src*="city-mockroom"],[src*="city-ginza"],[src*="city-kowloon"],[src*="city-heimtextil"],[src*="city-studio"],[src*="city-smartsuite"],[src*="city-rocks"],[src*="city-vila"],[src*="city-watershed"],[src*="city-maison"],[src*="city-huaqiang"],[src*="city-salone"],[src*="city-tsukiji"]) {height:auto;aspect-ratio:1.58}
+.city-scene img:is([src*="city-mockroom"],[src*="city-ginza"],[src*="city-kowloon"],[src*="city-heimtextil"],[src*="city-studio"],[src*="city-smartsuite"],[src*="city-rocks"],[src*="city-vila"],[src*="city-watershed"],[src*="city-maison"],[src*="city-hudson"],[src*="city-soho"],[src*="city-huaqiang"],[src*="city-salone"],[src*="city-tsukiji"]) {height:auto;aspect-ratio:1.58}
 .city-scene img[src*="life-sf-cable"] {height:auto;aspect-ratio:1.78;object-position:center 62%}
 
 
@@ -325,3 +325,16 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 .smart button {color:#eefaff}
 .smart [aria-pressed=true] {color:#0f2c41;background:#99f1ee}
 .smart .room-frame span:last-child {min-height:0}
+
+/* A quiet, optional clock for the elevator pitch. */
+.pitch-clock {
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:12px 14px 15px;
+  position:relative;overflow:hidden;margin-top:12px;background:#112e49;color:white;border-radius:14px;
+}
+.pitch-clock::after {content:"";position:absolute;inset:auto 0 0;height:4px;background:#ffc257;transform-origin:left;transform:scaleX(var(--time-left,1))}
+.pitch-time {display:grid;margin-right:auto}
+.pitch-time b {font:700 .68rem/1.4 system-ui;letter-spacing:.12em;color:#ffcb70}
+.pitch-time [role=timer] {font:600 1.65rem/1.15 system-ui;font-variant-numeric:tabular-nums}
+.pitch-clock [data-timer] {padding-inline:10px;color:#fff;font-size:.95rem}
+.pitch-clock [data-timer=toggle] {color:#112e49;background:#ffc257;border-radius:10px;padding-inline:14px}
+.pitch-clock [role=status]:not(:empty) {color:white;padding:5px 0 0}

@@ -220,3 +220,19 @@ body:has(.city-guide[open]) {overflow:hidden}
   .stamp-award .stamp-ink {animation:stamp-print .26s ease-out}
   @keyframes stamp-print {from{opacity:0;transform:rotate(-3deg) scale(1.18)}}
 }
+
+/* Redistribute the final rows if a city would otherwise stand alone. */
+@media(min-width:701px) {
+  :is(.atlas-grid,.stamp-album):has(> :last-child:nth-child(4n+1)) {grid-template-columns:repeat(20,minmax(0,1fr))}
+  :is(.atlas-grid,.stamp-album):has(> :last-child:nth-child(4n+1)) > * {grid-column:span 5}
+  :is(.atlas-grid,.stamp-album):has(> :last-child:nth-child(4n+1)) > :nth-child(-n+5) {grid-column:span 4}
+}
+@media(min-width:366px) and (max-width:700px) {
+  :is(.atlas-grid,.stamp-album):has(> :last-child:nth-child(4n+1)) {grid-template-columns:repeat(12,minmax(0,1fr))}
+  :is(.atlas-grid,.stamp-album):has(> :last-child:nth-child(4n+1)) > * {grid-column:span 3}
+  :is(.atlas-grid,.stamp-album):has(> :last-child:nth-child(4n+1)) > :nth-last-child(-n+9) {grid-column:span 4}
+}
+@media(max-width:365px) {
+  :is(.atlas-grid,.stamp-album) > :last-child:nth-child(odd) {grid-column:1/-1}
+  .atlas-card:last-child:nth-child(odd) img {max-height:110px}
+}

@@ -167,6 +167,7 @@ export const cities = [
   { lesson:"saopaulo", slug:"saopaulo", locale:"en-US", preview:"沿保利斯塔大道找美術館，分一個市場三明治。湖邊散步後，和家飾店主談試賣。", topics:["mercadao","ibirapuera","vila"], name:"聖保羅", en:"São Paulo", art:"life-saopaulo-paulista", alt:"保利斯塔大道上，兩位朋友走過聖保羅藝術博物館的紅色支柱，廣場上有人彈吉他", intro:"保利斯塔大道上，你和朋友都到了美術館。一個人在入口，一個人在樓下的露天廣場。" },
   { lesson:"capetown", slug:"capetown", locale:"en-US", preview:"桌山起風，先去港邊吃烤魚。逛完美術館，再為海景客房挑織品。", topics:["waterfront","zeitz","watershed"], name:"開普敦", en:"Cape Town", art:"life-capetown-harbour", alt:"桌山頂上浮著一層白雲，兩位朋友在開普敦港邊迎風交談", intro:"在港邊望向桌山，山頂已經罩上一層雲。你和朋友想搭纜車，先確認今天的安排。" },
   { lesson:"paris", locale:"en-US", preview:"左岸喝咖啡，去奧賽看光影。逛完瑪黑區，再到展場介紹一條羊毛毯。", topics:["orsay","marais","maison"], name:"巴黎", en:"Paris", art:"life-paris-leftbank", alt:"左岸咖啡座的紅色遮棚下，兩位朋友翻看展覽摺頁，街道盡頭露出艾菲爾鐵塔", intro:"聖日耳曼的咖啡座裡，朋友攤開一張展覽摺頁。你們只有一個下午，想一起挑個展。" },
+  { lesson:"nyc", slug:"new-york", locale:"en-US", preview:"走過布魯克林大橋，在熟食店點早餐。逛完蘇活區，練習一段電梯簡報。", topics:["deli","soho","hudson"], name:"紐約", en:"New York", art:"life-nyc-bridge", alt:"晨光穿過布魯克林大橋的鋼纜，兩位朋友迎著曼哈頓天際線邊走邊聊", intro:"一早從布魯克林出發，你想慢慢走過大橋，又怕朋友趕時間。試著問一句。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -711,6 +712,54 @@ lessons.push(
       "maison-craft":["The herringbone weave","近看人字織紋、梭子和紗線"],
       "maison-home":["A reading corner in Paris","蓋毯搭在窗邊單椅上，燈下放著書和咖啡"],
       "maison-retail":["Ready to give","深藍禮盒裡露出象牙白細條紋，緞帶呼應毯色"],
+    },
+  },
+  localLesson("nyc","travel","Brooklyn Bridge","走過大橋，來得及嗎？","你和紐約朋友站在布魯克林大橋的步道上。你想拍下曼哈頓的晨光，朋友九點要到公司。",[
+    ["Do we have time to walk all the way across?", "我們有時間走到橋的另一頭嗎？"],
+    ["Sure. I walk to work this way whenever I can.", "有啊。只要時間允許，我都走這條路去上班。"],
+    ["Does the view ever get old?", "這風景，你也會有看膩的一天嗎？"],
+    ["Never. Look at the way the sun hits those windows.", "不會。你看陽光照在那些窗戶上的樣子。"],
+  ],"先問時間，再聊風景。Does the view ever get old? 是問每天看還會不會覺得新鮮。回答 It never gets old 就是百看不厭。","朋友要趕去上班。請她先走，告訴她你想留下來拍幾張照片。","Go ahead without me. I’d like to stay and take a few photos."),
+  localLesson("deli","cafe","Manhattan Deli","輪到你了，早餐怎麼點？","曼哈頓的熟食店裡，後面還排了好幾個人。你要一份培根蛋起司三明治，還得幫同事帶咖啡。",[
+    ["Can I get a bacon, egg and cheese on a roll?", "我要一份培根蛋起司圓麵包，好嗎？"],
+    ["Salt, pepper, ketchup?", "鹽、胡椒、番茄醬都要嗎？"],
+    ["Just salt and pepper, thanks. And a small black coffee to go.", "鹽和胡椒就好，謝謝。再一杯小杯黑咖啡，外帶。"],
+    ["You got it. Anything else?", "好，還要什麼嗎？"],
+  ],"on a roll 是指定用圓麵包。店員連著問三種調味料，你只要用 Just 加上想要的那幾樣。","同事想換成貝果，不要培根。幫他點一份蛋和起司，番茄醬另外放。","Could I get egg and cheese on a bagel, no bacon, with ketchup on the side?"),
+  { ...localLesson("soho","friends","SoHo","哪一張椅子讓你停下來？","蘇活區的鑄鐵建築下，朋友停在家飾店的櫥窗前。玻璃裡只有一張藍色單椅，前面特意留了一段空間。",[
+    ["What made you stop at this window?", "這個櫥窗裡，什麼讓你停下來？"],
+    ["That blue chair. They’ve given it so much room to breathe.", "那張藍色單椅。四周留了好多空間。"],
+    ["Do you think it would stand out as much right up against the glass?", "要是緊貼著玻璃擺，你覺得它還會這麼醒目嗎？"],
+    ["Probably not. From here, I can see the whole chair and the light above it.", "應該不會。從這裡能看見整張椅子，還有上面的燈。"],
+  ],"room to breathe 可以形容陳列留白。right up against the glass 是緊貼玻璃，和 a little farther back（再往後一點）正好相反。","店員想聽你的建議。提議把椅子往後移一點，讓顧客從街上看見整張椅子。","Could we move the chair back a little so people can see the whole thing from the street?"), wide:true },
+  { ...discussion("hudson","Hudson Yards","電梯裡的 30 秒","哈德遜廣場的電梯裡，同行的 Ben 介紹你認識買家 Grace。她看了一眼手錶。你手上有三塊布樣，只有一句話的時間。",
+    {W:"Grace · 買家", M2:"Ben · 同事"},[
+      ["Grace, this is the supplier I mentioned. We were just talking about your new stores.", "Grace，這位就是我提過的供應商。我們剛聊到你們的新店。","M2"],
+      ["I’ve got thirty seconds. What makes your products different?", "我有三十秒。你們的產品特別在哪裡？","W"],
+    ],[
+      reply("hudson-touch","讓她摸布樣",[
+        ["Can you feel the difference between the two sides of this fabric?", "摸摸看，這塊布的正反兩面有什麼不同？","M"],
+        ["One side’s smooth and the other has some texture. Can I keep a sample?", "一面滑順，另一面有些紋理。我能留一塊樣品嗎？","W"],
+        ["We have all three colors here. Which would you like to take?", "三個顏色都在這裡。妳想帶走哪個？","M2"],
+      ],"Grace 願意停下來摸布，接著主動要樣品。現在要確認她想帶哪一色，以及誰會看樣。","問她要不要多拿一塊深藍色給設計師。","Would you like an extra navy swatch for your designer?"),
+      reply("hudson-stock","談庫存風險",[
+        ["What if your stores could test three colors in one small order?", "如果門市能用一張小訂單試賣三種顏色呢？","M"],
+        ["We can split the first carton by color.", "第一箱可以混色裝。","M2"],
+        ["That could work. Here’s my card. Send me the minimums and the reorder lead time.", "這倒可以考慮。這是我的名片。請寄最低訂購量和補貨交期給我。","W"],
+      ],"買家遞名片是邀請你寄資料。她同意先看條件，還沒答應下單。回覆時別把試單數量和補貨交期混在一起。","確認會分別列出每色的最低訂量與補貨時間。","I’ll list the minimum for each color and how long it takes to restock."),
+      reply("hudson-needs","先問她的需求",[
+        ["What’s the biggest challenge you’re facing with the new stores?", "新店目前最大的挑戰是什麼？","M"],
+        ["That’s a longer conversation. This is my floor. Good to meet you.", "這得花點時間談。我到了，很高興認識你。","W"],
+        ["Next time, try asking about just one thing, like shelf space.", "下次可以只問一件事，例如貨架空間。","M2"],
+      ],"Grace 正要出電梯。大問題需要時間回答，這次她選擇先告別。下一次可以把問題縮到她能立刻回答的範圍。","把問題改成二選一，問她比較在意貨架空間還是補貨速度。","Is shelf space or restocking speed the bigger concern right now?"),
+    ],"先挑一個讓對方能接話的細節。倒數只用來練節奏，時間到了仍然可以繼續。","換一位買家問新店如何少囤貨。用一句話說明可以先混色試賣，再問她想看哪三色。","You can test three colors in one carton before you commit to a larger order. Which three would you try?"),
+    pitchSeconds:30,
+    displayLabels:{before:"開場",after:"買家反應",prompt:"先說出你的版本，再選最接近的一句，聽 Grace 怎麼回。"},
+    room:{
+      hudson:["Thirty seconds","Grace 看了一眼手錶，等你開口"],
+      "hudson-touch":["A closer look","她仔細摸過布樣，想留一塊帶走"],
+      "hudson-stock":["A business card","她遞出名片，等你補上訂量與交期"],
+      "hudson-needs":["This is my floor","電梯門開了，她回頭道別"],
     },
   },
 );
