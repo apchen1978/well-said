@@ -116,7 +116,15 @@ test("voice studio paper text and accent colors meet AA contrast; buyer calls re
   const css=readFileSync(new URL("../codex/call.css",import.meta.url),"utf8");
   const page=readFileSync(new URL("../codex/call.html",import.meta.url),"utf8");
   const buyer=readFileSync(new URL("../codex/buyer-call.html",import.meta.url),"utf8");
-  assert.match(page,/class="call-page voice-studio"/);
+  assert.match(page,/class="call-page"/);
+  assert.doesNotMatch(page,/voice-studio/);
+  const view=readFileSync(new URL("../codex/js/call-view.js",import.meta.url),"utf8");
+  assert.match(view,/classList\.toggle\("voice-studio", active\)/);
+  assert.match(view,/function ringing\(\) \{\s+setStudio\(false\)/);
+  assert.match(view,/function answer\(\) \{\s+setStudio\(true\)/);
+  assert.match(view,/class="call-ring"\>\$\{face\}/);
+  assert.match(view,/class="call-key is-off" href="\.\/"/);
+  assert.match(view,/class="call-key is-on" data-do="answer"/);
   assert.doesNotMatch(buyer,/voice-studio/);
   const palette=css.match(/\.voice-studio\s*\{([\s\S]*?)\}/)[1];
   const rgb=key=>palette.match(new RegExp("--"+key+":#([0-9a-f]{6})"))[1];
