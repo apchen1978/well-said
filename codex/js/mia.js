@@ -1,18 +1,23 @@
-import {opening,answer,publicPrompt,parseBuyer,askGemini,MODEL} from './mia-engine.js'
-import {connect,radar,figures} from './mia-bridge.js'
+import {table,reply,worksheet,adjust} from './buyer-table.js'
+import {opening as miaOpening,answer as miaAnswer,publicPrompt,parseBuyer,askGemini,MODEL} from './mia-engine.js'
+import {market,connect,radar,figures} from './mia-bridge.js'
 
 const $=id=>document.getElementById(id)
 const txt=(id,value)=>{$(id).textContent=value}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let zh=new URLSearchParams(location.search).get('lang')!=='en'
 const t=(cn,en)=>zh?cn:en
+const team=()=>market==='au'?null:table(market,t)
+let name=team()?.buyer||'Mia Lawson'
+const opening=team()?.opening||miaOpening
+const answer=(items,msg)=>team()?reply(market,items,msg):miaAnswer(items,msg)
 const money=n=>(n<0?'−':'')+'US$'+Number((Math.abs(n)/100).toFixed(2))
 const turns=[]
 let mode=0,brief=null,port=null,status=window.opener?'waiting':'demo',controller=null
 let review=null, timer, translated=false
 const modes=()=>[t('預寫練習','Guided'),t('複製貼回','Paste back'),'Gemini']
 const holdDefault=()=>t('採購未書面確認餘蓋的付款人、金額和結清日，先不答應折扣。','Hold the discount until procurement confirms who pays for unused lids, how much and by when in writing.')
-const rule=()=>brief||{
+const rule=()=>brief||team()?.demo||{
   when:t('客戶願意代存訂製零件','A customer offers to store custom parts'),
   check:t('分開確認貨主、倉租與取消專案時的報廢成本。','Separate ownership, storage fees and disposal costs on cancellation.'),
   hold:holdDefault(),question:'',cut:'5',share:0
@@ -24,8 +29,8 @@ const examples=[
   'Could we review the discount once both sides have approved the terms in writing?',
   'Let’s keep the original price open while procurement reviews the remaining points.'
 ]
-const choice=()=>turns.length===0&&rule().question?rule().question:examples[Math.min(4,turns.length)]
-const openingTip=()=>t('先問清楚誰付錢，再決定讓不讓價。','Find out who pays before offering a discount.')
+const choice=()=>turns.length===0&&rule().question?rule().question:(team()?.suggest||examples)[Math.min(4,turns.length)]
+const openingTip=()=>team()?.notes[2]||t('先問清楚誰付錢，再決定讓不讓價。','Find out who pays before offering a discount.')
 const toggle=(id,show)=>$(id).hidden=!show
 function drawStatus(){
   const waiting=status==='waiting'
@@ -42,12 +47,27 @@ function render(){
   document.documentElement.lang=t('zh-Hant','en')
   txt('lang',t('EN','中文'))
   txt('mode',mode?modes()[mode]+'　⌄':t('用自己的 AI　⌄','Use my AI　⌄'))
-  txt('headline',t('代存，算不算承購？','Storage or a purchase?'))
-  txt('deck',t('客戶要首批降價 5%。七百個備蓋，最後由誰買單？','Mia wants 5% off the first order. Who pays for 700 spare lids?'))
-  txt('buyerRole',t('雪梨　·　禮贈品採購主管','Sydney · Merchandise buyer'))
+  const c=team()
+  name=c?.buyer||'Mia Lawson'
+  document.title=name+' · Negotiation Studio — Well Said'
+  document.body.dataset.market=market
+  $('face').alt=name
+  if(!c){
+    document.querySelector('.mast small').textContent='TRADE RADAR　 /　 SYDNEY'
+    document.querySelector('.portrait small').textContent='WATTLE DISPATCH'
+    document.querySelector('.portrait h2').textContent=name
+  }
+  if(c){
+    document.querySelector('.mast small').textContent='TRADE RADAR　 /　 '+c.city.toUpperCase()
+    document.querySelector('.portrait small').textContent=c.firm.toUpperCase()
+    document.querySelector('.portrait h2').textContent=c.buyer
+  }
+  txt('headline',c?.title||t('代存，算不算承購？','Storage or a purchase?'))
+  txt('deck',c?.deck||t('客戶要首批降價 5%。七百個備蓋，最後由誰買單？','Mia wants 5% off the first order. Who pays for 700 spare lids?'))
+  txt('buyerRole',c?.role||t('雪梨　·　禮贈品採購主管','Sydney · Merchandise buyer'))
   txt('room',t('談判桌','At the table'))
   txt('back',port?t('← 返回原分頁','← Original tab'):'← TradeRadar')
-  $('back').href=radar+'/prototype/trade-radar/negotiation/?lang='+t('zh','en')
+  $('back').href=radar+'/prototype/trade-radar/negotiation/?lang='+t('zh','en')+(c?'&case='+market:'')
   txt('round',t('回合 ','ROUND ')+String(Math.min(5,turns.length+1)).padStart(2,'0')+' / 05')
   $('ticks').innerHTML=Array.from({length:5},(_,i)=>i<=turns.length?'<i class="on"></i>':'<i></i>').join('')
   txt('reset',t('↺　重練','↺　Restart'))
@@ -56,8 +76,8 @@ function render(){
   $('close').setAttribute('aria-label',t('關閉','Close'))
   txt('your',t('你的英文回覆','Your reply'))
   txt('suggest',turns.length===0&&rule().question?t('帶入我的追問','Use my question'):t('＋ 試填一句','＋ Try a line'))
-  $('draft').placeholder=t('用英文回覆 Mia，或按 Time Out 先想想。','Reply to Mia or take a Time Out first…')
-  txt('send',t('預演回覆','Reply to Mia')+'　→')
+  $('draft').placeholder=t('用英文回覆，或先按 Time Out。','Reply to '+(c?.first||'Mia')+' or take a Time Out first…')
+  txt('send',t('預演回覆','Reply to '+(c?.first||'Mia'))+'　→')
   if(mode)txt('send',t('預覽指令　→','Review prompt　→'))
   txt('disclosure',[t('本機預寫示範，不會寄出。','Scripted locally. Nothing is sent.'),t('複製到常用 AI 後貼回。','Copy to your AI, then paste its reply.'),t('確認後才送至 Gemini，可能計費。','Confirm before sending to Gemini. Usage may cost money.')][mode])
   txt('seeCoach',t('查看私人教練','See my coach')+' ↓')
@@ -65,7 +85,7 @@ function render(){
   txt('private',t('僅自己可見','PRIVATE'))
   txt('disclaimer',t('合成案例與 AI 示意肖像 · 成效未驗證 · 練習不構成報價或核准','Simulation · AI portrait · Outcomes unverified · No quote or approval'))
   txt('more',t('其他談判情境','More negotiations')+' →')
-  $('deal').innerHTML=`<small>${t('買方來信','BUYER BRIEF')}</small><h3>${t('白馬保溫瓶','White Horse bottle')}</h3>
+  $('deal').innerHTML=c?`<small>${t('買方來信與示範假設','BRIEF & ASSUMPTIONS')}</small><h3>${c.product}</h3><dl>${c.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p>${c.notes[0]}</p>`:`<small>${t('買方來信','BUYER BRIEF')}</small><h3>${t('白馬保溫瓶','White Horse bottle')}</h3>
     <dl>${[[t('首批','First lot'),'300'],[t('年度預估','Forecast'),'1,200'],[t('代存備蓋','Spare lids'),'700']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <p>${t('來信只提代存，沒有承諾承購。','Storage offered. No purchase commitment.')}</p>`
   drawStatus()
@@ -75,9 +95,9 @@ function render(){
 const line=(turn,i)=>`<div class="turn"><small>${i+1}　/　${t('你的回覆','YOU')}</small><p lang="en">${esc(turn.seller)}</p><small>MIA　·　${turn.source}</small><p lang="en">${esc(turn.en)}</p>${zh?'<p>'+esc(turn.zh)+'</p>':''}</div>`
 function drawTalk(){
   const previous=turns.at(-1),last=previous||opening,done=turns.length===5
-  $('face').src='images/mia-'+(last.face||'neutral')+'.webp'
+  $('face').src='images/'+(team()?market:'mia')+'-'+(last.face||'neutral')+'.webp'
   $('talk').innerHTML=`${previous?`<div class="said"><small>${t('你','YOU')}</small> ${esc(previous.seller)}</div>`:''}
-    <small>MIA LAWSON　 /　 ${previous?last.source:t('開場','OPENING')}</small>
+    <small>${name.toUpperCase()}　 /　 ${previous?last.source:t('開場','OPENING')}</small>
     <blockquote lang="en">“${esc(last.en)}”</blockquote>
     <button id="translate">${translated?t('收起翻譯','Hide translation'):t('看中文','Chinese translation')}</button>
     ${translated?'<p class="translation">'+esc(last.zh)+'</p>':''}`
@@ -92,15 +112,17 @@ function drawTalk(){
 function coach(){
   const last=turns.at(-1),r=rule()
   const business=last?t(...last.commercial):openingTip()
-  const english=last?t(...last.english):t('先接住對方的好意，再用 “Who would…” 問責任歸屬。','Acknowledge the offer, then use “Who would…” to ask about liability.')
+  const c=team()
+  const english=last?t(...last.english):c?c.lesson:t('先接住對方的好意，再用 “Who would…” 問責任歸屬。','Acknowledge the offer, then use “Who would…” to ask about liability.')
   $('analysis').innerHTML=`<div><small>COMMERCIAL</small><p>${esc(business)}</p></div>
     <div><small>ENGLISH</small><p>${esc(english)}</p>${last?`<q lang="en">${esc(last.better)}</q>`:''}</div>`
   $('playbook').innerHTML=`<small>MY TRADE PLAYBOOK</small>
     <h3>${brief?t('我的暫緩條件','My hold rule'):t('示範準則','Sample rule')}</h3>
     <p>${esc(r.hold)}</p><details><summary>${t('看完整準則','View full rule')}</summary>
     <p>${esc(r.when)}</p><p>${esc(r.check)}</p><p>${esc(r.question)}</p>
-    <p>${t('手冊快照','Saved scenario')} · ${r.cut}% ${t('讓價','off')} · ${r.share}% ${t('補償假設','assumed recovery')}</p></details>`
-  $('ledger').innerHTML=`<small>${t('照來信讓價，若餘蓋全報廢','IF ALL SPARES ARE WRITTEN OFF')}</small><div class="bar"><strong>US$25</strong><button id="inspect">${t('私下試算','Model terms')} ↗</button></div><p>${t('讓 5% · 補償 0% · 未核准','5% off · 0% recovery · Unapproved')}</p>`
+    <p>${t('手冊快照','Saved scenario')} · ${c?c.modes[r.mode]+' · '+r.value+c.unit:`${r.cut}% ${t('讓價','off')} · ${r.share}% ${t('補償假設','assumed recovery')}`}</p></details>`
+  const a=c?.amount(r.mode,r.value)
+  $('ledger').innerHTML=c?`<small>${a.label} · ${t('試算','SCENARIO')}</small><div class="bar"><strong>${a.metric}</strong><button id="inspect">${t('私下試算','Model terms')} ↗</button></div><p>${a.delta}</p>`:`<small>${t('照來信讓價，若餘蓋全報廢','IF ALL SPARES ARE WRITTEN OFF')}</small><div class="bar"><strong>US$25</strong><button id="inspect">${t('私下試算','Model terms')} ↗</button></div><p>${t('讓 5% · 補償 0% · 未核准','5% off · 0% recovery · Unapproved')}</p>`
   $('inspect').onclick=()=>{timeout();$('showCost').click()}
 }
 function show(kicker,title,body){
@@ -116,7 +138,7 @@ $('modal').onclose=()=>{
   $('body').replaceChildren()
 }
 $('history').onclick=()=>show('TRANSCRIPT',t('對話紀錄','Conversation'),
-  '<small>MIA LAWSON</small><p>'+esc(opening.en)+'</p>'+turns.map(line).join(''))
+  '<small>'+name.toUpperCase()+'</small><p>'+esc(opening.en)+'</p>'+turns.map(line).join(''))
 $('back').onclick=e=>{
   if(!port)return
   e.preventDefault()
@@ -124,7 +146,7 @@ $('back').onclick=e=>{
 }
 $('lang').onclick=()=>{
   zh=!zh
-  history.replaceState(null,'','?lang='+t('zh','en'))
+  history.replaceState(null,'','?lang='+t('zh','en')+(team()?'&buyer='+market:''))
   render()
 }
 function insert(text){
@@ -138,16 +160,17 @@ $('suggest').onclick=()=>insert(choice())
 $('draft').oninput=()=>txt('notice','')
 $('reset').onclick=()=>{
   if((turns.length||$('draft').value||review)&&!confirm(t('清除本次對話與草稿？手冊原文會保留。','Clear this rehearsal and drafts? Saved rules will stay intact.')))return
-  turns.length=0;review=null;translated=false;scenario={cut:'5',share:0}
+  turns.length=0;review=null;translated=false;scenario=team()?{mode:0,value:team().r.start}:{cut:'5',share:0}
   $('draft').value='';txt('notice','');render()
 }
 
 // The letter offers storage only. Never open on a hypothetical saved recovery.
-let scenario={cut:'5',share:0}
+let scenario=team()?{mode:0,value:team().r.start}:{cut:'5',share:0}
 
 // Match only concrete topics in the private note. A mention never proves acceptance.
 function ruleCue(proposal){
   const {check,hold}=rule()
+  if(team())return team().cue(rule(),[...turns.map(x=>x.seller),proposal].join(' '))
   const note=check+' '+hold
   const topics=[
     [/付款方|付款人|誰付|誰負|payer|who pays/i,/\bwho\b.{0,38}\b(pay|pays|cover|covers|bear|responsible)\b/i,t('誰付款','who pays')],
@@ -167,7 +190,8 @@ function timeout(){
   const proposal=$('draft').value.trim()
   const feedback=proposal?answer(turns,proposal):turns.at(-1)
   const r=rule()
-  const suggestions=[
+  const c=team()
+  const suggestions=c?c.lines.map(line=>[line[0],line[2]]):[
     [t('問責任','Liability'),'Thanks for offering storage. If the colour changes, who would cover the unused lids?'],
     [t('談交換','Trade-off'),'Could we revisit the discount once your team confirms the terms for the spare lids in writing?'],
     [t('守住原價','Hold price'),'For now, could we keep the original price and review it once we have a firm release schedule?']
@@ -185,7 +209,7 @@ function timeout(){
       <blockquote id="sample" lang="en"></blockquote>
       <button class="primary" id="take">${t('帶回草稿，不送出','Use as draft only')} →</button>
     </div>
-    <section class="worksheet">
+    <section class="worksheet">${c?worksheet(c,t):`
       <small>COMMERCIAL COACH</small>
       <h3>${t('這一步，值得讓嗎？','Is the concession worth it?')}</h3>
       <p>${esc(feedback?t(...feedback.commercial):openingTip())}</p>
@@ -195,7 +219,7 @@ function timeout(){
       <div class="bar shortcuts"><button id="letter">${t('按來信','As offered')}</button><button id="thirty">${t('試 30%','Try 30%')}</button><button id="saved">${t('按準則快照','Saved figures')}</button></div>
       <div id="result" aria-live="polite"></div>
       <details><summary>${t('看試算依據','Calculation basis')}</summary><p>${t('首批 300 支 × US$11，已列成本 US$2,550。假設 700 個備蓋全報廢，每個 US$0.80。未計倉租、利息及稅費。','300 bottles at US$11 less US$2,550 in listed costs. Assume a full write-off of 700 lids at US$0.80 each. Excludes storage, interest and tax.')}</p></details>
-      <p class="fine">${t('只供私下比較。補償、付款條件與折扣都未核准。','Private estimate. Recovery, payment terms and discount remain unapproved.')}</p>
+      <p class="fine">${t('只供私下比較。補償、付款條件與折扣都未核准。','Private estimate. Recovery, payment terms and discount remain unapproved.')}</p>`}
     </section></div>`)
   const pane=cost=>{
     $('strategy').classList.toggle('cost',cost)
@@ -217,6 +241,7 @@ function timeout(){
   $('take').onclick=()=>insert(suggestions[angle][1])
   select(0)
   if(turns.length>=5)toggle('take',false)
+  if(c)return adjust(c,t,scenario,r)
   function update(){
     const {cut,share}=scenario
     const f=figures(cut,share)
@@ -232,7 +257,7 @@ function timeout(){
   $('cuts').onclick=e=>{if(e.target.dataset.cut){scenario.cut=e.target.dataset.cut;update()}}
   $('share').oninput=e=>{scenario.share=Number(e.target.value);update()}
   $('saved').onclick=()=>{scenario={cut:r.cut,share:r.share};update()}
-  $('letter').onclick=()=>{scenario={cut:'5',share:0};update()}
+  $('letter').onclick=()=>{scenario=team()?{mode:0,value:team().r.start}:{cut:'5',share:0};update()}
   $('thirty').onclick=()=>{scenario={cut:'5',share:30};update()}
   update()
 }
@@ -269,7 +294,7 @@ async function copy(id){
   }
 }
 function external(text){
-  const prompt=publicPrompt(turns,text)
+  const prompt=publicPrompt(turns,text,team()?table(market,(_,english)=>english):null)
   if(!prompt){txt('notice',t('這段對話可能含報價、聯絡資訊或敏感資料，暫停外送。請移除或改用本機練習。','Potential price, contact or sensitive details. Remove them or switch to guided mode.'));return}
   show('AI　 /　 '+modes()[mode],t('先確認，再交給 AI 買家','Review before sharing'),`
     <p>${t('只分享示範背景和對話。請自行確認沒有把私人資料寫進回覆。教練留在本機。','Review the sample brief and transcript for private details. Coaching stays local.')}</p>
@@ -283,7 +308,7 @@ function external(text){
   $('prompt').value=prompt
   $('local').onclick=()=>{mode=0;close();advance(text)}
   $('apply').onclick=()=>{
-    const next=parseBuyer($('answer').value)
+    const next=parseBuyer($('answer').value,team())
     if(!next){txt('note',t('請核對格式或未授權承諾。保留原文，請 AI 只回兩行且不代為核准，或改用預寫練習。','Check formatting and possible commitments. Request two lines with no approval or use a guided reply.'));return}
     close();advance(text,next)
   }
@@ -295,7 +320,7 @@ function external(text){
     const req=controller=new AbortController()
     const limit=setTimeout(()=>req.abort(),30000)
     $('ask').disabled=$('apply').disabled=true
-    txt('note',t('等候 Mia 回覆…','Waiting for Mia…'))
+    txt('note',t('等候買方回覆…','Waiting for the buyer…'))
     try{
       const raw=await askGemini(prompt,key,req.signal)
       if(controller!==req||!$('modal').open)return
@@ -324,14 +349,14 @@ function recap(){
   const risky=turns.find(turn=>turn.tag==='risk')
   const focus=risky||turns.find(turn=>turn.tag==='check')||turns[0]
   const next=turns.find(turn=>turn.tag==='check'&&turn.seller.endsWith('?')&&turn.seller.length<=360)
-  review??={question:next?.seller||examples[0],hold:rule().hold}
+  review??={question:next?.seller||team()?.counter||examples[0],hold:rule().hold}
   show('AFTER ACTION REVIEW',t('把經驗留給下一次','A rule for next time'),`
     <div class="reviewgrid"><div><small>${risky?t('可能過度承諾的一句','A POSSIBLE COMMITMENT'):t('回看你的說法','YOUR WORDS')}</small>
     <blockquote lang="en">${esc(focus.seller)}</blockquote>
     <p>${esc(t(...focus.commercial))}</p>
-    <details><summary>${t('重看 Mia 當時的回應','Revisit Mia’s reply')}</summary><p lang="en">${esc(focus.en)}</p></details>
+    <details><summary>${t('重看買方當時的回應','Revisit the buyer’s reply')}</summary><p lang="en">${esc(focus.en)}</p></details>
     <small>${t('可以這樣說','TRY THIS')}</small><p class="quote" lang="en">${esc(focus.better)}</p>
-    <h3>${t('保留待核','Still open')}</h3><p>${t('Mia 提出代存。餘蓋承購、結清日期、折扣與簽核都需要書面確認。','Mia offered storage only. Get written terms for the lids, settlement date, discount and approval.')}</p>
+    <h3>${t('保留待核','Still open')}</h3><p>${team()?.hold||t('Mia 提出代存。餘蓋承購、結清日期、折扣與簽核都需要書面確認。','Mia offered storage only. Get written terms for the lids, settlement date, discount and approval.')}</p>
     <button id="download">${t('下載五回合筆記','Download review')} ↓</button></div>
     <section class="worksheet"><small>MY TRADE PLAYBOOK</small>
     <label for="next">${t('下次要問的話','Next question')}</label>
@@ -346,16 +371,16 @@ function recap(){
     $(id).oninput=()=>{review[key]=$(id).value}
   }
   $('improve').onclick=()=>{
-    const suggestion=t('代存不代表承購。換色或取消時，誰付、付多少、哪天結清，都要採購書面確認。首批讓價另送主管核准。','Storage does not transfer cost. Require written terms for payer, amount and due date on colour change or cancellation. Escalate the discount separately.')
+    const suggestion=team()?.hold||t('代存不代表承購。換色或取消時，誰付、付多少、哪天結清，都要採購書面確認。首批讓價另送主管核准。','Storage does not transfer cost. Require written terms for payer, amount and due date on colour change or cancellation. Escalate the discount separately.')
     if(review.hold!==rule().hold&&!confirm(t('取代編輯中的條件？','Replace the edited condition?')))return
     $('hold').value=review.hold=suggestion
   }
   const notes=()=>['Well Said × TradeRadar · '+t('模擬練習，未核准','Simulation, not approved'),opening.en,
-    ...turns.map((a,i)=>[i+1+' · '+a.seller,'Mia · '+a.source+' · '+a.en,a.zh,t(...a.english),a.better,t(...a.commercial)].join('\n')),
+    ...turns.map((a,i)=>[i+1+' · '+a.seller,name+' · '+a.source+' · '+a.en,a.zh,t(...a.english),a.better,t(...a.commercial)].join('\n')),
     'My Trade Playbook',review.question,review.hold].join('\n\n')
   $('download').onclick=()=>{
     const a=document.createElement('a')
-    a.download='Well-Said-Mia.txt'
+    a.download='Well-Said-'+market+'.txt'
     a.href=URL.createObjectURL(new Blob([notes()],{type:'text/plain;charset=utf-8'}))
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
   }
