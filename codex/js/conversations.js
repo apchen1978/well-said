@@ -162,7 +162,12 @@ export const cities = [
   { lesson: "hk", locale: "en-US", preview: "搭天星小輪，和朋友喝茶吃點心。坐叮叮車看街景，再到九龍談急單。", topics: ["dimsum","dingding","kowloon"], name: "香港", en: "HK", art: "life-hk-harbour", alt: "晴朗的維港邊，兩位朋友靠著欄杆談笑，綠白色天星小輪駛過中環天際線", intro: "你在尖沙咀想搭船到中環。和朋友確認航線，再挑一個看得到海港的座位。" },
   { lesson: "frankfurt", locale: "en-US", preview: "沿美茵河散步，嚐一口法蘭克福綠醬。在老城碰面，再到家紡展接待買家。", topics: ["greensauce","romerberg","heimtextil"], name: "法蘭克福", en: "Frankfurt", art: "life-frankfurt-main", alt: "秋日的美茵河畔，旅客與牽單車的女子沿岸交談，遠處是鐵橋和法蘭克福天際線", intro: "美茵河兩岸，哪一邊比較適合拍天際線？問問牽著單車的在地人。" },
   { lesson:"milan", locale:"en-US", preview:"大教堂旁喝咖啡，逛布雷拉和家具展。最後，為米蘭住家提一個設計點子。", topics:["brera","salone","studio"], name:"米蘭", en:"Milan", art:"life-milan-duomo", alt:"米蘭大教堂旁，兩位朋友在陽光下喝咖啡，討論看展計畫", intro:"米蘭設計週，你在大教堂旁碰到一位設計師朋友。問問她今天要看什麼展。" },
+  { lesson:"shenzhen", locale:"en-US", preview:"在深圳灣看無人機，喝機器手臂做的咖啡。逛完華強北，到智慧客房試三種模式。", topics:["robocafe","huaqiang","smartsuite"], name:"深圳", en:"Shenzhen", art:"life-shenzhen-bay", alt:"深圳灣暮色中，兩位朋友抬頭看無人機在春筍大樓旁排成海豚", intro:"海邊的人群突然抬起頭。和朋友猜一猜，空中的光點會變成什麼？" },
+  { lesson:"sydney", locale:"en-US", preview:"搭渡輪去曼利，點杯馥列白。從邦迪海岸聊到岩石區的露台聚會。", topics:["flatwhite","bondi","rocks"], name:"雪梨", en:"Sydney", art:"life-sydney-ferry", alt:"開往曼利的渡輪上，兩位乘客坐在木椅上聊天，船外是雪梨歌劇院的白色帆頂", intro:"在環形碼頭搭上往曼利的渡輪。你想拍歌劇院，怎麼跟旁邊的人開口？" },
+  { lesson:"saopaulo", slug:"saopaulo", locale:"en-US", preview:"沿保利斯塔大道找美術館，分一個市場三明治。湖邊散步後，和家飾店主談試賣。", topics:["mercadao","ibirapuera","vila"], name:"聖保羅", en:"São Paulo", art:"life-saopaulo-paulista", alt:"保利斯塔大道上，兩位朋友走過聖保羅藝術博物館的紅色支柱，廣場上有人彈吉他", intro:"保利斯塔大道上，你和朋友都到了美術館。一個人在入口，一個人在樓下的露天廣場。" },
 ];
+
+export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
 
 export function cityImage(city) {
   return `images/${city.art}-480.webp 480w, images/${city.art}.webp 960w`;
@@ -489,6 +494,130 @@ lessons.push(
       "studio-life":["A reading nook","單椅朝向沙發，燈下的邊几剛好放杯酒"],
     },
   },
+  localLesson("shenzhen","friends","Shenzhen Bay","天空裡那隻海豚","你和朋友在深圳灣散步。天色剛暗，空中一群光點開始移動。",[
+    ["Can you tell what those drones are forming?", "你看得出那些無人機在排什麼圖案嗎？"],
+    ["At first I thought it was a wave. Wait, is that a tail?", "一開始我以為是海浪。等等，那是尾巴嗎？"],
+    ["It’s a dolphin! Did you get that on camera?", "是海豚！你有拍到嗎？"],
+    ["No, I put my phone down. I wanted to see it with my own eyes.", "沒有，我把手機放下了。我想用自己的眼睛看。"],
+  ],"Can you tell…? 問的是對方能不能辨認出來。拍到某個瞬間可以說 get it on camera。","朋友拍到最後幾秒。請她把影片傳給你，說你想再看一次海豚成形的瞬間。","Could you send me the video? I’d love to see that dolphin take shape again."),
+  localLesson("robocafe","cafe","Nanshan","機器手臂把咖啡送到哪裡？","南山科技園的自助咖啡吧，玻璃後的機器手臂做好了拿鐵。旁邊也有人在等。",[
+    ["How do I know which coffee is mine?", "怎麼知道哪杯是我的？"],
+    ["Check the number on your phone. It should match the one above the pickup window.", "看看手機上的號碼，應該要和取餐口上方的一樣。"],
+    ["Mine says twelve, but the screen still says eleven. Should I scan again?", "我的是十二號，螢幕還是十一號。要再掃一次嗎？"],
+    ["No, that one’s mine. Yours is up next.", "不用，那杯是我的。下一杯就輪到你了。"],
+  ],"match 是兩個號碼相符。You’re up next 是下一個輪到你，換成 Yours is up next 就是你的那一份快好了。","兩杯都做完了。你點的是燕麥奶，想確認對方拿的是不是一般牛奶那杯。","I ordered mine with oat milk. Is yours the one with regular milk?"),
+  { ...localLesson("huaqiang","travel","Huaqiangbei","逛華強北，找對感測器","在華強北的電子市場，你想為窗簾展示模型找一個能感應光線的零件。攤主拿出兩塊外觀相近的小板子。",[
+    ["Which of these can tell how bright the room is?", "哪一個能感應房間有多亮？","M"],
+    ["This one measures light. The other one detects motion.", "這個測光，另一個偵測動作。","M2"],
+    ["Could you show me what happens if I cover it with my hand?", "能示範一下用手遮住它會怎樣嗎？","M"],
+    ["Watch the reading. See how it drops when you block the light?", "看這個讀數。擋住光線時，看到數字往下掉了嗎？","M2"],
+  ],"不知道零件名稱時，先用 Which of these can…? 說出想要的功能。reading 在這裡指儀表讀數。","你想先試一個，再決定要不要多買。請攤主確認能否單買一個樣品。","Could I buy just one sample to test before I order more?"),cast:{M:"你",M2:"攤主"}},
+  { ...discussion("smartsuite","Smart Suite","一鍵切換，房客需要哪種模式？","深圳灣畔的飯店正在測試智慧客房。你手上有一支遙控器，先問房客要做什麼，再試給產品經理和工程師看。",
+    {W:"Ivy · 產品經理", M2:"Leo · 工程師"},[
+      ["Guests love the view, but they keep calling the front desk about the controls.", "房客喜歡窗景，卻常打電話到櫃台問怎麼操作。","W"],
+      ["We can link the lights and shades to one button. What should it do?", "我們能用一顆按鍵連動燈光和窗簾。按下去要有什麼效果？","M2"],
+    ],[
+      reply("smartsuite-call","視訊會議",[
+        ["Could we cut the glare without losing the view?", "能減少眩光，又保留窗景嗎？","M"],
+        ["Let’s lower the shade halfway and turn on the desk light.", "先把捲簾降到一半，打開桌燈。","M2"],
+        ["I can still see the bay. How does my face look on camera?", "我還看得到海灣。鏡頭裡我的臉看起來怎麼樣？","W"],
+      ],"cut the glare 指減少刺眼的光。捲簾降到一半只是起點，還要看視訊畫面。","請對方坐到桌前，提議試一通視訊電話。","Could you sit at the desk? Let’s try a video call."),
+      reply("smartsuite-sleep","就寢模式",[
+        ["What if one tap closed the curtains and dimmed the lights?", "按一下就關窗簾、調暗燈光，如何？","M"],
+        ["I’d still like a little light near the floor at night.", "晚上我還是希望地板附近有一點光。","W"],
+        ["We can leave the night light on. Should it switch off after ten minutes?", "可以保留夜燈。十分鐘後要自動關掉嗎？","M2"],
+      ],"dim 是調暗，和 switch off 關掉有差別。問清楚夜燈要留多久。","提議讓房客自己決定夜燈要不要亮整晚。","Could we let guests choose whether to leave it on all night?"),
+      reply("smartsuite-arrival","迎賓模式",[
+        ["How about opening the curtains when guests first walk in?", "房客第一次走進來時，把窗簾打開如何？","M"],
+        ["With warm lighting, that would really show off the skyline.", "配上暖光，就能把天際線襯托出來。","W"],
+        ["What if someone comes back late and the other guest is asleep?", "要是有人晚歸，另一位房客已經睡了呢？","M2"],
+      ],"first walk in 是初次進房。工程師想確認這個動作會不會每次開門都重複。","說明只在入住後第一次進房啟動，之後由房客手動控制。","Only on the first entry after check-in. After that, guests can use the remote."),
+    ],"說明智慧設備時，用一個動作加上一個看得見的效果，再問使用者是否符合需求。","飯店擔心斷網後房客不能操作。請工程師在沒有網路的情況下示範手動控制。","Could you show us how to adjust the lights and curtains without an internet connection?"),
+    room:{
+      smartsuite:["Standby","窗簾全開，室內燈關閉，窗外是深圳灣暮色"],
+      "smartsuite-call":["Video call","捲簾半降，桌燈亮起，保留海灣視野"],
+      "smartsuite-sleep":["Sleep","遮光簾關閉，保留低位夜燈"],
+      "smartsuite-arrival":["Welcome","窗簾全開，暖色燈帶和落地燈亮起"],
+    },
+  },
+  localLesson("sydney","travel","Sydney Harbour","渡輪上，借個拍照的位置","你從環形碼頭搭船去曼利。有人坐在甲板外側，正好能看見雪梨歌劇院。",[
+    ["Is anyone sitting here?", "這裡有人坐嗎？"],
+    ["It’s all yours. First time on the ferry?", "你坐吧。第一次搭這班船嗎？"],
+    ["It is. Would you mind if I leaned over for a quick photo?", "對。你介意我稍微探過身去拍張照嗎？"],
+    ["Not at all. Let’s swap seats so you can see the Opera House.", "不介意。我們換個位子吧，這樣你就看得見歌劇院了。"],
+  ],"It’s all yours 在這裡是請你坐下。問 Would you mind if I…? 時，用 leaned 讓請求更委婉。對方說 Not at all 就是完全不介意。","回程你坐在外側。有人想拍港灣大橋，主動問他要不要換位子。","Would you like to swap seats for a better view of the Harbour Bridge?"),
+  localLesson("flatwhite","cafe","Manly","一杯馥列白，留在海邊喝","曼利海灘旁的咖啡館剛空出一張桌子。你想點杯燕麥奶馥列白，順便問問能不能坐窗邊。",[
+    ["Could I get a flat white with oat milk, please?", "請給我一杯燕麥奶馥列白，好嗎？"],
+    ["Sure. Having it here or taking it away?", "好，內用還是外帶？"],
+    ["Here, please. Is it all right if I grab that table by the window?", "內用。可以坐窗邊那桌嗎？"],
+    ["Go for it. I’ll bring your coffee over.", "可以啊。咖啡好了我會送過去。"],
+  ],"flat white 是馥列白。grab a table 是找張桌子坐下。這裡的 Go for it 是說「去坐吧」，不用再等帶位。","朋友臨時約你去海邊。趁咖啡還沒做好，客氣地改成外帶。","Sorry, could I get that to go instead?"),
+  localLesson("bondi","friends","Bondi","想走海岸步道，只有一小時","朋友邀你從邦迪走到庫吉。你只有一小時，又不想錯過海邊的風景。",[
+    ["Are you up for a walk along the coast?", "想不想沿海走一走？"],
+    ["Definitely. I was thinking we could go all the way to Coogee.", "好啊。我在想也許可以一路走到庫吉。"],
+    ["I’ve only got an hour. How about we walk for twenty minutes and then turn back?", "我只有一小時。我們走二十分鐘就往回走，怎麼樣？"],
+    ["That works. We’ll have time to stop for photos, too.", "可以啊。這樣還有時間停下來拍照。"],
+  ],"Are you up for…? 是輕鬆的邀約。all the way 指走完全程。說清楚你有多少時間，再提出折返的安排，就能一起出發。","朋友還想繼續走，但你得去赴約。請他先走，說你要在這裡折返。","You go ahead. I’ve got to meet someone, so I’ll turn back here."),
+  discussion("rocks","The Rocks","朋友介紹了設計師，下一句呢？","岩石區的露台聚會上，Mia 介紹一位剛接下海邊旅館案的設計師。你做家飾布料，想讓對話自然地繼續。",
+    {W:"Mia · 朋友",M2:"Dan · 設計師"},[
+      ["Dan, this is the friend I told you about. You two both love the coast.", "Dan，這就是我跟你提過的朋友。你們兩個都很喜歡海邊。","W"],
+      ["Nice to meet you. I’ve been spending a lot of time in Manly lately, working on a little hotel.", "很高興認識你。我最近常待在曼利，忙一間小旅館的案子。","M2"],
+    ],[
+      reply("rocks-walk","先聊海岸散步",[
+        ["Do you have a favorite walk around Manly?", "你在曼利最喜歡走哪條路？","M"],
+        ["I love the path to Shelly Beach. The colors along there inspired the rooms.", "我喜歡通往雪莉海灘的步道。客房的配色靈感就來自那一帶。","M2"],
+        ["You should show us that photo of the sandstone and the water.", "給我們看看你拍的那張砂岩和海水的照片吧。","W"],
+      ],"從共同興趣聊起，Dan 主動提到客房配色。先順著照片問下去，就能多了解他的設計。","問 Dan 打算怎麼把砂岩的暖色帶進房間。","How are you bringing those warm sandstone tones into the rooms?"),
+      reply("rocks-project","問案子裡的難題",[
+        ["What’s been the trickiest part of the project so far?", "這個案子到目前最棘手的是什麼？","M"],
+        ["The afternoon sun. I want to cut the glare without blocking the view.", "下午的陽光。我想減少眩光，又不想擋住風景。","M2"],
+        ["Didn’t you work on something similar with sheer curtains?", "你之前是不是用紗簾處理過類似的問題？","W"],
+      ],"the trickiest part 讓對方挑一件真正困擾他的事來說。分享經驗前，先問清楚是哪個空間。","問他主要是大廳還是客房有這個問題。","Is that mainly in the lobby or in the guest rooms?"),
+      reply("rocks-coffee","約杯咖啡再談",[
+        ["I work with furnishing fabrics. Would you be up for coffee next week?", "我做家飾布料。下週有空喝杯咖啡嗎？","M"],
+        ["There’s a quiet place near the ferry wharf if you need a spot.", "如果你們在找地方，渡輪碼頭附近有間安靜的店。","W"],
+        ["That sounds good. I’m on site most days, though. Could you send me a couple of times?", "聽起來不錯。不過我大多在工地，能傳幾個時段給我嗎？","M2"],
+      ],"Would you be up for…? 給對方選擇的餘地。Dan 有興趣喝咖啡，時間還沒敲定。","給他兩個明確時段，再問哪個方便。","Would Tuesday at ten or Thursday at three work better for you?"),
+    ],"Mia 提到你們共同的興趣，Dan 提到正在做的案子。聽聽你想接哪個話題，再留一個問題給他。","另一位設計師說快趕不上船了。簡短道別，問他是否願意下週再聊。","I’ll let you catch your ferry. Would you be up for a chat next week?"),
+  localLesson("saopaulo","travel","Avenida Paulista","在美術館的紅柱下碰面","你和朋友約在聖保羅藝術博物館（MASP）。她說人在美術館下面，你卻站在入口等。",[
+    ["I’m by the entrance. Where exactly are you?", "我在入口旁。你確切在哪裡？"],
+    ["Right under the museum, by one of those big red pillars.", "就在美術館下方，其中一根大紅柱旁。"],
+    ["Do you mean the one near the guy playing guitar?", "你是說彈吉他那個人旁邊的紅柱嗎？"],
+    ["That’s the one. I can see you now!", "就是那一根。現在我看到你了！"],
+  ],"by 是在旁邊，under 是在下方。沿著保利斯塔大道找人時，還可以用 the one near… 加上第二個線索，確認是哪一根柱子。","朋友站在錯的那一側。請他走到街頭藝人旁邊那根柱子，你會在那裡等。","Could you come over to the pillar by the street musician? I’ll wait there."),
+  localLesson("mercadao","cafe","Mercadão","這個三明治，兩人分吧？","走進聖保羅市立市場，你看見一個夾了好多層莫塔德拉香腸的麵包。朋友還想留點胃口吃水果。",[
+    ["Is that really just one sandwich?", "那真的只是一個三明治嗎？"],
+    ["It is! They pile the mortadella pretty high here.", "對啊！這裡的莫塔德拉香腸片疊得可高了。"],
+    ["Want to split one and save some room for fruit?", "要不要分一個，留點胃口吃水果？"],
+    ["Good idea. I’ll ask them to cut it in half.", "好主意。我請他們切成兩半。"],
+  ],"這裡的 split one 是兩人分一份餐點。要是你想分攤餐費，說 split the bill。save some room for… 可以接你還想吃的東西。","你和兩位朋友想分一份。請店家切成三塊，另外給幾張餐巾紙。","Could you cut it into three pieces and give us a few extra napkins?"),
+  localLesson("ibirapuera","friends","Ibirapuera","湖邊慢跑，還是散步？","在伊比拉普埃拉公園，朋友穿著跑鞋來赴約。你想放慢腳步，邊走邊聊近況。",[
+    ["Do you usually run around the lake?", "你平常都繞著湖跑嗎？"],
+    ["Most weekends. Want to join me for a lap?", "大部分週末都會。要不要一起跑一圈？"],
+    ["Could we take it easy today? I’d love to catch up.", "今天可以輕鬆一點嗎？我很想跟你聊聊近況。"],
+    ["Of course. Let’s walk in the shade. How’s the new job going?", "當然。我們走樹蔭下吧。新工作還順利嗎？"],
+  ],"take it easy 可以把步調放慢。這裡 catch up 是敘舊，跟跑步時說的 catch up with someone（追上某人）意思不同。","朋友想再跑一圈。請她先跑，說你會在湖邊等她一起喝咖啡。","Go ahead and do another lap. I’ll wait by the lake so we can grab a coffee together."),
+  discussion("vila","Vila Madalena","喜歡這款抱枕，要先進多少？","在馬達萊納村的家飾店，你拿出兩款葉紋抱枕。店主喜歡圖案，卻不想讓一筆新貨佔掉太多空間。",
+    {W:"Ana · 店主", M2:"Rafael · 採購"},[
+      ["I love the leaf print, but I don’t want to end up with a shelf full of slow sellers.", "我喜歡這個葉紋，但不想最後整架都是賣不動的貨。","W"],
+      ["We’ve only got room for one new display. What would you suggest?", "我們只剩一個陳列位置。你會怎麼建議？","M2"],
+    ],[
+      reply("vila-taste","問顧客的偏好",[
+        ["Which colors have your customers been asking for lately?", "最近顧客常問哪些顏色？","M"],
+        ["Mostly greens. People want something that goes with a neutral sofa.", "大多是綠色。大家想找能搭配中性色沙發的東西。","W"],
+        ["Could you show us the green print next to a plain cushion?", "可以把綠色印花款和素色抱枕放在一起給我們看嗎？","M2"],
+      ],"asking for 指顧客主動詢問的款式。知道他們想搭什麼沙發，就能提議一組實際的陳列。","建議把綠色印花款和米白色素面款搭在一起，問店主覺得如何。","How about pairing the green print with a plain cream cushion? Would that work for your display?"),
+      reply("vila-trial","提議小量試賣",[
+        ["Would you be open to a trial run of twelve cushions?", "你們願意先試賣十二個抱枕嗎？","M"],
+        ["Could we mix the two colors in that first order?", "首批能把兩種顏色混在一起訂嗎？","M2"],
+        ["I’d try eight green and four yellow, if that’s possible.", "可以的話，我想試八個綠色、四個黃色。","W"],
+      ],"a trial run 是先試一批。if that’s possible 表示對方還在詢問能不能這樣配，數量尚未敲定。","先重述配色和數量，再說你要確認能否混裝一箱。","So that’s eight green and four yellow. Let me check if we can pack them in one carton."),
+      reply("vila-restock","先談補貨時間",[
+        ["If the green ones sell out, how soon would you need more?", "如果綠色款賣完，你們希望多久能補到貨？","M"],
+        ["Within two weeks. Otherwise we’d have to change the whole display.", "兩週內。不然整個陳列都得換掉。","W"],
+        ["Would those two weeks include delivery to our store?", "那兩週會包含送到我們店裡的時間嗎？","M2"],
+      ],"within two weeks 是店主希望的時程。先查庫存與運送時間，再回答能否準時補到店。","向採購說明你要先查庫存和運送時間，才能確認到店日。","I’ll need to check stock and transit time before I can confirm a delivery date."),
+    ],"slow sellers 是賣得慢的商品。聽到這個顧慮，可以問顧客喜歡什麼、先試多少，或賣完多久需要補貨。","另一間店想先試賣一個月。問店主打算用什麼標準決定是否再訂。","At the end of the month, how will you decide whether to place another order?"),
 );
 
 export function cityOf(id) {

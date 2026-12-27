@@ -781,5 +781,221 @@
     ],
     "transcript": "00e897344b811a94b4ce2531f191203ba86c1a75728359fd811b9f6013107f3b",
     "audio": "02257cd36236d880887d35c5556396f5de60722c22aa35fef5423333ebb741fa"
+  },
+  "shenzhen": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "0db8268cc954af153232fdc4353af73d009d0262b8122dbf840622637ab6dfe0",
+    "audio": "8ed76f3b6a84c1bc8bc659582ad055a41f54704a8e815d4a38a6ff0a015a9734"
+  },
+  "robocafe": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "71f9637b120fed61d4731fdc11018d56c3d902f64a03b52900fc0a1a3b8f7892",
+    "audio": "8d59fc0b161a2a20b25c2f4b11a50a9f2694de98ced907c0da0b76a0a201cc9a"
+  },
+  "huaqiang": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "242e9902b09c49c9f5929a4d3c5351c3fbceb35a3d5bbf87efa4120589cb925b",
+    "audio": "4385639814e6a7bf2f82101963fd7345c2cee48addc183f5b41edd566a13e9ac"
+  },
+  "smartsuite": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "a4b0f0f4faf969d655b904097e16f54aec71818b8138bcc5014f16381da659ad",
+    "audio": "75eab5dddc90dd60202b10ae63bdbacc00db5f92e9c2d8e1d19ea6d1e35a5846"
+  },
+  "smartsuite-call": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "ea55ac7dc6d1bc762b5131b318fa3bb01449247525e26cdc2b126d9431834ad3",
+    "audio": "9aca4d7f03d3a0379fba129271649d72b5d9628f72f12ab324c2a429589b26e6"
+  },
+  "smartsuite-sleep": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "2fbe02e6516e689bb8f8a8ece720dd3e5210e52434d8bf1eb0ed956bf06e6f8a",
+    "audio": "ebdb67a64c867b9f0de2200c62649cf720b13072f78c4c276e760c84b3548f41"
+  },
+  "smartsuite-arrival": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "90eceb00f9a4ec6f7667854116a39f1c6da3bbb4b206189b3a8e856531f59ad9",
+    "audio": "7051f174b71e20908861c282b6db654ddfdf0ac46d497f0d50c75fe54a3d63b2"
+  },
+  "sydney": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "61a5c1a48f5c15f3d5487d8c65974f6aa398fd7679011d8ba84d6dd6d1355e1a",
+    "audio": "0b1d1df4a75f4abd32cc3001464fb2bc3176168be4c167db6b6f97ef3d0e6b81"
+  },
+  "flatwhite": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "79f4ba06bbff0d4bce76b97d47b195ad40466eb9e53f6360daba7679b18fd44b",
+    "audio": "0afc9d0748fb94bd38b6f578651d9fa6151072be33df8c8e58349c20ae16fa2e"
+  },
+  "bondi": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "a5e4e3d21ba45ad249baf52ceff5870872eab439a33efd3ea43151defa6f01b2",
+    "audio": "8148ea44556cfb9842beb970724a7f7ff4863af0c50dfee5a8a09c248c0dd65b"
+  },
+  "rocks": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "4afeb84d3cfc3e542c562a4a494142c87e6cccceabffe163495bb545f6b36ae5",
+    "audio": "2e3084763cff69008dbd3fd070c13afdfdde88d588cbb6951fb281620d728fc3"
+  },
+  "rocks-walk": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "258e5873e1498e32b40f4024b6791c032b15d6fe053995cc5f63aadc7c39fbef",
+    "audio": "2ff07f8ffd2d1f14b24576ab2683bb3c109a95f7104223b2199c3da61f068d9e"
+  },
+  "rocks-project": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "e23dafb285791ac4261718ce477fcaab94bbaf0ec8109fcfe2650681dd208fb7",
+    "audio": "5cfe90a93c93cef880495063ce92a32d64ab81110a3b21ffdd7dd4ce04d09a8d"
+  },
+  "rocks-coffee": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "1961ea375dd5298aac4cab05a75118bc98f1ec4732f12587533f11235d5a86da",
+    "audio": "4cab5f15db8689439d368422c1ff8a7f5fd105be2b21bcd821c27b390d6a36ac"
+  },
+  "saopaulo": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "9ce61f3e0fb61ae368a3e7b43726ff29036e39e133efb3a3fb84645fce2dcfd3",
+    "audio": "af86e620f1c2a39ed67353e8c727e0fa4ae54969e180ac2c5a3470a98522aed1"
+  },
+  "mercadao": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "628517500b0882add03ed9bb4c932fba7d23e6c714b6702f63d89733033865e2",
+    "audio": "53c1f9cd45387b5a1868b99cc7844b125c26741536a9f11002010eff478d51c3"
+  },
+  "ibirapuera": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "46f22bd52a8ef4edc1b3abc6c496ad55934136c7a7c06638b4dc8839c40582cb",
+    "audio": "35430aeb6a9a45669cf46faa60329b4a38d3af260787259a374230e88434544a"
+  },
+  "vila": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "f6a88e9fd7afe7a22c061f5f07f5da70dd04b6c0a50367a525f467f41cf72afa",
+    "audio": "c3e77c2413463d7fb67460111a9945125d49c57325265e67d02819c50d91e228"
+  },
+  "vila-taste": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "93462197cf86c97e4c7d907687f9e177f204ddfef12c65005b1ce02121324408",
+    "audio": "4442e13bb6191139e8e1a026e6aff6d87b920cf2d308e5a905954a76c6469414"
+  },
+  "vila-trial": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "1ad4aa6f7facf0916afe3c4fc64a896b17861ef1c00b90c0baae1d1d2ba3b7d6",
+    "audio": "eddc858530aa0bde35032641f77243aa9c2404b0f0deec9e8f0ecb4ebbbdbffd"
+  },
+  "vila-restock": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "54bd4d46d855c044a631fcceeb414297c944159ff761231462efe7e94953b71b",
+    "audio": "780a0bf33b887b4f016db008f0d7507a08b051a4ac4544fbb1564a1acf28975a"
   }
 }

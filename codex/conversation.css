@@ -306,8 +306,8 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a.wide-scene b {grid-area:1/2/3/3;align-self:center;margin:0}
   .town-places a.wide-scene span {grid-column:1/-1;margin:2px 0 0}
   .town-places a:is([href="#coffee"],[href="#singapore"],[href="#seoul"]) img {aspect-ratio:1.95;object-position:center 32%}
-  .town-places a:is([href="#soma"],[href="#mockroom"],[href="#ginza"],[href="#kowloon"],[href="#heimtextil"],[href="#brera"],[href="#salone"],[href="#studio"],[href="#tsukiji"]) img {aspect-ratio:1.52;object-position:center}
-  .town-places a:is([href="#sf"],[href="#dubai"],[href="#tokyo"],[href="#hk"],[href="#frankfurt"],[href="#milan"]) img {aspect-ratio:1.68;object-position:center 58%}
+  .town-places a:is([href="#soma"],[href="#mockroom"],[href="#ginza"],[href="#kowloon"],[href="#heimtextil"],[href="#brera"],[href="#salone"],[href="#studio"],[href="#smartsuite"],[href="#rocks"],[href="#vila"],[href="#huaqiang"],[href="#tsukiji"]) img {aspect-ratio:1.52;object-position:center}
+  .town-places a:is([href="#sf"],[href="#dubai"],[href="#tokyo"],[href="#hk"],[href="#frankfurt"],[href="#milan"],[href="#shenzhen"],[href="#sydney"],[href="#saopaulo"]) img {aspect-ratio:1.68;object-position:center 58%}
   .town-places a div {padding:12px;gap:4px}
   .town-places strong {font-size:1rem;text-wrap:balance}
   .town-places span {font-size:1rem;line-height:1.32}
@@ -319,11 +319,17 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a {background:#172f41}
 }
 
-/* Four, four, three. Keep the longer city names on the wider last row. */
-.home-header .city-picker,.town-nav {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px 5px}
-.city-picker button,.town-nav a {grid-column:span 3;min-width:0;padding-inline:0}
-.city-picker button:nth-last-child(-n+3),.town-nav a:nth-last-child(-n+3) {grid-column:span 4}
+/* Two rows of five and one of four, with four rows on narrow screens. */
+.home-header .city-picker,.town-nav {display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:9px 4px}
+.city-picker button,.town-nav a {min-width:0;padding-inline:0;grid-column:span 5}
+.city-picker button:nth-child(-n+10),.town-nav a:nth-child(-n+10) {grid-column:span 4}
 .town-nav a {flex-direction:column;gap:0;padding-block:5px}
+@media(max-width:389px),(min-width:701px) and (max-width:910px){
+  .home-header .city-picker,.town-nav {grid-template-columns:repeat(12,minmax(0,1fr))}
+  .city-picker button:nth-child(-n+4),.town-nav a:nth-child(-n+4) {grid-column:span 3}
+  .city-picker button:nth-child(n+5),.town-nav a:nth-child(n+5) {grid-column:span 4}
+  .city-picker button:nth-last-child(-n+4),.town-nav a:nth-last-child(-n+4) {grid-column:span 3}
+}
 @media (max-width:380px) {
   .town-title h1 {font-size:1.4rem}
   .town-title span {font-size:.8rem}
@@ -368,10 +374,10 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 }
 
 /* Keep the map below the faces visible on the Hyde Street cover and lesson. */
-.city-scene img:is([src*="city-mockroom"],[src*="city-ginza"],[src*="city-kowloon"],[src*="city-heimtextil"],[src*="city-studio"],[src*="city-salone"],[src*="city-tsukiji"]) {height:auto;aspect-ratio:1.58}
+.city-scene img:is([src*="city-mockroom"],[src*="city-ginza"],[src*="city-kowloon"],[src*="city-heimtextil"],[src*="city-studio"],[src*="city-smartsuite"],[src*="city-rocks"],[src*="city-vila"],[src*="city-huaqiang"],[src*="city-salone"],[src*="city-tsukiji"]) {height:auto;aspect-ratio:1.58}
 .city-scene img[src*="life-sf-cable"] {height:auto;aspect-ratio:1.78;object-position:center 62%}
 @media(max-width:700px){
-  .cover-watercolor:is([src*="life-dubai-creek"],[src*="life-tokyo"],[src*="life-hk"],[src*="life-frankfurt"],[src*="life-milan"]) {object-position:center 45%;height:clamp(195px,62vw,316px)}
+  .cover-watercolor:is([src*="life-dubai-creek"],[src*="life-tokyo"],[src*="life-hk"],[src*="life-frankfurt"],[src*="life-milan"],[src*="life-shenzhen"],[src*="life-sydney"],[src*="life-saopaulo"]) {object-position:center 45%;height:clamp(195px,62vw,316px)}
   .cover-watercolor[src*="life-sf-cable"] {object-position:center 63%;height:clamp(195px,62vw,316px)}
 }
 
@@ -400,3 +406,13 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 .room-options [aria-pressed=true] {background:var(--key-soft);color:var(--key-soft-ink);border-color:var(--sea);cursor:default}
 .room-frame span:last-child {min-height:3em;text-wrap:balance}
 #reply .room-study {margin-bottom:8px}
+
+.room-study.smart {background:#102842;padding:12px;border-radius:18px;color:#f1fcff}
+.smart .suite-label {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 3px 12px;font:600 .78rem/1.4 system-ui;letter-spacing:.07em}
+.smart .suite-label span {color:#90e8f2;letter-spacing:0}
+.smart .room-frame span {color:#dcebf4}
+.smart .room-frame [lang=en] {color:#95f4ef}
+.smart [role=group] {background:#203e58}
+.smart button {color:#eefaff}
+.smart [aria-pressed=true] {color:#0f2c41;background:#99f1ee}
+.smart .room-frame span:last-child {min-height:0}
