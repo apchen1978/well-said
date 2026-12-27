@@ -330,3 +330,17 @@ test("New York follows Paris, with a different buyer response to each pitch",()=
   assert.deepEqual(Object.keys(talk.room),ids);
   assert.equal(new Set(ids.map(id=>readFileSync(new URL("../codex/images/room-"+id+".webp",import.meta.url)).toString("base64"))).size,4);
 });
+
+test("homepage postcard recommendations directly open the displayed lesson and retain its state",()=>{
+  for(const city of cities){
+    const group=cityLessons(city);
+    const state={done:[group[0].id],current:group[1].id,step:2};
+    const result=homeConversation(city.lesson,state,{directLesson:true});
+    assert.ok(result.includes('conversation.html#'+group[1].id+'" class="cover-go"'));
+    assert.match(result,/繼續練習/);
+    assert.ok(result.includes(group[1].title));
+    assert.ok(result.includes(city.name));
+    assert.ok(homeConversation(city.lesson,{done:group.map(l=>l.id)},{directLesson:true}).includes('再練一次'));
+    assert.equal(state.step,2);
+  }
+});

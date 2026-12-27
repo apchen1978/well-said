@@ -1114,13 +1114,15 @@ function renderHome(keepGroups = false) {
   app.classList.toggle("home-focus", focus);
   app.innerHTML = `
     <header class="home-header">${homeHero}
-      <nav class="study-start" aria-label="選擇學習目的">
-        <button type="button" data-action="short-lesson">日常說一句</button>
-        <a href="#learn/biz" data-action="course-open" data-track="biz">工作情境</a>
-        <button type="button" data-action="course-hub">課程地圖</button>
+      <nav class="learning-paths" aria-label="選擇學習目的">
+        <button type="button" data-action="home-jump" data-target="home-speaking"><span class="path-index">01 · SPEAK</span><strong>今天開口練習</strong><small>來電・Mini Tape</small></button>
+        <button type="button" data-action="course-hub"><span class="path-index">02 · LEARN</span><strong>系統學習</strong><small>課程地圖 <span aria-hidden="true">→</span></small></button>
+        <a href="./negotiation.html"><span class="path-index">03 · BUSINESS</span><strong>商務實戰</strong><small>談判・客戶對話</small></a>
       </nav>
     </header>
-    ${callCardHtml()}
+    <section class="home-speaking" id="home-speaking" aria-label="今天開口練習">
+      ${callCardHtml()}
+    </section>
     ${homeChapters()}
     ${studioLink}
     ${courseHomeHtml()}
