@@ -152,6 +152,11 @@ function showReaction(k){
   portrait($("reactionFace"),index,face);
   say("reactionLabel",a[0]+(MOOD_TAG[face]||"　·　聆聽中"));
 }
+function starter(){
+  const d=node("div","starter","");
+  d.append(node("b","","輪到你了　·　"+sc().phases[0]),node("p","","不知道怎麼開口？按 Time Out 看提示，或按「試填一句」看示範。"));
+  return d;
+}
 function draw(){
   const i=turn(), done=i===5, a=agent();
   drawScene();
@@ -168,6 +173,7 @@ function draw(){
   });
   $("log").replaceChildren();
   bubble(false,a[4],a[5],"情境開場");
+  if(!room().turns.length&&!done)$("log").append(starter());
   for(const [k,r] of room().turns.entries()){
     bubble(true,r.input);
     bubble(false,...r.next,options[r.mode]+MOOD_TAG[sc().mood(r.input,k,index)]);
@@ -180,7 +186,7 @@ function draw(){
   say("submit",mode?"預覽指令　→":"回覆買家　→");
   say("disclosure",["預寫對話與規則提示，非即時 AI。進度僅保留在本頁。","手動複製貼回，不會自動傳送文字。","僅確認後傳送預覽中的文字。"][mode]);
   if(!done)showCoach();
-  $("log").scrollTop=$("log").scrollHeight;
+  $("log").scrollTop=room().turns.length?$("log").scrollHeight:0;
 }
 function finishTurn(input,next,feedback,source=mode){
   const r=room();
