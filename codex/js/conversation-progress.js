@@ -1,4 +1,5 @@
-import { chapters, lessons, cities, cityHash, cityImage, cityOf } from "./conversations.js";
+import { cityRecord, guideButton } from "./city-guide.js";
+import { chapters, lessons, cities, cityOf, cityHash, cityLessons, conversationRole } from "./conversations.js";
 
 export const KEY = "wellsaid.conversations.v1";
 export function inChapter(index) {
@@ -32,26 +33,26 @@ export function nextLesson({ done, current, last }) {
     [...lessons.slice(offset), ...lessons.slice(0,offset)].find(item => !done.includes(item.id));
 }
 
-export function homeConversation(selected) {
-  const state = progress();
+export function homeConversation(selected, state=progress()) {
   const requested = cities.find(city => city.lesson === selected);
-  if (requested) {
-    const current = cityOf(state.current)===requested ? state.current : requested.lesson;
-    const first = lessons.find(l=>l.id===current);
-    return `<div class="cover-start">
-      <a href="conversation.html${cityHash(requested)}" class="cover-go">選${requested.name}話題<span aria-hidden="true">→</span></a>
-      <a href="conversation.html#${current}" class="cover-index">${current===state.current?"繼續練習":"直接開始"}</a>
+  const record = requested && cityRecord(requested, state);
+  const lesson = requested ? record.next ?? cityLessons(requested)[0] : nextLesson(state);
+  const location = cityOf(lesson?.id)?.name;
+  const current = lesson && lesson.id===state.current;
+  const destination = requested ? cityHash(requested) : lesson ? "#"+lesson.id : "#all";
+  const action = requested ? "選"+requested.name+"話題"
+    : !lesson ? "回顧全部會話" : current ? "繼續練習" : state.done.length ? "開始下一課" : "開始學習";
+  const [en,zh] = lesson ? (lesson.branches?.[0].lines[0] ?? lesson.lines.find((_,i)=>conversationRole(lesson,i)==="M"))
+    : ["Well said!","全部都練過了，挑一段再說一次。"];
+  return `<div class="lesson-label">
+      ${lesson?`<span>${location && !lesson.title.includes(location)?location+" · ":""}${lesson.title}</span><small>約 3 分鐘</small>`:"已完成全部會話"}
     </div>
-    <p class="cover-note">${current===state.current?"繼續":"直接練"}「${first.title}」· 約 3 分鐘</p>`;
-  }
-  const next = nextLesson(state);
-  const action = !next ? "回顧全部會話" : state.current === next.id ? "繼續練習" : state.done.length ? "開始下一課" : "開始學習";
-  const city = cityOf(next?.id) || cities[0];
-  return `<div class="cover-start">
-    <a href="conversation.html${next ? "#" + next.id : "#all"}" class="cover-go">${action}<span aria-hidden="true">→</span></a>
-    <a href="conversation.html${cityHash(city)}" class="cover-index">${city.name}的 4 個話題</a>
-  </div>
-  <p class="cover-note">${next ? `第 ${lessons.indexOf(next)+1} 課 · ${next.title}　約 3 分鐘` : "全部都練過了，挑一段再說一次。"} </p>`;
+    <div class="cover-quote"><p lang="en">${en}</p><p>${zh}</p></div>
+    <div class="cover-start">
+      <a href="conversation.html${destination}" class="cover-go">${action}<span aria-hidden="true">→</span></a>
+      ${guideButton("passport")}
+    </div>
+    ${requested?`<a class="cover-index" href="conversation.html#${lesson.id}">${current?"繼續練習":record.earned?"再練一次":"直接開始"} · ${lesson.title} →</a>`:""}`;
 }
 
 export function homeChapters() {
@@ -67,21 +68,4 @@ export function homeChapters() {
         <strong>${c.title}</strong><span lang="en">${c.en}</span>
         <small>${group.filter(l=>done.includes(l.id)).length} / ${group.length} 課 <span aria-hidden="true">→</span></small></a>`;
     }).join("")}</div></section>`;
-}
-
-export function refreshCover(slot, selected) {
-  if (!slot) return;
-  const next = nextLesson(progress());
-  const activeCity = cityOf(selected || next?.id);
-  const city = activeCity || cities[0];
-  const cover = slot.closest(".cover-page");
-  const image = cover.querySelector("img");
-  image.srcset = cityImage(city);
-  image.src = "images/" + city.art + "-480.webp";
-  image.alt = city.alt;
-  for (const button of cover.querySelectorAll("[data-city]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.city === activeCity?.lesson));
-  }
-  if (activeCity) cover.querySelector(".home-intro").textContent = selected ? city.preview : next?.place ? next.setting : city.intro;
-  slot.innerHTML = homeConversation(selected);
 }

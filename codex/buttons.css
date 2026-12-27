@@ -25,7 +25,6 @@
 .cover-review { margin-top: 14px; min-height: 48px; }
 
 .conversations [data-do="mark"] { margin: 16px 0 10px; }
-.cover-copy .cover-note { margin-top: 16px; }
 
 /* Your voice */
 .conversations .key-voice { justify-content: center; gap: 9px; min-height: 54px; padding: 10px 20px; border: 0; border-radius: 18px; background: var(--key-voice); color: var(--key-voice-ink); font-weight: 750; box-shadow: 0 5px 0 var(--key-voice-lip); }
@@ -40,10 +39,7 @@
 @keyframes take-pulse { 50% { transform: scale(1.45); opacity: .55; } }
 
 /* Choices: cities, topics, chapters */
-.city-picker { gap: 10px 8px; }
-.city-picker button, .town-nav a, .chapter-nav a, .home-header .study-start :is(button, a) { border-radius: 14px; }
-.city-picker button { border: 0; background: var(--key-soft); box-shadow: 0 3px 0 var(--key-soft-lip); }
-.city-picker button[aria-pressed=true] { background: var(--ink-life); color: var(--paper); box-shadow: 0 3px 0 var(--key-lip); }
+.chapter-nav a, .home-header .study-start :is(button, a) { border-radius: 14px; }
 
 /* Course, practice and quiz buttons keep their own colours and gain the same edge. */
 .btn, .cx-btn { border-radius: 14px; box-shadow: 0 3px 0 var(--key-lip); }
@@ -54,11 +50,11 @@
 .btn:disabled, .cx-btn:disabled { box-shadow: none; }
 
 /* The press */
-:is(.cover-go, .cover-review, .city-picker button, .btn, .cx-btn, .cx-option), .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]) { transition: transform .12s cubic-bezier(.3, 1.6, .6, 1), box-shadow .12s ease, filter .15s ease; -webkit-tap-highlight-color: transparent; }
-:is(.cover-go, .cover-review, .city-picker button, .btn:not(:disabled), .cx-btn:not(:disabled), .cx-option:not(:disabled)):active, .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]):not(:disabled):active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+:is(.cover-go, .cover-review, .btn, .cx-btn, .cx-option), .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]) { transition: transform .12s cubic-bezier(.3, 1.6, .6, 1), box-shadow .12s ease, filter .15s ease; -webkit-tap-highlight-color: transparent; }
+:is(.cover-go, .cover-review, .btn:not(:disabled), .cx-btn:not(:disabled), .cx-option:not(:disabled)):active, .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]):not(:disabled):active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
 @media (prefers-reduced-motion: reduce) {
   .take-dot { animation: none; }
-  :is(.cover-go, .cover-review, .city-picker button, .btn, .cx-btn, .cx-option), .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]) { transition: none; }
+  :is(.cover-go, .cover-review, .btn, .cx-btn, .cx-option), .conversations :is(.primary, .listen, .key-soft, .key-voice, .rate button, [data-do]) { transition: none; }
 }
 
 /* Home: today's phone call */

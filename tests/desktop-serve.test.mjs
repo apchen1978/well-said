@@ -3,6 +3,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { applyUpdate, createAppServer, ipv4Hosts, isAllowedPath } from "../codex/serve.mjs";
 
+test("desktop serves the conversation shell and its recorded voices",()=>{
+  const source=readFileSync(new URL("../codex/sw.js",import.meta.url),"utf8");
+  const shell=source.match(/const SHELL = \[([\s\S]*?)\];/)[1];
+  for(const [,file] of shell.matchAll(/"([^"]+)"/g)){
+    if(file!=="./")assert.ok(isAllowedPath("/"+file),file);
+  }
+  assert.ok(isAllowedPath("/audio/conversations-v1/watershed-runner-all.mp3"));
+  assert.ok(isAllowedPath("/audio/buyer-calls-v1/david-open.mp3"));
+});
+
 const bank = JSON.parse(readFileSync(new URL("../codex/data/questions.json", import.meta.url), "utf8"));
 const manifest = JSON.parse(readFileSync(new URL("../codex/audio/manifest.json", import.meta.url), "utf8"));
 
@@ -20,6 +30,7 @@ test("desktop allowlist accepts every asset the app requests and rejects escapes
   }
   for (const entry of Object.values(manifest.groups)) assert.equal(isAllowedPath(`/${entry.file}`), true, entry.file);
   for (const path of [
+    "/audio/conversations-v1/../bad.mp3", "/audio/unknown/clip.mp3", "/audio/conversations-v1/manifest.json",
     "/serve.mjs", "/.nojekyll", "/../package.json", "/js/../data/questions.json",
     "/images/photo-meeting.jpg.exe", "/audio/../../index.html", "/data/questions.json.bak",
     "/js/app.js%00.png", "/images/%2e%2e/serve.mjs"
