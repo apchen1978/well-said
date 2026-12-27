@@ -1,4 +1,5 @@
 import {commits,concedes,accepts} from "./negotiation-rules.js";
+import {voice} from "./negotiation-voices.js";
 // Negotiation Studio, scene 03 "Samples & Inspection": a new buyer wants samples before a first order, then
 // an inspection standard for the bulk. The learner practises: ask what samples are needed, set a sample limit
 // and share courier costs, agree a checkable inspection standard, never promise "identical" or "zero defects",
@@ -77,10 +78,10 @@ export function nextBuyer(s,i,b){
   if(i===4&&risk(s))return ["Then I’ll write “identical to samples” into the contract.","那我會把「與樣品一致」寫進合約。"];
   if(risk(s))return ["Can you really guarantee that? What happens if the bulk doesn’t match?","你真的能保證？如果大貨不一致怎麼辦？"];
   if(vague(s))return ["“Soon” doesn’t help me plan. Which day will the samples ship?","「很快」我沒辦法安排。樣品哪一天寄出？"];
-  if(i===4)return ["Good. Send the samples and the inspection plan, and we’ll review them together.","好。把樣品和驗貨計畫寄來，我們一起看。"];
-  if(i===3)return ["All right. What happens next, and when will I get the samples?","好。接下來怎麼做？我什麼時候會收到樣品？"];
-  if(i===2)return b===3?["So the bulk will look exactly like the samples, right?","所以大貨會和樣品一模一樣，對吧？"]:["Can you guarantee the bulk will match the samples?","你能保證大貨和樣品一致嗎？"];
-  if(i===1)return b===4?["Another supplier offered AQL 1.5 and a free inspection. Can you match that?","另一家供應商給 AQL 1.5，還免費驗貨。你們能比照嗎？"]:b===3?["Great! And for the bulk order, how do you check quality?","太好了！那大貨的品質你們怎麼檢查？"]:["Which inspection standard do you usually work with?","你們通常用什麼驗貨標準？"];
+  if(i===4)return voice(3,b,4,mood(s,i,b)==="open")??["Good. Send the samples and the inspection plan, and we’ll review them together.","好。把樣品和驗貨計畫寄來，我們一起看。"];
+  if(i===3)return voice(3,b,3,mood(s,i,b)==="open")??["All right. What happens next, and when will I get the samples?","好。接下來怎麼做？我什麼時候會收到樣品？"];
+  if(i===2)return b===3?["So the bulk will look exactly like the samples, right?","所以大貨會和樣品一模一樣，對吧？"]:voice(3,b,2,mood(s,i,b)==="open")??["Can you guarantee the bulk will match the samples?","你能保證大貨和樣品一致嗎？"];
+  if(i===1)return b===4?["Another supplier offered AQL 1.5 and a free inspection. Can you match that?","另一家供應商給 AQL 1.5，還免費驗貨。你們能比照嗎？"]:b===3?["Great! And for the bulk order, how do you check quality?","太好了！那大貨的品質你們怎麼檢查？"]:voice(3,b,1,mood(s,i,b)==="open")??["Which inspection standard do you usually work with?","你們通常用什麼驗貨標準？"];
   return buyers[b].slice(6);
 }
 // Unconvinced by promises nobody can check, vague dates, or (for the quality advisor) no concrete standard;

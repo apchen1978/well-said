@@ -1,5 +1,6 @@
 // Payment Terms: returning buyers, separate simulated orders. No actual approval.
 import {buyers as contacts, commits, accepts, pendingApproval, unapprovedClauses} from "./negotiation-rules.js";
+import {voice} from "./negotiation-voices.js";
 
 const roles=[
   ["重視週轉。想在飯店簽收後才開始算帳期。","Our hotel wants 90 days from site receipt, with no deposit. Can you agree?","飯店要從工地簽收後算 90 天，不付訂金。你能同意嗎？","Why does the start date matter if it's still 90 days?","一樣是 90 天，起算日有什麼差別？"],
@@ -76,11 +77,11 @@ export function coach(s,i){
 export function nextBuyer(s,i,b=0){
   if(risk(s))return i===4?["I'll wait for written approval before we proceed.","我會等書面核准再進行。"]:["Has finance approved that, or is it still a proposal?","財務已經核准了，還是這只是提案？"];
   if(pendingApproval(s)&&i<4)return ["When can you update us on the review?","你何時能回覆審核進度？"];
-  if(i===4)return ["Please put the proposed terms and any pending approvals in writing.","請寫明提案條件和待核准的項目。"];
+  if(i===4)return voice(4,b,4,mood(s)==="open")??["Please put the proposed terms and any pending approvals in writing.","請寫明提案條件和待核准的項目。"];
   if(i===0)return buyers[b].slice(6);
-  if(i===1)return ["We prefer site receipt. What would you need in return?","我們希望從簽收日起算。你們需要什麼交換條件？"];
-  if(i===2)return ["Can you approve the terms yourself today?","你今天有權自己核准條款嗎？"];
-  return ["When will you send me a written update?","你何時會書面回覆進度？"];
+  if(i===1)return voice(4,b,1,mood(s)==="open")??["We prefer site receipt. What would you need in return?","我們希望從簽收日起算。你們需要什麼交換條件？"];
+  if(i===2)return voice(4,b,2,mood(s)==="open")??["Can you approve the terms yourself today?","你今天有權自己核准條款嗎？"];
+  return voice(4,b,3,mood(s)==="open")??["When will you send me a written update?","你何時會書面回覆進度？"];
 }
 
 // Fixed Before Sailing case: one shipment, mill credit, optional 30% advance.

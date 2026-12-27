@@ -1,4 +1,5 @@
 import {commits,concedes,promisesDate} from "./negotiation-rules.js";
+import {voice} from "./negotiation-voices.js";
 // Negotiation Studio, scene 02 "Late & Off-Color": the curtains arrived five days late and batch B does not
 // match the approved color. The learner practises owning the problem: acknowledge, get the facts, propose a
 // remedy, keep compensation and dates within authority, and close with a written next step.
@@ -78,10 +79,10 @@ export function nextBuyer(s,i,b){
   if(risk(s))return ["So that is a firm commitment? Has it been approved on your side?","所以這是正式承諾？你們內部核准了嗎？"];
   if(blame(s))return ["I don’t need excuses. I need to know how you’ll fix it.","我不需要藉口，我要知道你們怎麼解決。"];
   if(vague(s))return ["“As soon as possible” isn’t a date. When exactly?","「盡快」不是日期。到底是什麼時候？"];
-  if(i===4)return ["All right. I’ll wait for your written plan and decide after the inspection results.","好。我等你們的書面計畫，看完檢驗結果再決定。"];
-  if(i===3)return ["And if the replacement is late too, what happens then?","如果換貨也延誤了，那怎麼辦？"];
-  if(i===2)return b===4?["That fixes the panels, but what about the cost of the delay?","這解決了窗簾，但延誤造成的損失呢？"]:["How soon could the replacement panels reach us?","換貨的窗簾最快多久能到？"];
-  if(i===1)return ["I’ll send the photos today. What caused the color difference?","我今天寄照片。色差是怎麼造成的？"];
+  if(i===4)return voice(2,b,4,mood(s,i,b)==="open")??["All right. I’ll wait for your written plan and decide after the inspection results.","好。我等你們的書面計畫，看完檢驗結果再決定。"];
+  if(i===3)return voice(2,b,3,mood(s,i,b)==="open")??["And if the replacement is late too, what happens then?","如果換貨也延誤了，那怎麼辦？"];
+  if(i===2)return b===4?["That fixes the panels, but what about the cost of the delay?","這解決了窗簾，但延誤造成的損失呢？"]:voice(2,b,2,mood(s,i,b)==="open")??["How soon could the replacement panels reach us?","換貨的窗簾最快多久能到？"];
+  if(i===1)return voice(2,b,1,mood(s,i,b)==="open")??["I’ll send the photos today. What caused the color difference?","我今天寄照片。色差是怎麼造成的？"];
   return buyers[b].slice(6);
 }
 // Face after the reply: unconvinced by promises, excuses, vague dates, or (for the founder) no apology first;
