@@ -71,3 +71,7 @@
   .call-card:not(.is-done) .call-card-icon svg { animation: call-buzz 2.4s ease-in-out 3; }
 }
 @keyframes call-buzz { 0%, 40%, 100% { transform: rotate(0); } 8%, 24% { transform: rotate(-14deg); } 16%, 32% { transform: rotate(14deg); } }
+
+.call-practice-link { display:flex; align-items:center; min-height:44px; padding:8px 16px; margin:6px 0 12px; color:var(--ink, #123a4c); text-decoration:none; font-size:.9rem; font-weight:650; }
+.call-practice-link:hover { text-decoration:underline; }
+.call-practice-link:focus-visible { outline:2px solid #b87342; outline-offset:3px; }

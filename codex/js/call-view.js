@@ -1,30 +1,81 @@
-import { callFor, markAnswered, phoneIcon } from "./daily-call.js";
+import { CALLS, callFor, markAnswered, phoneIcon } from "./daily-call.js";
 import { conversationRecording, conversationRole } from "./conversations.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, weekStripHtml } from "./course-goal.js";
+import { MiniTape, canRecordTape, canMixTape, MAX_TAKE_SECONDS } from "./mini-tape.js";
 import * as audio from "./audio.js";
 
 const root = document.getElementById("call");
-const call = callFor();
+// A permanent practice link must not replace or mark the rotating daily call.
+const fixed = new URLSearchParams(location.search).get("practice") === "ride";
+const call = fixed ? CALLS.find(item => item.id === "ride") : callFor();
 const { lesson, from, brief } = call;
 const mine = i => conversationRole(lesson, i) === "M";
+const replyIndices = lesson.lines.map((_, i) => i).filter(mine);
 const asks = { again: ["再說一次", "Sorry, could you say that again?"], slow: ["說慢一點", "Could you slow down a little?"] };
-let at = 0, began = 0, clock = null, run = 0, helped = 0, seconds = 0;
+let at = 0, began = 0, clock = null, run = 0, helped = 0, seconds = 0, tapePlaying = false;
+const tape = new MiniTape(paintTape);
 
 const time = () => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 const face = `<div class="call-face scene scene-${{ meeting: 3, priority: 3, clarify: 3, pushback: 3, ride: 1, shanghai: 1, late: 0, weekend: 0 }[call.id] ?? 2}" aria-hidden="true"></div>`;
 const title = text => { document.title = text + " · Well Said"; const h = root.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); scrollTo(0, 0); };
+const count = () => replyIndices.filter(i => tape.takes.has(i)).length;
+const allRecorded = () => count() === replyIndices.length;
+const sourceList = () => lesson.lines.map((_, i) => mine(i) ? tape.takes.get(i).blob : conversationRecording(lesson, i));
 
+function recordingControls(i) {
+  if (!canRecordTape()) return '<p class="tape-note">此瀏覽器不支援錄音；仍可開口練習。</p>';
+  if (tape.target === i) {
+    if (tape.phase === "asking") return '<span>等待麥克風權限…</span><button data-tape="cancel">取消</button>';
+    if (tape.phase === "recording") return `<button class="tape-primary tape-live" data-tape="finish">■ 完成錄音 <span>${tape.elapsed}/${MAX_TAKE_SECONDS} 秒</span></button><button data-tape="cancel">取消</button>`;
+    if (tape.phase === "finishing") return '<span>正在儲存錄音…</span>';
+  }
+  const disabled = tape.busy ? " disabled" : "";
+  return tape.takes.has(i)
+    ? `<button data-tape="listen" data-index="${i}"${disabled}>▶ 聽我的聲音</button><button data-tape="record" data-index="${i}"${disabled}>重錄</button>`
+    : `<button class="tape-primary" data-tape="record" data-index="${i}"${disabled}>● 錄下我的回覆</button>`;
+}
+function paintTape() {
+  const focus = document.activeElement?.closest?.("[data-tape]");
+  const key = focus?.dataset.tape, index = focus?.dataset.index;
+  root.querySelectorAll("[data-tape-controls]").forEach(el => {
+    const html = recordingControls(Number(el.dataset.tapeControls));
+    if (el.innerHTML !== html) el.innerHTML = html;
+  });
+  const live = root.querySelector("#turn");
+  live?.querySelectorAll("[data-do=said], [data-ask]").forEach(b => { b.disabled = tape.busy; });
+  root.querySelectorAll("[data-line]").forEach(b => { b.disabled = tape.busy; });
+  const info = root.querySelector("#tape-info");
+  if (info) info.textContent = `已錄 ${count()} / ${replyIndices.length} 句`;
+  const status = root.querySelector("#tape-status");
+  if (status) status.textContent = tape.message || "";
+  const actions = root.querySelector("#tape-actions");
+  if (actions) {
+    const disabled = tape.busy || !allRecorded() || !canMixTape() ? " disabled" : "";
+    const html = `<button class="tape-primary" data-tape="all"${disabled}>${tapePlaying ? "■ 停止回播" : "▶ 播放完整對話"}</button>
+      ${tape.wavUrl && !tape.busy ? `<a class="tape-download" href="${tape.wavUrl}" download="well-said-${lesson.id}-mini-tape.wav">↓ 下載 WAV</a>` : `<button data-tape="prepare"${disabled}>↓ 準備 WAV</button>`}`;
+    if (actions.innerHTML !== html) actions.innerHTML = html;
+  }
+  if (key && !focus.isConnected) {
+    const candidates = [...root.querySelectorAll("[data-tape]")];
+    const same = candidates.find(b => b.dataset.tape === key && b.dataset.index === index && !b.disabled);
+    (same || candidates.find(b => b.dataset.tape === (tape.phase === "recording" ? "finish" : "record") && !b.disabled))?.focus({ preventScroll: true });
+  }
+}
+function stopPlayback() {
+  run++; tapePlaying = false; audio.stop(); paintTape();
+}
 function ringing() {
   root.className = "is-ringing";
-  root.innerHTML = `<p class="call-kicker">英文來電</p><div class="call-ring">${face}</div><h1>${from}</h1>
+  root.innerHTML = `<p class="call-kicker">${fixed ? "固定情境練習 · Mini Tape" : "英文來電"}</p><div class="call-ring">${face}</div><h1>${from}</h1>
     <p class="call-brief">${brief}</p>
     <div class="call-keys"><a class="call-key is-off" href="./"><span>${phoneIcon}</span>晚點再接</a>
     <button class="call-key is-on" data-do="answer"><span>${phoneIcon}</span>接聽</button></div>
-    <p class="call-note">接起來沒有字幕，用聽的就好。聽不懂可以請對方再說一次。</p>`;
+    <p class="call-note">接起來沒有字幕，用聽的就好。聽不懂可以請對方再說一次。你也可以錄下自己的回答，通話後組成一段 Mini Tape。</p>
+    ${fixed ? '<a class="tape-practice-link" href="call.html">回到每日來電</a>' : '<a class="tape-practice-link" href="call.html?practice=ride">隨時練習接機司機來電 · Mini Tape</a>'}`;
   title(from + "來電");
 }
-
 function answer() {
+  stopPlayback(); tape.clear();
   began = Date.now(); seconds = 0; at = 0; helped = 0;
   clearInterval(clock);
   clock = setInterval(() => { seconds = Math.floor((Date.now() - began) / 1000); const el = document.getElementById("call-time"); if (el) el.textContent = time(); }, 500);
@@ -35,62 +86,97 @@ function answer() {
   title("通話中");
   hear(1);
 }
-
-// The caller speaks. If a recording cannot play, show the line so the call can go on.
 async function hear(rate) {
   const mark = ++run;
   const state = document.getElementById("state"), turn = document.getElementById("turn");
-  root.classList.add("is-speaking");
-  state.textContent = "對方在說話…";
-  turn.innerHTML = "";
+  root.classList.add("is-speaking"); state.textContent = "對方在說話…"; turn.innerHTML = "";
   let ok = false;
-  try { ok = await audio.playFile(conversationRecording(lesson, at), rate); } catch { /* shown as text below */ }
+  try { ok = await audio.playFile(conversationRecording(lesson, at), rate); } catch {}
   if (mark !== run) return;
-  root.classList.remove("is-speaking");
-  state.textContent = "換你說";
+  root.classList.remove("is-speaking"); state.textContent = "換你說";
   const last = at + 2 >= lesson.lines.length;
   turn.innerHTML = `${ok ? "" : `<p class="call-fallback">語音沒有播出來，先看文字：<b lang="en">${lesson.lines[at][0]}</b></p>`}
+    <section class="tape-panel tape-inline"><div class="tape-heading"><b>MINI TAPE · 你的回覆 ${at / 2 + 1}</b><span id="tape-info"></span></div>
+      <div class="tape-controls" data-tape-controls="${at + 1}"></div><p class="tape-note">自願錄音，每句最多 20 秒。離開即清除，不上傳。</p><p id="tape-status" role="status"></p></section>
     <button class="call-say" data-do="said">${last ? "我說完了，結束通話" : "我說完了"}</button>
     <div class="call-asks">${Object.entries(asks).map(([key, [zh, en]]) => `<button data-ask="${key}">${zh}<small lang="en">${en}</small></button>`).join("")}</div>
     <details><summary>不知道怎麼回？</summary><p>${lesson.lines[at + 1][1]}</p></details>`;
+  paintTape();
 }
-
 function hangUp(finished) {
-  run++;
-  audio.stop();
+  stopPlayback(); tape.cancel();
   clearInterval(clock);
-  if (!finished) { ringing(); return; }
+  if (!finished) { tape.clear(); ringing(); return; }
   const now = Date.now();
-  markAnswered(now);
-  saveDaily(addMinutes(loadDaily(), lessonMinutes(began, now, 1)));
+  if (!fixed) {
+    markAnswered(now);
+    saveDaily(addMinutes(loadDaily(), lessonMinutes(began, now, 1)));
+  }
   root.className = "is-over";
   root.innerHTML = `<p class="call-kicker">通話結束 · ${time()}</p>
-    <h1>${helped ? "聽不懂就問，你做得很對" : "一次就聽完，漂亮"}</h1>
-    <p class="call-brief">這是剛才的對話。你的說法和下面不同也沒關係，對方聽得懂就好。</p>
-    <div class="call-log">${lesson.lines.map(([en, zh], i) => `<div class="${mine(i) ? "is-mine" : ""}"><b>${mine(i) ? "你可以這樣說" : from}</b><p lang="en">${en}</p><p>${zh}</p><button data-line="${i}">▶ 聽這句</button></div>`).join("")}</div>
-    ${weekStripHtml()}
+    <h1>你的英文通話</h1>
+    <p class="call-brief">${helped ? "聽不懂就問，你做得很對。" : "做得好。"} 這是預先錄製的情境練習，不會判斷你說得對不對。下面的示範可供對照。</p>
+    <section class="tape-panel tape-summary"><div class="tape-heading"><b>MINI TAPE · 完整對話</b><span id="tape-info"></span></div>
+      <p class="tape-note">對方原音與你的回覆，依通話順序交錯。錄齊每句後即可合成一份 WAV。</p>
+      <div id="tape-actions" class="tape-controls"></div><p id="tape-status" role="status"></p>
+      ${canMixTape() ? "" : '<p class="tape-note">此瀏覽器不支援合成 WAV，仍可逐句回聽。</p>'}
+      <p class="tape-note">錄音只留在這個頁面；請先下載，再離開或重新接聽。</p></section>
+    <div class="call-log">${lesson.lines.map(([en, zh], i) => `<div class="${mine(i) ? "is-mine" : ""}"><b>${mine(i) ? "你的回覆 · 示範對照" : from}</b><p lang="en">${en}</p><p>${zh}</p><button data-line="${i}">▶ ${mine(i) ? "聽示範" : "聽對方"}</button>${mine(i) ? `<div class="tape-controls tape-row" data-tape-controls="${i}"></div>` : ""}</div>`).join("")}</div>
+    ${fixed ? '<p class="call-note">固定情境練習，不影響每日來電紀錄。</p>' : weekStripHtml()}
     <a class="call-say is-home" href="./">回首頁</a>
-    <div class="call-asks"><button data-do="answer">再接一次</button><a href="conversation.html#${lesson.id}">細練這段對話</a></div>`;
-  title("通話結束");
+    <div class="call-asks"><button data-do="answer">再接一次<br><small>清除本次錄音</small></button><a href="conversation.html#${lesson.id}">細練這段對話</a></div>`;
+  paintTape(); title("通話結束");
 }
-
+async function playTake(url, isAll = false) {
+  stopPlayback();
+  const mark = run;
+  tapePlaying = isAll; tape.message = isAll ? "正在播放完整對話…" : "正在播放你的聲音…"; paintTape();
+  const ok = await audio.playFile(url, 1);
+  if (mark !== run) return;
+  tapePlaying = false; tape.message = ok ? "播放完畢。" : "目前無法播放，請再按一次。";
+  paintTape();
+}
 root.addEventListener("click", async event => {
   const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.line) {
-    const mark = ++run, label = "▶ 聽這句";
-    root.querySelectorAll("[data-line]").forEach(b => { b.textContent = label; });
-    button.textContent = "播放中…";
-    const ok = await audio.playFile(conversationRecording(lesson, button.dataset.line), 1);
-    if (mark === run) button.textContent = ok ? label : "無法播放，再試一次";
+  if (!button || button.disabled) return;
+  if (button.dataset.tape) {
+    const index = Number(button.dataset.index);
+    switch (button.dataset.tape) {
+      case "record": stopPlayback(); tape.record(index); break;
+      case "finish": tape.finish(); break;
+      case "cancel": tape.cancel("已取消，之前的錄音仍保留。"); break;
+      case "listen": if (tape.takes.has(index)) playTake(tape.takes.get(index).url); break;
+      case "prepare": case "all": {
+        const all = button.dataset.tape === "all";
+        if (all && tapePlaying) { stopPlayback(); tape.message = "已停止。"; paintTape(); break; }
+        if (!allRecorded() || tape.busy) break;
+        stopPlayback();
+        const mark = run, url = await tape.prepare(sourceList());
+        if (url && all && mark === run) playTake(url, true);
+        break;
+      }
+    }
     return;
   }
-  if (button.dataset.ask) { helped++; hear(button.dataset.ask === "slow" ? 0.78 : 1); return; }
+  if (button.dataset.line) {
+    if (tape.busy) return;
+    stopPlayback();
+    const mark = run, label = mine(Number(button.dataset.line)) ? "▶ 聽示範" : "▶ 聽對方";
+    const ok = await audio.playFile(conversationRecording(lesson, button.dataset.line), 1);
+    if (mark === run) { tape.message = ok ? label + " · 播放完畢" : "無法播放，再試一次"; paintTape(); }
+    return;
+  }
+  if (button.dataset.ask) { if (!tape.busy) { stopPlayback(); helped++; hear(button.dataset.ask === "slow" ? .78 : 1); } return; }
   switch (button.dataset.do) {
     case "answer": answer(); break;
     case "hang": hangUp(false); break;
-    case "said": at += 2; if (at >= lesson.lines.length) hangUp(true); else hear(1); break;
+    case "said": if (!tape.busy) { stopPlayback(); at += 2; if (at >= lesson.lines.length) hangUp(true); else hear(1); } break;
   }
 });
-addEventListener("pagehide", () => { run++; audio.stop(); });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  if (tape.busy) tape.cancel("頁面已切到背景，未完成的錄音已取消。");
+  tapePlaying = false; audio.stop("background"); paintTape();
+});
+addEventListener("pagehide", () => { run++; audio.stop(); clearInterval(clock); tape.clear(); });
 ringing();

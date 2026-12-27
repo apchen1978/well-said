@@ -72,3 +72,19 @@
 .call-choices button:active { transform:translateY(4px); box-shadow:0 0 0 transparent; }
 .call-better { margin-top:12px; padding-top:12px; border-top:1px solid #8a6a5e; }
 .call-better b { color:#98e1d5; }
+
+/* Mini Tape — a small, private recording studio within the call. */
+.tape-panel { width:100%; margin:10px 0 18px; padding:16px; background:#142f40; border:1px solid #62818c; border-radius:18px; text-align:left; }
+.tape-heading { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; margin-bottom:8px; }
+.tape-heading b { font-size:.83rem; letter-spacing:.06em; color:#f0bd76; }
+.tape-heading span { font-size:.82rem; color:#c9dae3; font-variant-numeric:tabular-nums; }
+.tape-note { color:#c9dae3; font-size:.83rem; line-height:1.5; }
+.tape-controls { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; align-items:center; }
+.tape-controls button, .tape-controls a { flex:1 1 auto; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 12px; border:1px solid #6f919e; border-radius:10px; background:#21495b; color:#e4f6f1; font:650 .92rem/1.4 system-ui,sans-serif; text-decoration:none; cursor:pointer; }
+.tape-controls .tape-primary { background:#98e1d5; border-color:#98e1d5; color:#102638; }
+.tape-controls .tape-live { background:#ffd1a0; color:#3d1204; border-color:#ffd1a0; }
+.tape-controls button:disabled, .call-page button:disabled { opacity:.55; cursor:not-allowed; box-shadow:none; }
+.tape-controls span { font-size:.83rem; }
+#tape-status { min-height:1.3em; font-size:.86rem; color:#ffd1a0; }
+.tape-row { border-top:1px solid #8a6a5e; padding-top:8px; }
+.tape-practice-link { color:#98e1d5; padding:10px 0; min-height:44px; font-size:.92rem; }
