@@ -709,5 +709,77 @@
     ],
     "transcript": "f8ef35592cd69335567b52645ec9a1eced9f83304a01082289ca7e7abd56714e",
     "audio": "170f12ae1d15f562b74a54d4ea6834c9e90942fe6a337d1e5a92cb3a6a7cde29"
+  },
+  "milan": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "3f4ed7b202674eab2b6a3dce3f81e6b800712f724a03b2a976ff811463aa14f7",
+    "audio": "9874ac478ba4bfe5074d8c6fa1988805bff8ed9460c931980ca817428db0ee08"
+  },
+  "brera": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "62cd2ce3c24ac55ce2d527a9a222a2e37f17f221addf96dc9d4b19c21c147a2b",
+    "audio": "0335838b6ebb27c02922ac38d8d96706c17f4c3b26472674d87f6fdd735054f5"
+  },
+  "salone": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "7f088ca62e033195af1361b926f2a253dfa9c4e3a0b86069666fca2bccbf4ec5",
+    "audio": "712fbc76bdec061b5bc7a5836693e6498014d15ed07ec720ff6278b6be130b33"
+  },
+  "studio": {
+    "voices": [
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "c526a454147c8784e00c99b53abf2b098339beb28baab62e32603558cff83184",
+    "audio": "1804190b684b926cc4a62e6b24eaa6cb92fb940ee8c7aef93a62d2ce6448d6e8"
+  },
+  "studio-linen": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "315ecc095c1f7e29bb619b6dd142d8d448a990b1a2833a48c9db6a8811591028",
+    "audio": "6a6b39751fe244c5a28cb30756a44ea2a6e9f6cf0b24b25e7f6c104497af32bd"
+  },
+  "studio-color": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "40bcdeccb82eeac45fcb160228bc181b0e522e8770b6b588eb2a153878a98be0",
+    "audio": "6d4c010a54d50be52f3edcdaf79ac1edcc3c8bc2341227970b9d7994cc601827"
+  },
+  "studio-life": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "00e897344b811a94b4ce2531f191203ba86c1a75728359fd811b9f6013107f3b",
+    "audio": "02257cd36236d880887d35c5556396f5de60722c22aa35fef5423333ebb741fa"
   }
 }

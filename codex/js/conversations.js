@@ -161,6 +161,7 @@ export const cities = [
   { lesson: "tokyo", locale: "en-US", preview: "新宿站找朋友，去築地點握壽司。代官山聊設計，銀座會客談預算。", topics: ["tsukiji","daikanyama","ginza"], name: "東京", en: "Tokyo", art: "life-tokyo-shinjuku", alt: "春日傍晚，櫻花下的朋友正向講電話的男子揮手，綠色電車駛過新宿街頭", intro: "你們都說到了新宿站，卻各自在不同的出口等。先確認方向，再說一個能認出你的特徵。" },
   { lesson: "hk", locale: "en-US", preview: "搭天星小輪，和朋友喝茶吃點心。坐叮叮車看街景，再到九龍談急單。", topics: ["dimsum","dingding","kowloon"], name: "香港", en: "HK", art: "life-hk-harbour", alt: "晴朗的維港邊，兩位朋友靠著欄杆談笑，綠白色天星小輪駛過中環天際線", intro: "你在尖沙咀想搭船到中環。和朋友確認航線，再挑一個看得到海港的座位。" },
   { lesson: "frankfurt", locale: "en-US", preview: "沿美茵河散步，嚐一口法蘭克福綠醬。在老城碰面，再到家紡展接待買家。", topics: ["greensauce","romerberg","heimtextil"], name: "法蘭克福", en: "Frankfurt", art: "life-frankfurt-main", alt: "秋日的美茵河畔，旅客與牽單車的女子沿岸交談，遠處是鐵橋和法蘭克福天際線", intro: "美茵河兩岸，哪一邊比較適合拍天際線？問問牽著單車的在地人。" },
+  { lesson:"milan", locale:"en-US", preview:"大教堂旁喝咖啡，逛布雷拉和家具展。最後，為米蘭住家提一個設計點子。", topics:["brera","salone","studio"], name:"米蘭", en:"Milan", art:"life-milan-duomo", alt:"米蘭大教堂旁，兩位朋友在陽光下喝咖啡，討論看展計畫", intro:"米蘭設計週，你在大教堂旁碰到一位設計師朋友。問問她今天要看什麼展。" },
 ];
 
 export function cityImage(city) {
@@ -440,6 +441,54 @@ lessons.push(
         ["Could you email us the care instructions before our review on Tuesday?", "能在我們週二開會前把洗護說明寄來嗎？", "W"],
       ], "這是初估數量。先記下尺寸和週二的會議時間，別把三百條當成已下單。", "確認會在週一寄洗護說明，並問是否也需要初步報價。", "I’ll email the care instructions on Monday. Would you like a price estimate as well?"),
     ], "send us some information 範圍很大。多問一句，就能確認買家要看實物還是先審規格。", "另一位買家趕著離開。問他希望你先寄哪些資料，哪一天方便再談。", "What would you like me to send first, and when would be a good time to follow up?"),
+  localLesson("milan", "cafe", "Piazza del Duomo", "喝杯咖啡，一起去看展？", "米蘭設計週的早晨，你在大教堂旁喝濃縮咖啡。朋友只有一個早上有空，看看能不能一起逛。", [
+    ["What’s on your list for Design Week?", "設計週你想看些什麼？"],
+    ["There’s a lighting exhibition in an old courtyard in Brera.", "布雷拉有個老庭院在辦燈具展。"],
+    ["Mind if I tag along after coffee?", "喝完咖啡，我可以跟你一起去嗎？"],
+    ["I’d love that. Let’s go now, before it gets too busy.", "好啊。趁人還不多，現在就走吧。"],
+  ], "What’s on your list? 很適合拿來聊看展計畫。朋友已經有行程，想跟著去可以問 Mind if I tag along?", "朋友下午要看沙發展。問能不能同行，再提議先吃點東西。", "Mind if I tag along this afternoon? We could grab a bite first."),
+  { ...localLesson("brera", "friends", "Brera", "這盞燈和沙發搭嗎？", "走進布雷拉的家具展示間，你注意到一盞弧形落地燈。朋友喜歡它的線條，你卻擔心搬回家會太大。", [
+    ["What do you think of that lamp over the sofa?", "你覺得沙發上方那盞燈怎麼樣？"],
+    ["I like how the curve echoes the shape of the sofa.", "我喜歡燈的弧線和沙發的造型互相呼應。"],
+    ["Would it overwhelm a smaller room?", "放在小一點的房間，會不會太搶眼？"],
+    ["It might. I’d look for the same shape with a shorter arm.", "有可能。我會找造型一樣、燈臂短一點的款式。"],
+  ], "echo 在這裡是形狀互相呼應。想討論家具和空間的比例，問 Would it overwhelm the room? 比單問尺寸更能引出對方的想法。", "朋友挑了一張圓桌。說說它和弧形沙發哪裡搭，再問有沒有小一號的。", "I like how the round table echoes the curve of the sofa. Does it come in a smaller size?"), wide:true },
+  { ...localLesson("salone", "work", "Salone del Mobile", "用指尖介紹胡桃木邊桌", "米蘭家具展上，一位買家俯身看你們的新系列。請他摸摸桌緣，再解釋這道弧線怎麼做出來。", [
+    ["Can you feel how the edge curves underneath?", "摸得到桌緣往內收的弧度嗎？", "M"],
+    ["Yes, it’s incredibly smooth. How do you get that finish?", "摸起來非常滑順。你們怎麼做到的？", "M2"],
+    ["We sand each edge by hand, then apply a matte oil to bring out the grain.", "我們手工打磨每一道桌緣，再塗上霧面木器油，讓木紋更鮮明。", "M"],
+    ["Could I see the same finish on a lighter wood?", "能讓我看看同樣的表面處理用在淺色木材上的效果嗎？", "M2"],
+  ], "先請買家摸桌緣，再說明工藝。finish 指表面處理，grain 指木紋，bring out 是讓某個特點更明顯。", "你手邊有橡木和胡桃木兩塊樣板。邀買家到自然光下比較木紋。", "Shall we take these oak and walnut samples over to the window and compare the grain in daylight?"),
+    cast:{M:"你",M2:"Marco · 買家"},
+  },
+  { ...discussion("studio", "Interior Design Studio", "很漂亮，為什麼不像家？", "米蘭一間公寓剛擺好家具。業主和設計師都覺得少了點什麼。看看客廳，聽聽兩人的想法，再提案。",
+    {M2:"Luca · 業主", W:"Elena · 設計師"}, [
+      ["It’s beautiful, but it feels a little too much like a showroom.", "很漂亮，但有點太像展示間了。", "M2"],
+      ["I think it needs something softer, something more personal.", "我覺得還需要一點柔和的感覺，一點屋主自己的味道。", "W"],
+    ], [
+      reply("studio-linen", "從材質著手", [
+        ["What if we added linen curtains and a handwoven rug?", "加上亞麻窗簾和手織地毯，怎麼樣？", "M"],
+        ["I like the texture, but our dog sheds a lot. How easy is that rug to clean?", "我喜歡這個質感，但家裡的狗很會掉毛。這地毯好清理嗎？", "M2"],
+        ["Let’s look at a flat weave. We can check the care instructions together.", "看看平織款吧。我們可以一起確認清潔方式。", "W"],
+      ], "What if we…? 讓業主想像改動後的樣子。現在你知道他在意清潔，推薦前要先查保養說明。", "問他願不願意先試一塊平織樣品。", "Would you like to try a flat-woven sample at home first?"),
+      reply("studio-color", "用暖色點綴", [
+        ["How about a few warmer accents to balance the room?", "用幾處暖色點綴來平衡空間，如何？", "M"],
+        ["A couple of terracotta cushions and an amber glass lamp could do it.", "幾個陶土色抱枕，加一盞琥珀色玻璃燈就夠了。", "W"],
+        ["I love the glow. Could we keep the sofa a bit more understated?", "我喜歡這種暖光。沙發能不能再低調一點？", "M2"],
+      ], "accents 指局部點綴。Luca 喜歡燈光，但希望沙發更低調。understated 可以用來形容這種含蓄的美感。", "提議留下燈，只保留一個陶土色抱枕。", "Let’s keep the lamp and try just one terracotta cushion."),
+      reply("studio-life", "先問生活習慣", [
+        ["Before we change anything, how do you usually spend your evenings here?", "先不急著改。你晚上通常怎麼用這個空間？", "M"],
+        ["I read with a glass of wine. When friends come over, we sit and talk for hours.", "我會喝杯酒看書。朋友來時，大家常常一聊就好幾個小時。", "M2"],
+        ["What about a reading chair that faces the sofa, with a little table for your glass?", "放張朝向沙發的閱讀椅，旁邊再擺個小桌子放酒杯，如何？", "W"],
+      ], "先問屋主怎麼過日子，才發現單椅要兼顧閱讀和聊天。face the sofa 就是讓椅子朝向沙發。", "用英文解釋為什麼想在椅子旁加盞閱讀燈。", "With a reading lamp by the chair, you could read without lighting up the whole room."),
+    ], "too much like a showroom 表達了感受，還沒說明原因。你可以先提一個小改動，也可以先了解屋主平常怎麼用客廳。", "換成一位客戶說餐廳太正式。先問平日誰會在這裡吃飯，再提議改變燈光。", "Who usually eats here on weeknights? What if we tried softer lighting over the table?"),
+    room:{
+      studio:["The living room","象牙白沙發、胡桃木茶几與木地板，右側牆邊留白"],
+      "studio-linen":["Linen curtains & a handwoven rug","亞麻窗簾柔化光線，手織地毯和針織毯增加層次"],
+      "studio-color":["Terracotta cushions & an amber lamp","陶土色抱枕呼應琥珀色燈光，保留淺色沙發"],
+      "studio-life":["A reading nook","單椅朝向沙發，燈下的邊几剛好放杯酒"],
+    },
+  },
 );
 
 export function cityOf(id) {

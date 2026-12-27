@@ -36,7 +36,7 @@ function cityPage(city) {
     ${cityNav(city)}
     <div class="town-title"><h1>${city.name}街頭會話</h1><span>已完成 ${group.filter(l=>state.done.includes(l.id)).length} / ${group.length}</span></div>
     <p>挑個地方，聽聽在地人怎麼接話。每堂約 3 分鐘。</p>
-    <div class="town-places">${group.map(l=>`<a href="#${l.id}"${l.cast || (l.id===city.lesson && l.id!=="taipei") ? ' class="wide-scene"' : ""}>
+    <div class="town-places">${group.map(l=>`<a href="#${l.id}"${l.wide || l.cast || (l.id===city.lesson && l.id!=="taipei") ? ' class="wide-scene"' : ""}>
       ${illustration(l,city)}
       <div><small class="place-name"><i lang="en">${l.place || city.landmark || city.en}</i>${l.branches?'<em>分支對話</em>':""}</small><strong>${l.title}</strong>
       <span lang="en">${(l.branches ? l.lines[0] : l.lines.find((_,i)=>conversationRole(l,i)==="M"))[0]}</span>
@@ -74,10 +74,28 @@ function line(i,hidden=false,script=item) {
     ${hidden ? `<p>${zh}</p><details><summary>看英文說法</summary>${example}${listen(i,"聽這句")}</details>` : example+'<p>'+zh+'</p>'}</div>`;
 }
 // Only the lesson ID goes into progress. A learner can try either reply without leaving this step.
+function roomStudy(branch) {
+  if(!item.room)return "";
+  const frames=branch?[item.id,branch.id]:[item.id];
+  return `<figure class="room-study">
+    ${branch?`<div role="group" aria-label="比較客廳設計">
+      <button data-frame="0" aria-pressed="false">原始空間</button>
+      <button data-frame="1" aria-pressed="true">設計提案</button>
+    </div>`:""}
+    ${frames.map((id,i)=>{
+      const [en,zh]=item.room[id];
+      return `<div class="room-frame" ${i===frames.length-1?"":"hidden"}>
+        <img src="images/room-${id}.webp" width="756" height="504" alt="${zh}">
+        <span lang="en">${en}</span><span>${zh}</span>
+      </div>`;
+    }).join("")}
+  </figure>`;
+}
+
 function replyChoices() {
   return `<div class="reply-picker">
     <h2 tabindex="-1">你會怎麼回？</h2>
-    <p>先自己說一次，再選一句，聽聽兩位客戶怎麼接。</p>
+    <p>${item.room?"選一句，看客廳怎麼變，聽兩人怎麼回。":"先自己說一次，再選一句，聽聽兩位客戶怎麼接。"}</p>
     ${item.branches.map(({id,label,lines})=>`<button class="reply-option" data-reply="${id}">
       <b>${label} <span aria-hidden="true">→</span></b>
       <span lang="en">${lines[0][0]}</span><span>${lines[0][1]}</span>
@@ -95,6 +113,10 @@ function chooseReply(id) {
   } else {
     host.innerHTML=`<section data-script="${branch.id}">
       <div class="line"><h2 tabindex="-1">${branch.label}</h2>${listen("all","重聽這段")}</div>
+      ${roomStudy(branch)}
+      ${item.room?`<div class="room-options" role="group" aria-label="切換提案並播放對話">
+        ${item.branches.map(b=>`<button data-reply="${b.id}" aria-pressed="${b===branch}" ${b===branch?"disabled":""}>${b.label}</button>`).join("")}
+      </div>`:""}
       ${branch.lines.map((_,i)=>line(i,false,branch)).join("")}
       <div class="takeaway"><b>這句問出了什麼？</b><p>${branch.tip}</p></div>
       <div class="challenge"><b>再接一句</b><h2>${branch.cue}</h2>
@@ -111,6 +133,7 @@ function chooseReply(id) {
 function activity() {
   if(step===0)return `
     ${item.lines.map((_,i)=>line(i)).join("")}
+    ${roomStudy()}
     <div class="takeaway"><b>${item.branches?"留意這句話":"這樣說的原因"}</b><p>${item.tip}</p></div>`;
   if(step===1){
     if(item.branches)return `<div id="reply">${replyChoices()}</div>`;
@@ -395,6 +418,12 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.dataset.frame!==undefined){
+    const study=button.closest(".room-study");
+    study.querySelectorAll("[data-frame]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+    study.querySelectorAll(".room-frame").forEach((frame,i)=>frame.hidden=i!==Number(button.dataset.frame));
+    return;
+  }
   if(button.dataset.reply!==undefined)return chooseReply(button.dataset.reply);
   if(button.dataset.play==="opening")return playOpening(button);
   if(button.dataset.play!==undefined)return play(button);

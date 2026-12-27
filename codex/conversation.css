@@ -306,8 +306,8 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a.wide-scene b {grid-area:1/2/3/3;align-self:center;margin:0}
   .town-places a.wide-scene span {grid-column:1/-1;margin:2px 0 0}
   .town-places a:is([href="#coffee"],[href="#singapore"],[href="#seoul"]) img {aspect-ratio:1.95;object-position:center 32%}
-  .town-places a:is([href="#soma"],[href="#mockroom"],[href="#ginza"],[href="#kowloon"],[href="#heimtextil"],[href="#tsukiji"]) img {aspect-ratio:1.52;object-position:center}
-  .town-places a:is([href="#sf"],[href="#dubai"],[href="#tokyo"],[href="#hk"],[href="#frankfurt"]) img {aspect-ratio:1.68;object-position:center 58%}
+  .town-places a:is([href="#soma"],[href="#mockroom"],[href="#ginza"],[href="#kowloon"],[href="#heimtextil"],[href="#brera"],[href="#salone"],[href="#studio"],[href="#tsukiji"]) img {aspect-ratio:1.52;object-position:center}
+  .town-places a:is([href="#sf"],[href="#dubai"],[href="#tokyo"],[href="#hk"],[href="#frankfurt"],[href="#milan"]) img {aspect-ratio:1.68;object-position:center 58%}
   .town-places a div {padding:12px;gap:4px}
   .town-places strong {font-size:1rem;text-wrap:balance}
   .town-places span {font-size:1rem;line-height:1.32}
@@ -319,18 +319,11 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
   .town-places a {background:#172f41}
 }
 
-/* Use two rows of five wherever the bilingual names fit. */
-.home-header .city-picker,.town-nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 5px}
-.city-picker button {min-width:0;padding-inline:0}
+/* Four, four, three. Keep the longer city names on the wider last row. */
+.home-header .city-picker,.town-nav {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px 5px}
+.city-picker button,.town-nav a {grid-column:span 3;min-width:0;padding-inline:0}
+.city-picker button:nth-last-child(-n+3),.town-nav a:nth-last-child(-n+3) {grid-column:span 4}
 .town-nav a {flex-direction:column;gap:0;padding-block:5px}
-@media(max-width:389px), (min-width:701px) and (max-width:880px){
-  .home-header .city-picker {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .city-picker button:nth-last-child(-n+2) {grid-column:span 2}
-}
-@media(max-width:389px){
-  .town-nav {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .town-nav a:nth-last-child(-n+2) {grid-column:span 2}
-}
 @media (max-width:380px) {
   .town-title h1 {font-size:1.4rem}
   .town-title span {font-size:.8rem}
@@ -375,10 +368,10 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 }
 
 /* Keep the map below the faces visible on the Hyde Street cover and lesson. */
-.city-scene img:is([src*="city-mockroom"],[src*="city-ginza"],[src*="city-kowloon"],[src*="city-heimtextil"],[src*="city-tsukiji"]) {height:auto;aspect-ratio:1.58}
+.city-scene img:is([src*="city-mockroom"],[src*="city-ginza"],[src*="city-kowloon"],[src*="city-heimtextil"],[src*="city-studio"],[src*="city-salone"],[src*="city-tsukiji"]) {height:auto;aspect-ratio:1.58}
 .city-scene img[src*="life-sf-cable"] {height:auto;aspect-ratio:1.78;object-position:center 62%}
 @media(max-width:700px){
-  .cover-watercolor:is([src*="life-dubai-creek"],[src*="life-tokyo"],[src*="life-hk"],[src*="life-frankfurt"]) {object-position:center 45%;height:clamp(195px,62vw,316px)}
+  .cover-watercolor:is([src*="life-dubai-creek"],[src*="life-tokyo"],[src*="life-hk"],[src*="life-frankfurt"],[src*="life-milan"]) {object-position:center 45%;height:clamp(195px,62vw,316px)}
   .cover-watercolor[src*="life-sf-cable"] {object-position:center 63%;height:clamp(195px,62vw,316px)}
 }
 
@@ -394,3 +387,16 @@ body:has(.cover-page) .home-nav .home-nav-item.is-active {box-shadow:inset 0 -3p
 #reply .reply-option:active {transform:translateY(2px);box-shadow:none}
 #reply .challenge h2 {margin-block:8px}
 #reply .challenge {padding:16px}
+
+.room-study {margin:14px 0 20px}
+.room-study [role=group] {display:flex;gap:4px;margin-bottom:10px;padding:4px;background:var(--key-soft);border-radius:16px}
+.room-study button {justify-content:center;flex:1;border-radius:12px}
+.room-study [aria-pressed=true] {background:var(--key-go);color:var(--key-go-ink)}
+.room-frame img {width:100%;height:auto;display:block;border-radius:14px}
+.room-frame span {display:block;color:var(--secondary);font-size:.94rem}
+.room-frame [lang=en] {font:italic 1.2rem/1.35 var(--book);color:var(--russet);margin:10px 0 2px}
+.room-options {display:flex;gap:6px;margin:0 0 18px}
+.room-options button {flex:1;justify-content:center;border:1px solid var(--key-soft-lip);border-radius:10px;font-size:.92rem;line-height:1.4;padding:6px 2px}
+.room-options [aria-pressed=true] {background:var(--key-soft);color:var(--key-soft-ink);border-color:var(--sea);cursor:default}
+.room-frame span:last-child {min-height:3em;text-wrap:balance}
+#reply .room-study {margin-bottom:8px}
