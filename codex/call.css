@@ -106,7 +106,7 @@
 /* Voice Studio. Scoped to call.html: buyer-call retains its distinct interface. */
 .voice-studio {
   --paper:#f6f0e6; --card:#fffaf1; --ink:#19323d; --mute:#596269;
-  --line:#d8cbb8; --gold:#a87944; --teal:#246461; --terracotta:#a34532;
+  --line:#d8cbb8; --gold:#8b6032; --teal:#246461; --terracotta:#a34532;
   --tape:#183744; background:var(--paper); color:var(--ink);
   font:1rem/1.55 system-ui,"Microsoft JhengHei",sans-serif;
 }
