@@ -83,11 +83,12 @@ function roomStudy(branch) {
   if(!item.room)return "";
   const frames=branch?[item.id,branch.id]:[item.id];
   const smart=item.id==="smartsuite";
+  const labels=item.displayLabels;
   return `<figure class="room-study${smart?" smart":""}">
     ${smart?'<div class="suite-label">SHENZHEN BAY <span>智慧客房示範</span></div>':""}
-    ${branch?`<div role="group" aria-label="比較空間變化">
-      <button data-frame="0" aria-pressed="false">${smart?"待機":"原始空間"}</button>
-      <button data-frame="1" aria-pressed="true">${smart?branch.label:"設計提案"}</button>
+    ${branch?`<div role="group" aria-label="比較提案前後">
+      <button data-frame="0" aria-pressed="false">${smart?"待機":labels?.before ?? "原始空間"}</button>
+      <button data-frame="1" aria-pressed="true">${smart?branch.label:labels?.after ?? "設計提案"}</button>
     </div>`:""}
     ${frames.map((id,i)=>{
       const [en,zh]=item.room[id];
@@ -102,7 +103,7 @@ function roomStudy(branch) {
 function replyChoices() {
   return `<div class="reply-picker">
     <h2 tabindex="-1">你會怎麼回？</h2>
-    <p>${item.id==="smartsuite"?"選一句，試試燈光和窗簾如何連動。":item.room?"選一句，看空間怎麼變，聽兩人怎麼回。":"先自己說一次，再選一句，聽聽對方怎麼接。"}</p>
+    <p>${item.displayLabels?.prompt ?? (item.id==="smartsuite"?"選一句，試試燈光和窗簾如何連動。":item.room?"選一句，看空間怎麼變，聽兩人怎麼回。":"先自己說一次，再選一句，聽聽對方怎麼接。")}</p>
     ${item.branches.map(({id,label,lines})=>`<button class="reply-option" data-reply="${id}">
       <b>${label} <span aria-hidden="true">→</span></b>
       <span lang="en">${lines[0][0]}</span><span>${lines[0][1]}</span>
