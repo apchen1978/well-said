@@ -23,10 +23,16 @@ export default async function miniTape(page, baseURL, width, capture = async () 
   await page.getByRole("link",{name:/Mini Tape · 接機司機/}).click();
   await page.waitForURL("**/call.html?practice=ride");
   await page.getByRole("heading",{name:"接機司機"}).waitFor();
+  check(await page.locator("body.call-page:not(.voice-studio)").count()===1,"incoming ring lost authentic phone scope");
+  check(await page.locator(".call-ring .call-face").count()===1,"old circular caller face missing");
+  check(await page.locator(".call-keys .call-key.is-off, .call-keys .call-key.is-on").count()===2,"old separated answer/decline controls missing");
+  check(await page.locator('meta[name="theme-color"]').getAttribute("content")==="#102b40","old incoming-call theme missing");
   await capture("ringing");
   const prior=await page.evaluate(()=>localStorage.getItem("wellsaid.call.v1"));
   await page.getByRole("button",{name:"接聽"}).click();
   await page.getByText("對方在說話… · Listen",{exact:true}).waitFor();
+  check(await page.locator("body.voice-studio").count()===1,"answer did not transition to voice studio");
+  check(await page.locator('meta[name="theme-color"]').getAttribute("content")==="#f6f0e6","studio theme missing on answer");
   await capture("listening");
   const record=page.getByRole("button",{name:/錄下我的回覆/});
   await record.waitFor({timeout:60000});
@@ -74,6 +80,8 @@ export default async function miniTape(page, baseURL, width, capture = async () 
   await page.locator(".tape-example summary").first().click();
   check(await page.locator(".tape-example[open]").count()===1,"example is not accessible");
   await page.locator(".tape-example summary").first().click();
+  check(await page.locator("body.voice-studio").count()===1,"recap lost voice studio");
+  check(await page.locator(".tape-summary .tape-reels").count()===1,"cassette recap styling missing");
   await capture("recap");
   check((await page.locator("#tape-info").innerText())==="已錄 5 / 5 句","must show five takes");
   await first.getByRole("button",{name:/聽我的聲音/}).click();
@@ -157,5 +165,6 @@ export default async function miniTape(page, baseURL, width, capture = async () 
     window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true}));
   });
   await page.locator('[data-do="answer"]').waitFor();
+  check(await page.locator("body.call-page:not(.voice-studio)").count()===1,"restored ring scope missing after page return");
   return result;
 }

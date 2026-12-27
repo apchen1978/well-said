@@ -106,22 +106,26 @@ function paintTape() {
 function stopPlayback() {
   run++; tapePlaying = false; audio.stop(); paintTape();
 }
+// Incoming call retains the exact phone UI from before Voice Studio. Only
+// presentation changes when the learner answers; all audio/data stays untouched.
+function setStudio(active) {
+  document.body.classList.toggle("voice-studio", active);
+  document.querySelector("header").innerHTML = active ? "<a href=\"./\" aria-label=\"Well Said 首頁\">Well <em>Said</em><i aria-hidden=\"true\"></i></a><span>VOICE STUDIO <small>英語聲音練習</small></span>" : "<a href=\"./\" aria-label=\"Well Said 首頁\">Well Said</a>";
+  document.querySelector('meta[name="theme-color"]').content = active ? "#f6f0e6" : "#102b40";
+}
 function ringing() {
+  setStudio(false);
   root.className = "is-ringing";
-  root.innerHTML = `<section class="call-hero">
-    <div class="call-hero-art"><img src="images/biz-scene-phone.webp" srcset="images/biz-scene-phone-480.webp 480w, images/biz-scene-phone.webp 960w" sizes="(min-width: 760px) 46vw, 100vw" alt="" width="960" height="640"><span class="hero-art-label">A MOMENT TO LISTEN</span></div>
-    <div class="call-hero-copy">
-      <p class="call-kicker"><i class="incoming-dot" aria-hidden="true"></i> INCOMING CALL</p>
-      <p class="studio-eyebrow">MINI TAPE / ${situation}</p><h1>${from}</h1>
-      <p class="call-brief">${brief}</p>
-      <div class="scene-ticket"><span>${roundNumber(replyIndices.length)} 輪對話</span><span>LISTEN · RECORD · REPLAY</span></div>
-      <div class="call-keys"><button class="call-key is-on" data-do="answer"><span>${phoneIcon}</span>接聽 · Answer</button><a class="call-key is-off" href="./"><span>${phoneIcon}</span>晚點再接</a></div>
-      <p class="call-note">${fixed ? "五輪固定對話，不分析你的回答。錄音只留在本頁，離開就清除。" : "接起來沒有字幕，用聽的就好。"}聽不懂可以請對方再說一次。通話後，將對方與自己的聲音組成一段 Mini Tape。</p>
-      ${fixed ? '<a class="tape-practice-link" href="call.html">回到每日來電</a>' : '<a class="tape-practice-link" href="call.html?practice=ride">隨時練習接機司機來電 · Mini Tape</a>'}
-    </div></section><p class="studio-footnote">WELL SAID · ENGLISH FOR LIFE & WORK</p>`;
+  root.innerHTML = `<p class="call-kicker">${fixed ? "MINI TAPE · AIRPORT PICKUP" : "英文來電"}</p><div class="call-ring">${face}</div><h1>${from}</h1>
+    <p class="call-brief">${brief}</p>
+    <div class="call-keys"><a class="call-key is-off" href="./"><span>${phoneIcon}</span>晚點再接</a>
+    <button class="call-key is-on" data-do="answer"><span>${phoneIcon}</span>接聽 · Answer</button></div>
+    <p class="call-note">${fixed ? "五輪固定對話，不分析你的回答。錄音只留在本頁，離開就清除。" : "接起來沒有字幕，用聽的就好。"}聽不懂可以請對方再說一次。你也可以錄下自己的回答，通話後組成一段 Mini Tape。</p>
+    ${fixed ? '<a class="tape-practice-link" href="call.html">回到每日來電</a>' : '<a class="tape-practice-link" href="call.html?practice=ride">隨時練習接機司機來電 · Mini Tape</a>'}`;
   title(from + "來電");
 }
 function answer() {
+  setStudio(true);
   editing = null; stopPlayback(); tape.clear();
   began = Date.now(); seconds = 0; at = 0; helped = 0;
   clearInterval(clock);
