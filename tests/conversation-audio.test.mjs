@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+18);
+  assert.equal(recordingScripts.length, lessons.length+21);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,8 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      watershed:["W","W2","M"], "watershed-weave":["M","W","W2","M"],
+      "watershed-pattern":["M","W","W2","M"], "watershed-runner":["M","W2","W","M"],
       vila:["W","M2","M"], "vila-taste":["M","W","M2","M"],
       "vila-trial":["M","M2","W","M"], "vila-restock":["M","W","M2","M"],
       rocks:["W","M2","M"], "rocks-walk":["M","M2","W","M"],

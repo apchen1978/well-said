@@ -997,5 +997,77 @@
     ],
     "transcript": "54bd4d46d855c044a631fcceeb414297c944159ff761231462efe7e94953b71b",
     "audio": "780a0bf33b887b4f016db008f0d7507a08b051a4ac4544fbb1564a1acf28975a"
+  },
+  "capetown": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "094344f57a4dd6ee860779443897db00a5e4ad4e62f9077966a1d0c51a9620e1",
+    "audio": "34fd121bee581220eeece1f60d03662af46a7759209062c71d777860101236fe"
+  },
+  "waterfront": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "972c7f1286ca464816a4d5366eddfc08fce4092e05afadd5ea89669cc50d9b90",
+    "audio": "535b22551319fb174f9a4260ac668654c552820ca3d03635d029ee292fe020d5"
+  },
+  "zeitz": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "e65d995462ab346bfcc2131fc907fa527e9632ae8802ed28570125f3c3198b41",
+    "audio": "52cd942c37aa58ff87492a7c926300956b74250c1f07ed42eaba341321621b45"
+  },
+  "watershed": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "09688d069757480313e7aa2483a1024ce06b484daf41955be16e4de4462ea347",
+    "audio": "5deca3c81fa2d18501a321429bd1b616724e49d9a00c5a434caf48ed5b940901"
+  },
+  "watershed-weave": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "7f1a27e33f8b40dca3a1ac8c24b1556a2eae0f73bf3c9acb342454a8056c01d7",
+    "audio": "67a255fc536eb7ab575598329dd43aa5135bbfba01aa5528284b586418f3511c"
+  },
+  "watershed-pattern": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "114e1c9435275c2793f4be50c5ee085e438b5f1a494f39412ffc910a725a898d",
+    "audio": "e9d800e0ff24f41b4354927b11200efb2d3c4c7fed54b1f6af1c00c6de888607"
+  },
+  "watershed-runner": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "b711e4c63dcc365924b4fda6b31c46b3533e61d47bdfea15f0f2475354e05ad9",
+    "audio": "a32081d696e96b8de17d7be07580f8428c36aa8628de51c0a5308199be68940b"
   }
 }
