@@ -1,3 +1,4 @@
+import {driverPractice} from "../codex/js/driver-practice.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -22,7 +23,14 @@ test("Mini Tape interleaves decoded clips as a single PCM WAV with explicit gaps
 });
 test("stable driver entry coexists with date rotation and uses existing caller clips", () => {
   const id=CALLS.find(item=>item.id==="ride");
+  const fixed = driverPractice(id.lesson);
   assert.equal(id.lesson.lines.length,4);
+  assert.deepEqual(fixed.lines.slice(0,4),id.lesson.lines);
+  assert.equal(fixed.lines.length,10);
+  fixed.lines.forEach(([en,zh],i)=>{
+    assert.ok(en && zh);
+    assert.ok(readFileSync(new URL("../codex/audio/conversations-v1/ride-"+i+".mp3",import.meta.url)).length > 1000);
+  });
   assert.notEqual(callFor(new Date(2026,11,27,12)).id,callFor(new Date(2026,11,28,12)).id);
   assert.match(callCardHtml(),/href="call\.html"/);
   assert.match(callCardHtml(),/href="call\.html\?practice=ride"/);

@@ -88,3 +88,17 @@
 #tape-status { min-height:1.3em; font-size:.86rem; color:#ffd1a0; }
 .tape-row { border-top:1px solid #8a6a5e; padding-top:8px; }
 .tape-practice-link { color:#98e1d5; padding:10px 0; min-height:44px; font-size:.92rem; }
+.is-live .call-ring { width:88px; height:88px; margin:10px 0 0; }
+#tape-tracks { display:grid; gap:6px; margin:16px 0; }
+.tape-track { display:grid; grid-template-columns:2rem; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; align-items:center; color:#ffd1a0; }
+.tape-track + .tape-track { color:#98e1d5; }
+.tape-track b { font-size:.85rem; }
+.tape-track button { min-height:46px; padding:0; border:1px solid currentColor; border-radius:9px; color:inherit; background:#243f50; font:600 .85rem system-ui,sans-serif; cursor:pointer; }
+.tape-track + .tape-track button { background:#17434b; }
+.tape-track button[data-tape="locate"] { background:transparent; border-style:dashed; }
+.tape-track button:active { background:#0b2030; }
+.call-page :is(button,a):focus-visible { outline:3px solid #fff3d8; outline-offset:3px; }
+@media (max-width:375px) {
+  .call-page #call { padding-inline:10px; }
+  .tape-panel { padding:10px; }
+}
