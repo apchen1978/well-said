@@ -61,6 +61,8 @@
 .destination-go {font:600 .88rem/1.4 system-ui;color:var(--sea)}
 .postcard-link:hover .destination-go {text-decoration:underline;text-underline-offset:4px}
 .postcard-menu {position:absolute;top:calc(var(--gutter) + 13px);left:calc(var(--gutter) + 13px)}
+/* The Taipei skyline sits in the upper left of the breakfast scene. */
+.city-postcard:has(.postcard-link[href$="#city-taipei"]) .postcard-menu {left:auto;right:calc(var(--gutter) + 10px)}
 .postcard-menu .guide-open {
   font-size:.92rem;padding:0 14px;background:var(--mount);border:1px solid #20385125;
   border-radius:30px;box-shadow:0 2px 6px #1730451f

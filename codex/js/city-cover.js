@@ -1,5 +1,5 @@
 import {cities, cityOf, cityImage, cityHash} from "./conversations.js";
-import {homeConversation, nextLesson, progress} from "./conversation-progress.js";
+import {homeConversation, progress} from "./conversation-progress.js";
 import {cityName, guideButton, openGuide, stamp} from "./city-guide.js";
 
 const DELAY=8000;
@@ -18,7 +18,8 @@ export function mountCover(cover) {
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const connection=navigator.connection;
   let running=!paused && !reduced.matches && !connection?.saveData;
-  let current=cityOf(nextLesson(state)?.id) || cities[0];
+  // The static postcard sets the opening city. Progress only selects the lesson.
+  let current=cities.find(city=>cityHash(city)===link.hash) ?? cities[0];
   let wanted=current, visible=true, hovering=false, choosing=false, timer, pending=0;
   const events=new AbortController();
   const listen=(el,name,fn)=>el.addEventListener(name,fn,{signal:events.signal});
