@@ -1141,5 +1141,77 @@
     ],
     "transcript": "ec676061997275bc800aef24eb22db0448bb36059e6d43d513017cde720cc94b",
     "audio": "9b159204ac9be855de9aac85088c9bb0aea3d05635c9aee8a77e271f53e9c1e1"
+  },
+  "nyc": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "c49af6f561818f1522ca6988105bd20ba2ab8f463deaacc2468930ec1afb0d50",
+    "audio": "b9a98b5e0be0e83b976ccc5625d8bb0afb6204db98ca00d140d3b379b809b382"
+  },
+  "deli": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "1fb65d88a616426b79817e1267ab3c9546f9d7d8b4067e601658f689aeec2986",
+    "audio": "01e3560d25d265f191a232adf8ad7daeb36b22ac12209e526299e4b441f27a43"
+  },
+  "soho": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "606663ace8d5eecec0465a770e82cf706661151ac16143d5ff0060ca082eb9e4",
+    "audio": "7d1aadd47557270746eb66e4e3388cc3b9808b1d1897868ab775106117061b24"
+  },
+  "hudson": {
+    "voices": [
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "7349d75969b3898acae446386a2b4a6c0bd10a8532fd903946c46f81be0ba37f",
+    "audio": "84fc4bfab255b81e7b34fce0dcde30ae9cf0e0254a9e9b66a9a8ee3b13789702"
+  },
+  "hudson-touch": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "b068dcfceb130c5f5f86241226db568d343e28a9aa801e7e78f03f1ebfe40fd0",
+    "audio": "923ba67f9f0eb54ccafc4f149e332139c454e08155700c5e224ac8c267fe0ffa"
+  },
+  "hudson-stock": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "2d6603b61de0833ee9f22f94dd5384b2c3067f0eff23759504e47943365b7cc1",
+    "audio": "795035cd227c699cac4b7b99c91ee16a1b478d4f36c629844006ec6035c3e3a8"
+  },
+  "hudson-needs": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "67f3d37abeb028230ed567e03c569cd106a18a05dbe1a688db4b946500208e51",
+    "audio": "3e763d8e55a2c2808757860b185afa4e19688d45b352da4f8823b9316eb025ae"
   }
 }

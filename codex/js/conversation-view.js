@@ -1,3 +1,4 @@
+import {mountPitchClock} from "./pitch-clock.js";
 import {cityRecord, cityName, guideButton, openGuide, stamp} from "./city-guide.js";
 import { chapters, lessons, cities, cityHash, cityImage, cityOf, cityLessons, conversationRole, conversationLocale, conversationRecording } from "./conversations.js";
 import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
@@ -86,7 +87,7 @@ function roomStudy(branch) {
   const labels=item.displayLabels;
   return `<figure class="room-study${smart?" smart":""}">
     ${smart?'<div class="suite-label">SHENZHEN BAY <span>智慧客房示範</span></div>':""}
-    ${branch?`<div role="group" aria-label="比較提案前後">
+    ${branch?`<div role="group" aria-label="切換情境圖片">
       <button data-frame="0" aria-pressed="false">${smart?"待機":labels?.before ?? "原始空間"}</button>
       <button data-frame="1" aria-pressed="true">${smart?branch.label:labels?.after ?? "設計提案"}</button>
     </div>`:""}
@@ -100,10 +101,27 @@ function roomStudy(branch) {
   </figure>`;
 }
 
+let rehearsal;
+function releaseClock(){
+  rehearsal?.dispose();
+  rehearsal=null;
+}
+function prepareReply(){
+  root.querySelector('[data-do="next"]').disabled=true;
+  const panel=root.querySelector(".pitch-clock");
+  if(panel)rehearsal=mountPitchClock(panel,item.pitchSeconds);
+}
 function replyChoices() {
   return `<div class="reply-picker">
     <h2 tabindex="-1">你會怎麼回？</h2>
+    ${item.pitchSeconds?`<p lang="en">“${item.lines.at(-1)[0]}”</p>`:""}
     <p>${item.displayLabels?.prompt ?? (item.id==="smartsuite"?"選一句，試試燈光和窗簾如何連動。":item.room?"選一句，看空間怎麼變，聽兩人怎麼回。":"先自己說一次，再選一句，聽聽對方怎麼接。")}</p>
+    ${item.pitchSeconds?`<div class="pitch-clock">
+      <div class="pitch-time"><b lang="en">NYC · PITCH</b><span role="timer" aria-label="剩餘時間" aria-live="off">00:${item.pitchSeconds}</span></div>
+      <button type="button" data-timer="toggle">開始計時</button>
+      <button type="button" data-timer="reset">重設</button>
+      <span role="status"></span>
+    </div>`:""}
     ${item.branches.map(({id,label,lines})=>`<button class="reply-option" data-reply="${id}">
       <b>${label} <span aria-hidden="true">→</span></b>
       <span lang="en">${lines[0][0]}</span><span>${lines[0][1]}</span>
@@ -112,12 +130,14 @@ function replyChoices() {
 }
 
 function chooseReply(id) {
+  releaseClock();
   const branch=item.branches.find(b=>b.id===id);
   const host=root.querySelector("#reply");
   stop();
   root.querySelector('[data-do="next"]').disabled=!branch;
   if(!branch){
     host.innerHTML=replyChoices();
+    prepareReply();
   } else {
     host.innerHTML=`<section data-script="${branch.id}">
       <div class="line"><h2 tabindex="-1">${branch.label}</h2>${listen("all","重聽這段")}</div>
@@ -126,7 +146,7 @@ function chooseReply(id) {
         ${item.branches.map(b=>`<button data-reply="${b.id}" aria-pressed="${b===branch}" ${b===branch?"disabled":""}>${b.label}</button>`).join("")}
       </div>`:""}
       ${branch.lines.map((_,i)=>line(i,false,branch)).join("")}
-      <div class="takeaway"><b>這句問出了什麼？</b><p>${branch.tip}</p></div>
+      <div class="takeaway"><b>這句帶來什麼回應？</b><p>${branch.tip}</p></div>
       <div class="challenge"><b>再接一句</b><h2>${branch.cue}</h2>
         <details><summary>看英文說法</summary><p lang="en">${branch.example}</p>${listen("example","聽例句")}</details>
       </div>
@@ -317,6 +337,7 @@ async function play(button, key=button.dataset.play) {
   return ok;
 }
 function showStep() {
+  releaseClock();
   stop();
   dropTake();
   const chapter=chapterOf(item);
@@ -336,7 +357,7 @@ function showStep() {
     ${step===2?action("finish","完成這一課"):action("next",item.branches && step===0?"選一句回應":steps[step+1])}</div>
     <p class="note">${saved?"進度保留在這台裝置。錄音只留在當下這個畫面，換頁就清除，不會上傳。":"目前無法保存進度，可以繼續練習。"}</p>`;
   if(step===1){
-    if(item.branches)root.querySelector('[data-do="next"]').disabled=true;
+    if(item.branches)prepareReply();
     else setUpTalk();
   }
   if(step===2){
@@ -387,6 +408,7 @@ function focusTitle(){
   window.scrollTo(0,0);
 }
 function route(){
+  releaseClock();
   stop();
   dropTake();
   let id=location.hash.slice(1);
@@ -411,9 +433,10 @@ function route(){
   showStep();
 }
 window.addEventListener("hashchange",route);
-window.addEventListener("pagehide",()=>{ stop(); dropTake(); });
+window.addEventListener("pagehide",()=>{ rehearsal?.pause(); stop(); dropTake(); });
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden){
+    rehearsal?.pause();
     stop();
     finishTake();
     if(started){ active+=Date.now()-started;started=null; }

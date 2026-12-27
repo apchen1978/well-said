@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { pitchClock } from "../codex/js/pitch-clock.js";
+
+test("a rehearsal stays optional, pauses with subsecond accuracy and can restart", t=>{
+  t.mock.timers.enable({apis:["setTimeout","Date"],now:100});
+  const events=[];
+  const timer=pitchClock(30,(seconds,running)=>events.push([seconds,running]),Date);
+  const advance=ms=>t.mock.timers.tick(ms);
+  advance(60000);
+  assert.equal(events.length,0);
+  timer.toggle();
+  advance(1200);
+  timer.pause();
+  assert.deepEqual(events.at(-1),[29,false]);
+  advance(10000);
+  timer.toggle();
+  advance(28799);
+  assert.deepEqual(events.at(-1),[1,true]);
+  advance(1);
+  assert.deepEqual(events.at(-1),[0,false]);
+  timer.toggle();
+  assert.deepEqual(events.at(-1),[30,true]);
+  timer.reset();
+  assert.deepEqual(events.at(-1),[30,false]);
+  timer.toggle();
+  timer.dispose();
+  const n=events.length;
+  advance(35000);
+  assert.equal(events.length,n);
+});

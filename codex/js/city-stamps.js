@@ -61,6 +61,14 @@ function lettering(name, frame) {
 }
 
 const marks = {
+  // Liberty holding the torch above New York Harbor.
+  nyc: ["ticket",
+    ink("M28 113V85h9v-9h8v37h4V94h9v19h40V77h5V66h4V53h3v13h4v11h5v36h4V91h11v24H28Z")
+    + line("M94 120h24M39 120h47M71 78 57 56M57 56V49M51 50h11M62 81l-8-24",3.3)
+    + ink("M57 49c-9-5 2-10 0-16 10 10 6 15 0 16ZM60 112l5-35 9-5h8l7 9 7-4-3 17h-5l5 18Zm9-3h4l4-24Zm10 0h4l-1-18Z")
+    + disk(77,66,6)
+    + line("M67 67l-8-3m10-2-7-7m12 4-2-10m7 10 3-10m2 13 8-8m-5 12 9-3M68 66q9-7 18 0",2.7)],
+
   // Eiffel Tower above the Seine.
   paris: ["rosette",
     star(47,70,.82) + star(113,70,.82)
