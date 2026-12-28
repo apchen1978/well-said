@@ -3,11 +3,11 @@ import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
 export const BUSINESS_LEVEL_KEY = "toeic950.codex.business-level.v1";
 export const BUSINESS_PROGRESS_KEY = "toeic950.codex.business-progress.v1";
 export const BUSINESS_LEVELS = ["beginner", "intermediate", "advanced"];
-const levelName = { beginner: "初級 Beginner", intermediate: "中級 Intermediate", advanced: "進階 Advanced" };
+const levelName = { beginner: "初級 <span lang='en'>Beginner</span>", intermediate: "中級 <span lang='en'>Intermediate</span>", advanced: "進階 <span lang='en'>Advanced</span>" };
 const selector = (level) => `<div class="business-levels" role="group" aria-label="選擇商務英文程度">${BUSINESS_LEVELS.map((id) => `<button type="button" class="btn${level === id ? " primary" : ""}" data-action="business-level" data-level="${id}" aria-pressed="${level === id}">${levelName[id]}</button>`).join("")}</div>`;
 
 export function businessHomeCard(level) {
-  return `<section class="card business-card" id="nav-business" aria-labelledby="business-title"><img class="entry-art" src="images/business-everyday-480.webp" srcset="images/business-everyday-480.webp 480w, images/business-everyday.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 300px" width="960" height="640" loading="lazy" decoding="async" alt=""><p class="section-kicker">01 · BUSINESS EVERYDAY</p><h2 id="business-title">商務日常 · Business Everyday</h2><p class="muted">依情境練電話、Email、報價、訂單和客訴。從關鍵句開始，再完成出口業務的小任務。</p>${selector(level)}<button type="button" class="btn primary business-enter" data-action="business-open">進入商務日常</button></section>`;
+  return `<section class="card business-card" id="nav-business" aria-labelledby="business-title"><img class="entry-art" src="images/business-everyday-480.webp" srcset="images/business-everyday-480.webp 480w, images/business-everyday.webp 960w" sizes="(max-width: 640px) calc(100vw - 64px), 300px" width="960" height="640" loading="lazy" decoding="async" alt=""><p class="section-kicker">01 · BUSINESS EVERYDAY</p><h2 id="business-title" aria-label="商務日常 · Business Everyday">商務日常</h2><p class="muted">依情境練電話、Email、報價、訂單和客訴。從關鍵句開始，再完成出口業務的小任務。</p>${selector(level)}<button type="button" class="btn primary business-enter" data-action="business-open">進入商務日常</button></section>`;
 }
 
 const sceneArt = {
@@ -54,7 +54,7 @@ function businessSample(scene, esc) {
 }
 
 export function businessPageHtml(level, sceneId, progress, esc) {
-  const home = `<header class="business-page-header"><button type="button" class="btn" data-action="home">← 回首頁</button><p class="section-kicker">BUSINESS EVERYDAY · 商務日常</p><h1>商務日常 · Business Everyday</h1><p class="muted">先讀情境與關鍵句，再完成兩個小任務。寫作練習可依參考範例自行檢查。</p>${selector(level)}</header>`;
+  const home = `<header class="business-page-header"><button type="button" class="btn" data-action="home">← 回首頁</button><p class="section-kicker">BUSINESS EVERYDAY · 商務日常</p><h1>商務日常 <i lang="en">Business Everyday</i></h1><p class="muted">先讀情境與關鍵句，再完成兩個小任務。寫作練習可依參考範例自行檢查。</p>${selector(level)}</header>`;
   if (level === "advanced") return `${home}<section class="card business-advanced"><h2>進階 Advanced</h2><p>接著練現有的商務說寫、會議與語氣。</p><div class="business-advanced-links"><button type="button" class="btn primary" data-action="sw-open">商務說與寫 · Trade English</button><button type="button" class="btn" data-action="mk-open">會議急救包</button><button type="button" class="btn" data-action="tone-open">語氣光譜</button><button type="button" class="btn" data-action="industry-open">行業字彙包</button></div></section>`;
   const scenes = BUSINESS_SCENARIOS.filter((item) => item.level === level);
   const active = scenes.find((item) => item.id === sceneId) ?? scenes[0];
