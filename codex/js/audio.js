@@ -153,6 +153,16 @@ export function setListenRate(rate) {
   try { localStorage.setItem(LISTEN_RATE_KEY, String(value)); } catch { /* ignore */ }
 }
 
+// Reuse the same media element for the first spoken cue, including on a cold cache.
+let primed;
+export function primeRecording(url){
+  if (!fileSupported() || primed?.url===url) return;
+  const player=new Audio();
+  player.preload="auto";
+  player.src=url;
+  primed={url,player};
+}
+
 export function playFile(url, rate = getListenRate(), onTime) {
   stop();
   return playRecording(url, token, rate, onTime);
@@ -162,7 +172,8 @@ function playRecording(url, myToken, rate, onTime) {
   if (!fileSupported()) { lastError = 'audio-file'; return Promise.resolve(false); }
   lastError = '';
   return new Promise((resolve) => {
-    const player = new Audio(url);
+    const player = primed?.url===url && !primed.player.error ? primed.player : new Audio(url);
+    primed=undefined;
     activeRecording = player;
     player.playbackRate = rate;
     player.preservesPitch = true;

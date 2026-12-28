@@ -1,4 +1,4 @@
-import {mountCover} from "./city-cover.js";
+import {mountCover, takeFirstCover} from "./city-cover.js";
 import {homeChapters} from "./conversation-progress.js";
 import {callCardHtml} from "./daily-call.js";
 import {coverReviewHtml} from "./conversation-review.js";
@@ -293,7 +293,8 @@ const app = document.getElementById("app");
 // Where on the home page the visitor last left from, so "← 回上一層" can return there.
 let homeSpot = null;
 // The HTML shell already paints this illustration and title before modules load.
-const homeHero = app.querySelector(".cover-page")?.outerHTML ?? "";
+let firstCover = takeFirstCover();
+const homeHero = firstCover?.markup ?? app.querySelector(".cover-page")?.outerHTML ?? "";
 const studioLink = app.querySelector(".negotiation-feature")?.outerHTML ?? "";
 
 window.addEventListener("pageshow",e=>{
@@ -458,6 +459,7 @@ function init() {
   if (flashcardMigration.changed) store.set(KEY_FLASHCARDS, flashcardMigration.progress);
   document.getElementById("open-tips")?.addEventListener("click", () => renderTips());
   if (!renderCourseRoute(app) && !renderGalleryLesson()) renderHome();
+  firstCover = null;
   initMotion(app);
   // Back / forward between course pages and home.
   window.addEventListener("popstate", () => {
@@ -1100,12 +1102,14 @@ function activityOverview() {
     <p class="activity-note">最近 7 天 · 只記在這台裝置，累了就停。</p></div></section>`;
 }
 
+const homeObservers=[];
 function renderHome(keepGroups = false) {
+  homeObservers.splice(0).forEach(observer=>observer.disconnect());
   guidedBusinessLevel = null;
   // Keep expanded groups when a setting redraws the current home page.
   const expanded = keepGroups ? [...app.querySelectorAll("details[open][id]")].map(el => el.id) : [];
   stopTimer();
-  audio.stop();
+  if (!firstCover) audio.stop();
   pauseOfficialPlayback();
   const review = bank ? reviewQueue() : { dueQuestions: [] };
   const { dueQuestions } = review;
@@ -1210,7 +1214,16 @@ function renderHome(keepGroups = false) {
     </details>
     ${homeFooter()}
   `;
-  mountCover(app.querySelector(".cover-page"));
+  // Keep the working cover (and any open recording) during the first full render.
+  if (firstCover) app.querySelector(".cover-page").replaceWith(firstCover.node);
+  else mountCover(app.querySelector(".cover-page"));
+  const journal = app.querySelector(".voice-journal");
+  if (journal) {
+    for (const selector of [".life-progress", "[data-goal]", ".activity-overview"]) {
+      const item = app.querySelector(selector);
+      if (item) journal.append(item);
+    }
+  }
   document.getElementById("cover-lesson")?.insertAdjacentHTML("afterend", coverReviewHtml());
   for (const id of expanded) {
     const group = document.getElementById(id);
@@ -1221,11 +1234,28 @@ function renderHome(keepGroups = false) {
   afterEntryRender();
   paintVocab();
   fillVoices();
-  if (!bank) setTimeout(preparePractice, 0);
+  const later = (selector,fn,margin="500px") => {
+    const target=app.querySelector(selector);
+    if (!target || typeof IntersectionObserver==="undefined") {setTimeout(fn,0);return;}
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)) {
+        observer.disconnect();
+        fn();
+      }
+    },{rootMargin:margin});
+    observer.observe(target);
+    homeObservers.push(observer);
+  };
+  const shelf=app.querySelector(".life-volumes");
+  if(shelf)later(".life-volumes",()=>shelf.classList.add("show-scenes"),"0px");
+  if(!bank) {
+    // Restore unfinished sessions and review badges without waiting for a scroll.
+    if(store.get(KEY_SESSION,null)||Object.keys(store.get(KEY_WRONG_QUEUE,{})||{}).length) setTimeout(preparePractice,0);
+    else later("#toeic",preparePractice);
+  }
   if (!offline.entries || offline.error) {
     const check = () => { if (document.getElementById("offline-card")) refreshOffline(); };
-    if (window.requestIdleCallback) window.requestIdleCallback(check, { timeout: 1500 });
-    else setTimeout(check, 0);
+    later("#offline-card",check);
   }
 }
 

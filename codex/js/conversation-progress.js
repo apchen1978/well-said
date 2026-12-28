@@ -33,10 +33,10 @@ export function nextLesson({ done, current, last }) {
     [...lessons.slice(offset), ...lessons.slice(0,offset)].find(item => !done.includes(item.id));
 }
 
-export function homeConversation(selected, state=progress(), {directLesson=false,preview}={}) {
+export function homeConversation(selected, state=progress(), {directLesson=false,preview,chosen,practiceLabel}={}) {
   const requested = cities.find(city => city.lesson === selected);
   const record = requested && cityRecord(requested, state);
-  const lesson = requested ? record.next ?? cityLessons(requested)[0] : nextLesson(state);
+  const lesson = chosen ?? (requested ? record.next ?? cityLessons(requested)[0] : nextLesson(state));
   const location = cityOf(lesson?.id)?.name;
   const current = lesson && lesson.id===state.current;
   const destination = requested && !directLesson ? cityHash(requested) : lesson ? "#"+lesson.id : "#all";
@@ -49,7 +49,7 @@ export function homeConversation(selected, state=progress(), {directLesson=false
     </div>
     <div class="cover-quote"><p lang="en">${en}</p><p>${zh}</p></div>
     <div class="cover-start">
-      ${preview&&lesson?`<button type="button" class="quick-voice" data-quick="${lesson.id}">▶　聽對方，練一句</button>`:""}
+      ${preview&&lesson?`<button type="button" class="quick-voice" data-quick="${lesson.id}">▶　${practiceLabel || "聽對方，練一句"}</button>`:""}
       <a href="conversation.html${destination}" class="cover-go">${action}<span aria-hidden="true">→</span></a>
       ${guideButton("passport")}
     </div>
@@ -60,7 +60,8 @@ export function homeChapters() {
   const {done,revisit} = progress();
   return `<section class="life-shelf" aria-labelledby="life-heading">
     <div class="shelf-title"><h2 id="life-heading">生活會話 <i lang="en">Everyday English</i></h2><a href="conversation.html#all">全部 ${lessons.length} 課 →</a></div>
-    <p>已完成 ${done.length} / ${lessons.length} 課　·　聽對話，接話，再換情境說。</p>
+    <p class="life-progress">生活會話累計完成 ${done.length} / ${lessons.length} 課</p>
+    <p>聽對話，接話，再換情境說。</p>
     ${revisit.length ? '<a class="revisit" href="conversation.html#review">再練一次 · '+revisit.length+' 課 →</a>' : ""}
     <div class="life-volumes">${chapters.map((c,i)=>{
       const group = inChapter(i);

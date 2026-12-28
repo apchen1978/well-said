@@ -5,6 +5,7 @@
   --ws-navy: #15354b;
   --ws-pine: #0c605b;
   --ws-gold: #c99b57;
+  --ws-focus: #885023;
   --ws-cream: #fffaf0;
   --ws-paper: #faf7ef;
   --ws-panel: #fffdf8;
@@ -34,6 +35,7 @@
     --ws-accent: #97dfcf;
     --ws-on-accent: #102b37;
     --ws-brass: #f3c68d;
+    --ws-focus: #f3c68d;
     --ws-tint: #403932;
     --ws-shadow: 0 4px 14px #06131f24;
   }
@@ -93,7 +95,7 @@ body:has(#app) .portfolio-bar { border-color:var(--ws-rule) }
 #app :is(.btn,.cx-btn):not(:disabled):hover { border-color:var(--brand);filter:brightness(1.04) }
 #app :is(button,a,summary,input,select,textarea):focus-visible,
 body :is(.nt,.ct,#call,.desk) :is(a,button,summary):focus-visible {
-  outline:3px solid var(--ws-gold);
+  outline:3px solid var(--ws-focus);
   outline-offset:3px;
 }
 #app :is(.card,.cx-unit,.cx-hub-track,.cx-practice-card,.cx-resume,.activity-overview,.home-preview,.offline-card),
@@ -171,14 +173,34 @@ body :is(.nt,.ct,#call,.desk) :is(a,button,summary):focus-visible {
 #app .home-nav-item {color:var(--muted)}
 #app .home-nav-item:is(.is-active,:hover) {color:var(--brand);box-shadow:inset 0 -3px var(--brand)}
 
-/* One palette for the five routes; icon, title and illustration identify the subject. */
+/* Subject colours identify the route; retain navy artwork and shared actions. */
+.cx-sky {--route-ink:#2856a7;--route-paper:#eaf0fa}
+.cx-teal {--route-ink:#116b60;--route-paper:#e3f2ec}
+.cx-violet {--route-ink:#694d96;--route-paper:#f0ebf7}
+.cx-amber {--route-ink:#925b12;--route-paper:#fbf0d9}
+.cx-rose {--route-ink:#963e58;--route-paper:#f8e8ed}
+@media(prefers-color-scheme:dark){
+  .cx-sky {--route-ink:#adcaff;--route-paper:#223d60}
+  .cx-teal {--route-ink:#90ddcd;--route-paper:#194844}
+  .cx-violet {--route-ink:#d5bafa;--route-paper:#3e3354}
+  .cx-amber {--route-ink:#f8cc84;--route-paper:#49381f}
+  .cx-rose {--route-ink:#ffb7ca;--route-paper:#503044}
+}
+#app .cx-home .cx-track-card {background:color-mix(in srgb,var(--cx-soft) 56%,var(--ws-panel));border-inline-start:3px solid var(--cx-accent)}
+#app .cx-home .cx-track-card:hover {background:var(--cx-soft)}
+#app .cx-home .cx-track-icon {background:var(--cx-accent);color:var(--ws-on-accent)}
+#app .cx-home .cx-track-text small {color:var(--cx-accent)}
+#app .cx-hub-head,#app .cx-track-hero {border-inline-start:6px solid var(--cx-accent)}
+#app .cx-hub-foot .cx-primary,.cx-page .cx-nav .cx-btn.cx-primary {background:var(--brand);color:var(--brand-ink)}
+#app .cx-page .cx-ring-fg {stroke:var(--cx-accent)}
+#app .cx-page .cx-progress i {background:var(--cx-accent)}
 #app :is(.cx-home,.cx-page,.cx-sky,.cx-teal,.cx-violet,.cx-amber,.cx-rose,.cx-resume) {
   --cx-ink:var(--ink);
   --cx-paper:var(--card);
   --cx-rule:var(--line);
-  --cx-accent:var(--brand);
+  --cx-accent:var(--route-ink,var(--brand));
   --cx-deep:var(--ws-navy);
-  --cx-soft:var(--ws-wash);
+  --cx-soft:var(--route-paper,var(--ws-wash));
   --cx-gold:var(--ws-brass);
   --cx-pop:#ffdb9b;
   --cx-serif:var(--book);
@@ -193,9 +215,9 @@ body :is(.nt,.ct,#call,.desk) :is(a,button,summary):focus-visible {
 #nav-course .cx-home-sub {margin-top:24px;font-size:1.2rem;line-height:1.5}
 #nav-course .cx-track-card {border:1px solid var(--line);border-radius:var(--ws-control);background:var(--card);box-shadow:none;gap:8px;padding:16px}
 #nav-course .cx-track-card:hover {background:var(--ws-wash);border-color:var(--line-strong)}
-#nav-course .cx-track-icon {border-radius:12px;background:var(--ws-wash);color:var(--brand);width:42px;height:42px}
+#nav-course .cx-track-icon {border-radius:12px;background:var(--cx-soft);color:var(--cx-accent);width:42px;height:42px}
 #nav-course .cx-track-text b {font-size:1.24rem}
-#nav-course .cx-track-text small {font:italic 1rem/1.45 var(--book);color:var(--ws-brass);letter-spacing:0}
+#nav-course .cx-track-text small {font:italic 1rem/1.45 var(--book);color:var(--cx-accent);letter-spacing:0}
 #nav-course .cx-track-meta {font-size:.9rem;line-height:1.5}
 #app .cx-hub-head,#app .cx-track-hero {background:var(--ws-navy)}
 #app .cx-tab {border-radius:var(--ws-control)}
@@ -353,9 +375,8 @@ body:has(.desk) :is(h1,h2,.brand),body:has(.mast) :is(h1,h2,.brand) {font-family
 body:has(.desk) :is(.desk,.scenes) button,body:has(.mast) .toolbar button {min-height:44px}
 
 @media (max-width:860px) {
-  #nav-course .cx-track-grid {grid-template-columns:minmax(0,1fr);gap:0;border-block:1px solid var(--line)}
-  #nav-course .cx-track-card {grid-template-columns:44px minmax(0,1fr) auto;align-items:center;padding:13px 3px;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0}
-  #nav-course .cx-track-card:last-child {border-bottom:none}
+  #nav-course .cx-track-grid {grid-template-columns:minmax(0,1fr);gap:8px}
+  #nav-course .cx-track-card {grid-template-columns:44px minmax(0,1fr) auto;align-items:center;padding:12px;gap:10px;border:1px solid var(--line);border-radius:12px}
   #nav-course .cx-track-text b {font-size:1.1rem}
   #nav-course .cx-track-text small {font-size:.94rem}
   #nav-course .cx-track-meta {font-size:.86rem;text-align:right;max-width:10em}
@@ -410,4 +431,51 @@ body:has(.desk) :is(.desk,.scenes) button,body:has(.mast) .toolbar button {min-h
   #nav-course .cx-track-meta {grid-column:2;text-align:left;max-width:none}
   #nav-course .cx-track-text b {display:inline;margin-right:6px}
   #app .home-nav .home-nav-item {font-size:.82rem}
+}
+
+/* Shared recording states. Only an active microphone uses the red surface. */
+.ct .ct-controls [data-ct="record"].ct-record,
+.voice-studio .tape-controls [data-tape="record"].tape-primary,
+.nt [data-nt="record"].nt-record {background:#0b625e;color:#fffaf2;border-color:#0b625e}
+.ct .ct-controls [data-ct="record"].ct-record:hover,
+.nt [data-nt="record"].nt-record:hover {background:#084d49}
+.ct .ct-controls [data-ct="finish"],.nt [data-nt="finish"].nt-record {background:#a33d2e;border-color:#a33d2e;color:#fff}
+.nt .nt-live {margin:10px 0 0}
+.ct .voice-meter,.call-page .voice-meter {display:block;flex:1 1 100%;width:100%;min-width:0;background:var(--ws-navy);height:50px;border-radius:10px;padding:5px 10px}
+.ct .voice-meter[hidden],.call-page .voice-meter[hidden] {display:none}
+.voice-studio .tape-controls [data-tape="finish"] {flex-basis:100%}
+.ct-complete .ct-art {border-bottom:3px solid #bc8b46}
+.ct-complete .ct-postmark {font:italic 1.02rem/1.4 var(--ws-book);color:var(--ws-brass);margin-bottom:4px}
+.ct-complete .ct-postcard {padding:10px 0;border-block:1px solid var(--ws-rule);margin:12px 0}
+.ct-complete .ct-postcard b {color:var(--ws-accent);font-size:1rem}
+.ct-complete .ct-note-line {margin:12px 0;display:flex;align-items:baseline;gap:12px;background:var(--ws-panel);padding:12px;border-radius:10px;border-left:3px solid var(--ws-gold)}
+.ct-complete .ct-note-line p {margin:0}
+.ct-complete .ct-note-line span {font-size:.9rem;color:var(--ws-brass);flex:none}
+.ct.ct-complete .ct-controls [data-ct="done"] {color:#fffaf0;background:var(--ws-navy);border:1px solid #7895a2;flex:1 0 100%;min-height:48px}
+.ct.ct-quick.ct-complete .ct-art {height:clamp(132px,20vh,196px)}
+.ct.ct-complete .ct-art img {object-position:center 35%}
+.ct.ct-quick.ct-complete .ct-controls .ct-link {border-color:var(--ws-rule)}
+.ct.ct-quick.ct-complete .ct-controls > p {flex-basis:100%;text-align:center}
+.ct.ct-quick.ct-complete .ct-controls [data-ct="lesson"] {border:none}
+.ct.ct-complete .ct-controls [data-ct="station"] {flex-basis:100%;border:none}
+.ct.ct-complete .ct-note-line p[lang=en] {font:italic 1.2rem/1.35 var(--ws-book)}
+.ct .ct-deck :is(button,a):focus-visible,.nt .nt-rail button:focus-visible,.call-page:not(.voice-studio) :focus-visible {outline-color:#f4cb8b}
+@media(max-height:700px){.ct.ct-quick.ct-complete .ct-art{height:102px}.ct-complete .ct-postcard{margin:6px 0;padding:6px 0}.ct-complete .ct-note-line{margin:6px 0;padding:8px}}
+
+.ct[data-screen=turn] .ct-controls:has([data-ct=record],[data-ct=finish]) {align-content:start;min-height:152px}
+.ct .ct-controls .ct-record {flex-basis:100%}
+.nt-recording:has([data-nt=finish],[data-nt=record]:only-of-type) {min-height:162px}
+.nt .nt-recording:has([data-nt=finish]) .nt-actions {padding-top:17px}
+@media(max-height:660px) {
+  .ct.ct-quick[data-screen=turn] .ct-art {height:65px}
+  .ct.ct-quick[data-screen=turn] .ct-art>div {bottom:6px}
+  .ct.ct-quick[data-screen=turn] .ct-art strong {font-size:1.3rem}
+  .ct.ct-quick[data-screen=turn] .stamp-ink {width:44px;bottom:9px}
+  .ct.ct-quick[data-screen=turn] h2 {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .ct.ct-quick[data-screen=turn] .ct-body {padding-top:4px}
+  .ct.ct-quick[data-screen=turn] .ct-body p[lang=en] {font-size:1.1rem;line-height:1.35}
+  .ct.ct-quick[data-screen=turn] .ct-prompt>p:not([lang]) {font-size:.94rem}
+  .ct.ct-quick[data-screen=turn] .ct-controls {margin-top:10px}
+  .ct.ct-quick[data-screen=turn] .ct-pair-head {min-height:44px}
+  .ct.ct-quick[data-screen=turn] .ct-prompt,.ct.ct-quick[data-screen=turn] .ct-cue {margin-top:6px}
 }
