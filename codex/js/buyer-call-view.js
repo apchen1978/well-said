@@ -5,6 +5,15 @@ import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.j
 import * as audio from "./audio.js";
 
 const root = document.getElementById("call");
+root.addEventListener("error",event=>{
+  const image=event.target;
+  if(!image.matches?.(".buyer-list img,.buyer-face"))return;
+  const initials=document.createElement("span");
+  initials.className="buyer-initials";
+  initials.textContent=(image.alt || image.nextElementSibling?.querySelector("b")?.textContent || "Well Said")
+    .split("，")[0].split(" ").map(word=>word[0]).join("").slice(0,2);
+  image.replaceWith(initials);
+},true);
 let id = null, call = null;
 const first = () => call.name.split(" ")[0];
 const mood = { give: "open", hold: "open", stall: "skeptical" };
@@ -27,7 +36,7 @@ function list() {
   id = null; call = null;
   root.className = "is-list";
   root.innerHTML = `<p class="call-kicker">買家來電 · 模擬練習</p><h1>今天要接誰的電話？</h1>
-    <p class="call-brief">聽他們說，用英文回答。你的說法會改變他們的態度。</p>
+    <p class="call-brief">一般來電不錄音。先用英文回答，再選最接近的意思，買家會依選項回應。</p>
     <div class="buyer-list">${Object.entries(BUYER_CALLS).map(([key, c]) => `<a href="#${key}"><img src="images/call-${key}.webp" width="360" height="360" alt=""><span><b lang="en">${c.name}</b><small>${c.role}</small><em>${c.topic}</em></span><i>${key in done ? `守住 ${done[key]} / 3` : "接聽"}</i></a>`).join("")}</div>
     <div class="call-asks"><a href="negotiation.html">談判室文字版</a><a href="./">回首頁</a></div>
     <p class="call-note">人物、公司與報價都是虛構的練習情境，肖像與語音為合成。</p>`;
@@ -48,7 +57,7 @@ function ringing() {
     <p class="call-brief">${call.brief}</p>
     <div class="call-keys"><a class="call-key is-off" href="#list"><span>${phoneIcon}</span>晚點再接</a>
     <button class="call-key is-on" data-do="answer"><span>${phoneIcon}</span>接聽</button></div>
-    <p class="call-note">一般來電沒有字幕。選擇最接近你回答的策略，聽買家怎麼接話。</p>
+    <p class="call-note">一般來電不錄音、沒有字幕。說完選策略，買家依選項回應。</p>
     <button class="nt-open" data-do="tape" aria-haspopup="dialog">${tapeEntry(id)}</button>`;
   heading("買家來電");
 }
@@ -104,10 +113,10 @@ function over() {
   const listen = (key, label) => `<button data-line="${key}" data-label="▶ ${label}">▶ ${label}</button>`;
   root.className = "is-over";
   root.innerHTML = `<p class="call-kicker">通話結束 · ${time()}</p>${face(mood[picks.at(-1)])}<h1>${title}</h1><p class="call-brief">${text}</p>
-    <div class="call-log"><div><b>${first()}</b><p lang="en">${call.opening[0]}</p><p>${call.opening[1]}</p>${listen("open", "聽這句")}</div>
+    <p class="call-note">本次沒有錄音。下方英文是選項對應的示範句，並非你的逐字稿。</p><div class="call-log"><div><b>${first()}</b><p lang="en">${call.opening[0]}</p><p>${call.opening[1]}</p>${listen("open", "聽這句")}</div>
     ${call.rounds.map((round, r) => {
       const chosen = round.find(o => o[0] === picks[r]), best = round.find(o => o[0] === "hold"), held = chosen === best;
-      return `<div class="is-mine"><b>你 · ${tag[picks[r]]}</b><p lang="en">${chosen[2]}</p><p>${chosen[5]}</p>
+      return `<div class="is-mine"><b>策略示範句 · ${tag[picks[r]]}</b><p lang="en">${chosen[2]}</p><p>${chosen[5]}</p>
         ${held ? listen(`${r}-say`, "聽示範") : `<div class="call-better"><b>可以改說</b><p lang="en">${best[2]}</p><p>${best[1]}。</p>${listen(`${r}-say`, "聽示範")}</div>`}</div>
         <div><b>${first()}</b><p lang="en">${chosen[3]}</p><p>${chosen[4]}</p>${listen(`${r}-${picks[r]}`, "聽這句")}</div>`;
     }).join("")}</div>

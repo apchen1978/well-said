@@ -33,22 +33,23 @@ export function nextLesson({ done, current, last }) {
     [...lessons.slice(offset), ...lessons.slice(0,offset)].find(item => !done.includes(item.id));
 }
 
-export function homeConversation(selected, state=progress(), {directLesson=false}={}) {
+export function homeConversation(selected, state=progress(), {directLesson=false,preview}={}) {
   const requested = cities.find(city => city.lesson === selected);
   const record = requested && cityRecord(requested, state);
   const lesson = requested ? record.next ?? cityLessons(requested)[0] : nextLesson(state);
   const location = cityOf(lesson?.id)?.name;
   const current = lesson && lesson.id===state.current;
   const destination = requested && !directLesson ? cityHash(requested) : lesson ? "#"+lesson.id : "#all";
-  const action = requested && directLesson ? (current ? "繼續練習" : record.earned ? "再練一次" : "練這一課") : requested ? "選"+requested.name+"話題"
+  const action = requested && directLesson ? (current ? "繼續練習" : record.earned ? "再練一次" : preview ? "完整課程" : "練這一課") : requested ? "選"+requested.name+"話題"
     : !lesson ? "回顧全部會話" : current ? "繼續練習" : state.done.length ? "開始下一課" : "開始學習";
-  const [en,zh] = lesson ? (lesson.branches?.[0].lines[0] ?? lesson.lines.find((_,i)=>conversationRole(lesson,i)==="M"))
+  const [en,zh] = preview && lesson ? preview(lesson) : lesson ? (lesson.branches?.[0].lines[0] ?? lesson.lines.find((_,i)=>conversationRole(lesson,i)==="M"))
     : ["Well said!","全部都練過了，挑一段再說一次。"];
   return `<div class="lesson-label">
-      ${lesson?`<span>${location && !lesson.title.includes(location)?location+" · ":""}${lesson.title}</span><small>約 3 分鐘</small>`:"已完成全部會話"}
+      ${lesson?`<span>${location && !lesson.title.includes(location)?location+" · ":""}${lesson.title}</span><small>${preview?"今日一句":"約 3 分鐘"}</small>`:"已完成全部會話"}
     </div>
     <div class="cover-quote"><p lang="en">${en}</p><p>${zh}</p></div>
     <div class="cover-start">
+      ${preview&&lesson?`<button type="button" class="quick-voice" data-quick="${lesson.id}">▶　聽對方，練一句</button>`:""}
       <a href="conversation.html${destination}" class="cover-go">${action}<span aria-hidden="true">→</span></a>
       ${guideButton("passport")}
     </div>

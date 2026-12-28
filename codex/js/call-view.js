@@ -1,3 +1,4 @@
+import {voiceActions as words,markVoice,todayText} from "./voice-day.js";
 import { CALLS, callFor, markAnswered, phoneIcon } from "./daily-call.js";
 import { conversationRecording, conversationRole } from "./conversations.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, weekStripHtml } from "./course-goal.js";
@@ -13,9 +14,10 @@ const { from, brief } = call;
 const lesson = fixed ? driverPractice(call.lesson) : call.lesson;
 const mine = i => conversationRole(lesson, i) === "M";
 const replyIndices = lesson.lines.map((_, i) => i).filter(mine);
-const asks = { again: ["再說一次", "Sorry, could you say that again?"], slow: ["說慢一點", "Could you slow down a little?"] };
+const asks = { again: [words.hear, "Sorry, could you say that again?"], slow: ["說慢一點", "Could you slow down a little?"] };
 let at = 0, began = 0, clock = null, run = 0, helped = 0, seconds = 0, tapePlaying = false;
 const tape = new MiniTape(paintTape);
+tape.onSaved=i=>markVoice("call:"+lesson.id+":"+i);
 let editing = null;
 
 const time = () => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
@@ -32,13 +34,13 @@ function recordingControls(i) {
   if (!canRecordTape()) return '<p class="tape-note">此瀏覽器不支援錄音；仍可開口練習。</p>';
   if (tape.target === i) {
     if (tape.phase === "asking") return '<span>等待麥克風權限…</span><button data-tape="cancel">取消 · Cancel</button>';
-    if (tape.phase === "recording") return `<button class="tape-primary tape-live" data-tape="finish"><i class="rec-dot" aria-hidden="true"></i>■ 完成錄音 · Stop <span><span data-elapsed>${tape.elapsed}</span>/${MAX_TAKE_SECONDS} 秒</span></button><button data-tape="cancel">取消 · Cancel</button>`;
+    if (tape.phase === "recording") return `<button class="tape-primary tape-live" data-tape="finish"><i class="rec-dot" aria-hidden="true"></i>■ ${words.finish} · Stop <span><span data-elapsed>${tape.elapsed}</span>/${MAX_TAKE_SECONDS} 秒</span></button><button data-tape="cancel">取消 · Cancel</button>`;
     if (tape.phase === "finishing") return '<span>正在儲存錄音…</span>';
   }
   const disabled = tape.busy ? " disabled" : "";
   return tape.takes.has(i)
-    ? `<button data-tape="listen" data-index="${i}"${disabled}>▶ 聽我的聲音 · Play</button><button data-tape="record" data-index="${i}"${disabled}>重錄 · Redo</button>`
-    : `<button class="tape-primary" data-tape="record" data-index="${i}"${disabled}><i class="rec-dot" aria-hidden="true"></i>錄下我的回覆 · Record</button>`;
+    ? `<button data-tape="listen" data-index="${i}"${disabled}>▶ ${words.play} · Play</button><button data-tape="record" data-index="${i}"${disabled}>${words.redo} · Redo</button>`
+    : `<button class="tape-primary" data-tape="record" data-index="${i}"${disabled}><i class="rec-dot" aria-hidden="true"></i>${words.record} · Record</button>`;
 }
 function tracks() {
   return replyIndices.map((i, n) => {
@@ -181,7 +183,7 @@ function hangUp(finished) {
       ${canMixTape() ? "" : '<p class="tape-note">此瀏覽器不支援合成 WAV，仍可逐句回聽。</p>'}
       <p class="tape-note tape-save">離開前請先下載。 Save before leaving.</p></section>
     <section class="recap-transcript"><div class="transcript-heading"><span class="studio-eyebrow">01 / LISTEN & REFINE</span><h2>逐輪回聽</h2>
-      <p>${helped ? "聽不懂就問，你做得很對。" : "做得好。"} 這是預先錄製的情境，不評分、不分析你的回答。你可以重錄單句或展開示範。</p></div>
+      <p>${helped ? "聽不懂就問，你做得很對。" : "做得好。"} ${count()?todayText():""} 這是預先錄製的情境，不評分、不分析你的回答。你可以重錄單句或展開示範。</p></div>
       <div class="call-log">${lesson.lines.map(([en, zh], i) => {
         const own = mine(i);
         return `<div class="${own ? "is-mine" : ""}"><div class="log-meta"><b><span>${roundNumber(Math.floor(i / 2) + 1)}</span> ${own ? "你的回覆" : from}</b>${own ? `<span data-take-status="${i}" class="take-state"></span>` : '<span class="take-state">預錄原音</span>'}</div>

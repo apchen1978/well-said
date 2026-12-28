@@ -10,6 +10,12 @@ import { takeHtml, dropTake, pauseTake, onTakeClick } from "./conversation-take.
 import * as audio from "./audio.js";
 
 const root = document.getElementById("conversation");
+root.addEventListener("error",event=>{
+  const image=event.target;
+  if(!image.matches?.(".town-places img,.city-scene img,.town-keepsake img"))return;
+  const city=cityOf(image.closest("a")?.hash.slice(1) || location.hash.slice(1));
+  if(city)image.outerHTML=`<div class="city-art-fallback">${stamp(city)}</div>`;
+},true);
 const number = item => String(lessons.indexOf(item) + 1).padStart(2, "0");
 const isGroup = l => l.cast && Object.keys(l.cast).length>2;
 const steps = ["聽對話", "換你接話", "換個情境"];

@@ -120,3 +120,19 @@ dialog.ct {
 .ct-ruler progress {width:0;flex:1;accent-color:#ffda98;height:7px}
 .ct-ruler progress::-webkit-progress-bar {background:#486378;border-radius:4px}
 .ct-ruler progress::-webkit-progress-value {background:#ffda98;border-radius:4px}
+
+dialog.ct.ct-quick {margin:auto;max-width:calc(100vw - 20px)}
+.ct.ct-quick .ct-art {height:clamp(92px,16vh,152px)}
+.ct .ct-art img[hidden] {display:none}
+.ct.ct-quick .ct-body p {line-height:1.52}
+.ct .ct-controls .ct-link {font-size:.97rem}
+.ct .ct-controls p {font-size:.94rem}
+.ct .ct-status {font-size:1rem}
+
+.ct-quick .ct-pair-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ct-quick .ct-pair-head .ct-link {padding:6px 8px}
+.ct-quick .ct-prompt>p:not([lang]) {font-size:1rem;color:var(--secondary)}
+.ct-quick .ct-cue,.ct-quick .ct-prompt {margin-top:10px;padding-top:0}
+dialog.ct.ct-quick .ct-status {color:var(--sea);line-height:1.5}
+.ct-quick[data-screen=turn] .ct-art {height:clamp(88px,13vh,120px)}
+.ct-quick .ct-controls [data-ct=station] {flex-basis:100%}
