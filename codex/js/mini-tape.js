@@ -5,7 +5,7 @@ export const canMixTape = () => Boolean(globalThis.AudioContext || globalThis.we
 
 // PCM16 mono WAV. Decoding below gives every clip the same sample rate even if
 // MediaRecorder returns a different format on Safari (MP4) or Chrome (WebM).
-export function tapeWav(clips, sampleRate, gapSeconds = .22) {
+export function tapeWav(clips, sampleRate, gapSeconds = .22, timeline) {
   if (!clips.length || !Number.isInteger(sampleRate) || sampleRate <= 0) throw Error("No audio");
   const gap = Math.round(sampleRate * gapSeconds);
   const samples = clips.reduce((sum, clip) => sum + clip.length, gap * (clips.length - 1));
@@ -18,6 +18,8 @@ export function tapeWav(clips, sampleRate, gapSeconds = .22) {
   ascii(36, "data"); view.setUint32(40, samples * 2, true);
   let cursor = 44;
   clips.forEach((clip, i) => {
+    const frame=(cursor-44)/2;
+    timeline?.push({start:frame/sampleRate, end:(frame+clip.length)/sampleRate});
     for (const value of clip) {
       const v = Math.max(-1, Math.min(1, Number.isFinite(value) ? value : 0));
       view.setInt16(cursor, Math.round(v < 0 ? v * 32768 : v * 32767), true);
@@ -54,7 +56,7 @@ export async function inspectTake(blob) {
   } catch { return "undecodable"; }
   finally { await context.close().catch(() => {}); }
 }
-export async function mixTape(sources) {
+export async function mixTape(sources, timeline) {
   const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
   if (!Context) throw Error("Audio decoding unavailable");
   const context = new Context();
@@ -69,18 +71,20 @@ export async function mixTape(sources) {
       if (!clip.length) throw Error("Empty clip");
       clips.push(mono(clip));
     }
-    return tapeWav(clips, context.sampleRate);
+    return tapeWav(clips, context.sampleRate, undefined, timeline);
   } finally { await context.close().catch(() => {}); }
 }
 
 export class MiniTape {
-  constructor(onChange) {
+  constructor(onChange, maxSeconds = MAX_TAKE_SECONDS) {
+    this.maxSeconds = maxSeconds;
     Object.assign(this, { onChange, takes: new Map(), phase: "idle", target: null, message: "", epoch: 0, elapsed: 0 });
   }
   update() { this.onChange?.(); }
   get busy() { return ["asking", "recording", "finishing", "mixing"].includes(this.phase); }
   invalidate() {
     if (this.wavUrl) URL.revokeObjectURL(this.wavUrl);
+    this.timeline = [];
     this.wavUrl = null;
   }
   releaseMic() {
@@ -156,7 +160,7 @@ export class MiniTape {
       const began = Date.now();
       this.timer = setInterval(() => {
         this.elapsed = Math.floor((Date.now() - began) / 1000);
-        if (this.elapsed >= MAX_TAKE_SECONDS) this.finish(); else this.update();
+        if (this.elapsed >= this.maxSeconds) this.finish(); else this.update();
       }, 250);
     } catch { this.cancel("瀏覽器無法錄音，可以不錄音繼續。"); }
   }
@@ -176,8 +180,10 @@ export class MiniTape {
     this.phase = "mixing"; this.message = "正在組合音檔…"; this.update();
     try {
       this.deadline = setTimeout(() => this.cancel("合成逾時，請檢查連線後重試。"), 40000);
-      const wav = await mixTape(sources);
+      const timeline = [];
+      const wav = await mixTape(sources, timeline);
       if (epoch !== this.epoch) return null;
+      this.timeline = timeline;
       this.wavUrl = URL.createObjectURL(wav);
       this.message = "完整錄音已準備好，可播放或下載 WAV。";
     } catch {

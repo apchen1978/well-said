@@ -29,7 +29,7 @@ const ALLOWED = [
   /^\/ai-guide\.css$/,
   /^\/(?:negotiation|conversation|call|mia)\.(?:html|css)$/,
   /^\/buyer-call\.html$/,
-  /^\/(?:city|buttons|course)\.css$/,
+  /^\/(?:city|city-tape|buttons|course)\.css$/,
   /^\/audio\/(?:conversations-v1|buyer-calls-v1)\/[a-z0-9-]+\.mp3$/,
   /^\/audio\/conversations-v1\/encores\/[a-z0-9-]+-[01]\.mp3$/,
   /^\/index\.html$/,

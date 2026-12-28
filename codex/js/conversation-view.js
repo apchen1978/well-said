@@ -1,3 +1,4 @@
+import { cityTapeButton, openCityTape } from "./city-tape.js";
 import { encores, encoreRecording } from "./city-encores.js";
 import {mountPitchClock} from "./pitch-clock.js";
 import {cityRecord, cityName, guideButton, openGuide, stamp} from "./city-guide.js";
@@ -179,7 +180,7 @@ function exchangePair(pair) {
     return `<div class="encore-line"><b>${who}</b>${role==="M"
       ? `<p>${zh}</p><details><summary>看英文說法</summary>${text}</details>`
       : text+`<p>${zh}</p>`}</div>`;
-  }).join("")+listen("pair","聽這一來一往");
+  }).join("")+listen("pair","聽這一來一往")+'<button class="listen" data-city-pair>錄這段對話</button>';
 }
 
 function activity() {
@@ -393,6 +394,7 @@ function showStep() {
     <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
     <div id="voice-status" role="status"></div>
     ${voiceTools(step===0,step===1 && isGroup(item) && !item.speakFirst)}
+    ${city && step<2 ? cityTapeButton : ""}
     ${activity()}
     <div class="actions">${step?'<button data-do="back">← 上一步</button>':isGroup(item)?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",item.branches && step===0?"選一句回應":steps[step+1])}</div>
@@ -491,6 +493,13 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.matches("[data-city-tape],[data-city-pair]")){
+    stop();
+    rehearsal?.pause();
+    const branch=root.querySelector("[data-script]")?.dataset.script;
+    const selected=root.querySelector("[data-encore]")?.dataset.encore;
+    return openCityTape(item, {branch, selected, slow:slower, artwork:illustration(item,cityOf(item.id))});
+  }
   if(button.dataset.guide){
     const city=cityOf(item?.id) ?? cities.find(c=>cityHash(c)===location.hash);
     return openGuide(button.dataset.guide, progress(), city);

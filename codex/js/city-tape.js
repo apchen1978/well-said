@@ -1,0 +1,379 @@
+import { cityOf, cityLessons, conversationRole, conversationRecording } from "./conversations.js";
+import { cityName, stamp } from "./city-guide.js";
+import { encores, encoreRecording } from "./city-encores.js";
+import { cuts } from "./city-cuts.js";
+import { MiniTape, canRecordTape, canMixTape, tapeWav, MAX_TAKE_SECONDS } from "./mini-tape.js";
+import * as audio from "./audio.js";
+
+const cassette = `<svg aria-hidden="true" width="44" height="32" viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="1.8">
+  <rect x="1" y="1" width="46" height="32" rx="5"/><rect x="6" y="6" width="36" height="15" rx="7"/>
+  <circle cx="14" cy="13.5" r="4"/><circle cx="34" cy="13.5" r="4"/>
+  <path d="M9 33l3-7h24l3 7M21 13.5h6"/></svg>`;
+export const cityTapeButton = `<button type="button" data-city-tape>${cassette}
+  <span><b lang="en">City Mini Tape</b><small>和劇中人物錄一段對話</small></span><i aria-hidden="true">→</i></button>`;
+
+// M is the learner. Other male (M2) and female voices must stay in script order.
+export function cityScript(lesson, branch, extra = -1) {
+  const base = branch || lesson;
+  const lines = [];
+  function append(script) {
+    script.lines.forEach(([en, zh], i) => lines.push({
+      en, zh, role: conversationRole(script,i), url: conversationRecording(script,i)
+    }));
+  }
+  append(lesson);
+  if (branch) {
+    append(branch);
+    lines.push({en:branch.example, zh:branch.cue, role:"M", url:conversationRecording(branch,"example")});
+  }
+  if (extra >= 0) {
+    const pair = encores[base.id][extra];
+    pair.lines.forEach(([en,zh,role], part) => lines.push({
+      en, zh, role, part, url:encoreRecording(base.id, extra), cut:cuts[base.id+"-"+extra],
+      label:pair.label
+    }));
+  }
+  return lines;
+}
+
+// Both voices in a follow-up share one MP3. Cut in its authored silent gap;
+// discard 200ms either side of the midpoint to keep the conversational pace.
+export async function splitPair(url, cut, signal) {
+  const response = await fetch(url,{signal});
+  if (!response.ok || !cut) throw Error("Missing follow-up");
+  const bytes = await response.arrayBuffer();
+  const context = new (globalThis.AudioContext || globalThis.webkitAudioContext)();
+  try {
+    const clip = await context.decodeAudioData(bytes);
+    const data = clip.getChannelData(0);
+    const index = ms => Math.round(ms * clip.sampleRate / 1000);
+    if (cut < 300 || cut+300 > clip.duration*1000 ||
+        data.subarray(index(cut-200),index(cut+200)).some(x=>Math.abs(x)>.01))
+      throw Error("Unexpected voice boundary");
+    return [data.subarray(0,index(cut-200)),data.subarray(index(cut+200))]
+      .map(samples => tapeWav([samples],clip.sampleRate));
+  } finally { await context.close().catch(()=>{}); }
+}
+
+const pad = n => String(n).padStart(2,"0");
+const clock = seconds => Math.floor(seconds/60)+":"+pad(seconds%60);
+const button = (key,label,style="",index="") =>
+  `<button type="button" data-ct="${key}" data-index="${index}" class="${style}">${label}</button>`;
+
+export function openCityTape(lesson, {branch, selected, slow, artwork}) {
+  const city = cityOf(lesson.id);
+  const number = pad(cityLessons(city).indexOf(lesson)+1);
+  const cast = role => lesson.cast?.[role] || (role==="M" ? "你" : "對方");
+  const dialog = document.createElement("dialog");
+  dialog.className = "ct";
+  dialog.setAttribute("aria-label", city.name+" City Mini Tape");
+  const limit = lesson.pitchSeconds || MAX_TAKE_SECONDS;
+  const tape = new MiniTape(paint, limit);
+  let path = lesson.branches?.find(b=>b.id===branch) || lesson.branches?.[0];
+  let extra = selected ? Number(selected) : -1;
+  let lines, mine, cursor, screen, editing=false, confirming=false;
+  let playing=null, epoch=0, loading=null, closed=false, clips=[];
+  const events = new AbortController();
+  const options = {signal:events.signal};
+  const q = selector => dialog.querySelector(selector);
+  const base = () => path || lesson;
+  const ready = () => mine.every(i=>tape.takes.has(i));
+  const recorded = () => mine.filter(i=>tape.takes.has(i)).length;
+  const sources = () => lines.map((l,i)=>l.role==="M" ? tape.takes.get(i).blob : l.url);
+  const title = () => path?.label || lesson.title;
+
+  function header() {
+    const picture = path && lesson.room
+      ? `<img src="images/room-${path.id}.webp" alt="${lesson.room[path.id][1]}">` : artwork;
+    return `<div class="ct-bar">${cassette}<strong>City Mini Tape</strong>
+      ${button("exit",'關閉 <span aria-hidden="true">×</span>')}</div>
+      <div class="ct-art">${picture}<div><small>${city.name}　/　${number}</small>
+      <strong lang="en">${cityName(city)}</strong></div>${stamp(city)}</div>`;
+  }
+  function render() {
+    if (closed) return;
+    dialog.dataset.screen=screen;
+    dialog.innerHTML=header()+`<div class="ct-body">
+      <h2 tabindex="-1">${screen==="album"?"我的城市錄音":screen==="setup"?lesson.title:title()}</h2>
+      <div class="ct-main"></div><div class="ct-controls"></div>
+      <p class="ct-status" role="status"></p></div>`;
+    if (screen==="setup") setup();
+    else if (screen==="album") album();
+    else turn();
+    paint();
+    dialog.scrollTop=0;
+    q("h2").focus({preventScroll:true});
+  }
+
+  function setup() {
+    lines=cityScript(lesson,path,extra);
+    mine=lines.flatMap((l,i)=>l.role==="M"?[i]:[]);
+    function choices(key,label,items,current) {
+      return `<fieldset><legend>${label}</legend><div class="ct-choice">${items.map(([id,text])=>
+        `<button data-ct="${key}" data-index="${id}" aria-pressed="${id===current}">${text}</button>`).join("")}</div></fieldset>`;
+    }
+    const paths=path ? choices("branch","你想怎麼回？",lesson.branches.map(b=>[b.id,b.label]),path.id) : "";
+    const extensions=encores[base().id].map((p,i)=>[i,"＋ "+p.label]);
+    q(".ct-main").innerHTML=`<p>${lesson.setting}</p>${paths}
+      ${choices("extra","錄到哪裡？",[[-1,"只錄主對話"],...extensions],extra)}
+      <div class="ct-info">${[...new Set(lines.map(l=>l.role))].length} 人對話　·　你說 ${mine.length} 句　·　每句最多 ${limit} 秒</div>`;
+  }
+
+  function turn() {
+    const line=lines[cursor];
+    const own=line.role==="M";
+    const cue=i=>`<div class="ct-cue"><b>${cast(lines[i].role)}</b>
+      <p lang="en">${lines[i].en}</p><p>${lines[i].zh}</p>${button("hear","▶ 聽這句","ct-link",i)}</div>`;
+    q(".ct-main").innerHTML=`<div class="ct-meter" aria-label="已錄 ${recorded()} 句，共 ${mine.length} 句">
+      ${mine.map(i=>`<i class="${tape.takes.has(i)?"done":i===cursor?"now":""}"></i>`).join("")}</div>
+      ${line.label?`<small>延伸 · ${line.label}</small>`:""}
+      ${!own ? cue(cursor) : `${cursor && lines[cursor-1].role!=="M"?cue(cursor-1):""}
+        <div class="ct-prompt"><b>換你說　${mine.indexOf(cursor)+1} / ${mine.length}</b>
+        <p>${line.zh}</p><details><summary>看英文提示</summary><p lang="en">${line.en}</p>
+        ${button("hear","▶ 聽示範","ct-link",cursor)}</details></div>`}`;
+  }
+
+  function album() {
+    const roles=[...new Set(lines.map(l=>l.role).filter(role=>role!=="M")), "M"];
+    const row=role=>`<div class="ct-lane ${role==="M"?"own":""}"><b>${cast(role).split(" · ").join("<br>")}</b><div>
+      ${lines.map((l,i)=>l.role!==role?"":`<button data-ct="clip" data-index="${i}"
+        aria-label="${cast(role)}，第 ${i+1} 句">${role==="M"&&!tape.takes.has(i)?"＋":"▶"} ${pad(i+1)}</button>`).join("")}</div></div>`;
+    q(".ct-main").innerHTML=`<p>${title()}${extra>=0?" · "+encores[base().id][extra].label:""}</p>
+      <div class="ct-deck"><div class="ct-label">${cassette}<b>${cityName(city)} · ${number}</b><span>${recorded()} / ${mine.length} 句</span></div>
+      ${roles.map(row).join("")}
+      <div class="ct-ruler" hidden><span>0:00</span><progress value="0" aria-label="播放進度"></progress><span></span></div></div>
+      <div class="ct-edit"><b>${ready()?"重錄":"補錄或重錄"}</b>${mine.map(i=>button("edit",(tape.takes.has(i)?"":"＋")+pad(i+1),"",i)).join("")}</div>`;
+  }
+
+  function controls() {
+    const main=(key,text)=>button(key,text,"ct-main-button");
+    const pause=button("stop","■ 停止播放");
+    if (loading) return button("abort","取消載入");
+    if (screen==="setup") {
+      if (!canRecordTape() || !canMixTape())
+        return "<p>這個瀏覽器無法錄製完整對話。請使用支援錄音與音訊解碼的瀏覽器，或關閉後繼續跟讀。</p>";
+      return `${main("start","開始對話　→")}<p>固定腳本，按下錄音才會開啟麥克風。聲音只留在這次練習，不上傳、不評分。</p>`;
+    }
+    if (tape.phase==="asking") return "等待麥克風權限…"+button("cancel","取消");
+    if (tape.phase==="finishing") return "正在檢查錄音…"+button("cancel","取消");
+    if (tape.phase==="recording")
+      return button("finish",`■　停止錄音　<span data-time>${clock(tape.elapsed)}</span> / ${clock(limit)}`,"ct-record")+button("cancel","取消");
+    if (tape.phase==="mixing") return "正在合成對話…"+button("cancel","取消合成");
+    if (screen==="album") {
+      const wav=tape.wavUrl;
+      return `${playing!==null?pause:ready()?main("all","▶　播放整段對話"):"補齊你的聲音，就能播放整段對話並下載。"}
+        ${wav?`<a class="ct-download" href="${wav}" download="Well-Said-${base().id}${extra>=0?"-plus"+(extra+1):""}.wav">↓　下載 WAV</a>`:ready()?button("mix","準備下載 WAV"):""}
+        ${button("restart","換個情境")}<p>回課程前先下載。離開後，錄音就會清除。</p>`;
+    }
+    const next=editing?"回到我的錄音":cursor===lines.length-1?"看我的錄音":"下一句　→";
+    if (lines[cursor].role!=="M") return (playing!==null?pause:"")+button("next",next);
+    const saved=tape.takes.has(cursor);
+    return `${playing!==null?pause:""}${button("record",saved?"● 重錄這句":"●　錄下我的回答",saved?"":"ct-record")}
+      ${saved?button("clip","▶ 聽自己","",cursor):""}
+      ${button("next",saved?next:editing?"返回":"先跳過，稍後補錄",saved?"ct-main-button":"ct-link")}`;
+  }
+
+  function markTime(seconds) {
+    if (screen!=="album" || closed || confirming) return;
+    const ruler=q(".ct-ruler");
+    const total=tape.timeline?.at(-1)?.end;
+    ruler.hidden=!total;
+    if (total) {
+      ruler.firstElementChild.textContent=clock(Math.floor(seconds));
+      ruler.lastElementChild.textContent=clock(Math.ceil(total));
+      const bar=ruler.querySelector("progress");
+      bar.max=total;
+      bar.value=seconds;
+    }
+    const active=playing==="all" ? tape.timeline.findIndex(t=>t.start<=seconds && t.end>seconds)
+      : playing==="own" ? cursor : playing;
+    dialog.querySelectorAll(".ct-lane button").forEach(b=>{
+      b.classList.toggle("ct-playing",Number(b.dataset.index)===active);
+    });
+  }
+
+  function paint() {
+    if (closed || confirming || !q(".ct-controls")) return;
+    const timer=q("[data-time]");
+    if (timer && tape.phase==="recording") {
+      timer.textContent=clock(tape.elapsed);
+      return;
+    }
+    const group=q(".ct-controls");
+    const html=controls();
+    if (group.innerHTML!==html) {
+      const focus=group.contains(document.activeElement);
+      group.innerHTML=html;
+      if (focus) group.querySelector("button,a")?.focus({preventScroll:true});
+    }
+    dialog.querySelectorAll(".ct-main button").forEach(b=>{
+      b.disabled=!!loading || tape.busy;
+      b.classList.toggle("ct-playing",["clip","hear"].includes(b.dataset.ct) && Number(b.dataset.index)===playing);
+    });
+    if (screen==="turn") q(".ct-meter").querySelectorAll("i").forEach((el,n)=>{
+      if (tape.takes.has(mine[n])) el.className="done";
+    });
+    markTime(0);
+    const status=q(".ct-status");
+    status.textContent=tape.message;
+    if (tape.phase==="recording") group.scrollIntoView({block:"nearest"});
+    else if (status.textContent && !(screen==="album" && tape.wavUrl)) status.scrollIntoView({block:"nearest"});
+  }
+
+  function stop() {
+    ++epoch;
+    playing=null;
+    audio.stop();
+    loading?.abort();
+    loading=null;
+  }
+  async function listen(index, advance=false) {
+    stop();
+    const mark=epoch;
+    playing=index;
+    tape.message="";
+    paint();
+    const url=index==="all"?tape.wavUrl:index==="own"?tape.takes.get(cursor).url:lines[index].url;
+    let ok=false;
+    try { ok=await audio.playFile(url,typeof index==="number" && slow ? .86 : 1,index==="all"?markTime:undefined); } catch {}
+    if (closed || mark!==epoch) return;
+    playing=null;
+    if (!ok) tape.message="這段聲音沒有播出，請再試一次或先看文字。";
+    if (advance && ok) show(cursor+1);
+    else paint();
+  }
+  function show(i,redo=false) {
+    stop();
+    editing=redo;
+    cursor=i;
+    tape.message="";
+    screen=i===lines.length?"album":"turn";
+    render();
+    if (screen==="album") {
+      if (ready()&&!tape.wavUrl) mix(false);
+    } else if (lines[i].role!=="M") listen(i,true);
+  }
+  async function start() {
+    stop();
+    tape.message="";
+    if (extra>=0) {
+      const mark=epoch;
+      const last=lines.at(-1);
+      const task=loading=new AbortController();
+      const timer=setTimeout(()=>task.abort(),15000);
+      paint();
+      try {
+        const parts=await splitPair(last.url,last.cut,task.signal);
+        if (epoch!==mark || closed) return;
+        clips=parts.map(blob=>URL.createObjectURL(blob));
+        for (const l of lines) if (l.part!==undefined) l.url=clips[l.part];
+      } catch {
+        if (epoch!==mark || closed) return;
+        loading=null;
+        tape.message="加練音檔暫時無法分段。請重試，或選「只錄主對話」。";
+        paint();
+        return;
+      } finally { clearTimeout(timer); }
+    }
+    loading=null;
+    show(0);
+  }
+  async function mix(play) {
+    stop();
+    const mark=epoch;
+    const url=await tape.prepare(sources());
+    if (url && mark===epoch && !closed) {
+      tape.message="";
+      if (play) listen("all");
+      else paint();
+    }
+  }
+  function reset(exit) {
+    stop();
+    confirming=true;
+    tape.clear();
+    clips.forEach(url=>URL.revokeObjectURL(url));
+    clips=[];
+    if (exit) {
+      closed=true;
+      events.abort();
+      dialog.close();
+      dialog.remove();
+      return;
+    }
+    confirming=false;
+    screen="setup";
+    render();
+  }
+  function ask(exit) {
+    stop();
+    tape.cancel();
+    if (!tape.takes.size) return reset(exit);
+    confirming=true;
+    dialog.innerHTML=`<div class="ct-body"><h2>要清除這次錄音嗎？</h2><p>已錄 ${recorded()} 句，離開後無法還原。</p>
+      <div class="ct-controls">${button("stay","保留錄音，繼續練習","ct-main-button")}
+      ${button(exit?"leave":"discard",exit?"清除並回課程":"清除並重新選擇")}</div></div>`;
+    q("button").focus();
+  }
+  function stay() {
+    confirming=false;
+    render();
+  }
+  function pause() {
+    stop();
+    if (tape.busy) tape.cancel("已暫停，未完成的錄音或合成已取消。");
+    paint();
+  }
+  dialog.addEventListener("cancel",e=>{
+    e.preventDefault();
+    if (confirming) stay();
+    else ask(true);
+  });
+  dialog.addEventListener("click",e=>{
+    const b=e.target.closest("[data-ct]");
+    if (!b || b.disabled || closed) return;
+    const key=b.dataset.ct;
+    const index=Number(b.dataset.index);
+    switch (key) {
+      case "exit": return ask(true);
+      case "restart": return ask(false);
+      case "stay": return stay();
+      case "leave": return reset(true);
+      case "discard": return reset(false);
+      case "branch":
+      case "extra":
+        if (key==="branch") {
+          path=lesson.branches.find(l=>l.id===b.dataset.index);
+          extra=-1;
+        } else extra=index;
+        tape.message="";
+        render();
+        [...dialog.querySelectorAll("[data-ct]")].find(el=>el.dataset.ct===key && el.dataset.index===b.dataset.index)?.focus({preventScroll:true});
+        break;
+      case "start": return start();
+      case "abort": case "stop": stop(); paint(); break;
+      case "hear": return listen(index);
+      case "record": stop(); return tape.record(cursor);
+      case "finish": return tape.finish();
+      case "cancel": return tape.cancel("這次已取消，原有錄音仍保留。");
+      case "next": return show(editing?lines.length:cursor+1);
+      case "edit": return show(index,true);
+      case "clip":
+        if (screen==="turn") return listen("own");
+        if (lines[index].role!=="M") return listen(index);
+        if (!tape.takes.has(index)) return show(index,true);
+        cursor=index;
+        return listen("own");
+      case "all": return mix(true);
+      case "mix": return mix(false);
+    }
+  });
+  window.addEventListener("hashchange",()=>reset(true),options);
+  window.addEventListener("pagehide",()=>reset(true),options);
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden)pause(); },options);
+  document.body.append(dialog);
+  screen="setup";
+  render();
+  dialog.showModal();
+  q("h2").focus({preventScroll:true});
+}
