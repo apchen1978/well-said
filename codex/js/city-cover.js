@@ -51,6 +51,7 @@ export function mountCover(cover) {
   const caption=deck.querySelector(".postcard-caption");
   const link=deck.querySelector(".postcard-link");
   const slot=cover.querySelector("#cover-lesson");
+  const guide=document.getElementById("start-guide");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const connection=navigator.connection;
   let running=!paused && !reduced.matches && !connection?.saveData;
@@ -69,7 +70,7 @@ export function mountCover(cover) {
   const toggle=controls.querySelector('[data-slide="play"]');
 
   function canCycle(){
-    return running && visible && !document.hidden && !hovering && !choosing && cover.isConnected;
+    return running && visible && !document.hidden && !hovering && !choosing && !guide.open && cover.isConnected;
   }
   function schedule(){
     clearTimeout(timer);
@@ -175,6 +176,22 @@ export function mountCover(cover) {
   function move(amount,auto=false){
     change(cities[(cities.indexOf(wanted)+amount+cities.length)%cities.length],auto);
   }
+
+  // Reuse the current prompt and passport. Opening the guide never starts recording.
+  const tag=cover.querySelector(".start-tag");
+  tag.disabled=false;
+  listen(tag,"click",()=>{
+    guide.showModal();
+    schedule();
+  });
+  listen(guide,"close",schedule);
+  listen(guide,"click",event=>{
+    const action=event.target.closest("[data-start]")?.dataset.start;
+    if(!action)return;
+    guide.close();
+    if(action==="speak")slot.querySelector(".quick-voice").click();
+    if(action==="passport")slot.querySelector('[data-guide="passport"]').click();
+  });
 
   // Switching cities is explicit. Automatic rotation must not move the practice target.
   listen(cover,"click",event=>{

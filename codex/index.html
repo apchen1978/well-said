@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Well Said">
-  <link rel="stylesheet" href="styles.css?v=246">
+  <link rel="stylesheet" href="styles.css?v=247">
   <link rel="stylesheet" href="conversation.css">
   <link rel="stylesheet" href="buttons.css">
   <link rel="stylesheet" href="city.css">
@@ -54,6 +54,10 @@
             </div>
             <div class="postcard-caption"><span class="destination"><b>台北</b><i lang="en">Taipei</i></span></div>
           </a>
+          <button type="button" class="start-tag" disabled aria-haspopup="dialog" aria-controls="start-guide">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M16 5v7l2-1.5 2 1.5V5"/></svg>
+            新手導讀
+          </button>
           <div class="postcard-menu"></div>
           <div class="postcard-player"><span class="postcard-count" aria-hidden="true"></span><div class="postcard-controls"></div></div>
         </div>
@@ -82,6 +86,28 @@
     </template>
     <noscript>請開啟 JavaScript 以使用互動課程。</noscript>
   </div>
+  <dialog id="start-guide" aria-labelledby="start-title">
+    <header>
+      <span lang="en">WELL SAID　/　START HERE</span>
+      <button type="button" aria-label="關閉導讀" data-start="close" autofocus>×</button>
+      <h2 id="start-title">今天想怎麼練？</h2>
+    </header>
+    <div class="start-ways">
+      <button type="button" data-start="speak">
+        <b>先開口說一句</b>
+        <span>先聽對方，再跟讀或錄下回答。錄完可以先聽示範，再聽自己。</span>
+      </button>
+      <a href="#business" data-start="work">
+        <b>明天要跟客戶談</b>
+        <span>遇到殺價、催交期或談帳期？從六個情境選一個，先練怎麼回。</span>
+      </a>
+      <button type="button" data-start="passport">
+        <b>看護照，集城市郵戳</b>
+        <span>選座城市，完成四堂不同的課就能集章。錄齊一課主對話中你的每一句，也算完成。</span>
+      </button>
+    </div>
+    <p>免註冊。錄音只留在這次練習，想保留請先下載。</p>
+  </dialog>
   <footer class="disclaimer"><p>本站內容皆為原創的英語練習，僅供個人學習使用。 All material here is original and made for personal English practice.</p></footer>
   <script>
     // Honor a choice made while the full course modules are downloading.
@@ -112,7 +138,7 @@
     // Let the browser dispatch the opening audio before the course requests.
     if (!location.hash) await new Promise(resolve=>setTimeout(resolve,0));
     preloadCourses();
-    const src="js/app.js?v=246";
+    const src="js/app.js?v=247";
     await import("./" + src);
   </script>
   <script type="module" src="js/site-share.js"></script>
