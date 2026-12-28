@@ -232,3 +232,7 @@ dialog blockquote{background:#f0f5f9;color:#153753;padding:15px 19px;margin:15px
 .starter b{display:block;font-size:13px;letter-spacing:.08em;color:#142e47}
 .starter p{margin-top:3px;font-size:14px;line-height:1.55}
 @media(max-width:800px){.howto{font-size:13px;gap:4px 12px;margin-top:9px}.howto li:before{width:20px;height:20px;font-size:11px}.intro .howto-note{font-size:12px;margin-top:5px}.starter{display:none}}
+/* The spoken version of the same talks */
+.call-in{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:52px;margin:0 0 14px;padding:10px 16px;border-radius:16px;background:#16804f;color:#fff;text-decoration:none}
+.call-in b{font-size:1rem}.call-in span{font-size:.92rem}
+.call-in:focus-visible{outline:3px solid #f2ca80;outline-offset:3px}
