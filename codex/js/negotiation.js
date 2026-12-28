@@ -1,3 +1,4 @@
+import { tapeEntry, openNegotiationTape, sceneBuyer } from "./negotiation-tape.js";
 import {aiGuide} from "./ai-guide.js";
 import * as one from "./negotiation-rules.js";
 import * as two from "./negotiation-ep2.js";
@@ -51,7 +52,9 @@ $("fromShip").onclick=()=>{room().site=false;showFunding()};
 $("fromSite").onclick=()=>{room().site=true;showFunding()};
 $("advance").onclick=()=>{room().advance=!room().advance;showFunding()};
 $("late").onclick=()=>{room().late=!room().late;showFunding()};
+$("nt-open").onclick=()=>openNegotiationTape(sceneBuyer(scene+1));
 function drawScene(){
+  $("nt-open").innerHTML=tapeEntry(sceneBuyer(scene+1));
   showFunding();
   const t=sc().intro;
   say("kicker",t.kicker);$("sceneTitle").innerHTML=t.title;say("lead",t.lead);say("briefText",t.brief);say("briefLimit",t.limit);
