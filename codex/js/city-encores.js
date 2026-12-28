@@ -1,0 +1,324 @@
+// Every pair contains the learner (M) and one other speaker. The first
+// speaker follows the last turn of the scene or the learner's branch example.
+function pair(roles, label, en, zh, answer, translation) {
+  const [first, second] = roles.split("/");
+  return { label, lines: [[en, zh, first], [answer, translation, second]] };
+}
+
+export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
+
+export const encores = {
+  "coffee": [
+    pair("W/M", "可頌賣完了", "We’ve sold out of croissants. Would a toasted teacake do?", "可頌賣完了。換烤果乾麵包可以嗎？", "Does it have raisins in it? I’m not keen on them.", "裡面有葡萄乾嗎？我不太喜歡。"),
+    pair("W/M", "臨時改外帶", "Would you like me to warm that up?", "幫你加熱嗎？", "Yes, please. Actually, could I have the whole order to take away?", "好，麻煩你。對了，能幫我把整份都改成外帶嗎？"),
+  ],
+  "tate": [
+    pair("M/W", "找個看展角度", "What should I look for in the hall?", "我進大廳可以留意什麼？", "Watch how people move around the piece. That’s half the fun.", "看看大家怎麼繞著作品走。那也是看展的一大樂趣。"),
+    pair("M/W", "約好分頭逛", "Shall we split up and meet back here in forty minutes?", "要不要分頭看，四十分鐘後回這裡碰面？", "Good idea. Let’s each pick one work to show the other.", "好啊。我們各挑一件想帶對方看的作品吧。"),
+  ],
+  "borough": [
+    pair("M/W", "請攤主分裝", "Could you wrap half of it separately? It’s for a friend.", "能把一半另外包嗎？我要送朋友。", "Of course. Shall I label the two pieces for you?", "當然。兩塊都要幫你貼上標籤嗎？"),
+    pair("M/W", "形容入口的變化", "It’s quite sharp at first. Is there a creamier one?", "剛入口味道挺衝的。有沒有更滑順的？", "Try this one. Let it sit on your tongue for a moment.", "試試這塊。先含一下，感受它的味道。"),
+  ],
+  "thames": [
+    pair("M/W", "聊一段回憶", "What brought you to that bench the first time?", "你第一次怎麼會走到那張長椅旁？", "I missed my bus one evening. Best bus I ever missed.", "有天傍晚我沒趕上公車。那次錯過得最值得。"),
+    pair("M/W", "婉拒但留住邀請", "Could we save it for tomorrow? I’ve got a train to catch.", "能留到明天嗎？我得去趕火車。", "Of course. Same time, same spot?", "當然。老時間、老地方？"),
+  ],
+  "taipei": [
+    pair("W/M", "形容餅皮口感", "Is the pancake soft or crispy?", "餅皮是軟的還是脆的？", "The middle’s chewy. I always ask for extra crispy edges.", "中間有嚼勁。我都請老闆把邊煎脆一點。"),
+    pair("W/M", "帶朋友試醬料", "Do I pour this sauce over the whole thing?", "這個醬要整份淋上去嗎？", "Try a bite on its own first. Then dip one end in the sauce.", "先吃一口原味，再用一頭沾點醬。"),
+  ],
+  "taipei101": [
+    pair("M/W", "確認沒有坐反", "So if the sign says Tamsui, I’m on the wrong side?", "所以看板寫淡水，就表示我走錯邊了？", "Right. Look for Xiangshan on the sign before you get on.", "對。上車前先看指示牌有沒有寫象山。"),
+    pair("M/W", "釐清目的地", "Actually, I’m meeting someone at the station, not the mall. Where should we meet?", "其實我們約在車站，不在商場。在哪碰面好？", "How about by the ticket gates? That way neither of you has to go outside.", "約在閘門旁呢？這樣兩人都不用走到外面。"),
+  ],
+  "raohe": [
+    pair("M/W", "弄清楚辣在哪裡", "Is that heat from chili or from the pepper?", "辣味來自辣椒還是胡椒？", "Mostly black pepper. You’ll feel it at the back of your throat.", "主要是黑胡椒。喉嚨後面會有點辣。"),
+    pair("M/W", "分著吃留點胃口", "Want to share one? I’ve got my eye on those noodles, too.", "要不要分一個？我還想吃那邊的麵。", "Deal. I’ll get the bun if you grab us a table.", "好。你去找位子，我來買餅。"),
+  ],
+  "dihua": [
+    pair("M/W", "把回憶帶回家", "Do you still make her soup?", "你現在還會煮她那道湯嗎？", "I try. The whole kitchen smells like her house when I soak the mushrooms.", "我會試著煮。香菇一泡，整間廚房就有她家的味道。"),
+    pair("M/W", "追問小時候的最愛", "Which sweet did you always go for?", "你以前最常挑哪種糖？", "Peanut brittle. I’d eat half of it on the way home.", "花生糖。回家的路上就吃掉一半了。"),
+  ],
+  "shanghai": [
+    pair("W/M", "解決地標不明", "There are three lampposts here. Which one do you mean?", "這裡有三根路燈。你說哪根？", "The one beside the bench. I’m holding up a blue folder.", "長椅旁那根。我正舉著藍色資料夾。"),
+    pair("W/M", "釐清對方在哪一側", "I’m actually at the foot of the clock tower. Should I come over?", "我其實在鐘樓底下。要走過去嗎？", "Stay there. We’ll use the crossing and come to you.", "你留在那裡。我們走行穿線過去找你。"),
+  ],
+  "xintiandi": [
+    pair("M/W", "讀懂建築細節", "What made you stop at this doorway?", "這扇門有什麼讓你停下來看？", "See the worn stone step? Imagine how many feet have crossed it.", "看到磨凹的石階了嗎？想想有多少人走過。"),
+    pair("M/W", "確認能走多遠", "Is it all right to go through that gate?", "那扇門可以進去嗎？", "I’d stay on this side. That looks like someone’s courtyard.", "我會留在這邊。那裡看起來是人家的院子。"),
+  ],
+  "shengjian": [
+    pair("M/W", "第一口破皮了", "Mine just split open. What do I do now?", "我的剛破了。現在怎麼辦？", "Hold your spoon underneath. You can still catch some of the broth.", "拿湯匙在下面接著，還能接到一些湯汁。"),
+    pair("M/W", "問在地吃法", "Do you dip the whole thing in vinegar?", "你會整顆泡進醋裡嗎？", "Just a corner. I like to keep the bottom crisp.", "只沾一角。我喜歡讓底部保持酥脆。"),
+  ],
+  "creek": [
+    pair("M/W", "找拍倒影的位置", "How did you get both the bridge and its reflection in one shot?", "你怎麼把橋和倒影一起拍進去的？", "I stepped back a bit and turned my phone sideways.", "我往後退一點，把手機橫過來。"),
+    pair("M/W", "約定折返點", "Shall we turn back at the next bridge?", "走到下一座橋就折返好嗎？", "Let’s cross there and walk back on the other side.", "我們在那裡過橋，沿對岸走回來吧。"),
+  ],
+  "singapore": [
+    pair("M/W", "留出吃飯時間", "How far can we go if we need to be back in half an hour?", "要半小時內回來，可以走多遠？", "Let’s give it ten minutes, take a photo and head back.", "先走十分鐘，拍張照就往回走吧。"),
+    pair("M/W", "調整拍照位置", "Would you mind moving a little to your left? The sun’s right behind you.", "能麻煩你往左一點嗎？太陽就在你正後方。", "How’s this? Can you still get the skyline in?", "這樣呢？天際線還拍得進去嗎？"),
+  ],
+  "chope": [
+    pair("M/W", "幫同行的人留位", "Thanks. Is it okay if my friend takes the other seat?", "謝謝。另一個位子可以給我朋友坐嗎？", "Sure. I’ll move my bag so you can sit together.", "好啊。我把包包移開，你們就能坐一起。"),
+    pair("M/W", "帶著餐盤借過", "Thanks! Could you slide your tray over a little?", "謝謝！能把你的餐盤稍微挪過去嗎？", "Sorry, I didn’t see you there. Let me make some room.", "抱歉，剛才沒看到你。我騰點空間。"),
+  ],
+  "kopi": [
+    pair("M/W", "替朋友核對兩杯", "So one with sugar and one without. How will I tell them apart?", "一杯加糖，一杯不加。我要怎麼分？", "I’ll put a sticker on the one without sugar.", "我在無糖那杯貼個貼紙。"),
+    pair("M/W", "點錯後及時改口", "Sorry, did I say two? I meant one black coffee, no sugar.", "抱歉，我剛說兩杯嗎？我要的是一杯無糖黑咖啡。", "Just one, then. Would you like it iced?", "那就一杯。要冰的嗎？"),
+  ],
+  "joochiat": [
+    pair("M/W", "避開住戶入鏡", "Could we wait until that family’s gone inside?", "等那家人進屋再拍好嗎？", "Of course. We can look at the tiles while we wait.", "當然。等的時候可以看看那些花磚。"),
+    pair("M/W", "發現圖案不同", "Are those two patterns the same? They look alike from here.", "那兩種圖案一樣嗎？從這裡看好像。", "Look at the corners. One has tiny leaves instead of flowers.", "看看角落。其中一款是小葉子，另一款是花。"),
+  ],
+  "seoul": [
+    pair("M/W", "順著回憶聊下去", "What do you remember most about their house?", "你對他們家印象最深的是什麼？", "The courtyard. We used to race outside as soon as the rain stopped.", "院子。以前雨一停，我們就搶著往外跑。"),
+    pair("M/W", "想多坐一會兒", "It’s clearing up. Are you in a hurry to leave?", "天快放晴了。你急著走嗎？", "Not really. Shall we share another pot of tea?", "不急。要不要再一起喝壺茶？"),
+  ],
+  "gwangjang": [
+    pair("M/W", "分出最脆的部分", "Want the edge? I like the soft bit in the middle.", "你要吃邊邊嗎？我喜歡中間軟的地方。", "You remembered! Here, try this bit while it’s hot.", "你還記得！來，趁熱試試這塊。"),
+    pair("M/W", "商量下一攤", "Something sweet next, or are you still hungry?", "下一攤吃點甜的，還是你還沒吃飽？", "Let’s walk around first. I want to see what smells so good.", "先逛逛吧。我想知道是什麼這麼香。"),
+  ],
+  "seongsu": [
+    pair("M/W", "確認拍攝範圍", "Is this close enough to keep the name out of the shot?", "拍這麼近能避開名字嗎？", "Almost. Tilt the camera down a little. There you go.", "差一點。鏡頭往下一點。這樣就行了。"),
+    pair("M/W", "另外徵求分享同意", "Would you be comfortable with me posting the photo online?", "你介意我把照片放到網路上嗎？", "I’d rather you kept it for yourself, if that’s okay.", "可以的話，我希望你自己留著看就好。"),
+  ],
+  "hangang": [
+    pair("M/W", "怕定位不準", "The pin puts you in the river! Which side of the bridge are you on?", "定位顯示你在河裡！你在橋的哪一邊？", "Look for the bike racks. I’m on the grass just past them.", "找一下自行車架。我就在過去一點的草地上。"),
+    pair("M/W", "留意朋友的口味", "I’m ordering now. How spicy can you go?", "我要點餐了。你能吃多辣？", "Pretty mild, please. Could we get the sauce on the side?", "微辣就好。可以請他們把醬另外裝嗎？"),
+  ],
+  "sf": [
+    pair("M/W", "分辨兩條路線", "This one says Powell-Mason. Should I wait for the next one?", "這班寫的是鮑威爾梅森線。要等下一班嗎？", "Yes, look for Hyde on the sign. That’s the end of the wharf you want.", "對，找寫著海德的車。那才是你要去的碼頭那一頭。"),
+    pair("M/W", "請人幫忙認站", "Would you mind giving me a heads-up when we get close?", "快到時能提醒我一下嗎？", "Sure. I’m getting off there myself.", "當然。我自己也在那裡下車。"),
+  ],
+  "crissy": [
+    pair("M/W", "換個拍法", "What if we frame just the top of one tower?", "不如只拍一座橋塔的頂端？", "I like that. It looks like it’s floating.", "我喜歡。看起來像浮在空中。"),
+    pair("M/W", "給等待設個期限", "If it’s still foggy in ten minutes, shall we call it a day?", "十分鐘後還有霧，今天就收工好嗎？", "Deal. I could use something hot to drink.", "行。我正想喝點熱的。"),
+  ],
+  "ferrybread": [
+    pair("M/W", "挖出來的麵包怎麼用", "What do you do with the bread you scoop out?", "挖出來的麵包你都怎麼處理？", "I tear it into chunks and toast them for the soup.", "我撕成小塊烤脆，配湯吃。"),
+    pair("M/W", "想分成兩份", "Could we do two small bread bowls instead of one big one?", "能改做兩個小麵包碗嗎？", "These little rounds should work. Go easy on the soup, though.", "這幾個小圓麵包應該可以。湯別裝太滿。"),
+  ],
+  "soma": [
+    pair("M/W2", "先定篩選標準", "Jo, what would get a fabric onto your shortlist?", "Jo，什麼條件能讓一塊布進入候選名單？", "Price and lead time first. Then Maya can check the feel.", "先看價格和交期。再請 Maya 確認手感。"),
+    pair("M/W", "問畫面看不出的細節", "Maya, what can’t you tell from a screen?", "Maya，哪些地方是螢幕上看不出來的？", "How it hangs when I pull it back. I’d want a full-length sample for that.", "拉開時的垂墜感。那得看整幅長度的樣布。"),
+  ],
+  "dubai": [
+    pair("M/W", "確認上岸後的方向", "When we get off, do we follow the water or head inland?", "下船後要沿著水邊走，還是往裡走？", "I’m taking the lane by that blue door. Can you see it?", "我要走那扇藍門旁的巷子。你看到了嗎？"),
+    pair("M/W", "接受好意但不耽誤人", "Thanks. I’m waiting for a friend, so don’t let me hold you up.", "謝謝。我要等朋友，就不耽誤你了。", "No problem. I can point out the entrance before I go.", "沒問題。我走之前可以指給你看入口在哪。"),
+  ],
+  "souk": [
+    pair("M/W", "先確認整筆金額", "Before you cut it, that’s two hundred and twenty-eight for all six meters, right?", "裁之前先確認，六公尺總共是兩百二十八，對嗎？", "Right. That’s six at thirty-eight each.", "對。六公尺，每公尺三十八迪拉姆。"),
+    pair("M/W", "先比色再決定", "Yes, please. Could I hold it next to my sample outside?", "好，麻煩你。我可以拿到外面跟樣布比色嗎？", "Of course. See how much warmer it looks out here?", "當然。有沒有發現它在外面看起來暖很多？"),
+  ],
+  "downtown": [
+    pair("M/W", "定位傳不出去", "My map won’t load. What can you see from where you’re standing?", "我的地圖打不開。你站的地方看得到什麼？", "There’s a couple taking wedding photos right in front of me.", "我正前方有一對新人在拍婚紗照。"),
+    pair("M/W", "改到安靜處碰面", "Would it be easier to meet just inside the mall?", "約在商場門口裡面一點會不會比較好找？", "Good call. I’ll wait inside by the doors facing the bridge.", "好主意。我會在面向橋的那排門裡面等。"),
+  ],
+  "mockroom": [
+    pair("M/M2", "確認報價範圍", "Omar, should I show installation as a separate item?", "Omar，安裝費要單獨列一項嗎？", "Yes, please. I need to see the cost of the curtains alone.", "麻煩你了。我要看單算窗簾的費用。"),
+    pair("M/W", "釐清驗收方式", "Leila, when would you like to check the light in the sample room?", "Leila，你想什麼時候看樣品房的透光情況？", "Early morning. That’s when the sun hits those windows directly.", "一早。那時陽光會直射那幾扇窗。"),
+  ],
+  "tokyo": [
+    pair("M/W", "附近有人穿一樣的衣服", "I see two people in tan coats. Are you carrying a bag?", "我看到兩個穿棕褐色外套的人。你有帶包嗎？", "Yes, a bright red one. I’ll hold it up.", "有，一個鮮紅色的。我舉起來。"),
+    pair("M/W", "避免兩人又錯過", "Could you stay put until I get there?", "我到之前，你能留在原地嗎？", "Will do. I’m right under the east exit sign.", "沒問題。我就在東口指示牌下。"),
+  ],
+  "tsukiji": [
+    pair("M/M2", "比較兩種調味", "Should I try the second piece with soy sauce?", "第二貫要不要試試沾醬油？", "Just a drop on the fish. Then see which you prefer.", "在魚肉上點一滴就好。再看看你比較喜歡哪個。"),
+    pair("M/M2", "請師傅教你品嚐", "What should I notice after the first bite?", "第一口之後，可以留意什麼？", "Take your time. There’s a little sweetness at the end.", "慢慢吃。尾韻有一點甜。"),
+  ],
+  "daikanyama": [
+    pair("M/W", "小房間怎麼試光", "How can I tell if the fabric will let in enough light?", "怎麼知道這塊布夠不夠透光？", "Hold a sample up to your own window around noon.", "中午左右拿塊樣布在自家窗前比比看。"),
+    pair("M/W", "換成租屋族的難題", "I rent, so I can’t drill into the walls. Any ideas?", "我租房子，不能在牆上鑽孔。有什麼辦法嗎？", "Is there a rail already? We might be able to use that.", "已經有窗簾軌道嗎？也許可以沿用。"),
+  ],
+  "ginza-budget": [
+    pair("M2/M", "尺寸還沒定案", "We only have rough measurements. Can you still quote?", "我們只有大概尺寸。還能報價嗎？", "I can give you a range. I’ll need the final measurements for a firm quote.", "可以先給價格區間。正式報價要等尺寸定案。"),
+  ],
+  "ginza-keep": [
+    pair("W/M", "照片看得出手感嗎", "Can you tell from a photo if it feels like linen?", "光看照片能判斷摸起來像不像亞麻嗎？", "You can see the weave, but I’d wait for the swatch to judge the feel.", "看得出織紋，但手感我會等布樣到了再判斷。"),
+  ],
+  "hk": [
+    pair("M/W", "反光擋住夜景", "I’m getting my own reflection in every shot. Any tricks?", "每張都拍到自己的倒影。有什麼訣竅嗎？", "Try holding the lens closer to the glass.", "試著把鏡頭靠近玻璃一點。"),
+    pair("M/W", "請朋友入鏡", "Would you mind being in the picture? Just your silhouette.", "你介意入鏡嗎？只拍剪影。", "Sure. Tell me when to look out at the harbor.", "可以啊。要我看向海港時跟我說。"),
+  ],
+  "dimsum": [
+    pair("M/W", "留一顆給遲到的朋友", "Should we set one aside for Sam? He’s on his way.", "要留一顆給 Sam 嗎？他在路上了。", "Let’s wait and order his when he gets here. They’re better hot.", "等他到了再幫他點吧。熱的比較好吃。"),
+    pair("M/W", "請大家決定怎麼分", "Who wants the last shrimp dumpling?", "最後一顆蝦餃誰要？", "You take it. I’ll get first pick when the egg tarts come.", "你吃吧。蛋塔來了我先挑。"),
+  ],
+  "dingding": [
+    pair("M/W", "描述店面線索", "Is it the one with the yellow awning?", "是那家有黃色遮雨棚的店嗎？", "Yes! I used to buy a pineapple bun there after school.", "對！以前放學後我都去那裡買菠蘿包。"),
+    pair("M/W", "坐過頭怎麼辦", "I think we just passed it. Shall we get off at the next stop?", "好像剛經過了。下一站下車好嗎？", "Let’s do that. We can walk back and see what’s fresh.", "好。我們走回去看看有什麼剛出爐。"),
+  ],
+  "kowloon-split": [
+    pair("M2/M", "追問實際送達時間", "They can pick up on Thursday. Is that good enough?", "他們週四能取件。這樣可以嗎？", "What time can they deliver? May needs the goods before the store opens.", "幾點能送到？May 得在開店前收到貨。"),
+  ],
+  "kowloon-pickup": [
+    pair("M2/M", "不是每箱都一樣大", "Two cartons are taller than the rest. Does that matter?", "有兩箱比較高。有影響嗎？", "Please send both sizes and the count for each. I’ll check with the driver.", "請傳兩種尺寸和各自的箱數。我來跟司機確認。"),
+  ],
+  "frankfurt": [
+    pair("M/W", "下雨也想拍照", "Do you think it’s worth waiting for the rain to stop?", "你覺得值得等雨停嗎？", "Look down. You’ve got the whole skyline in that puddle.", "往下看。那個水窪裡就有整片天際線。"),
+    pair("M/W", "請人幫忙構圖", "Could you take one of me with the bridge behind me?", "能幫我拍張背後有橋的照片嗎？", "Of course. Take a step to your right so I can fit it all in.", "當然。往右一步，我就能把整座橋拍進去。"),
+  ],
+  "greensauce": [
+    pair("M/W", "猜一猜香草味", "Yes, please. Is that parsley I can taste?", "好，麻煩你。我吃到的是歐芹嗎？", "It is. Try it with a bit of egg this time.", "是的。這次配一點蛋試試。"),
+    pair("M/W", "先要一小份", "Could I try just a spoonful before I order a whole plate?", "點一整盤前，可以先試一小匙嗎？", "Of course. Here’s a piece of potato to go with it.", "當然。給你一塊馬鈴薯配著吃。"),
+  ],
+  "romerberg": [
+    pair("M/W", "再次核對行程", "Before we join them, is this the walk that ends by the river?", "加入之前先確認一下，這團是走到河邊結束嗎？", "Let’s ask. There’s another group with red folders over there.", "問一下吧。那邊還有另一團也拿紅色文件夾。"),
+    pair("M/W", "跟不上怎麼會合", "Where should we meet if we get separated?", "萬一走散，要在哪碰面？", "Let’s come back to this fountain. I’ll take a picture of it.", "回這座噴泉吧。我拍一張留著。"),
+  ],
+  "heimtextil-sample": [
+    pair("W/M", "樣品要趕上會議", "Can it reach the studio by Tuesday?", "週二前能送到工作室嗎？", "Let me check the courier’s cutoff before I confirm a date.", "讓我先查快遞截件時間，再確認日期。"),
+  ],
+  "heimtextil-spec": [
+    pair("M2/M", "報價單位要對得上", "Yes, but our team compares prices per meter. Is that possible?", "要，但團隊是以每公尺比價。能這樣報嗎？", "Sure. I’ll include the fabric width so you can compare like for like.", "可以。我會附上布幅寬度，方便按相同條件比較。"),
+  ],
+  "milan": [
+    pair("M/W", "入場前先問重點", "If we only see one thing, what should it be?", "如果只看一樣，該看什麼？", "The lamps under the arches. The shadows are part of the design.", "拱門下的燈。影子也是設計的一部分。"),
+    pair("M/W", "碰上排隊人潮", "What if there’s a long line when we get there?", "到那裡如果要排很久呢？", "Let’s peek into the workshops nearby and come back later.", "先逛逛附近的工作室，晚點再回來。"),
+  ],
+  "brera": [
+    pair("M/W", "解決燈光刺眼", "Would the bulb be in my line of sight if I sat here?", "我坐在這裡會直接看到燈泡嗎？", "Try leaning back. Now you can see why I’d lower the shade.", "試著往後靠。現在你知道我為什麼想把燈罩調低了。"),
+    pair("M/W", "保留走道空間", "How much space would the base take up?", "燈座會占多少空間？", "Let’s mark it out on the floor and see if we can still walk past.", "先在地上標出範圍，看還能不能走過去。"),
+  ],
+  "salone": [
+    pair("M/M2", "讓買家親手比較", "Here’s a piece of oak. Would you run your hand along the edge?", "這是橡木。你摸摸看邊緣好嗎？", "It feels just as smooth, but the grain stands out more.", "一樣光滑，不過木紋更明顯。"),
+    pair("M/M2", "缺樣時先問需求", "I don’t have one here. Is it the color or the weight you’d like to compare?", "我手邊沒有。你想比較的是顏色還是重量？", "The color. We’re trying to match an existing floor.", "顏色。我們想配合現有地板。"),
+  ],
+  "studio-linen": [
+    pair("M2/M", "家裡養狗，要怎麼試", "My dog tracks in mud. Can I put the rug in the wash?", "我家狗會把泥巴帶進來。地毯可以機洗嗎？", "Let’s check the care label before we pick a size.", "選尺寸前，我們先看一下洗滌標示。"),
+  ],
+  "studio-color": [
+    pair("M2/M", "留住暖意，減少花色", "Could we lose the print but keep that warmth?", "能去掉圖案又保留那份暖意嗎？", "Let’s try a solid cushion in the same shade and leave the lamp on.", "換成同色系的素面抱枕，燈先開著看看。"),
+  ],
+  "studio-life": [
+    pair("M2/M", "扶手椅擋到動線", "Will I still be able to get to the balcony?", "這樣我還走得到陽台嗎？", "Let’s angle the chair toward the sofa and walk through the gap.", "把椅子斜向沙發，再實際走一遍看看。"),
+  ],
+  "shenzhen": [
+    pair("M/W", "不用手機記住一刻", "How would you describe it to someone who missed it?", "要怎麼形容給錯過的人聽？", "It was like watching a constellation come to life.", "就像看著一個星座活過來。"),
+    pair("M/W", "猜下一個圖案", "Those lights are spreading out. What do you think comes next?", "那些光點散開了。你猜接下來是什麼？", "I’m betting on a bird. See those wings taking shape?", "我猜是鳥。看到翅膀慢慢成形了嗎？"),
+  ],
+  "robocafe": [
+    pair("M/W", "畫面跳過了我的號碼", "It just jumped to thirteen. Did I miss mine?", "剛跳到十三號。我錯過自己的了嗎？", "Let’s check your order history before you pay again.", "先看你的訂單紀錄，別急著再付一次。"),
+    pair("M/W", "號碼對了，飲料不對", "The number matches, but this is iced. I ordered a hot one.", "號碼對，可是這杯是冰的。我點熱的。", "Keep the lid on. Let’s show the staff your receipt.", "先別掀蓋。我們拿收據給店員看。"),
+  ],
+  "huaqiang": [
+    pair("M/M2", "分清感測和控制", "Will it turn the lights on by itself?", "它自己就能開燈嗎？", "No, it just gives you a reading. What are you connecting it to?", "不，它只提供讀值。你打算接到什麼設備？"),
+    pair("M/M2", "讓測試更公平", "Could we try both sensors under the same lamp?", "可以把兩個感測器放在同一盞燈下試嗎？", "Sure. Keep your hand still and I’ll dim the light.", "好。你的手別動，我來把燈調暗。"),
+  ],
+  "smartsuite-call": [
+    pair("W/M", "攝影機裡還是逆光", "The view looks great, but my face is still dark.", "窗景很漂亮，但我的臉還是很暗。", "Let’s angle the desk lamp toward you and check again.", "把桌燈轉向你，再看一次鏡頭畫面吧。"),
+  ],
+  "smartsuite-sleep": [
+    pair("M2/M", "從床上能調嗎", "Will guests need their phones to change that setting?", "房客要用手機才能改設定嗎？", "Let’s put a switch by the bed so they can reach it in the dark.", "在床邊放個開關吧，摸黑也碰得到。"),
+  ],
+  "smartsuite-arrival": [
+    pair("W/M", "第二位住客才抵達", "What if the second guest checks in separately?", "如果第二位房客分開辦理入住呢？", "Let’s trigger it once per stay, not once per key card.", "每次住宿只啟動一次，別讓每張房卡都觸發。"),
+  ],
+  "sydney": [
+    pair("M/W", "拍完換回來", "Thanks. Shall we swap back once we’re past the Opera House?", "謝謝。過了歌劇院就換回來好嗎？", "Take your time. I’m enjoying the breeze over here.", "慢慢來。我在這裡吹風很舒服。"),
+    pair("M/W", "回請一張合照", "Can I return the favor and take one of you two?", "換我幫你們兩位拍一張當作回禮好嗎？", "That’d be lovely. Could you get the bridge in as well?", "太好了。能把橋也拍進去嗎？"),
+  ],
+  "flatwhite": [
+    pair("M/W", "等朋友來再點", "My friend’s running late. Is it okay if I save this seat?", "朋友會晚到。我能先幫他留這個位子嗎？", "Of course. I’ll leave another menu on the table.", "當然。我多留一份菜單在桌上。"),
+    pair("M/W", "咖啡送來先確認", "Sorry, just checking. Is this the one with oat milk?", "抱歉，確認一下。這是燕麥奶那杯嗎？", "Let me check the ticket before you take a sip.", "我先看一眼單子，你等一下再喝。"),
+  ],
+  "bondi": [
+    pair("M/W", "朋友想多走一段", "Would you mind if I turned back here and you kept going?", "我在這裡折返，你繼續走，可以嗎？", "That works. Send me a message when you’re back.", "可以啊。回到原地傳訊息給我。"),
+    pair("M/W", "拍照已經花了時間", "We’ve spent ten minutes taking pictures. How much time do we have left?", "拍照已經花了十分鐘。我們還有多少時間？", "We’ve got time to get back, but let’s skip the next lookout.", "走回去來得及，不過下一個觀景點就先跳過吧。"),
+  ],
+  "rocks-walk": [
+    pair("M2/M", "請他說出設計取捨", "We tried warm walls, but the rooms felt smaller.", "牆面試過暖色，可是房間感覺變小了。", "What if we kept the walls light and picked up the sandstone color in the curtains?", "牆面維持淺色，用窗簾呼應砂岩色，你覺得呢？"),
+  ],
+  "rocks-project": [
+    pair("M2/M", "減少反光又保留窗景", "The guest rooms. Guests keep closing the curtains to watch TV.", "客房。房客為了看電視，常把窗簾拉上。", "Could we test a sheer fabric in one room before we block out the view?", "在遮住窗景前，我們能先挑一間房試試薄紗嗎？"),
+  ],
+  "rocks-coffee": [
+    pair("M2/M", "時間只能留一刻鐘", "Thursday at three works, but I only have fifteen minutes.", "週四三點可以，但我只有十五分鐘。", "That works. Would you like me to bring a couple of swatches?", "可以。要我帶幾塊布樣過去嗎？"),
+  ],
+  "saopaulo": [
+    pair("M/W", "為朋友指路", "How should I describe this spot to the others?", "要怎麼跟其他人形容這個位置？", "Tell them to follow the music. The guitarist’s still here.", "叫他們循著音樂聲走。吉他手還在這裡。"),
+    pair("M/W", "遇上地標消失", "The guitarist’s packing up. Where should we wait for Ana?", "吉他手在收東西了。我們在哪裡等 Ana 好？", "Stay by this pillar. I’ll send her a photo of us.", "留在這根柱子旁。我傳一張我們的照片給她。"),
+  ],
+  "mercadao": [
+    pair("M/W", "多汁水果怎麼試", "Could we try a piece before we buy a whole one?", "買一整顆之前可以先試一塊嗎？", "Let’s ask how much it costs by weight first.", "先問問按重量怎麼算錢吧。"),
+    pair("M/W", "請人把一半包起來", "I’m full already. Could we get my half wrapped up?", "我已經飽了。我的那一半能包起來嗎？", "Sure. I’ll ask for a bag and a few extra napkins.", "好。我去要個袋子，再多拿幾張餐巾紙。"),
+  ],
+  "ibirapuera": [
+    pair("M/W", "說出工作的小困難", "I like the work. I’m still getting used to the commute, though.", "工作我喜歡。不過還在適應通勤。", "Is it the early start or the traffic that gets to you?", "讓你吃不消的是早起，還是塞車？"),
+    pair("M/W", "把話題交還朋友", "Pretty well, thanks. How did your interview go?", "挺好的，謝謝。你的面試怎麼樣？", "I got a second interview! That’s what I wanted to tell you.", "我進第二輪了！這正是我想跟你說的。"),
+  ],
+  "vila-taste": [
+    pair("W/M", "保留陳列焦點", "The cream works. Do we need the yellow one as well?", "米白搭得不錯。還需要黃色那款嗎？", "Let’s start with the green and cream and see which one people pick up.", "先擺綠色和米白色，看看大家會拿起哪款。"),
+  ],
+  "vila-trial": [
+    pair("M2/M", "混裝不成怎麼辦", "What if they have to ship in separate cartons?", "如果必須分箱出貨呢？", "I’ll compare the freight costs before you decide on the mix.", "我先比較運費，你再決定怎麼配色。"),
+  ],
+  "vila-restock": [
+    pair("M2/M", "先問最晚到店日", "Our display changes next month. Can we count on a refill by then?", "下個月要換陳列。到時能指望補到貨嗎？", "What’s the latest date you can receive it? I’ll check that against the shipping schedule.", "最晚哪天得收到？我會對照出貨時程。"),
+  ],
+  "capetown": [
+    pair("M/W", "雲散了就能上山嗎", "The cloud’s lifting. Does that mean we can go up?", "雲散了。這表示我們可以上山了嗎？", "Not necessarily. Let’s check whether the cable car’s running again.", "不一定。先查一下纜車有沒有恢復行駛。"),
+    pair("M/W", "不想等整個下午", "How long are you willing to wait after lunch?", "午餐後你願意等多久？", "Half an hour at most. Then I’d rather head to the waterfront.", "最多半小時。之後我比較想往港邊走。"),
+  ],
+  "waterfront": [
+    pair("M/W", "點完才想到魚刺", "One more thing. Does the fish come on the bone?", "還有一件事。這道魚帶骨嗎？", "It’s a fillet, but you may still find the odd small bone.", "是魚排，不過偶爾可能還是會有小刺。"),
+    pair("M/W", "請人搭一道配菜", "What would you serve with it if you were having it yourself?", "如果你自己吃，會配什麼？", "I’d go for the salad. It’s got a lovely citrus dressing.", "我會選沙拉。它的柑橘醬汁很好吃。"),
+  ],
+  "zeitz": [
+    pair("M/W", "把比喻講清楚", "What makes it feel like a cathedral to you?", "什麼讓你覺得這裡像教堂？", "The height, mostly. Even our whispers seem to travel.", "主要是高度。連悄悄話好像都傳得很遠。"),
+    pair("M/W", "換角度再比較", "Shall we take a photo here and another from above?", "在這裡拍一張，再從上面拍一張好嗎？", "Yes. Let’s see if we can spot the same opening in both.", "好啊。看看兩張能不能找到同一個開口。"),
+  ],
+  "watershed-weave": [
+    pair("W2/M", "落差在日光下更明顯", "The darker one looks almost blue in this light. Is that typical?", "深色那塊在這種光線下看起來快變藍了。通常都這樣嗎？", "Zola, could we see a swatch from the next batch before we decide?", "Zola，決定之前能看看下一批的色樣嗎？"),
+  ],
+  "watershed-pattern": [
+    pair("W/M", "圖案縮到多小才合適", "Would you like the whole design on each cushion?", "每個靠墊都要放完整圖案嗎？", "Could we try just one detail from the border on a plain background?", "能挑一個邊飾細節，放在素色底上試試嗎？"),
+  ],
+  "watershed-runner": [
+    pair("W/M", "先訂試洗判準", "How much shrinkage can you accept?", "你們能接受縮水多少？", "Let’s measure the bed first so we know how much overhang we need.", "先量床，才知道兩側需要垂下來多少。"),
+  ],
+  "paris": [
+    pair("M/W", "先留出趕車時間", "Could you give me a nudge at half past? I lose track of time in galleries.", "半點可以提醒我一下嗎？我看展常忘了時間。", "I’ll set an alarm. You’ve still got to pick up your bag.", "我設個鬧鐘。你還要去拿行李。"),
+    pair("M/W", "為下一次看展留線索", "What was it about those watercolors that made you want to go back?", "那些水彩畫有什麼讓你想再去看？", "The light. A few strokes and you could almost feel the sun.", "光線。才幾筆，就幾乎能感覺到陽光。"),
+  ],
+  "orsay": [
+    pair("M/W", "幫畫面編個故事", "Do you think they’re arriving or saying goodbye?", "你覺得他們剛抵達，還是在道別？", "Saying goodbye. See how tightly they’re holding hands?", "在道別吧。你看他們的手握得多緊。"),
+    pair("M/W", "邀朋友交換視角", "Come stand where I am. What can you see between the hands of the clock?", "來我這邊站。你從兩根鐘針之間看到什麼？", "A little patch of sky. I hadn’t noticed it before.", "一小片天空。剛才都沒注意到。"),
+  ],
+  "marais": [
+    pair("M/W", "等香味變化", "Could I take the test strip and come back in an hour?", "我能帶走試香紙，一小時後再回來嗎？", "Of course. I’ll write the name on the back for you.", "當然。我把名字寫在背面給你。"),
+    pair("M/W", "送禮想保留驚喜", "Could you leave the price off the gift box?", "禮盒上可以不要有價格嗎？", "Certainly. I’ll put the receipt in a separate envelope.", "可以。我把收據另外放進信封。"),
+  ],
+  "maison-craft": [
+    pair("W/M", "小卡空間有限", "We have six stores. Can the story fit on a tiny tag?", "我們有六家店。這個故事能放進小吊牌嗎？", "Yes. I’d use one line about the weave and let shoppers feel the rest.", "可以。我會用一句話介紹織法，其他的讓顧客用手感受。"),
+  ],
+  "maison-home": [
+    pair("M2/M", "展示空間還要留給別人", "We have a meter, but the lamp needs some of that space.", "有一公尺，但燈也要占一部分。", "How wide is the base? Let’s sketch the layout to scale.", "燈座多寬？我們按比例畫一下配置。"),
+  ],
+  "maison-retail": [
+    pair("M2/M", "同售價怎麼比毛利", "We’d keep the retail price the same. Can you show the difference per unit?", "我們想維持同一個零售價。能列出每件的差額嗎？", "I’ll show the extra cost per box so you can see the impact on your margin.", "我會列出每個盒子多出的成本，方便你看毛利會受多少影響。"),
+  ],
+  "nyc": [
+    pair("M/W", "跟通勤的人聊習慣", "Is there a spot where you always slow down?", "有沒有一段路你每次都會放慢腳步？", "Right here. I like watching the ferries slip under the bridge.", "就是這裡。我喜歡看渡輪從橋下穿過。"),
+    pair("M/W", "想停下來又怕遲到", "Can we spare a minute for a picture, or are we cutting it close?", "能留一分鐘拍照嗎？還是時間有點趕？", "One quick shot. Then we’ll have to pick up the pace.", "快速拍一張吧。接著得加快腳步。"),
+  ],
+  "deli": [
+    pair("M/W", "帶給同事要分袋", "Could you put the sandwich in a separate bag? It’s for a coworker.", "三明治能另外裝一袋嗎？是給同事的。", "Sure. Want me to cut it in half, too?", "好。要順便幫你切半嗎？"),
+    pair("M/W", "結帳前改口", "Actually, make that two coffees. One black and one with milk.", "對了，改成兩杯咖啡。一杯黑的，一杯加奶。", "Both small, or just the black one?", "兩杯都小杯，還是只有黑咖啡要小杯？"),
+  ],
+  "soho": [
+    pair("M/W", "換到街對面看", "From across the street, what do you notice first?", "到街對面看，你先注意到什麼？", "The blue. From here I can barely see the lamp.", "藍色。從這裡幾乎看不見那盞燈。"),
+    pair("M/W", "替櫥窗減一樣東西", "If you had to take one thing out, what would go?", "如果一定得拿掉一樣東西，你會拿掉什麼？", "The little sign. I keep trying to read it instead of looking at the chair.", "那塊小牌子。我一直想讀上面的字，反而沒在看椅子。"),
+  ],
+  "hudson-touch": [
+    pair("W/M", "設計師還要配色", "Yes, and could you label it so she can match it to the price list?", "好，能標清楚讓她對照價目表嗎？", "I’ll put the color code and the fabric name on the back.", "我會把色號和布名寫在背面。"),
+  ],
+  "hudson-stock": [
+    pair("W/M", "追問缺貨時的交期", "Is that lead time for items you have in stock?", "那是有現貨時的交期嗎？", "I’ll list stock and made-to-order lead times separately.", "我會把現貨和接單製作的交期分開列。"),
+  ],
+  "hudson-needs": [
+    pair("W/M", "下次見到 Grace 時再問", "Shelf space. We can only give you one shelf.", "貨架空間。我們只能給你一層。", "How wide is it? I can suggest a mix that fits.", "那層多寬？我可以推薦放得下的組合。"),
+  ],
+};

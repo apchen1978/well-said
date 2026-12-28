@@ -1,3 +1,4 @@
+import { encores, encoreRecording } from "./city-encores.js";
 import {mountPitchClock} from "./pitch-clock.js";
 import {cityRecord, cityName, guideButton, openGuide, stamp} from "./city-guide.js";
 import { chapters, lessons, cities, cityHash, cityImage, cityOf, cityLessons, conversationRole, conversationLocale, conversationRecording } from "./conversations.js";
@@ -42,11 +43,11 @@ function cityPage(city) {
       ${stamp(city)}
     </div>
     ${record.earned?`<div class="city-keepsake"><b>${city.name} · 收藏這一句</b><p lang="en">${phrase[0]}</p><p>${phrase[1]}</p></div>`:`<p>${city.preview}</p>`}
-    <div class="town-places">${group.map(l=>`<a href="#${l.id}"${l.wide || l.cast || (l.id===city.lesson && l.id!=="taipei") ? ' class="wide-scene"' : ""}>
+    <div class="town-places">${group.map((l,i)=>`<a href="#${l.id}"${record.next===l ? ' data-up-next' : ""}${l.wide || l.cast || (l.id===city.lesson && l.id!=="taipei") ? ' class="wide-scene"' : ""}>
       ${illustration(l,city)}
-      <div><small class="place-name"><i lang="en">${l.place || city.landmark || city.en}</i>${l.branches?'<em>分支對話</em>':""}</small><strong>${l.title}</strong>
+      <div><small class="place-name"><span class="stop-no">${String(i+1).padStart(2,"0")}</span><i lang="en">${l.place || city.landmark || city.en}</i>${l.branches?'<em>分支對話</em>':'<em>兩種接法</em>'}</small><strong>${l.title}</strong>
       <span lang="en">${(l.branches ? l.lines[0] : l.lines.find((_,i)=>conversationRole(l,i)==="M"))[0]}</span>
-      <b>${state.current===l.id?"繼續練習":state.done.includes(l.id)?"已完成 · 再練":"開始對話"} →</b></div>
+      <b>${state.current===l.id?"繼續練習":state.done.includes(l.id)?"已完成 · 再練":record.next===l?"從這裡開始":"開始對話"} →</b></div>
     </a>`).join("")}</div>`;
   focusTitle();
 }
@@ -150,7 +151,7 @@ function chooseReply(id) {
       <div class="takeaway"><b>這句帶來什麼回應？</b><p>${branch.tip}</p></div>
       <div class="challenge"><b>再接一句</b><h2>${branch.cue}</h2>
         ${takeHtml()}
-        <details><summary>看英文說法</summary><p lang="en">${branch.example}</p>${listen("example","聽例句")}</details>
+        <details><summary>看英文說法，繼續接話</summary><p lang="en">${branch.example}</p>${listen("example","聽例句")}${encore(branch.id)}</details>
       </div>
       <button data-reply="" class="key-soft">← 換個回應再試</button>
     </section>`;
@@ -160,11 +161,33 @@ function chooseReply(id) {
   host.scrollIntoView({block:"start"});
 }
 
+// Optional continuations are local to this scene. They never advance a step.
+function encore(id) {
+  const options=encores[id];
+  if(!options)return "";
+  return `<section class="encore">
+    <b>${options.length===1?"對方接著說…":"如果再聊兩句…"}</b>
+    <p>${options.length===1?"接著上面的例句，試著回應新狀況。":"挑一個情境，先用自己的英文接話，再聽兩人怎麼說。"}</p>
+    <div class="paths">${options.map((p,i)=>`<button data-path="${i}" aria-expanded="false" aria-controls="encore-pair"><i aria-hidden="true">${options.length===1?"＋":i?"B":"A"}</i>${p.label}</button>`).join("")}</div>
+    <div id="encore-pair" data-encore aria-live="polite"></div>
+  </section>`;
+}
+function exchangePair(pair) {
+  return pair.lines.map(([en,zh,role])=>{
+    const who=item.cast?.[role] ?? (role==="M"?"你":"對方");
+    const text=`<p lang="en">${en}</p>`;
+    return `<div class="encore-line"><b>${who}</b>${role==="M"
+      ? `<p>${zh}</p><details><summary>看英文說法</summary>${text}</details>`
+      : text+`<p>${zh}</p>`}</div>`;
+  }).join("")+listen("pair","聽這一來一往");
+}
+
 function activity() {
   if(step===0)return `
     ${item.lines.map((_,i)=>line(i)).join("")}
     ${roomStudy()}
-    <div class="takeaway"><b>${item.branches?"留意這句話":"這樣說的原因"}</b><p>${item.tip}</p></div>`;
+    <div class="takeaway"><b>${item.branches?"留意這句話":"這樣說的原因"}</b><p>${item.tip}</p></div>
+    ${encore(item.id)}`;
   if(step===1){
     if(item.branches)return `<div id="reply">${replyChoices()}</div>`;
     const prompt=isGroup(item)
@@ -322,7 +345,10 @@ async function play(button, key=button.dataset.play) {
   const locale=conversationLocale(item);
   const branchId=button.closest("[data-script]")?.dataset.script;
   const script=branchId ? item.branches.find(b=>b.id===branchId) : item;
-  const file=conversationRecording(script,key);
+  const extra=button.closest("[data-encore]");
+  const pair=extra && encores[script.id][extra.dataset.encore];
+  if (pair) extra.querySelector("details").open=true;
+  const file=pair ? encoreRecording(script.id,extra.dataset.encore) : conversationRecording(script,key);
   const run=playing={button,original:button.innerHTML};
   const status=document.getElementById("voice-status");
   status.textContent="";
@@ -334,17 +360,17 @@ async function play(button, key=button.dataset.play) {
     const fallback=!ok && audio.shouldFallbackFromRecording(audio.lastErrorCode())
       && audio.availableVoices().some(v=>v.lang.replace("_","-").toLowerCase()===locale.toLowerCase());
     if(fallback){
-      button.after(status);
+      (extra ?? button).after(status);
       status.textContent="音檔暫時無法播放，這次使用裝置語音。";
       const lines=script.lines.map(([text],i)=>({speaker:conversationRole(script,i),text,gap:800}));
-      const fallbackLines=key==="all"?lines:key==="example"?[{speaker:"M",text:script.example}]:[lines[Number(key)]];
+      const fallbackLines=pair ? pair.lines.map(([text,,speaker])=>({text,speaker,gap:650})) : key==="all"?lines:key==="example"?[{speaker:"M",text:script.example}]:[lines[Number(key)]];
       const rate=slower?0.72:0.85;
       ok=await audio.playScript(fallbackLines,{rate,locale});
     }
   } catch { /* Keep the transcript available when the browser blocks audio. */ }
   if(playing!==run)return;
   if(!ok){
-    button.after(status);
+    (extra ?? button).after(status);
     status.textContent=audio.errorMessage()||"目前無法播放，請先看文字跟讀。";
   }
   button.innerHTML=run.original;
@@ -361,7 +387,7 @@ function showStep() {
   const saved=remember({...state,current:item.id,step});
   root.innerHTML=`${cityBack(city)}
     ${city && step===0 ? `<figure class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.landmark || city.en}</figcaption></figure>` : ""}
-    <div class="lesson-head"><div><b>${chapter.title}　/　${number(item)}</b>
+    <div class="lesson-head"><div><b>${city ? city.name+" · 第 "+(cityLessons(city).indexOf(item)+1)+" 站 ／ 共 "+cityLessons(city).length+" 站" : chapter.title+"　/　"+number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${(city && step===0) || item.branches ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
     <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
@@ -468,6 +494,17 @@ root.addEventListener("click",e=>{
   if(button.dataset.guide){
     const city=cityOf(item?.id) ?? cities.find(c=>cityHash(c)===location.hash);
     return openGuide(button.dataset.guide, progress(), city);
+  }
+  if(button.dataset.path!==undefined){
+    const section=button.closest(".encore");
+    const panel=section.querySelector("[data-encore]");
+    const id=section.closest("[data-script]")?.dataset.script ?? item.id;
+    if(playing)stop();
+    const open=panel.dataset.encore!==button.dataset.path;
+    section.querySelectorAll("[data-path]").forEach(b=>b.setAttribute("aria-expanded",String(open && b===button)));
+    panel.dataset.encore=open ? button.dataset.path : "";
+    panel.innerHTML=open ? exchangePair(encores[id][button.dataset.path]) : "";
+    return;
   }
   if(button.dataset.frame!==undefined){
     const study=button.closest(".room-study");

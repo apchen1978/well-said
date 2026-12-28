@@ -238,3 +238,38 @@ body:has(.city-guide[open]) {overflow:hidden}
   :is(.atlas-grid,.stamp-album) > :last-child:nth-child(odd) {grid-column:1/-1}
   .atlas-card:last-child:nth-child(odd) img {max-height:110px}
 }
+
+/* A route through each city's four scenes, followed by optional dialogue. */
+.town-places a[data-up-next] {border-color:var(--sea);box-shadow:0 3px 0 var(--sea)}
+.town-places a .place-name {display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;line-height:1.45}
+.town-places a .place-name em {margin:0;font-weight:500}
+.town-places a .place-name .stop-no {color:var(--russet);font:650 .82rem system-ui;letter-spacing:.05em;margin:0;padding-right:8px;border-right:1px solid var(--rule)}
+.town-places a div {min-width:0;overflow-wrap:anywhere}
+.town-places a strong {text-wrap:pretty}
+.town-places a b {font-size:.91rem}
+.encore {margin:20px 0 8px;padding:20px;border-radius:16px;background:color-mix(in srgb,var(--sea) 6%,var(--paper));border:1px solid color-mix(in srgb,var(--sea) 22%,var(--paper))}
+.encore>b {font:600 1.25rem/1.5 var(--book);color:var(--ink-life)}
+.encore .paths {display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.encore button[data-path] {flex:1 1 210px;gap:10px;text-align:left;padding:10px 14px;line-height:1.5;border:1px solid var(--sea);border-radius:12px;background:var(--paper)}
+.encore [data-path] i {font:italic 1.16rem var(--book)}
+.encore [data-path]:only-child[aria-expanded=true] i {transform:rotate(45deg)}
+.encore [data-path][aria-expanded=true] {background:var(--sea);color:var(--paper)}
+.encore button:focus-visible,.encore summary:focus-visible {outline:3px solid var(--russet);outline-offset:3px}
+.encore-line {margin-top:14px;padding-left:14px;border-left:3px solid var(--russet)}
+.encore-line:has(details) {border-color:var(--sea)}
+.encore-line b {font-size:.9rem;color:var(--russet)}
+.encore-line:has(details) b {color:var(--sea)}
+.encore-line p[lang=en] {font:1.26rem/1.45 var(--book);color:var(--ink-life)}
+.encore .encore-line details {margin:0;border:0}
+.encore .encore-line summary {color:var(--sea);padding-block:9px;font-weight:600}
+.encore .listen {margin:14px 0 4px}
+.challenge .encore {margin-inline:-6px}
+@media(max-width:600px) {
+  .encore {padding:14px}
+  .town-places a.wide-scene div {display:flex;align-items:stretch}
+  .town-places a.wide-scene b {align-self:flex-start;margin-top:5px}
+  .town-places a.wide-scene span[lang=en] {order:0}
+  .town-places a .place-name {font-size:.96rem}
+  .town-places a b {margin-top:4px}
+  .conversations .city-scene + .lesson-head {margin-bottom:12px}
+}
