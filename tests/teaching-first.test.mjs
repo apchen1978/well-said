@@ -35,13 +35,15 @@ const pending = {
     app.innerHTML = app.innerHTML.replace(/<p id="practice-pending"[^>]*>.*?<\/p>/, () => html);
   }
 };
+const paths = readFileSync(new URL("../codex/index.html", import.meta.url),"utf8").match(/<nav class="learning-paths".*?<\/nav>/s)[0];
 const app = {
   dataset: {}, classList: { toggle() {}, remove() {} },
   addEventListener(name, fn) { handlers[name] = fn; },
   querySelectorAll: () => [],
-  querySelector: selector => ({ "#practice-pending": app.innerHTML?.includes('id="practice-pending"') ? pending : null, "#entry-content": content, "#entry-content .entry-fold": lesson })[selector] ?? null
+  querySelector: selector => ({ ".learning-paths": {outerHTML:paths}, "#practice-pending": app.innerHTML?.includes('id="practice-pending"') ? pending : null, "#entry-content": content, "#entry-content .entry-fold": lesson })[selector] ?? null
 };
 globalThis.document = {
+  documentElement: {classList: {remove(){}}},
   images: [],
   addEventListener() {}, querySelector: app.querySelector,
   getElementById: id => ({ app, "speech-rate": {} })[id] ?? null

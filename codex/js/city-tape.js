@@ -1,7 +1,8 @@
 import {liveMeter} from "./voice-meter.js";
 import {clearReminder,markVoice,remindVoice,voiceDay,todayText,voiceActions as words} from "./voice-day.js";
 import { cities, cityOf, cityLessons, conversationRole, conversationRecording } from "./conversations.js";
-import { cityName, stamp } from "./city-guide.js";
+import {completeConversation} from "./conversation-progress.js";
+import { cityName, cityRecord, stamp } from "./city-guide.js";
 import { encores, encoreRecording } from "./city-encores.js";
 import { cuts } from "./city-cuts.js";
 import { MiniTape, canRecordTape, canMixTape, tapeWav, MAX_TAKE_SECONDS } from "./mini-tape.js";
@@ -71,7 +72,18 @@ export function shortExchange(lesson) {
   return {lines:script.slice(index-1,index+1),index};
 }
 
-export function openCityTape(lesson, {branch, selected, slow, artwork, quick=false}) {
+// The existing Taipei recording has a pause from 1.58 to 2.24 seconds.
+export function starterReply(lesson, line) {
+  if (lesson.id !== "taipei") return line;
+  return {...line, en:"It’s called dan bing.", zh:"這叫蛋餅。", url:"audio/taipei-first-reply.mp3"};
+}
+
+export function coreRecorded(lines, usable) {
+  const required=lines.flatMap((l,i)=>l.role==="M" && l.part===undefined ? [i] : []);
+  return required.length>0 && required.every(i=>usable.has(i));
+}
+
+export function openCityTape(lesson, {branch, selected, slow, artwork, quick=false, onComplete}) {
   const city = cityOf(lesson.id);
   const number = pad(cityLessons(city).indexOf(lesson)+1);
   const cast = role => lesson.cast?.[role] || (role==="M" ? "你" : "對方");
@@ -94,11 +106,26 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
   const title = () => quick ? lesson.title : path?.label || lesson.title;
   let stopMeter,postcardPending=false,completion="";
   const short=quick ? shortExchange(lesson) : null;
+  const usable=new Set();
+  const selfChecks=new Set();
+  let extended=false, credit="";
   const voiceId=i=>"city:"+base().id+":"+(quick?short.index:i)+(extra>=0 && lines[i].part!==undefined?":"+extra:"");
   tape.onSaved=i=>{
     postcardPending=quick;
+    selfChecks.clear();
+    // onSaved runs only for verified, usable takes. Optional encores don't count.
+    usable.add(i);
+    if(!quick && !credit && coreRecorded(lines,usable)){
+      const {state,saved,first}=completeConversation(lesson.id);
+      if(saved && first)onComplete?.(lesson.id);
+      const record=cityRecord(city,state);
+      credit=saved ? (first?"本課已完成":"這課已完成，重練不重複計算")+
+        " · "+city.name+" "+record.count+" / "+record.total+
+        (record.earned?"　已集章 ✓":"　還差 "+(record.total-record.count)+" 課集章") : "";
+      if(!saved) return "這次的進度無法儲存，請保留錄音。";
+    }
     completion=markVoice(voiceId(i),new Date(),quick?lesson.id:voiceId(i));
-    return completion;
+    return credit || completion;
   };
   const nextLesson=cityLessons(city)[Number(number)] || cityLessons(cities[(cities.indexOf(city)+1)%cities.length])[0];
 
@@ -117,7 +144,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     dialog.innerHTML=header()+`<div class="ct-body">
       ${screen==="album" && ready()?`<div class="ct-postmark" lang="en">A voice note from ${cityName(city)} · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</div>`:""}
       <h2 tabindex="-1">${screen==="album"?(ready()?"今天，在"+city.name+"開口了":"我的城市錄音"):screen==="setup"?lesson.title:title()}</h2>
-      <div class="ct-main"></div><div class="ct-controls"></div>
+      ${credit?`<p class="ct-earned" role="status">${credit}</p>`:""}<div class="ct-main"></div><div class="ct-controls"></div>
       <p class="ct-status" role="status"></p></div>`;
     q(".ct-art img")?.addEventListener("error",e=>{e.target.hidden=true;},{once:true});
     if (screen==="setup") setup();
@@ -139,7 +166,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     const extensions=encores[base().id].map((p,i)=>[i,"＋ "+p.label]);
     q(".ct-main").innerHTML=`<p>${lesson.setting}</p>${paths}
       ${choices("extra","錄到哪裡？",[[-1,"只錄主對話"],...extensions],extra)}
-      <div class="ct-info">${[...new Set(lines.map(l=>l.role))].length} 人對話　·　你說 ${mine.length} 句　·　每句最多 ${limit} 秒</div>`;
+      <div class="ct-info">${[...new Set(lines.map(l=>l.role))].length} 人對話　·　你說 ${mine.length} 句　·　每句最多 ${limit} 秒</div><p class="ct-rule">錄完主對話裡你的每一句，就完成一課。每座城市練完 ${cityLessons(city).length} 課集章，延伸接話可選。</p>`;
   }
 
   function turn() {
@@ -149,10 +176,11 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
       const guest=lines[0];
       const today=voiceDay();
       const recall=today.again[lesson.id]<=today.day;
+      const reply=`<p lang="en">${line.en}</p><p>${line.zh}</p>${lesson.id==="taipei"?button("length",extended?"先練短句":"＋ 加長一句","ct-link"):""}`;
       q(".ct-main").innerHTML=`<div class="ct-cue"><div class="ct-pair-head"><b>${cast(guest.role)}</b>${button("hear","▶ "+words.hear,"ct-link",0)}</div>
         <p lang="en">${guest.en}</p><p>${guest.zh}</p></div>
         <div class="ct-prompt"><div class="ct-pair-head"><b>換你說 · 參考回答</b>${button("hear","▶ 聽示範","ct-link",1)}</div>
-        ${recall?`<details><summary>先試著回想，再看提示</summary><p lang="en">${line.en}</p><p>${line.zh}</p></details>`:`<p lang="en">${line.en}</p><p>${line.zh}</p>`}</div>`;
+        ${recall?`<details><summary>先試著回想，再看提示</summary>${reply}</details>`:reply}</div>`;
       return;
     }
     const cue=i=>`<div class="ct-cue"><b>${cast(lines[i].role)}</b>
@@ -172,7 +200,9 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
         <b>${completion || "這次的錄音已完成"}</b>
         <p>${lesson.title}</p>
         <div class="ct-note-line"><span>對方</span><p lang="en">${lines[0].en}</p></div>
-        <p>回聽自己的回答，哪個詞想再說清楚一點？</p>
+        <fieldset class="ct-checks"><legend>聽完，自己勾一勾</legend>
+          ${["聽得清楚","停頓自然","像在聊天"].map((label,i)=>`<label><input type="checkbox" data-check="${i}" ${selfChecks.has(String(i))?"checked":""}>${label}</label>`).join("")}
+        </fieldset>
       </div>`;
       return;
     }
@@ -207,7 +237,8 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     if (tape.phase==="mixing") return "正在合成對話…"+button("cancel","取消合成");
     if (screen==="album") {
       const wav=tape.wavUrl;
-      if(quick)return `${playing!==null?pause:main("clip","▶　回聽我的回答")}
+      if(quick)return `${playing!==null?pause:main("compare","▶　先聽示範，再聽自己")}
+        ${button("clip","只聽自己")}
         ${button("edit","重錄","",1)}${reminder()}
         ${wav?button("all","▶ 聽完整對話")+`<a class="ct-download" href="${wav}" download="Well-Said-${lesson.id}.wav">↓ 下載 WAV</a>`:button("mix","再試一次合成 WAV")}
         ${button("done","完成，回首頁　✓","ct-main-button")}
@@ -303,6 +334,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     if (closed || mark!==epoch) return;
     playing=null;
     if (!ok) tape.message="這段聲音沒有播出，請再試一次或先看文字。";
+    if (advance==="compare" && ok) return listen("own");
     if (advance && ok) show(cursor+1);
     else paint();
   }
@@ -355,6 +387,8 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
   function reset(exit) {
     stop();
     confirming=true;
+    usable.clear();
+    credit="";
     tape.clear();
     clips.forEach(url=>URL.revokeObjectURL(url));
     clips=[];
@@ -393,12 +427,25 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     if (confirming) stay();
     else ask(true);
   });
+  dialog.addEventListener("change",e=>{
+    const id=e.target.dataset.check;
+    if(id!==undefined) e.target.checked ? selfChecks.add(id) : selfChecks.delete(id);
+  });
   dialog.addEventListener("click",e=>{
     const b=e.target.closest("[data-ct]");
     if (!b || b.disabled || closed) return;
     const key=b.dataset.ct;
     const index=Number(b.dataset.index);
     switch (key) {
+      case "compare": cursor=1; return listen(1,"compare");
+      case "length":
+        stop();
+        extended=!extended;
+        lines[1]=extended?short.lines[1]:starterReply(lesson,short.lines[1]);
+        render();
+        if(q(".ct-prompt details"))q(".ct-prompt details").open=true;
+        q("[data-ct=length]").focus();
+        return;
       case "remind":
         tape.message=remindVoice(lesson.id)?"明天打開首頁，就能再練這句。":"無法儲存提醒，仍可繼續練習。";
         paint();
@@ -455,7 +502,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
   document.addEventListener("visibilitychange",()=>{ if(document.hidden)pause(); },options);
   document.body.append(dialog);
   if(quick){
-    lines=short.lines;
+    lines=[short.lines[0],starterReply(lesson,short.lines[1])];
     mine=[1];
     dialog.showModal();
     show(0);

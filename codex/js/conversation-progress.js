@@ -27,6 +27,20 @@ export function remember(data) {
   catch { return false; }
 }
 
+// Both the lesson and City Mini Tape contribute to the same passport.
+export function completeConversation(id) {
+  if (!lessons.some(lesson => lesson.id === id)) throw new Error("Unknown lesson");
+  const state = progress();
+  const first = !state.done.includes(id);
+  if (first) state.done.push(id);
+  if (state.current === id) {
+    state.current = null;
+    state.step = 0;
+  }
+  state.last = id;
+  return { state, first, saved: remember(state) };
+}
+
 export function nextLesson({ done, current, last }) {
   const offset = lessons.findIndex(item => item.id === last) + 1;
   return lessons.find(item => item.id === current) ||

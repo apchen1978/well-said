@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Well Said">
-  <link rel="stylesheet" href="styles.css?v=243">
+  <link rel="stylesheet" href="styles.css?v=245">
   <link rel="stylesheet" href="conversation.css">
   <link rel="stylesheet" href="buttons.css">
   <link rel="stylesheet" href="city.css">
@@ -41,7 +41,10 @@
       <button class="btn" type="submit">關閉</button>
     </form>
   </dialog>
-  <div id="app" aria-live="polite">
+  <script>
+    if (/^#(learn(?:\/|$)|business$|gallery\/)/.test(location.hash)) document.documentElement.classList.add("route-pending");
+  </script>
+  <div id="app" aria-live="polite" class="first-paint">
     <header class="home-header">
       <div class="cover-page">
         <div class="city-postcard" role="region" aria-label="城市會話封面" aria-roledescription="輪播" aria-live="off">
@@ -56,22 +59,37 @@
         </div>
         <div class="cover-copy">
           <h1><span class="brand-gold">Well Said</span><span class="brand-sub-zh" lang="zh-Hant">把英文說得自然、清楚、得體</span></h1>
-          <div id="cover-lesson" aria-live="off">
-            <p class="lesson-label">生活會話 · 每課約 3 分鐘</p>
+          <div id="cover-lesson" aria-live="off" class="opening-line">
+            <div class="lesson-label"><span>台北早餐店，怎麼介紹蛋餅？</span><small>今日一句</small></div>
+            <div class="cover-quote"><p lang="en">That looks good. What’s it called?</p><p>那個看起來很好吃。它叫什麼？</p></div>
             <div class="cover-start"><a class="cover-go" href="conversation.html#city-taipei">探索台北話題 <span aria-hidden="true">→</span></a></div>
           </div>
           <a class="cover-resume" href="conversation.html#continue" hidden>↳ 繼續上次的會話</a>
         </div>
       </div>
+      <nav class="learning-paths" aria-label="選擇學習目的">
+        <button type="button" data-action="toggle-calls" aria-controls="home-speaking" aria-expanded="false"><span class="path-index">01 · CALLS</span><strong>來電練習</strong><small>每日來電與接機</small></button>
+        <button type="button" data-action="course-hub"><span class="path-index">02 · LEARN</span><strong>系統學習</strong><small>課程地圖 <span aria-hidden="true">→</span></small></button>
+        <a href="#business"><span class="path-index">03 · WORK</span><strong>商務實戰</strong><small>挑一個客戶狀況</small></a>
+      </nav>
+    </header>
+    <template id="studio-entry">
       <a class="negotiation-feature" href="./negotiation.html">
         <span class="negotiation-feature-copy"><span class="negotiation-feature-kicker" lang="en">NEGOTIATION STUDIO</span><strong>商務談判實戰室</strong><span class="negotiation-feature-caption">18 位買家 · 4 場談判練習</span></span>
         <span class="studio-faces" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="negotiation-feature-arrow" aria-hidden="true">↗</span>
       </a>
-    </header>
+    </template>
     <noscript>請開啟 JavaScript 以使用互動課程。</noscript>
   </div>
   <footer class="disclaimer"><p>本站內容皆為原創的英語練習，僅供個人學習使用。 All material here is original and made for personal English practice.</p></footer>
+  <script>
+    // Honor a choice made while the full course modules are downloading.
+    document.querySelector(".learning-paths").addEventListener("click", event => {
+      const action = event.target.closest("button")?.dataset.action;
+      if (action) document.getElementById("app").dataset.pendingPath = action;
+    });
+  </script>
   <!-- preloads: node scripts/update-preloads.mjs -->
   <script>
     function preloadModules(names) {
@@ -94,7 +112,7 @@
     // Let the browser dispatch the opening audio before the course requests.
     if (!location.hash) await new Promise(resolve=>setTimeout(resolve,0));
     preloadCourses();
-    const src="js/app.js?v=243";
+    const src="js/app.js?v=245";
     await import("./" + src);
   </script>
   <script type="module" src="js/site-share.js"></script>

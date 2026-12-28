@@ -479,3 +479,45 @@ body:has(.desk) :is(.desk,.scenes) button,body:has(.mast) .toolbar button {min-h
   .ct.ct-quick[data-screen=turn] .ct-pair-head {min-height:44px}
   .ct.ct-quick[data-screen=turn] .ct-prompt,.ct.ct-quick[data-screen=turn] .ct-cue {margin-top:6px}
 }
+
+/* Reserve the opening controls while the two module entry points load. */
+body:has(#app) .portfolio-share[hidden] {display:inline-flex!important;visibility:hidden}
+.route-pending #app.first-paint .home-header {display:none}
+.route-pending #app.first-paint::before {
+  content:"Well Said";display:block;min-height:85vh;padding-top:8vh;color:var(--sea);
+  font:italic 700 clamp(2rem,6vw,3rem) Georgia,serif;text-align:center
+}
+#app.first-paint .opening-line:not(:has(.quick-voice)) {min-height:257px}
+#app .work-moments {scroll-margin-top:12px;margin:0 0 18px}
+#app .work-moments h2 {margin:4px 0 16px;font:700 clamp(1.5rem,3vw,2.2rem)/1.32 var(--book)}
+#app .work-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#app .work-choices>:is(a,button) {
+  font:inherit;position:relative;text-align:left;display:flex;flex-direction:column;justify-content:center;
+  padding:16px 30px 16px 16px;gap:4px;min-height:84px;border:1px solid var(--ws-rule);border-radius:14px;
+  color:var(--ink-life);background:var(--ws-panel);cursor:pointer;text-decoration:none
+}
+#app .work-choices>:is(a,button)::after {content:"→";position:absolute;right:12px;top:15px;color:var(--sea)}
+#app .work-choices small {font:italic 1rem/1.34 Georgia,serif;color:var(--sea)}
+#app .work-choices>:is(a,button):is(:hover,:focus-visible) {border-color:var(--sea);background:var(--ws-wash)}
+#app .work-choices a:first-child {background:var(--sea);color:var(--paper)}
+#app .work-choices a:first-child :is(b,small),#app .work-choices a:first-child::after {color:inherit}
+#app .listening-desk {display:grid;gap:12px;min-width:0}
+#app .listening-desk :is(h1,p) {margin:0}
+#app .listening-desk h1 {font:700 clamp(1.45rem,4vw,2rem)/1.36 var(--book)}
+#app .listening-desk select {font:inherit;width:100%;max-width:100%;min-width:0;min-height:48px;border:1px solid var(--sea);border-radius:10px;padding:8px;color:var(--ink-life);background:var(--ws-panel)}
+#app .listening-desk label {display:flex;align-items:center;gap:6px}
+#app .listen-nav {display:flex;gap:8px}
+#app .listen-nav .btn {flex:1;min-width:0;min-height:44px;padding:6px}
+#app .listen-nav .btn:disabled {opacity:.48}
+#app .listen-nav .btn:last-child {background:var(--sea);color:var(--paper)}
+#app [data-daily-section][hidden]{display:none}
+#app #listen-stage audio {width:100%}
+@media(max-width:760px){
+  #app .work-choices {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #app .work-choices>:is(a,button) {padding:12px;justify-content:start;gap:6px;min-height:102px}
+  #app .work-choices>:is(a,button)::after {position:static;margin-top:auto;line-height:1}
+  #app .work-choices b {font-size:1rem;line-height:1.45}
+  #app .work-choices small {font-size:.94rem}
+  #app .listening-desk {grid-template-columns:minmax(0,1fr)}
+  #app .listen-nav .btn {font-size:.94rem}
+}
