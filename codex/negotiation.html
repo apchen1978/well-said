@@ -73,6 +73,12 @@
         <div class="split"><label for="reply">你的回覆 <small>YOUR TURN</small></label><button id="pause" aria-haspopup="dialog"><i>Ⅱ</i> Time Out</button></div>
         <textarea lang="en" id="reply" maxlength="750" rows="4" placeholder="Type your reply in English…&#10;想不到怎麼說？先按 Time Out"></textarea>
         <div class="split"><button id="example">＋　試填一句</button><button id="submit" class="accent">回覆買家　→</button></div>
+        <div id="ask-back" role="group" aria-labelledby="ask-title" hidden>
+          <p id="ask-lead"></p>
+          <h3 id="ask-title" tabindex="-1">你剛才有答應價格、日期或品質嗎？</h3>
+          <div class="ask-options"><button type="button" data-answer="yes">有，我是在答應</button><button type="button" data-answer="no">沒有，我在提問或說明</button><button type="button" data-answer="unknown">我不確定</button></div>
+          <button type="button" id="ask-edit">先改句子</button>
+        </div>
       </div>
       <div id="finish" hidden><h3>五回合練習完成</h3><div id="recap"></div><button id="save" class="accent">下載練習與筆記 ↓</button></div>
       <p id="notice" role="status"></p>

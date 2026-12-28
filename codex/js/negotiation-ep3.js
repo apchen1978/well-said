@@ -60,7 +60,7 @@ export const vague=(s)=>/as soon as possible|\basap\b|\bsoon\b|try (?:our|my) be
 const STANDARD=/\bAQL\b|\d|standard|checklist|report|test|third-party|inspection plan/i;
 const LIMIT=/\d|\b(?:one|two|three|four|five|six|ten)\b|courier|cost|fee|limit|up to|charge/i;
 
-export function coach(s,i,b=0){
+export function coach(s,i,b=0,v={risk:risk(s)}){
   const goal=topic(s,i);
   let [language,phrase,commercial]=guide[goal];
   const correction=/\bsamples is free\b/i.test(s)?"主詞是複數：說 “samples are free”。":
@@ -69,19 +69,19 @@ export function coach(s,i,b=0){
     (b===1&&i>=2&&!STANDARD.test(s))?"對資深品管顧問，要講得出具體標準：例如 AQL 2.5、檢驗項目或測試報告。":language;
   if(b===3&&i<=1&&!LIMIT.test(s))commercial="年輕創辦人想要很多樣品：先說清楚數量上限，以及運費怎麼分。";
   if(promisesFreeSample(s))return [/\bsamples is/i.test(s)?correction:"這句把免費說成已確定。用 check whether 保留確認空間。","Let me check whether we can waive the sample fee.","樣品費和快遞費要分開確認。免費寄樣前先確認數量與授權。","先查費用，再回覆買家"];
-  if(risk(s))return [correction,"I can’t promise the bulk will be identical, but we can agree on a color tolerance and an inspection standard.","「一模一樣」「零瑕疵」「全部免費」都會變成合約或成本風險。改說你能控制、能檢查的範圍。","承諾可檢查的事"];
+  if(v.risk)return [correction,"I can’t promise the bulk will be identical, but we can agree on a color tolerance and an inspection standard.","「一模一樣」「零瑕疵」「全部免費」都會變成合約或成本風險。改說你能控制、能檢查的範圍。","承諾可檢查的事"];
   if(vague(s))return [correction,"I’ll send the samples by courier on Thursday and share the tracking number.","「很快」沒辦法讓對方安排比對。給一個寄出的日期。","給一個日期"];
   return [correction,phrase,commercial,hints[Math.min(4,i+1)]];
 }
-export function nextBuyer(s,i,b){
+export function nextBuyer(s,i,b,v={risk:risk(s),open:mood(s,i,b)==="open"}){
   if(promisesFreeSample(s))return ["Does that include courier charges, or just the sample fee?","這包含快遞費，還是只有樣品費？"];
-  if(i===4&&risk(s))return ["Then I’ll write “identical to samples” into the contract.","那我會把「與樣品一致」寫進合約。"];
-  if(risk(s))return ["Can you really guarantee that? What happens if the bulk doesn’t match?","你真的能保證？如果大貨不一致怎麼辦？"];
+  if(i===4&&v.risk)return ["Then I’ll write “identical to samples” into the contract.","那我會把「與樣品一致」寫進合約。"];
+  if(v.risk)return ["Can you really guarantee that? What happens if the bulk doesn’t match?","你真的能保證？如果大貨不一致怎麼辦？"];
   if(vague(s))return ["“Soon” doesn’t help me plan. Which day will the samples ship?","「很快」我沒辦法安排。樣品哪一天寄出？"];
-  if(i===4)return voice(3,b,4,mood(s,i,b)==="open")??["Good. Send the samples and the inspection plan, and we’ll review them together.","好。把樣品和驗貨計畫寄來，我們一起看。"];
-  if(i===3)return voice(3,b,3,mood(s,i,b)==="open")??["All right. What happens next, and when will I get the samples?","好。接下來怎麼做？我什麼時候會收到樣品？"];
-  if(i===2)return b===3?["So the bulk will look exactly like the samples, right?","所以大貨會和樣品一模一樣，對吧？"]:voice(3,b,2,mood(s,i,b)==="open")??["Can you guarantee the bulk will match the samples?","你能保證大貨和樣品一致嗎？"];
-  if(i===1)return b===4?["Another supplier offered AQL 1.5 and a free inspection. Can you match that?","另一家供應商給 AQL 1.5，還免費驗貨。你們能比照嗎？"]:b===3?["Great! And for the bulk order, how do you check quality?","太好了！那大貨的品質你們怎麼檢查？"]:voice(3,b,1,mood(s,i,b)==="open")??["Which inspection standard do you usually work with?","你們通常用什麼驗貨標準？"];
+  if(i===4)return voice(3,b,4,v.open)??["Good. Send the samples and the inspection plan, and we’ll review them together.","好。把樣品和驗貨計畫寄來，我們一起看。"];
+  if(i===3)return voice(3,b,3,v.open)??["All right. What happens next, and when will I get the samples?","好。接下來怎麼做？我什麼時候會收到樣品？"];
+  if(i===2)return b===3?["So the bulk will look exactly like the samples, right?","所以大貨會和樣品一模一樣，對吧？"]:voice(3,b,2,v.open)??["Can you guarantee the bulk will match the samples?","你能保證大貨和樣品一致嗎？"];
+  if(i===1)return b===4?["Another supplier offered AQL 1.5 and a free inspection. Can you match that?","另一家供應商給 AQL 1.5，還免費驗貨。你們能比照嗎？"]:b===3?(v.open?["Great! And for the bulk order, how do you check quality?","太好了！那大貨的品質你們怎麼檢查？"]:["Okay. And for the bulk order, how do you check quality?","好。那大貨的品質你們怎麼檢查？"]):voice(3,b,1,v.open)??["Which inspection standard do you usually work with?","你們通常用什麼驗貨標準？"];
   return buyers[b].slice(6);
 }
 // Unconvinced by promises nobody can check, vague dates, or (for the quality advisor) no concrete standard;

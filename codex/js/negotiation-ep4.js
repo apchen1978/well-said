@@ -67,21 +67,21 @@ export function mood(s){
   if(risk(s)||/\basap\b|as soon as possible/i.test(s))return "skeptical";
   return /clarify|do you mean|could we|would you|review|update|bill of lading|propos/i.test(s)?"open":"neutral";
 }
-export function coach(s,i){
-  if(risk(s))return ["這句可能讓買家以為條款已核准。用 request a review 保留審核空間。",samples[3],"先收回未授權的答應，確認起算文件與內部額度。","可承諾回覆時間，不能代替財務批准帳期。"];
-  if(pendingApproval(s))return ["用 subject to finance approval 表明仍待核准。","These terms are subject to finance approval. I’ll update you by Friday.","你保留了財務核准的條件。回信時把提案和已確認事項分開。","先說誰負責審核，再約回覆時間。"];
-  if(mood(s)==="skeptical")return ["把 ASAP 換成明確時間。",samples[4],"只約定更新進度的日期。",hints[4]];
+export function coach(s,i,b=0,v={risk:risk(s),clear:!risk(s)}){
+  if(v.risk)return ["這句可能讓買家以為條款已核准。用 request a review 保留審核空間。",samples[3],"先收回未授權的答應，確認起算文件與內部額度。","可承諾回覆時間，不能代替財務批准帳期。"];
+  if(v.clear&&pendingApproval(s))return ["用 subject to finance approval 表明仍待核准。","These terms are subject to finance approval. I’ll update you by Friday.","你保留了財務核准的條件。回信時把提案和已確認事項分開。","先說誰負責審核，再約回覆時間。"];
+  if(/\basap\b|as soon as possible/i.test(s))return ["把 ASAP 換成明確時間。",samples[4],"只約定更新進度的日期。",hints[4]];
   const [language,phrase,tip]=guide[topic(s,i)];
   return [language,phrase,tip,hints[Math.min(i+1,4)]];
 }
-export function nextBuyer(s,i,b=0){
-  if(risk(s))return i===4?["I'll wait for written approval before we proceed.","我會等書面核准再進行。"]:["Has finance approved that, or is it still a proposal?","財務已經核准了，還是這只是提案？"];
+export function nextBuyer(s,i,b=0,v={risk:risk(s),open:mood(s)==="open"}){
+  if(v.risk)return i===4?["I'll wait for written approval before we proceed.","我會等書面核准再進行。"]:["Has finance approved that, or is it still a proposal?","財務已經核准了，還是這只是提案？"];
   if(pendingApproval(s)&&i<4)return ["When can you update us on the review?","你何時能回覆審核進度？"];
-  if(i===4)return voice(4,b,4,mood(s)==="open")??["Please put the proposed terms and any pending approvals in writing.","請寫明提案條件和待核准的項目。"];
+  if(i===4)return voice(4,b,4,v.open)??["Please put the proposed terms and any pending approvals in writing.","請寫明提案條件和待核准的項目。"];
   if(i===0)return buyers[b].slice(6);
-  if(i===1)return voice(4,b,1,mood(s)==="open")??["We prefer site receipt. What would you need in return?","我們希望從簽收日起算。你們需要什麼交換條件？"];
-  if(i===2)return voice(4,b,2,mood(s)==="open")??["Can you approve the terms yourself today?","你今天有權自己核准條款嗎？"];
-  return voice(4,b,3,mood(s)==="open")??["When will you send me a written update?","你何時會書面回覆進度？"];
+  if(i===1)return voice(4,b,1,v.open)??["We prefer site receipt. What would you need in return?","我們希望從簽收日起算。你們需要什麼交換條件？"];
+  if(i===2)return voice(4,b,2,v.open)??["Can you approve the terms yourself today?","你今天有權自己核准條款嗎？"];
+  return voice(4,b,3,v.open)??["When will you send me a written update?","你何時會書面回覆進度？"];
 }
 
 // Fixed Before Sailing case: one shipment, mill credit, optional 30% advance.
