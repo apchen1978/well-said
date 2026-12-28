@@ -1,7 +1,7 @@
 // 有網路時，程式殼與題庫走網路優先，題庫更新會生效。
 // 安裝只預先快取程式殼與資料。圖片與音檔在第一次成功載入後改為 cache-first，
 // 已看過的圖、已聽過的音檔可離線再使用。手機音檔的 Range 要求會從完整快取切出 206。
-const CACHE = "toeic950-codex-v241";
+const CACHE = "toeic950-codex-v242";
 // 音檔放在獨立快取：網站更新（版本號變動）不會清掉已下載的離線音檔。
 const MEDIA_CACHE = "toeic950-audio-offline";
 const SHELL = [
@@ -10,7 +10,7 @@ const SHELL = [
   "negotiation.html", "negotiation.css", "js/negotiation.js", "js/negotiation-tape.js", "js/tape-coaches.js", "negotiation-tape.css", "js/negotiation-rules.js", "js/negotiation-ep2.js", "js/negotiation-ep3.js", "js/negotiation-ep4.js", "js/negotiation-voices.js",
   "./",
   "index.html",
-  "styles.css", "conversation.html", "conversation.css", "city.css", "js/conversations.js", "js/city-cover.js", "js/pitch-clock.js", "js/city-guide.js", "js/city-stamps.js", "js/conversation-progress.js", "js/conversation-view.js", "js/city-encores.js", "js/city-tape.js", "js/city-cuts.js", "city-tape.css", "js/conversation-review.js", "js/conversation-take.js", "call.html", "call.css", "js/call-view.js", "js/daily-call.js", "js/mini-tape.js", "js/voice-day.js", "js/driver-practice.js", "buyer-call.html", "js/buyer-call.js", "js/buyer-call-view.js", "buttons.css", "course.css",
+  "styles.css", "well-said.css", "conversation.html", "conversation.css", "city.css", "js/conversations.js", "js/city-cover.js", "js/pitch-clock.js", "js/city-guide.js", "js/city-stamps.js", "js/conversation-progress.js", "js/conversation-view.js", "js/city-encores.js", "js/city-tape.js", "js/city-cuts.js", "city-tape.css", "js/conversation-review.js", "js/conversation-take.js", "call.html", "call.css", "js/call-view.js", "js/daily-call.js", "js/mini-tape.js", "js/voice-day.js", "js/driver-practice.js", "buyer-call.html", "js/buyer-call.js", "js/buyer-call-view.js", "buttons.css", "course.css",
   "manifest.webmanifest",
   "js/app.js", "js/course.js", "js/course-view.js", "js/course-srs.js", "js/grammar-why.js", "js/course-glossary.js", "js/course-goal.js", "js/course-recap.js", "js/course-mg.js", "js/biz-warmup.js", "js/backbar.js", "js/reading-links.js", "js/course-placement.js", "js/reading-summaries.js", "js/business-scenarios.js", "js/business-view.js",
   "js/site-share.js",
