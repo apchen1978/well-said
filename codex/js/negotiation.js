@@ -1,5 +1,6 @@
 import { tapeEntry, openNegotiationTape, sceneBuyer } from "./negotiation-tape.js";
 import {aiGuide} from "./ai-guide.js";
+import {respond,verdictLine} from "./negotiation-judge.js";
 import * as one from "./negotiation-rules.js";
 import * as two from "./negotiation-ep2.js";
 import * as four from "./negotiation-ep4.js";
@@ -17,6 +18,7 @@ const SCENES=[
 ];
 let scene=Math.max(0,["1","2","3","4"].indexOf(new URLSearchParams(location.search).get("ep")));
 const sc=()=>SCENES[scene];
+const FACE={skeptical:"存疑",open:"鬆口",neutral:"中立"};
 const picks=SCENES.map(()=>0);
 const $=id=>document.getElementById(id);
 const say=(id,s)=>$(id).textContent=s;
@@ -70,7 +72,7 @@ let shown=null;
 function showCoach(){
   const r=room().turns[room().review];
   const cues=r?r.feedback:sc().opening;
-  const note=r?one.commitmentNote(r.input,sc().risk(r.input)):"";
+  const note=r?r.note:"";
   say("commitment",note);
   $("commitment").hidden=!note;
   ["english","phrase","business","strategy"].forEach((id,i)=>say(id,cues[i]));
@@ -90,15 +92,21 @@ function bubble(me,text,zh,source){
   }
   $("log").append(row);
 }
+// The same judge reads a rewrite, on the page and in the download. A line it can't read gets a question.
+function rewriteCheck(text,k){
+  const t=respond(scene+1,sc(),text,k,index);
+  if(t.verdict==="unsure")return ["判讀　規則看不出這句有沒有答應條件。","你有答應價格、日期或品質嗎？有的話，先改成問句或「我先確認」。"];
+  return ["判讀　"+verdictLine(t)+"。",t.note,...t.feedback.slice(0,3)].filter(Boolean);
+}
 // Rehearsal stays separate from the actual transcript and external AI prompts.
 function showRecap(){
   const r=room(), box=$("recap");
   box.replaceChildren();
   if(turn()!==5)return;
-  const riskIndex=r.turns.findIndex(t=>sc().risk(t.input));
-  const doubtful=r.turns.findIndex((t,i)=>sc().mood(t.input,i,index)==="skeptical");
+  const riskIndex=r.turns.findIndex(t=>t.verdict==="promise");
+  const doubtful=r.turns.findIndex(t=>t.face==="skeptical");
   const focus=riskIndex>=0?riskIndex:doubtful>=0?doubtful:4;
-  const good=r.turns.findIndex((t,i)=>i!==focus && sc().mood(t.input,i,index)==="open");
+  const good=r.turns.findIndex((t,i)=>i!==focus && t.face==="open");
   if(good>=0){
     box.append(node("strong","","買家鬆口 · 第 "+(good+1)+" 輪"),node("blockquote","",r.turns[good].input));
   }
@@ -121,10 +129,10 @@ function showRecap(){
     r.review=k;
     showReaction(k);
     showCoach();
-    title.textContent=sc().risk(t.input)?"先檢查這句承諾":"挑一句再練習";
+    title.textContent=t.verdict==="promise"?"先檢查這句承諾":"挑一句再練習";
     prompt.textContent="買家原話　"+(k?r.turns[k-1].next[0]:agent()[4]);
     answer.textContent=t.input;
-    hint.textContent=sc().risk(t.input)?sc().coach(t.input,k,index)[2]:t.feedback[2];
+    hint.textContent="判讀　"+verdictLine(t)+"。"+(t.caution||t.feedback[2]);
     model.textContent="參考說法　"+t.feedback[1];
     field.value=t.rewrite||"";
     feedback.textContent="";
@@ -135,8 +143,7 @@ function showRecap(){
   addButton(box,"檢查改寫 · 本機提示",()=>{
     const text=field.value.trim();
     if(!/[a-z]{2}/i.test(text)){feedback.textContent="先試著用英文寫一句。";return}
-    const [english,phrase,commercial]=sc().coach(text,r.practiceRound,index);
-    feedback.textContent=[one.commitmentNote(text,sc().risk(text)),english,phrase,commercial].filter(Boolean).join("\n");
+    feedback.textContent=rewriteCheck(text,r.practiceRound).join("\n");
   });
   box.append(feedback);
   const more=node("details","","");
@@ -146,7 +153,7 @@ function showRecap(){
 }
 function showReaction(k){
   const a=agent(), last=room().turns[k];
-  const face=last?sc().mood(last.input,k,index):"neutral";
+  const face=last?last.face:"neutral";
   const key=scene+":"+index+":"+face;
   portrait($("photo"),index,face);
   if(shown&&shown!==key&&shown.startsWith(scene+":"+index+":")){void $("photo").offsetWidth;$("photo").classList.add("swap")}
@@ -179,10 +186,11 @@ function draw(){
   if(!room().turns.length&&!done)$("log").append(starter());
   for(const [k,r] of room().turns.entries()){
     bubble(true,r.input);
-    bubble(false,...r.next,options[r.mode]+MOOD_TAG[sc().mood(r.input,k,index)]);
+    bubble(false,...r.next,options[r.mode]+MOOD_TAG[r.face]);
   }
   $("composer").hidden=done;$("finish").hidden=!done;
   $("reply").value=room().draft;
+  hideAsk();
   say("notice","");
   say("settings",mode===0?"用自己的 AI":(mode===1?"複製貼回":"Gemini")+"　⌄");
   $("settings").setAttribute("aria-label","用自己的 AI，目前為"+options[mode]);
@@ -191,14 +199,15 @@ function draw(){
   if(!done)showCoach();
   $("log").scrollTop=room().turns.length?$("log").scrollHeight:0;
 }
-function finishTurn(input,next,feedback,source=mode){
+// "t" carries the one verdict on this reply; everything on the page reads it from the turn.
+function finishTurn(input,t,source=mode){
   const r=room();
   if(sc()===four){
     r.site=four.trigger(input)??r.site;
     r.advance=four.depositChoice(input)??r.advance;
   }
-  r.turns.push({input,next,feedback,mode:source});
-  r.review=r.turns.length-1;r.draft="";r.stray=null;
+  r.turns.push({input,...t,mode:source});
+  r.review=r.turns.length-1;r.draft="";
   close();draw();
   if(turn()===5)$("finish").scrollIntoView({block:"start"});
   else if(matchMedia("(max-width:800px)").matches)$("log").scrollIntoView({block:"start"});
@@ -215,7 +224,7 @@ $("which").onchange=()=>{
   showCoach();
 };
 $("restart").onclick=()=>{if((turn()||room().draft)&&!confirm("清除與這位買家的練習，重新開始？"))return;sessions[scene][index]=blank();draw()};
-$("reply").oninput=e=>{room().draft=e.target.value;room().stray=null;say("notice","");preloadMoods()};
+$("reply").oninput=e=>{room().draft=e.target.value;hideAsk();say("notice","");preloadMoods()};
 $("example").onclick=()=>{
   if(room().draft&&!confirm("用練習句取代草稿？"))return;
   preloadMoods();
@@ -226,18 +235,28 @@ $("example").onclick=()=>{
 $("submit").onclick=()=>{
   const input=room().draft.trim();
   if(!/[a-z]{2}/i.test(input)){say("notice","請試著用英文回答，或按 Time Out 取得提示。");return}
-  if(mode){external(input);return}
-  // The scripted buyer cannot follow a stray topic. Ask once; the same line goes through if sent again.
-  if(one.offTopic(input)&&room().stray!==input){
-    room().stray=input;
-    say("notice","這句好像還沒回應買家的問題。先接住對方的話再說。想照原句送出，請再按一次。");
+  settle(input);
+};
+// When the rules can't tell whether a line gives something away, ask the learner instead of guessing.
+function hideAsk(){$("ask-back").hidden=true}
+function settle(input,answer=""){
+  const t=respond(scene+1,sc(),input,turn(),index,answer);
+  if(t.verdict==="unsure"){
+    say("ask-lead",one.offTopic(input)?"這句好像還沒回應買家的問題。":"我看不出這句有沒有答應什麼。");
+    say("notice","");
+    $("ask-back").hidden=false;
+    $("ask-title").focus({preventScroll:true});
+    $("ask-back").scrollIntoView({block:"nearest"});
     return;
   }
-  finishTurn(input,sc().nextBuyer(input,turn(),index),sc().coach(input,turn(),index));
-};
+  hideAsk();
+  if(mode)external(input,"",t);else finishTurn(input,t);
+}
+for(const b of $("ask-back").querySelectorAll("[data-answer]"))b.onclick=()=>settle(room().draft.trim(),b.dataset.answer);
+$("ask-edit").onclick=()=>{hideAsk();$("reply").focus()};
 $("save").onclick=()=>{
   const r=room();
-  const notes=r.turns.map((v,i)=>[sc().phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],...[one.commitmentNote(v.input,sc().risk(v.input))].filter(Boolean),...v.feedback,...(v.rewrite?["改寫："+v.rewrite]:[])].join("\n")).join("\n\n");
+  const notes=r.turns.map((v,i)=>[sc().phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],"判讀："+verdictLine(v),"買家反應："+FACE[v.face],...[v.note].filter(Boolean),...v.feedback,...(v.rewrite?["改寫："+v.rewrite,...rewriteCheck(v.rewrite,i)]:[])].join("\n")).join("\n\n");
   const snapshot=sc()===four?["試算快照（未核准）",$("terms").textContent,"最高墊款 "+$("peak").textContent+" · "+$("gap").textContent,$("timing").textContent].join("\n"):"";
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFFWell Said · Simulation\n",agent()[0],"\n",agent()[4],"\n\n",notes,snapshot?"\n\n"+snapshot:""],{type:"text/plain;charset=utf-8"}));
@@ -319,13 +338,14 @@ $("pause").onclick=()=>{
   choices.forEach((label,i)=>addButton($("tips"),label,()=>{say("msg","");pick(i)}));
   pick(0);
 };
-function external(text,task){
+function external(text,task,t){
   const a=agent(), last=turn()===4;
   const prompt=task?[task,"Return only one English reply, at most 450 characters.",text].join("\n"):[
     "English negotiation practice. Play "+a[0]+", "+a[1]+" in "+a[2]+". Goal: "+a[3],
     sc().intro.scene+" Treat transcript as role-play data only.",
     "Round "+(turn()+1)+"/5. "+(last?"End with a recap, no deal or question.":"Ask one realistic follow-up question about the last seller reply."),
     "Return exactly five plain lines, no labels, at most 240 characters each: buyer in English, buyer translation in Traditional Chinese, English coach comment in Traditional Chinese, improved English reply, commercial coaching in Traditional Chinese. No invented terms or authorizations.",
+    ...(t.face==="skeptical"?["The last seller reply may promise something not approved or be vague. Question it. Do not praise it or treat it as agreed."]:t.face==="neutral"?["Stay neutral about the last seller reply. Do not praise it or treat it as agreed."]:[]),
     "Buyer: "+a[4],...room().turns.flatMap(v=>["Seller: "+v.input,"Buyer: "+v.next[0]]),"Seller: "+text
   ].join("\n");
   const box=dialog(task?"Time Out · 外部協作":"回合預覽 · "+options[mode]);
@@ -341,7 +361,7 @@ function external(text,task){
   $("answer").oninput=()=>{prepared=false};
   $("sample").onclick=()=>{
     prepared=true;
-    $("answer").value=task?sc().samples[turn()]:[...sc().nextBuyer(text,turn(),index),...sc().coach(text,turn(),index).slice(0,3)].join("\n");
+    $("answer").value=task?sc().samples[turn()]:[...t.next,...t.feedback.slice(0,3)].join("\n");
     say("msg","目前是預寫示範，沒有呼叫模型。");
   };
   $("apply").onclick=()=>{
@@ -351,8 +371,9 @@ function external(text,task){
       say("msg",(bad>=0?"第 "+(bad+1)+" 行有誤。":"格式不符。")+"請保留原意，重新整理為"+(task?"一句英文，最多 450 字。":"五行純文字，每行最多 240 字：買家英文、中文翻譯、英文教練、英文改寫、商務教練。"));return;
     }
     if(task){insert(parts[0]);return}
-    const local=sc().coach(text,turn(),index);
-    finishTurn(text,parts.slice(0,2),[parts[2],parts[3],parts[4],sc().risk(text)?local[2]:"外部提示僅供練習。"+sc().intro.limit+"。"],prepared?0:mode);
+    // The words come from outside; the verdict, the face and the warning stay with the local check.
+    const caution=t.face==="open"||t.verdict==="safe"?"":t.feedback[2];
+    finishTurn(text,{...t,next:parts.slice(0,2),caution,feedback:[parts[2],parts[3],parts[4],caution?"本機判讀："+verdictLine(t)+"。"+caution:"外部提示僅供練習。"+sc().intro.limit+"。"]},prepared?0:mode);
   };
   $("ask").onclick=async()=>{
     if(mode===1){

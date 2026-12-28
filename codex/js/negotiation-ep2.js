@@ -41,6 +41,8 @@ export const firstDraft="Sorry, it’s not our fault. The shipping company was l
 export const intro={kicker:"PROBLEM SOLVING　 /　 02",title:"Late &amp; <em>Off-Color</em>",lead:"窗簾晚到五天，還有一批顏色不對。買家打來了，你先說什麼？",brief:"整批晚到五天，B 批有色差。先承認、查清事實，再提補救。",limit:"補償與新到貨日須另行核准",scene:"Curtain order arrived five days late; batch B shows a color difference. Compensation and new delivery dates are not approved."};
 export const intentWords=/抱歉|道歉|照片|批號|數量|換貨|補寄|空運|分批|補償|賠償|退款|折扣|書面|更新|計畫|原因/;
 
+// Owning the problem is the right first move here, so a full apology may open the first round.
+export const apologyOpens=true;
 const APOLOGY=/\b(?:sorry|apologi[sz]e|apologies|regret)\b/i;
 export function topic(s,i){
   if(/compensat|reimburs|refund|discount|credit|賠|補償|退款|折扣/i.test(s))return "authority";
@@ -54,10 +56,10 @@ export function topic(s,i){
 export function risk(s){
   return concedes(s) || promisesDate(s) || commits(s,/\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|are able to)\s+(?:give\b(?! (?:you )?(?:an? )?(?:written )?update)|offer(?! (?:you )?(?:an? )?(?:update|review))|refund|pay|cover|credit|compensate|reimburse|absorb|guarantee|promise)\b|\b(?:i|we)\s*(?:'ll|will|can)\s+(?:deliver|ship|send (?:you )?(?:the )?(?:replacement|panels|curtains|goods|order|shipment))\b[^.]*\b(?:by|on|before|within|tomorrow|today|next)\b|\b(?:(?:you'll get|you get|we owe you|you'll receive) a full refund|(?:a )?full refund (?:is approved|will be issued)|^full refund$|free of charge|at no cost|you'll get|you get|guaranteed|we agree|no problem|consider it done)\b/i);
 }
-export const blame=(s)=>/not our fault|isn't our fault|your fault|(?:shipping|forwarding|logistics) company(?:'s| was| is)|forwarder's fault|blame/i.test(s.replaceAll("’","'"));
-export const vague=(s)=>/try (?:our|my) best|as soon as possible|\basap\b/i.test(s)&&!/\b(?:by|on|within|before)\s+(?:\w+day|\d|the end|next|tomorrow|today)/i.test(s);
+export const blame=(s)=>/not our fault|isn't our fault|your fault|(?:shipping|forwarding|logistics) company(?:'s| was| is)|forwarder's fault|\byour (?:own )?(?:problem|mistake)\b|nothing to do with us|blame/i.test(s.replaceAll("’","'"));
+export const vague=(s)=>/try (?:our|my) best|as soon as possible|\basap\b|\bsoon\b(?! as)/i.test(s)&&!/how soon/i.test(s)&&!/\b(?:by|on|within|before)\s+(?:\w+day|\d|the end|next|tomorrow|today)/i.test(s);
 
-export function coach(s,i,b=0){
+export function coach(s,i,b=0,v={risk:risk(s),clear:!risk(s)}){
   const goal=topic(s,i);
   let [language,phrase,commercial]=guide[goal];
   const correction=/sorry for (?:the )?late\b/i.test(s)?"late 是形容詞。說 “sorry for the delay” 或 “sorry the shipment was late”。":
@@ -65,24 +67,24 @@ export function coach(s,i,b=0){
     /\bwe will try our best\b/i.test(s)?"“try our best” 沒有承諾任何事。改成具體動作，例如 “I’ll check … today.”":
     (b===2&&i===0&&!APOLOGY.test(s))?"對資深創辦人，第一句先正式致歉：“We sincerely apologize for the delay.”":language;
   if((b===1||b===5)&&i>=1&&!/\d|\b(?:one|two|three|four|five|six|seven|ten|friday|monday|tuesday|wednesday|thursday|week)\b/i.test(s))commercial="年輕接班人要數字：補上受影響片數或日期，對方才能安排。";
-  if(risk(s))return [/reimburse|pay|cover|refund|compensate/i.test(s)?"這句可能被當成付款承諾。用 request a review 說清楚你能做的事。":correction,"I can request a review, but I can’t confirm compensation or a new date today.","補償和到貨日都要核准；當場答應，買家會當成正式承諾。","先澄清權限，再談補救"];
+  if(v.risk)return [/reimburse|pay|cover|refund|compensate/i.test(s)?"這句可能被當成付款承諾。用 request a review 說清楚你能做的事。":correction,"I can request a review, but I can’t confirm compensation or a new date today.","補償和到貨日都要核准；當場答應，買家會當成正式承諾。","先澄清權限，再談補救"];
   if(blame(s))return [correction,"I understand the impact. Let me explain what happened and what we’re doing about it.","先別爭責任歸屬：買家只在乎影響和怎麼解決。","先承認，再解釋"];
   if(vague(s))return [correction,"I’ll confirm a date with our team and update you by Friday.","「盡快」沒有時間點，買家無法安排。給一個更新的時間。","給一個時間點"];
-  if(goal==="authority" && /\b(?:can’t|can't|cannot|not yet|need approval|subject to approval)\b/i.test(s))return ["你已保留核准空間。補上何時回覆，讓買家有時間點可等。","I’ll update you by Friday after our team reviews the claim.","補償仍待核准。再說明誰會審核、何時更新。","承諾回覆時間，補償仍待核准。"];
+  if(v.clear && goal==="authority" && /\b(?:can’t|can't|cannot|not yet|need approval|subject to approval)\b/i.test(s))return ["你已保留核准空間。補上何時回覆，讓買家有時間點可等。","I’ll update you by Friday after our team reviews the claim.","補償仍待核准。再說明誰會審核、何時更新。","承諾回覆時間，補償仍待核准。"];
   if(goal==="facts" && /photo|picture/i.test(s) && !/how many|number of|count|quantity/i.test(s)){
     return [correction,"Could you also confirm how many panels in batch B are affected?","已提到照片。再確認受影響片數，才能估算補換範圍。","B 批已知，先確認受影響片數。"];
   }
   return [correction,phrase,commercial,hints[Math.min(4,i+1)]];
 }
-export function nextBuyer(s,i,b){
-  if(i===4&&risk(s))return ["Please put that in writing. I will hold you to it.","請寫成書面。我會照這句話要求你們。"];
-  if(risk(s))return ["So that is a firm commitment? Has it been approved on your side?","所以這是正式承諾？你們內部核准了嗎？"];
+export function nextBuyer(s,i,b,v={risk:risk(s),open:mood(s,i,b)==="open"}){
+  if(i===4&&v.risk)return ["Please put that in writing. I will hold you to it.","請寫成書面。我會照這句話要求你們。"];
+  if(v.risk)return ["So that is a firm commitment? Has it been approved on your side?","所以這是正式承諾？你們內部核准了嗎？"];
   if(blame(s))return ["I don’t need excuses. I need to know how you’ll fix it.","我不需要藉口，我要知道你們怎麼解決。"];
   if(vague(s))return ["“As soon as possible” isn’t a date. When exactly?","「盡快」不是日期。到底是什麼時候？"];
-  if(i===4)return voice(2,b,4,mood(s,i,b)==="open")??["All right. I’ll wait for your written plan and decide after the inspection results.","好。我等你們的書面計畫，看完檢驗結果再決定。"];
-  if(i===3)return voice(2,b,3,mood(s,i,b)==="open")??["And if the replacement is late too, what happens then?","如果換貨也延誤了，那怎麼辦？"];
-  if(i===2)return b===4?["That fixes the panels, but what about the cost of the delay?","這解決了窗簾，但延誤造成的損失呢？"]:voice(2,b,2,mood(s,i,b)==="open")??["How soon could the replacement panels reach us?","換貨的窗簾最快多久能到？"];
-  if(i===1)return voice(2,b,1,mood(s,i,b)==="open")??["I’ll send the photos today. What caused the color difference?","我今天寄照片。色差是怎麼造成的？"];
+  if(i===4)return voice(2,b,4,v.open)??["All right. I’ll wait for your written plan and decide after the inspection results.","好。我等你們的書面計畫，看完檢驗結果再決定。"];
+  if(i===3)return voice(2,b,3,v.open)??["And if the replacement is late too, what happens then?","如果換貨也延誤了，那怎麼辦？"];
+  if(i===2)return b===4?["That fixes the panels, but what about the cost of the delay?","這解決了窗簾，但延誤造成的損失呢？"]:voice(2,b,2,v.open)??["How soon could the replacement panels reach us?","換貨的窗簾最快多久能到？"];
+  if(i===1)return voice(2,b,1,v.open)??["I’ll send the photos today. What caused the color difference?","我今天寄照片。色差是怎麼造成的？"];
   return buyers[b].slice(6);
 }
 // Face after the reply: unconvinced by promises, excuses, vague dates, or (for the founder) no apology first;

@@ -106,26 +106,27 @@ export function risk(s){
   return concedes(s) || accepts(s) || promisesDate(s) || commits(s,/\b(?:i|we)\s*(?:'ll|will|can|agree to|guarantee|promise|shall|are able to|confirm)\s+(?:give\b(?! (?:you )?(?:an? )?(?:written )?update)|offer\b(?! (?:you )?(?:an? )?(?:update|review))|lower|reduce|take (?:off|\d)|match|cut|ship|deliver|guarantee|promise|confirm (?:the )?(?:discount|date))|\b(?:guaranteed|you can have|you get|you'll get|deal!|we agree|consider it done)\b/i);
 }
 const asksAboutBidders=s=>/\bwho (?:else )?is bidding\b|\bother bidders?\b/i.test(s);
-export function coach(s,i){
+// v: the page's one verdict on this line {risk, open, clear}. Without it the scene judges the line itself.
+export function coach(s,i,b=0,v={risk:risk(s)}){
   const goal=topic(s,i);
   const [language,phrase,commercial]=guide[goal];
   const correction=/better than them\b/i.test(s)?'比較的是兩款產品。把 “better than them” 改成 “better than theirs”，再說明依據。':
     /\bgive you \d+% discount/i.test(s)?'discount 是可數名詞。這裡說 “give you a 10% discount”。':
     /\b(can|could|would) you please kindly/i.test(s)?"please 和 kindly 留一個就好，問句會更自然。":
     /\b(can't|cannot|no way)\b/i.test(s)?"拒絕後補上一個你能做的動作，例如 I can check…，讓對話持續。":language;
-  if(risk(s))return [correction,"I can request a review, but I can’t commit to a change yet.","買家可能把你的話當成正式承諾。下一句先澄清「可爭取」與「已核准」的差別。","先澄清權限，再談條件"];
+  if(v.risk)return [correction,"I can request a review, but I can’t commit to a change yet.","買家可能把你的話當成正式承諾。下一句先澄清「可爭取」與「已核准」的差別。","先澄清權限，再談條件"];
   if(asksAboutBidders(s))return ["可以問競標情況。若對方不方便透露名稱，改問比較基準。","Could you tell me how the bids compare on specifications and freight?","知道競爭者是誰，也不代表報價條件相同。先核對規格和運費。","不用追問供應商名稱，也能把價差問清楚。"];
   if(/better|quality/i.test(s)&&!/spec|test|sample|compar/i.test(s))return [correction,"I can’t offer a 10% discount, but could we compare the fabric specifications first?","只說品質好，買家很難向內部交代價差。先問對方用哪項規格比較，不要編造測試結果。","補一項可核對的依據"];
   return [correction,phrase,commercial,hints[Math.min(4,i+1)]];
 }
-export function nextBuyer(s,i,b){
-  if(i===4 && risk(s))return ["I’ll hold off on a decision until you confirm those terms in writing.","在你書面確認這些條件之前，我會暫緩決定。"];
-  if(risk(s))return ["Before I pass that on, is this approved or still subject to review?","在我轉告團隊之前，這已經核准了，還是仍待確認？"];
-  if(i===4)return voice(1,b,4,mood(s)==="open")??["Thank you. I’ll wait for written confirmation before making a decision.","謝謝。在做決定之前，我會等書面確認。"];
+export function nextBuyer(s,i,b,v={risk:risk(s),open:mood(s)==="open"}){
+  if(i===4 && v.risk)return ["I’ll hold off on a decision until you confirm those terms in writing.","在你書面確認這些條件之前，我會暫緩決定。"];
+  if(v.risk)return ["Before I pass that on, is this approved or still subject to review?","在我轉告團隊之前，這已經核准了，還是仍待確認？"];
+  if(i===4)return voice(1,b,4,v.open)??["Thank you. I’ll wait for written confirmation before making a decision.","謝謝。在做決定之前，我會等書面確認。"];
   if(asksAboutBidders(s))return ["I can’t share their names, but we can compare the offers. Which details do you need?","我不方便透露他們的名字，但可以比較報價。你需要哪些細節？"];
-  if(i===3)return voice(1,b,3,mood(s)==="open")??["What exactly will you check, and how will you get back to me?","你會確認哪些項目？要怎麼回覆我？"];
-  if(i===2)return voice(1,b,2,mood(s)==="open")??["If we adjust the terms, can you still guarantee the original shipping date?","如果調整條件，你還能保證原出貨日嗎？"];
-  if(i===1)return voice(1,b,1,mood(s)==="open")??["What would you need from us to reconsider the unit price?","重新討論單價前，你需要我們提供什麼？"];
+  if(i===3)return voice(1,b,3,v.open)??["What exactly will you check, and how will you get back to me?","你會確認哪些項目？要怎麼回覆我？"];
+  if(i===2)return voice(1,b,2,v.open)??["If we adjust the terms, can you still guarantee the original shipping date?","如果調整條件，你還能保證原出貨日嗎？"];
+  if(i===1)return voice(1,b,1,v.open)??["What would you need from us to reconsider the unit price?","重新討論單價前，你需要我們提供什麼？"];
   if(/quality|better/i.test(s))return reaction("quality",b)??["Every supplier says that. What exactly would I be paying more for?","每家供應商都這樣說。我多付的錢究竟買到什麼？"];
   if(topic(s,i)==="payment")return reaction("payment",b)??["Are you asking us to pay sooner? How would that affect the price review?","你的意思是要提早付款？這會如何影響價格審核？"];
   if(topic(s,i)==="volume")return reaction("volume",b)??["Would you base the review on our first order or our annual forecast?","你會依首單數量還是全年預估量評估？"];

@@ -236,3 +236,14 @@ dialog blockquote{background:#f0f5f9;color:#153753;padding:15px 19px;margin:15px
 .call-in{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:52px;margin:0 0 14px;padding:10px 16px;border-radius:16px;background:#16804f;color:#fff;text-decoration:none}
 .call-in b{font-size:1rem}.call-in span{font-size:.92rem}
 .call-in:focus-visible{outline:3px solid #f2ca80;outline-offset:3px}
+/* The page asks back when it can't tell whether a line gives something away */
+#ask-back{margin-top:14px;padding:14px 16px 8px;border-radius:12px;background:#fff6e4;color:#153a59}
+#ask-back[hidden]{display:none}
+#ask-lead{font-size:14px;line-height:1.6;margin:0}
+#ask-title{font-size:17px;line-height:1.5;margin:4px 0 12px;color:#123553;outline:none}
+.ask-options{display:grid;gap:8px}
+.ask-options button{min-height:46px;padding:10px 14px;text-align:left;font:inherit;font-size:15px;font-weight:600;color:#123553;background:#fff;border:1px solid #c9a86a;border-radius:10px;cursor:pointer}
+.ask-options button:hover{background:#fffaf0;border-color:#8c6420}
+#ask-back button:focus-visible{outline:3px solid #164d70;outline-offset:2px}
+#ask-edit{min-height:44px;padding:8px 2px;font:inherit;font-size:14px;color:#164d70;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
