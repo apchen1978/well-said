@@ -63,5 +63,200 @@
     "voice": "en-US-ChristopherNeural",
     "text": "363ea55b696d4d14fc02c88529f32ceb4ee9d185aa411d5eae42229f3014b879",
     "audio": "fb7b6b39c4fd84fee9edf5f942fa6f89a628efec13ae37d88b3e992e71853a3e"
+  },
+  "rahul-open": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "7eac3df76a068911816a5106435fe7ad61b835715e35bcdaa868137e1c33faa2",
+    "audio": "07e132d42508a0e70af961df10d3dd2f09314f4cd8428d5e8bd8ee67863b2016"
+  },
+  "rahul-0-stall": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "bc58ea327ca19506f1078bada908966189db7b8e1f6275721ba14b2d1a53a44e",
+    "audio": "4c12b5f8359af5dcfe823fa8b7e494b8d8b51966fb8f5e94d3c106ee493a681d"
+  },
+  "rahul-0-hold": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "48ea1d9c2f846207f870048182ec524402193aa8af1ebbce6c5c38eb22aeab70",
+    "audio": "f4a963397792230fe19d83a40123de84d97502914e81af4d226b32779dc542d8"
+  },
+  "rahul-0-say": {
+    "voice": "en-US-GuyNeural",
+    "text": "775ff4758d002a4541134f38316e7c8e5ffd94e14324b4912251b9efdb64e5ee",
+    "audio": "01490b02062d09402b906b2f3eae448fe446570b0aa1e3554d8091816bca915e"
+  },
+  "rahul-0-give": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "81e4b272cf3c4bc299ddbb72d9239ce73a18d258226d6973cc7bcf72afc6d46b",
+    "audio": "1435c2d1698addf62263ed8289dfbf3bdba4df23d5ccc3355d2861e0e8c869a4"
+  },
+  "rahul-1-give": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "1ed50d367f260e10ada0059ed53ad1680e05282b62eb34a604648ea113b4070f",
+    "audio": "12fed92b16196e19db681f86eda3dc5f7fa0bf9e74b047ee01b25d3055b0f1a8"
+  },
+  "rahul-1-stall": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "ca2e37693a0068be3fbfa996ddd9073185a98eaada63359ce11b7a1638eddd12",
+    "audio": "417a71abb0dbd6b59854952c5add6dbe2e85292ec836eef876f4ed4e988512ea"
+  },
+  "rahul-1-hold": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "21c1d4124da3a980186cc586daff1d88a1dddb699c5e336abb38fd9f31a1e9d4",
+    "audio": "58dce6466d1b2eb90d6c6088385949c39a87274a1fb5f932e803fa88b6573487"
+  },
+  "rahul-1-say": {
+    "voice": "en-US-GuyNeural",
+    "text": "9e1b66c14eb3c1356e95ed906ee446fe4bb723261a93c165a150eb7fa7067873",
+    "audio": "df231f26a11b6740f63f1c6a621ac2f43773b6289817b4ce85fa154991865844"
+  },
+  "rahul-2-hold": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "3de5524dd872d38ffc5de9443bb1d73ebd0041b9c79f7507e476e7a2f467e72a",
+    "audio": "d5b35826d705c1875e2004a87583a054fd39e974a7256368aeee125deee0b257"
+  },
+  "rahul-2-say": {
+    "voice": "en-US-GuyNeural",
+    "text": "443cefc38feea119e3d4472d913295054d1d3749c44e3a7161e36581519b7e9e",
+    "audio": "05173f8026d7a35cefff56c11a3d2e4afee3aae7c323b9c102daad341a497f8b"
+  },
+  "rahul-2-give": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "fde50b8e27af2f4167c8d5eb318df3f9865344ae2b515f2b95ed35df12c288ca",
+    "audio": "e62d01a38aa8bd49fdae2a3cf85259217ef1eefe33f48ab35992b7dcf1597f09"
+  },
+  "rahul-2-stall": {
+    "voice": "en-IN-PrabhatNeural",
+    "text": "cc222ad4057d22dbb1a13880a45f08896c2b11c7919205d5c800af025ff95d49",
+    "audio": "8dbf5e2b6aa71ccbc7b40168754f326e497b153716f430d8a04a973607eb2fc8"
+  },
+  "thandiwe-open": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "d72bfd3ba40f2f2bac22d4bb7109e0f54ddaea661fdecf9c390fdf4444ab1b1b",
+    "audio": "6baa053a92471832f83b06aaae0ac9f69c50ea741f55a8db4a6d1bbd245803a4"
+  },
+  "thandiwe-0-hold": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "b2f8b78dbb2fd28262b20be3ab3355afbd2b08af6e58741bb1f86f7879a4761b",
+    "audio": "cd43179a366edcc38e869f301204664c52018f36fe729fe35796caa62c23e956"
+  },
+  "thandiwe-0-say": {
+    "voice": "en-US-GuyNeural",
+    "text": "02178eb8e88ac8ac63be0a58527bb70a0a6062ef948075726f4dcd2a268986c8",
+    "audio": "cdb02edc3179e9e3f755d044eb71035e09a216757e3cdee8ceb0aaa717ed6238"
+  },
+  "thandiwe-0-give": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "2d4f53c07f77a9f2c7107b99ef34ad15edc85e8421249a5c03a4234fe1c18769",
+    "audio": "f8e10e296e02410f68bf21e3379f860365d3472880ec946640892b9ffae86371"
+  },
+  "thandiwe-0-stall": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "261bf67d9c87c6e71c294b1ce049d77755d84e46bb14d82bb49e12f4152a5ee6",
+    "audio": "ffabcb4cf2e63a2f95010f8e33bc531fc1e677bf893ecfbf95cd807ea90502f9"
+  },
+  "thandiwe-1-stall": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "ef7a6c43161e9c9872f96fc7670d4846d911b75d9d87e4eba8da152590d59234",
+    "audio": "9d0f985af05b966a15cefce776bb9e5d987e47cffab053ea5abf153e3a78868b"
+  },
+  "thandiwe-1-hold": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "aa1a067894f5f1fa99a4e4ff09945de9dd9c321963fbd381c3f687b4c92949d7",
+    "audio": "2113af2b2d7f2497e9403bfad1318df61a0b79c6db6b716f59b214b20d4ef56c"
+  },
+  "thandiwe-1-say": {
+    "voice": "en-US-GuyNeural",
+    "text": "d5a6b6b18e1cc4d7ea993b496022eb65b1b3ac038a8020fa56e634229030f442",
+    "audio": "51d7fc41862e87a117613a9c5ae7944276c47c23ff3d18abfa186a1ea6f4ef01"
+  },
+  "thandiwe-1-give": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "e47b32459635a72c9bc58b717468c6a2c888124eb6e982548d65e40f452f69ed",
+    "audio": "116ecbcf83173f92f5a2d3d43deb10da50093f9cecb88a27376f8f4bb0bb7baa"
+  },
+  "thandiwe-2-give": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "bd9ae261cce9ed3e8238f80bccb2f61dd5e3e17801625ca4bc2f3d20e33465ba",
+    "audio": "d56a1ab8e2abb56ba613121476df08168c5ff81f559b99c4c7c0ac187abacbbe"
+  },
+  "thandiwe-2-stall": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "4368d044ed135f86e292b6987252ffe6fd5ce281cf6b6cc859d578b6ba8876eb",
+    "audio": "09976f6e34022a51c225a9eab0bd16581908961accad3c6bccf5559c5cea4200"
+  },
+  "thandiwe-2-hold": {
+    "voice": "en-ZA-LeahNeural",
+    "text": "de150de7760931d1353e5a70374776e3b277d55268fc215d6af3635b46478458",
+    "audio": "9838138e55c5ebdfe5247ba15b0e53001d83d4db4fdaa0a98122d7b9e36980d4"
+  },
+  "thandiwe-2-say": {
+    "voice": "en-US-GuyNeural",
+    "text": "22feba7b1185da0b4c4b002598b2f4df1e1403c2eb3c50625a26a1889b4a41c2",
+    "audio": "0155e53f61ccac4191015b5cef6dfdcfe0b7834f5dce6891f6e60a79f9b9d99c"
+  },
+  "charlotte-open": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "9e238929adc1071435779668a3c62e166e912169d3552b6f5788c8edb62eab2d",
+    "audio": "567b47b2b3d27b2553ab2c09b55e77c61a4644b73f6b89736a025d75fb688546"
+  },
+  "charlotte-0-give": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "9d1c4646b58bfc15d95df002ce5d054eff4e79e164d8c9915f0d116ca5ae15b2",
+    "audio": "9a8520d7d38a6327066f25d4489fb0169385f9a080ef2862aa6129fcf6f0f28c"
+  },
+  "charlotte-0-stall": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "1f4f671726f0a9bc592d03f734e9f2a17944f75136bcee53300f6b7964324bfe",
+    "audio": "e67a8d4ffb59a0316556e766f6f816ace55d5b92b41b1a08e89e0a163563c741"
+  },
+  "charlotte-0-hold": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "9b1ca259f50cf4e42821bdd425488a52c594e6b7f42a250b5a64a91f34731103",
+    "audio": "3895660913874150d39f81230345529993617a002a7391f7465d2504059aba01"
+  },
+  "charlotte-0-say": {
+    "voice": "en-US-GuyNeural",
+    "text": "904fa891029151f8955797e049727daf650dcff446e4843dc95aa67499d07118",
+    "audio": "0b435dcba95d5f9a0554d30b22659fb8e1287cd7474b5ff28add1aaf876b5c94"
+  },
+  "charlotte-1-hold": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "729b58f6062c9db6a1951c2c337445e7074d4484a10d26b54a8eca0bd545e23b",
+    "audio": "de3f09b81c4bdc68e564ec005d470f9f8b723b786888c97a2b0fec1fa889cdb5"
+  },
+  "charlotte-1-say": {
+    "voice": "en-US-GuyNeural",
+    "text": "bd2a7eb4f78c150874b89149c94433573a3105b15e36d1846e41131bd1e90741",
+    "audio": "dc5ae0a217db877730d12eb69f71df567840b437c6610eb44bed9819fc684262"
+  },
+  "charlotte-1-give": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "ccfbe6e20149027663f3021d16e2de04848fb4c657ad5c7ad87183152d1f759f",
+    "audio": "1d781a34b9e7feefafaeac6d78322a147a3fd37ef9ef5018800fcc2e7f909653"
+  },
+  "charlotte-1-stall": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "0dcc40e7209de3b732ba08b32b51f91bbe70f5cdf33570e71c0be3f2571c3804",
+    "audio": "d13c3e77063200ed79a34c2fe522b69d1cb72907ed2a078a6c6ce874bdeca279"
+  },
+  "charlotte-2-stall": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "4c9a19b76ab64ddb71dc5d351925f02557253a2dd43b69601c47695548af6d22",
+    "audio": "46993b22363ccc83bdac9f967d42a0c3b8c4e28ac9bfcaa8d241b787ca2c1967"
+  },
+  "charlotte-2-give": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "ba3eb6907177860e29056659ab7272b11f268c1e3574e707d43c78b3915e85a9",
+    "audio": "25b388a9d68e5381045748cfff890dac4b80840419748a09e8e70cf91d11f595"
+  },
+  "charlotte-2-hold": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "dd1dfe6b68b2abfaa347b74294660b1a5846f55e98c1e373a9dba36547026929",
+    "audio": "867362e1273b976543837d85267f67bcdd064da17db6f2cb367a269605ec3f08"
+  },
+  "charlotte-2-say": {
+    "voice": "en-US-GuyNeural",
+    "text": "a87d15c525c5ac3e7f225f0ae727c203d8530315a2801d6b2d390695156d19df",
+    "audio": "0a3d1c2e3d1434c7e61913a24f82b51eeeacdc9740c64aabe9a00d9d0b8d9b68"
   }
 }

@@ -1125,6 +1125,7 @@ function renderHome(keepGroups = false) {
     </section>
     ${homeChapters()}
     ${studioLink}
+    <a class="buyer-call-link" href="buyer-call.html">☎ 四位買家來電，當場用英文回答 <span aria-hidden="true">→</span></a>
     ${courseHomeHtml()}
     ${resumeCardHtml(progressNow(), progressCtx())}
     ${homeNav(dueQuestions.length, focus)}

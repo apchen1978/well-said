@@ -75,3 +75,7 @@
 .call-practice-link { display:flex; align-items:center; min-height:44px; padding:8px 16px; margin:6px 0 12px; color:var(--ink, #123a4c); text-decoration:none; font-size:.9rem; font-weight:650; }
 .call-practice-link:hover { text-decoration:underline; }
 .call-practice-link:focus-visible { outline:2px solid #b87342; outline-offset:3px; }
+
+/* Under the studio card: the same buyers, by phone */
+.buyer-call-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; margin: 12px 0 6px; padding: 10px 16px; border-radius: 14px; background: var(--key-soft); color: var(--key-soft-ink); font-weight: 700; text-decoration: none; box-shadow: 0 3px 0 var(--key-soft-lip); }
+.buyer-call-link:active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
