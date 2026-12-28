@@ -65,6 +65,9 @@ export default async function cityTape(page, baseURL, id, width, snapshot=async(
       await snapshot("turn");
     }
     await record(670+i*160);
+    const core=own.filter(n=>expected[n].part===undefined);
+    if (i+1<core.length)check(await progress()===previous,"partial recording must not count");
+    if (i+1===core.length)check(JSON.parse(await progress()).done.includes(id),"credit before optional encore");
     await click("next");
   }
   const download=page.locator(".ct-download");
@@ -132,7 +135,9 @@ export default async function cityTape(page, baseURL, id, width, snapshot=async(
   check(await released(),"mic on in background");
   await click("exit");
   await click("leave");
-  check(await progress()===previous,"tape changed progress");
+  const done=JSON.parse(await progress()).done;
+  const expectedDone=new Set([...(JSON.parse(previous)?.done||[]),id]);
+  check(done.length===expectedDone.size && done.every(key=>expectedDone.has(key)),"complete tape credits one lesson");
   check(!errors.length,errors.join(", "));
   return info;
 }

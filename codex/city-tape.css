@@ -136,3 +136,12 @@ dialog.ct.ct-quick {margin:auto;max-width:calc(100vw - 20px)}
 dialog.ct.ct-quick .ct-status {color:var(--sea);line-height:1.5}
 .ct-quick[data-screen=turn] .ct-art {height:clamp(88px,13vh,120px)}
 .ct-quick .ct-controls [data-ct=station] {flex-basis:100%}
+
+.ct .ct-body .ct-earned {margin:8px 0;padding:10px 12px;border:1px solid var(--sea);border-radius:12px;color:var(--sea);font-weight:700}
+.ct .ct-rule {font-size:.93rem;color:var(--secondary)}
+.ct .ct-body .ct-checks {min-width:0;border:0;border-top:1px solid var(--rule);padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:0 12px}
+.ct-checks legend {font-size:.92rem;padding-right:10px;color:var(--secondary)}
+.ct-checks label {display:flex;align-items:center;gap:5px;font-size:.91rem;min-height:44px}
+.ct-checks input {width:17px;height:17px;margin:0;accent-color:var(--sea)}
+.ct-quick [data-ct=compare] {flex-basis:100%}
+.ct-quick .ct-prompt p[lang=en]{font:1.4rem/1.35 var(--book)}

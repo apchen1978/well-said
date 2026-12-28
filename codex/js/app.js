@@ -293,9 +293,10 @@ const app = document.getElementById("app");
 // Where on the home page the visitor last left from, so "← 回上一層" can return there.
 let homeSpot = null;
 // The HTML shell already paints this illustration and title before modules load.
+const homePaths = app.querySelector(".learning-paths").outerHTML;
 let firstCover = takeFirstCover();
 const homeHero = firstCover?.markup ?? app.querySelector(".cover-page")?.outerHTML ?? "";
-const studioLink = app.querySelector(".negotiation-feature")?.outerHTML ?? "";
+const studioLink = app.querySelector("#studio-entry")?.innerHTML ?? "";
 
 window.addEventListener("pageshow",e=>{
   if(e.persisted && app.querySelector(".home-header"))renderHome(true);
@@ -460,6 +461,12 @@ function init() {
   document.getElementById("open-tips")?.addEventListener("click", () => renderTips());
   if (!renderCourseRoute(app) && !renderGalleryLesson()) renderHome();
   firstCover = null;
+  app.classList.remove("first-paint");
+  document.documentElement.classList.remove("route-pending");
+  if (location.hash === "#business") document.getElementById("business")?.scrollIntoView({behavior:"instant"});
+  const pending = app.dataset.pendingPath;
+  delete app.dataset.pendingPath;
+  if (pending && !location.hash) app.querySelector(`.learning-paths [data-action="${pending}"]`)?.click();
   initMotion(app);
   // Back / forward between course pages and home.
   window.addEventListener("popstate", () => {
@@ -485,7 +492,7 @@ async function loadPractice() {
     }
     bank = data;
   } catch {
-    const pending = app.querySelector("#practice-pending, #skim-pending");
+    const pending = app.querySelector("#practice-pending");
     if (pending) pending.innerHTML = '練習資料暫時無法取得。 <button class="btn" data-action="retry-practice">重新連線</button>';
     return false;
   }
@@ -495,8 +502,6 @@ async function loadPractice() {
   wrongQueue = store.get(KEY_WRONG_QUEUE, {});
 
   // Only fill the waiting panel. A learner may already have opened a lesson.
-  const skim = app.querySelector("#skim-pending");
-  if (skim) skim.outerHTML = readingSkimHtml();
   const pending = app.querySelector("#practice-pending");
   if (pending) {
     const review = reviewQueue();
@@ -738,7 +743,7 @@ function goToPosition(position) {
   } else if (kind === "ultimate") {
     renderUltimate();
     unitBanner(position.unit);
-    focusItem(app.querySelectorAll(".eve-q")[position.item]);
+    focusDailyQuestion(position.item);
   } else if (kind === "tone") {
     stopTimer(); audio.stop(); renderToneCalibration(app, true, position.item);
     unitBanner(position.unit);
@@ -754,7 +759,7 @@ function goToPosition(position) {
 function resumeUltimate() {
   const here = unitPosition(progressNow(), "ultimate");
   unitBanner("ultimate");
-  if (here && here.item > 0) focusItem(app.querySelectorAll(".eve-q")[here.item]);
+  if (here && here.item > 0) focusDailyQuestion(here.item);
   recordProgress({ unit: "ultimate", n: app.querySelectorAll(".eve-q").length });
 }
 function businessStartScene(level) { return unitPosition(progressNow(), businessUnitId(level))?.lesson ?? "greeting"; }
@@ -1118,11 +1123,7 @@ function renderHome(keepGroups = false) {
   app.classList.toggle("home-focus", focus);
   app.innerHTML = `
     <header class="home-header">${homeHero}
-      <nav class="learning-paths" aria-label="選擇學習目的">
-        <button type="button" data-action="toggle-calls" aria-controls="home-speaking" aria-expanded="false"><span class="path-index">01 · CALLS</span><strong>來電練習</strong><small>每日來電與接機</small></button>
-        <button type="button" data-action="course-hub"><span class="path-index">02 · LEARN</span><strong>系統學習</strong><small>課程地圖 <span aria-hidden="true">→</span></small></button>
-        <a href="./negotiation.html"><span class="path-index">03 · WORK</span><strong>商務實戰</strong><small>談判・客戶對話</small></a>
-      </nav>
+      ${homePaths}
     </header>
     <section class="home-speaking" id="home-speaking" aria-label="來電練習" hidden>
       ${callCardHtml()}
@@ -1143,7 +1144,19 @@ function renderHome(keepGroups = false) {
       <p class="muted">聽四種口音，讀郵件和公告。每段都有中英對照和解說，隨時可以停下來。</p>
       <button class="btn primary" data-action="ultimate">開始今日精選</button>
     </section>
-    <header class="learning-group" id="business-path"><h2>商務英文 <span lang="en">Business English</span></h2><p>需要和客戶或同事用英文溝通？先學情境用語，再練說寫、開會和調整語氣。</p>
+    <header class="learning-group" id="business-path">
+      <div id="business" class="work-moments">
+        <p class="section-kicker">BUSINESS ENGLISH　/　商務英文</p>
+        <h2>今天遇到什麼狀況？</h2>
+        <div class="work-choices">
+          <a href="./negotiation.html?ep=1"><b>客戶要我降價</b><small lang="en">Negotiate a discount</small></a>
+          <a href="./negotiation.html?ep=4"><b>對方要 90 天帳期</b><small lang="en">Discuss payment terms</small></a>
+          <button type="button" data-action="work-scene" data-scene="order"><b>客戶在催交期</b><small lang="en">Give a delivery update</small></button>
+          <a href="./negotiation.html?ep=2"><b>客戶投訴色差</b><small lang="en">Handle a colour complaint</small></a>
+          <a href="./negotiation.html?ep=3"><b>買家要求免費寄樣</b><small lang="en">Agree on sample costs</small></a>
+          <button type="button" data-action="work-scene" data-scene="meeting"><b>開會要確認細節</b><small lang="en">Clarify the details</small></button>
+        </div>
+      </div>
       <div class="row">
         <button class="btn small" data-action="home-jump" data-target="nav-business">01 商務日常</button>
         <button class="btn small" data-action="home-jump" data-target="nav-sw">02 說與寫</button>
@@ -1582,19 +1595,33 @@ function ultLessonHtml(lesson) {
 function renderUltimate() {
   stopTimer(); audio.stop();
   const tips = ULT_DAY_TIPS.map((t) => `<li><b>${esc(t.en)}（${esc(t.zh)}）</b><br>${esc(t.tip)}<br><span class="zh-line" lang="zh-Hant">${esc(t.tipZh)}</span></li>`).join("");
-  const sections = ULT_PARTS.map((part) => {
+  // Keep whole question groups together and keep their original resume indices.
+  const blocks = ULT_PARTS.flatMap(part => part.minutes <= 5 ? [part] :
+    part.items.map((item,i) => ({...part, items:[item], minutes:Math.ceil(part.minutes/part.items.length),
+      title:part.title+" ("+(i+1)+"/"+part.items.length+")"})));
+  const sections = blocks.map((part,index) => {
     const items = part.items.map((item) => {
       if (item.kind === "lesson") { const lesson = LESSONS.find((x) => x.id === item.id); return lesson ? ultLessonHtml(lesson) : ""; }
       const group = groupById(item.id);
       return group ? eveGroupHtml(group, group.questions.map((q) => q.id)) : "";
     }).join("");
     const tipList = part.tips.map(([en, zh]) => `<li>${esc(en)}<br><span class="zh-line" lang="zh-Hant">${esc(zh)}</span></li>`).join("");
-    return `<section class="eve-section"><h2>${esc(part.title)} <span class="muted">· 約 ${part.minutes} 分</span></h2>${EXAM_PREP_UI ? `<p class="notice"><b>${esc(part.direction.en)}</b><br><span lang="zh-Hant">${esc(part.direction.zh)}</span></p><div class="eve-guide"><p><b>Tips</b></p><ul>${tipList}</ul></div>` : ""}${items}</section>`;
+    return `<section data-daily-section="${index}" class="eve-section" hidden><h2>${esc(part.title)} <span class="muted">· 約 ${part.minutes} 分</span></h2>${EXAM_PREP_UI ? `<p class="notice"><b>${esc(part.direction.en)}</b><br><span lang="zh-Hant">${esc(part.direction.zh)}</span></p><div class="eve-guide"><p><b>Tips</b></p><ul>${tipList}</ul></div>` : ""}${items}</section>`;
   }).join("");
   app.innerHTML = `<section class="card"><p class="section-kicker">DAILY PICK · 今日精選</p><h1>今日精選（約 ${ultimateMinutes()} 分鐘）</h1><p>${esc(ULT_INTRO_EN)}</p><p class="zh-line" lang="zh-Hant">${esc(ULT_INTRO_ZH)}</p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
     ${EXAM_PREP_UI ? `<section class="card eve-tips"><h2>考試當天的 6 個 tips <span class="muted">· 約 3 分</span></h2><ol>${tips}</ol></section>` : ""}
+    <nav class="card listening-desk" aria-label="今日精選分段">
+      <label for="daily-section">一次練一段 · 約 2–5 分鐘</label>
+      <select id="daily-section">${blocks.map((part,i)=>`<option>${i+1}. ${esc(part.title)} · ${part.minutes} 分鐘</option>`).join("")}</select>
+      <div class="listen-nav"><button class="btn" id="daily-prev">← 上一段</button><button class="btn" id="daily-next">下一段 →</button></div>
+    </nav>
     ${sections}
     <section class="card"><p>今天就到這裡。That is enough for today.</p><div class="row"><button class="btn primary" data-action="home">回首頁</button></div></section>`;
+  const menu=app.querySelector("#daily-section");
+  menu.onchange=()=>showDailySection(menu.selectedIndex);
+  app.querySelector("#daily-prev").onclick=()=>showDailySection(menu.selectedIndex-1);
+  app.querySelector("#daily-next").onclick=()=>showDailySection(menu.selectedIndex+1);
+  showDailySection(0);
   window.scrollTo(0, 0);
 }
 let currentPackId = null;
@@ -1627,19 +1654,70 @@ function listeningCard(lesson, index, fromGallery = false) {
   return `<article class="card lesson-card"><p class="section-kicker">LESSON ${index + 1} · ${esc(lesson.accent)}</p><h2>${esc(lesson.title)}</h2>${lesson.image ? `<img class="question-image" src="${esc(lesson.image)}" alt="Part 1 練習照片">` : ""}<audio controls preload="none" src="${esc(lesson.audio)}" data-lesson-audio="${esc(lesson.id)}">此瀏覽器無法播放音檔。</audio><div class="row"><button class="btn small" data-action="lesson-retry" data-lesson="${esc(lesson.id)}">重新載入並播放</button><span class="muted lesson-status" role="status"></span></div><details><summary>查看中文概要</summary><p>${esc(lesson.summary)}</p></details><details><summary>查看英文逐字稿</summary><p lang="en" style="white-space: pre-line">${esc(lesson.transcript)}</p></details>${lesson.transcriptZh ? `<details><summary>查看中文逐字稿</summary><p lang="zh-Hant" style="white-space: pre-line">${esc(lesson.transcriptZh)}</p></details>` : ""}<details><summary>實用片語</summary><ul>${lesson.phrases.map(([phrase, meaning]) => `<li><b lang="en">${esc(phrase)}</b> · ${esc(meaning)}</li>`).join('')}</ul></details>${lessonQuizHtml(lesson)}${stop && !fromGallery ? galleryLink(stop, "zh") : ""}</article>`;
 }
 
-function renderLessons(jumpToSkim = false) {
+function renderLessons() {
   stopTimer(); audio.stop();
-  app.innerHTML = `<section class="card"><p class="section-kicker">LISTENING LESSONS</p><h1>聽力小課程</h1><p>先聽錄音，再展開概要與逐字稿。錄音可重播；內容為本站原創，使用合成語音。共 ${LESSONS.length} 段，美式、英式、澳洲、加拿大口音都有。</p><label class="muted"><input type="checkbox" id="lesson-auto" checked> 播完自動接著播下一段（適合在車上連續聽）</label><p><button type="button" class="btn small" data-action="skim-jump">跳到最下面：Part 5、6、7 快速過一遍 ↓</button></p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
-    ${LESSONS.map((lesson, index) => listeningCard(lesson, index)).join('')}${bank ? readingSkimHtml() : '<p id="skim-pending" role="status">正在準備閱讀練習…</p>'}`;
-  if (!bank) setTimeout(preparePractice, 0);
-  const lessonAudios = [...app.querySelectorAll("audio[data-lesson-audio]")];
-  lessonAudios.forEach((el, i) => el.addEventListener("ended", () => {
-    const next = lessonAudios[i + 1];
-    if (!document.getElementById("lesson-auto")?.checked || !next) return;
-    next.scrollIntoView({ block: "center" });
-    next.play().catch(() => {});
-  }));
+  const today = new Date();
+  const pick = Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()) / 86400000) % LESSONS.length;
+  app.innerHTML = `<section class="card listening-desk">
+    <p class="section-kicker">LISTENING　/　聽力小課程</p>
+    <h1>今天想聽哪一段？</h1>
+    <label for="listen-choice">選一課 · 共 ${LESSONS.length} 課，使用合成語音</label>
+    <select id="listen-choice">${LESSONS.map((l,i)=>`<option value="${i}">${i===pick?"今日推薦 · ":""}${i+1}. ${esc(l.title)}（${esc(l.accent)}）</option>`).join("")}</select>
+    <div class="listen-nav"><button class="btn" id="listen-prev">← 上一課</button>
+      <button class="btn" id="listen-today">今日推薦</button><button class="btn" id="listen-next">下一課 →</button></div>
+    <label><input type="checkbox" id="lesson-auto" checked> 播完自動接著播下一課</label>
+    </section><div id="listen-stage" aria-live="polite"></div>
+    <div class="row"><button class="btn" data-action="home">回首頁</button>
+      <button class="btn" data-action="skim-jump">閱讀速練 · Part 5–7</button></div>`;
+  const list = app.querySelector("#listen-choice");
+  const stage = app.querySelector("#listen-stage");
+  const prev = app.querySelector("#listen-prev");
+  const next = app.querySelector("#listen-next");
+  const auto = app.querySelector("#lesson-auto");
+  const visited = new Map();
+  function show(index, autoplay = false) {
+    if (!stage.isConnected || !LESSONS[index]) return;
+    stage.querySelector("audio")?.pause();
+    list.selectedIndex = index;
+    prev.disabled = index === 0;
+    next.disabled = index === LESSONS.length - 1;
+    if (visited.has(index)) stage.replaceChildren(visited.get(index));
+    else {
+      stage.innerHTML = listeningCard(LESSONS[index], index);
+      visited.set(index, stage.firstElementChild);
+    }
+    const player = stage.querySelector("audio");
+    player.onended = () => {
+      if (player.isConnected && auto.checked && !next.disabled) show(index + 1, true);
+    };
+    if (autoplay) player.play().catch(() => {
+      player.closest(".lesson-card").querySelector(".lesson-status").textContent = "請按播放鍵，繼續聽下一課。";
+    });
+  }
+  list.onchange = () => show(list.selectedIndex);
+  prev.onclick = () => show(list.selectedIndex - 1);
+  next.onclick = () => show(list.selectedIndex + 1);
+  app.querySelector("#listen-today").onclick = () => show(pick);
+  show(pick);
   window.scrollTo(0, 0);
+}
+
+function showDailySection(index) {
+  const sections = [...app.querySelectorAll("[data-daily-section]")];
+  if (!sections[index]) return;
+  sections.forEach((el,i)=>{
+    el.hidden = i!==index;
+    if (el.hidden) el.querySelectorAll("audio").forEach(player=>player.pause());
+  });
+  app.querySelector("#daily-section").selectedIndex = index;
+  app.querySelector("#daily-prev").disabled = index === 0;
+  app.querySelector("#daily-next").disabled = index === sections.length-1;
+}
+function focusDailyQuestion(index) {
+  const question = app.querySelectorAll(".eve-q")[index];
+  if (!question) return;
+  showDailySection(Number(question.closest("[data-daily-section]").dataset.dailySection));
+  focusItem(question);
 }
 
 function flashRender() {
@@ -2743,8 +2821,11 @@ app.addEventListener("click", async (e) => {
     case "level-start":
       startLearning("beginner");
       break;
+    case "work-scene":
     case "first-scene":
-      guidedBusinessLevel = selectedEntryLevel();
+      guidedBusinessLevel = d.action === "work-scene"
+        ? (selectedBusinessLevel() === "beginner" ? "beginner" : "intermediate")
+        : selectedEntryLevel();
       businessSceneId = d.scene;
       renderBusinessPage();
       recordProgress({ unit: businessUnitId(guidedBusinessLevel), lesson: d.scene });
@@ -3104,8 +3185,13 @@ app.addEventListener("click", async (e) => {
       recordProgress({ unit });
       break;
     }
-    case "reading-skim": renderLessons(); setTimeout(() => document.getElementById("reading-skim")?.scrollIntoView(), 80); break;
-    case "skim-jump": document.getElementById("reading-skim")?.scrollIntoView(); break;
+    case "reading-skim":
+    case "skim-jump":
+      stopTimer(); audio.stop();
+      app.querySelector("audio[data-lesson-audio]")?.pause();
+      app.innerHTML = `<div class="row"><button class="btn" data-action="lessons">聽力小課程</button><button class="btn" data-action="home">回首頁</button></div>${readingSkimHtml()}`;
+      window.scrollTo(0,0);
+      break;
     case "eve-pick": {
       evePick(d);
       if (app.querySelector(".section-kicker")?.textContent.includes("DAILY PICK")) {

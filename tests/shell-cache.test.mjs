@@ -6,7 +6,7 @@ const worker = readFileSync(new URL("../codex/sw.js", import.meta.url), "utf8");
 const shell = [...worker.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 
 test("install precache is the app shell and data, not photos or speech files", () => {
-  assert.match(worker, /const CACHE = "toeic950-codex-v243"/);
+  assert.match(worker, /const CACHE = "toeic950-codex-v245"/);
   for (const file of ["ai-guide.css","js/ai-guide.js"]) assert.ok(shell.includes(file), file);
   for (const file of ["js/radar-terms.js","js/radar-briefs.js","js/buyers.js","js/buyer-table.js","mia.html","mia.css","js/mia.js","js/mia-bridge.js","js/mia-engine.js","negotiation.html","negotiation.css","js/negotiation.js","js/negotiation-rules.js"]) assert.ok(shell.includes(file), file);
   assert.match(worker, /const files = SHELL\.map\(.*cache: "no-cache"/);
@@ -58,14 +58,21 @@ test("the first paint shows the home illustration and updates do not interrupt a
   assert.match(worker, /await cache\.addAll\(files\);\s+await self\.skipWaiting\(\)/);
 });
 
-test("signature negotiation entrance is present on the initial home shell and points to the studio", () => {
+test("the first paint keeps the same three routes and business links reach all negotiation scenes", () => {
   const page = readFileSync(new URL("../codex/index.html", import.meta.url), "utf8");
   const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
-  assert.match(page, /class="negotiation-feature" href="\.\/negotiation\.html"/);
+  assert.match(page, /class="learning-paths"/);
+  assert.match(page, /<template id="studio-entry">\s*<a class="negotiation-feature" href="\.\/negotiation\.html"/);
   assert.match(page, /商務談判實戰室/);
-  assert.match(app, /class="btn primary small negotiation-shortcut" href="\.\/negotiation\.html"/);
+  assert.ok(app.includes("${studioLink}"));
   const css = readFileSync(new URL("../codex/styles.css", import.meta.url), "utf8");
   assert.match(css, /\.negotiation-feature:focus-visible/);
+  assert.match(page, /href="#business"/);
+  assert.match(app, /id="business"/);
+  assert.match(app, /class="btn primary small negotiation-shortcut" href="\.\/negotiation\.html"/);
+  assert.ok(app.includes("${homePaths}"));
+  for(const ep of [1,2,3,4])assert.ok(app.includes("negotiation.html?ep="+ep));
+  assert.equal((app.match(/data-action="work-scene"/g)||[]).length,2);
   for (const suffix of ["", "-480"]) {
     const bytes = readFileSync(new URL(`../codex/images/life-london-cafe${suffix}.webp`, import.meta.url));
     assert.equal(bytes.toString("ascii", 0, 4), "RIFF");

@@ -3,7 +3,7 @@ import { encores, encoreRecording } from "./city-encores.js";
 import {mountPitchClock} from "./pitch-clock.js";
 import {cityRecord, cityName, guideButton, openGuide, stamp} from "./city-guide.js";
 import { chapters, lessons, cities, cityHash, cityImage, cityOf, cityLessons, conversationRole, conversationLocale, conversationRecording } from "./conversations.js";
-import { progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
+import { completeConversation, progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, weekStripHtml } from "./course-goal.js";
 import { dueTalks, enrolTalk, rateTalk, daysIfGood, TALK_SIZE } from "./conversation-review.js";
 import { takeHtml, dropTake, pauseTake, onTakeClick } from "./conversation-take.js";
@@ -421,12 +421,7 @@ function showStep() {
 function finish() {
   stop();
   dropTake();
-  const state=progress();
-  if(!state.done.includes(item.id))state.done.push(item.id);
-  state.current=null;
-  state.last=item.id;
-  state.step=0;
-  const saved=remember(state);
+  const {state,saved}=completeConversation(item.id);
   if(started)active+=Date.now()-started;
   started=null;
   if(saved){
@@ -504,7 +499,8 @@ root.addEventListener("click",e=>{
     rehearsal?.pause();
     const branch=root.querySelector("[data-script]")?.dataset.script;
     const selected=root.querySelector("[data-encore]")?.dataset.encore;
-    return openCityTape(item, {branch, selected, slow:slower, artwork:illustration(item,cityOf(item.id))});
+    return openCityTape(item, {branch, selected, slow:slower, onComplete:enrolTalk,
+      artwork:illustration(item,cityOf(item.id))});
   }
   if(button.dataset.guide){
     const city=cityOf(item?.id) ?? cities.find(c=>cityHash(c)===location.hash);
