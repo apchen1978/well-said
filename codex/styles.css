@@ -2486,8 +2486,8 @@ body:has(.home-nav) .cx-sheet { bottom: 84px; }
 .cx-next-link .cx-link { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--cx-accent); cursor: pointer; text-align: left; }
 /* Home study shortcuts and buyer portraits */
 .studio-faces { display:flex; padding-left:10px; margin-left:auto; }
-.studio-faces i { width:40px; height:40px; border:2px solid #f9eed5; border-radius:50%; margin-left:-10px; background:url(images/negotiation-buyers.webp) 0 0/300% 200%; }
-.studio-faces i + i { background-image:url(images/negotiation-buyers-2.webp); }
+.studio-faces i { width:40px; height:40px; border:2px solid #f9eed5; border-radius:50%; margin-left:-10px; background:url(images/studio-faces.webp) 0 0/300% 100%; }
+.studio-faces i + i { background-position:50% 0; }
 .studio-faces i:last-child { background-position:100% 0; }
 .study-start { display:flex; gap:8px; margin-top:12px; max-width:26rem; }
 .study-start :is(button,a) { display:flex; align-items:center; justify-content:center; flex:1; min-height:44px; border:1px solid #b5cade; border-radius:10px; color:#183f64; background:#ffffffc9; font:600 14px/1.35 system-ui; text-decoration:none; padding:4px; }

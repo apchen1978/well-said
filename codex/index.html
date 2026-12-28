@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Well Said">
-  <link rel="stylesheet" href="styles.css?v=235">
+  <link rel="stylesheet" href="styles.css?v=236">
   <link rel="stylesheet" href="conversation.css">
   <link rel="stylesheet" href="buttons.css">
   <link rel="stylesheet" href="city.css">
@@ -70,7 +70,17 @@
     <noscript>請開啟 JavaScript 以使用互動課程。</noscript>
   </div>
   <footer class="disclaimer"><p>本站內容皆為原創的英語練習，僅供個人學習使用。 All material here is original and made for personal English practice.</p></footer>
-  <script type="module" src="js/app.js?v=235"></script>
+  <!-- preloads: node scripts/update-preloads.mjs -->
+  <script>
+    for (const file of "city-cover conversation-progress daily-call conversation-review listening-times audio vocabulary grammar vocab-picks preexam listening-lessons srs scoring mock-section skills timer quick-form official-listening graphic pace reading-rotation choice-legacy tips abilities part-guide question-types not-questions plan drill phrases industry-packs offline eve-study eve-zh speak-write sw-view tone-view meeting-view meeting-kit tone-calibration portfolio-view ultimate entry-levels business-scenarios course-view backbar business-view level-guide motion resume conversations city-guide course-goal course-srs choice-order-v3 choice-order-v4 portfolio entry-vocab entry-phrases entry-grammar course grammar-why course-glossary reading-summaries course-placement course-recap course-mg reading-links biz-warmup city-stamps".split(" ")) {
+      const link = document.createElement("link");
+      link.rel = "modulepreload";
+      link.href = "js/" + file + ".js";
+      document.head.append(link);
+    }
+  </script>
+  <!-- /preloads -->
+  <script type="module" src="js/app.js?v=236"></script>
   <script type="module" src="js/site-share.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
