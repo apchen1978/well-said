@@ -1,0 +1,203 @@
+/* A private, local rehearsal desk shared by the studio and the buyer calls. */
+.nt-entries,.nt-open,.nt-row,.nt-actions,.nt-top,.nt-player,.nt-check {display:flex;align-items:center;gap:12px}
+.nt-entries {border:1px solid #b5c5c7;background:#fffdfa;border-radius:16px;overflow:hidden;margin-bottom:16px;gap:0;box-shadow:0 4px 15px #172b4114}
+button.nt-open {background:#103e45;color:#ffdb9f;flex:1;padding:15px 22px;gap:18px;border:0;text-align:left;cursor:pointer;border-radius:0;font:inherit}
+.nt-open svg,.nt-top svg {flex:none}
+.nt-open b,.nt-top b {font:italic 600 1.34rem/1.3 Georgia,serif;letter-spacing:-.025em}
+.nt-open small {display:block;font:500 .9rem/1.5 system-ui;color:#e3f2ef;margin-top:3px}
+.nt-open strong {margin-left:auto;font-size:.94rem;white-space:nowrap}
+.nt-entries .call-in {background:transparent;color:#204756;min-height:48px;margin:0;padding:12px 26px;font-size:.94rem}
+.nt-entries .call-in:hover {background:#f2f4f0}
+button.nt-open:hover {background:#14494f}
+.call-page button.nt-open {flex:none;border:1px solid #708e94;border-radius:15px;margin-top:14px;width:100%;padding:14px}
+.call-page .nt-open strong {display:none}
+body:has(.nt[open]) {overflow:hidden}
+dialog.nt {
+  --night:#112a40;--deep:#0f635f;--gold:#f4cb8b;--quiet:#4c6071;
+  --edge:#d8dedb;--paper:#fcfaf5;color-scheme:light;
+  border:none;padding:0;background:var(--paper);color:var(--night);
+  max-width:none;width:min(960px,96vw);max-height:94vh;max-height:94dvh;
+  border-radius:22px;box-shadow:0 25px 80px #05142050;overflow:hidden;
+  text-align:left;font:1rem/1.55 "Segoe UI","Microsoft JhengHei",sans-serif;
+}
+.nt[open] {display:flex;flex-direction:column}
+.nt * {box-sizing:border-box}
+.nt [hidden] {display:none!important}
+.nt::backdrop {background:#061424bb;backdrop-filter:blur(5px)}
+.nt :is(button,a,summary) {font:650 .94rem/1.45 "Segoe UI","Microsoft JhengHei",sans-serif;color:var(--deep);background:transparent;cursor:pointer;min-height:44px;padding:10px 12px;border:1px solid #aebfbe;border-radius:11px;text-decoration:none;touch-action:manipulation}
+.nt :is(button,a):hover {background:#14706a0d}
+.nt :is(button,a):active {filter:brightness(.92)}
+.nt :is(button,a,summary):focus-visible,.nt-open:focus-visible {outline:3px solid #e29e48;outline-offset:2px}
+.nt button:disabled {opacity:.56;cursor:default}
+.nt :is(h2,h3,h4,p) {margin:0;letter-spacing:normal}
+.nt h2 {font:600 1.64rem/1.36 Georgia,"Songti TC","PMingLiU",serif;color:var(--night);text-wrap:pretty;outline:0}
+.nt p {color:var(--quiet);margin:7px 0;line-height:1.68}
+.nt p.nt-en {font:1.26rem/1.45 Georgia,serif;color:var(--night)}
+.nt .nt-help {font-size:.9rem;margin:12px 0 0}
+.nt summary {border:none;padding:10px 0}
+.nt .nt-top {background:#0c2032;color:var(--gold);padding:8px 22px;flex:none}
+.nt-top svg {width:35px}
+.nt .nt-top button {margin-left:auto;color:#f9f2e5;border:0;white-space:nowrap;padding:5px}
+.nt-top span {font:1.35rem Georgia;vertical-align:middle;margin-left:5px}
+.nt-body {overflow:auto;overscroll-behavior:contain}
+.nt-grid {display:grid;grid-template-columns:30% minmax(0,1fr)}
+.nt-rail {background:var(--night);color:#f1f6f7;min-width:0}
+.nt-identity {position:relative;isolation:isolate}
+.nt-identity img {display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.nt-identity>div {position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(transparent,#10293fea 50%,var(--night));padding:70px 22px 7px}
+.nt-identity h3 {font:normal 1.74rem/1.16 Georgia,serif;margin:5px 0}
+.nt-identity small,.nt-side>b {font:650 .8rem/1.4 system-ui;color:var(--gold);letter-spacing:.045em}
+.nt-identity span {color:#d0dee4;font-size:.92rem}
+.nt-side {padding:17px 22px 24px}
+.nt-side>b {display:block;margin-bottom:9px}
+.nt-side>div:not(.nt-files),.nt .nt-side button[data-nt^=round] {
+  display:flex;width:100%;align-items:center;gap:10px;background:none;padding:12px 0;
+  border:none;border-top:1px solid #355068;border-radius:0;color:#d5e2ea;font-size:.94rem;text-align:left;
+}
+.nt-side span {font:italic 1.04rem Georgia;color:var(--gold)}
+.nt .nt-side button[data-nt^=round] {flex-wrap:wrap;gap:3px 10px}
+.nt .nt-side button[data-nt].is-speaking {background:var(--gold);color:var(--night);border-radius:8px}
+.nt .nt-side button.is-speaking :is(span,small) {color:var(--night)}
+.nt .nt-side button[aria-pressed=true],.nt .nt-side>div.nt-current {color:#ffe3b2;border-color:#e3ba7b}
+.nt-side small {width:100%;margin-left:26px;color:#b2d6d3;font-size:.8rem}
+.nt-files {grid-column:1;grid-row:2;display:grid;gap:8px;background:var(--night);padding:0 22px 20px;align-content:start}
+.nt-grid:has(.nt-files) .nt-main {grid-column:2;grid-row:1/3}
+.nt-grid:has(.nt-files) {grid-template-rows:auto 1fr}
+.nt-track {display:flex;align-items:center;gap:8px;margin-top:9px}
+.nt-track canvas {display:block;min-width:0;width:100%;height:32px}
+.nt-track span {white-space:nowrap;font:600 .82rem system-ui;color:var(--quiet);font-variant-numeric:tabular-nums}
+.nt .nt-files :is(button,a) {text-align:center;color:var(--gold);border-color:#668597}
+.nt .nt-main {min-width:0;padding:28px 32px;align-self:center}
+.nt-eyebrow,.nt-coaches small {display:block;font:700 .8rem/1.45 system-ui;letter-spacing:.08em;color:#8e5427;margin-bottom:8px}
+.nt .nt-modes {display:grid;gap:9px;margin:19px 0}
+.nt .nt-modes button,.nt .nt-options button {padding:13px 16px;text-align:left;color:var(--night);background:#fff;border-color:var(--edge);font-size:1rem}
+.nt .nt-modes button {display:grid;grid-template-columns:1fr 20px;gap:4px}
+.nt .nt-modes button:after {content:"";border-radius:50%;border:1px solid #8c9fa5;width:15px;height:15px;grid-column:2;grid-row:1/3;align-self:center}
+.nt .nt-modes span {font-weight:400;color:var(--quiet);grid-column:1;font-size:.92rem}
+.nt .nt-modes i {font:italic 1.04rem Georgia;margin-left:6px;color:#496474}
+.nt .nt-modes [aria-pressed=true] {background:#e5f3ee;border-color:#28736f}
+.nt .nt-modes [aria-pressed=true]:after {border:5px solid var(--deep);width:8px;height:8px;background:white}
+.nt .nt-primary,.nt .nt-record {display:block;background:var(--deep);color:white;border:0;font-size:1.04rem;min-height:51px;width:100%;margin-top:17px}
+.nt .nt-primary:hover {background:#0b504d}
+.nt .nt-record {background:#a4392c}
+.nt .nt-record:hover {background:#8a3025}
+.nt .nt-text {border:none;margin-top:8px}
+.nt-row {justify-content:space-between;flex-wrap:wrap;gap:7px}
+.nt-question,.nt-hint,.nt-transcript {margin:14px 0;padding:13px 16px;background:#eef1f0;border-radius:13px}
+.nt-question .nt-row b {margin-right:auto}
+.nt-question .nt-row button {font-size:.86rem;padding:6px 9px}
+.nt-hint {background:#f3ebdd}
+.nt-hint b {color:#864917}
+.nt-hint summary {color:#794520}
+.nt .nt-hidden {font-size:.92rem}
+.nt-actions {gap:8px;flex-wrap:wrap}
+.nt .nt-actions :is(button,a) {flex:1 1 auto;text-align:center;margin:0;width:auto}
+.nt .nt-live {padding:13px 16px;border-radius:12px;background:var(--night);color:white;margin-bottom:12px}
+.nt-live b {color:#ffb899}
+.nt-live strong {color:#ffda97;font-variant-numeric:tabular-nums}
+.nt-live canvas {display:block;width:100%;height:48px}
+.nt-recording {scroll-margin-block:16px}
+.nt-recording h4 {margin:20px 0 4px;font-size:1.09rem}
+.nt-recording h4+.nt-help {margin:4px 0 10px}
+.nt-options {display:grid;gap:8px}
+.nt .nt-options button {display:flex;align-items:center;gap:12px}
+.nt .nt-options span {color:var(--deep);font:italic bold 1.18rem Georgia}
+.nt .nt-options button:hover {border-color:var(--deep)}
+.nt .nt-player {background:#0d2c3c;color:#fff4da;flex:none;justify-content:space-between;padding:10px 20px;font-size:.93rem}
+.nt .nt-player button {color:var(--gold);border-color:#92a7ad;white-space:nowrap}
+.nt .nt-audition {margin-top:14px}
+.nt .nt-audition button {flex:1 1 auto}
+.nt .nt-transcript {background:none;padding:0 2px;margin:7px 0 13px}
+.nt-transcript b {display:block;margin-top:11px}
+.nt-coaches,.nt-versions {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nt-coaches>div,.nt-version {border-radius:14px;border:1px solid var(--edge);padding:16px;min-width:0}
+.nt-language {background:#ecf5f2}
+.nt-deal {background:#f9efe0}
+.nt-language small,.nt-language h3 {color:#135f58}
+.nt-deal b {display:block;margin-top:14px;color:#7f461c;font-size:.94rem}
+.nt-coaches p,.nt .nt-version p {color:#293f4e;font-size:.97rem}
+.nt .nt-language h3 {font:italic 600 1.34rem/1.34 Georgia,serif}
+.nt .nt-version {background:#fff;margin:12px 0}
+.nt-version .nt-row b {font:700 1.05rem Georgia,"Microsoft JhengHei",sans-serif}
+.nt-version small {color:#805023;font-weight:650}
+.nt-version p {min-height:3.35em}
+.nt .nt-version button {padding:8px 10px}
+.nt .nt-version details p {min-height:0}
+.nt .nt-version summary {font-size:.9rem}
+.nt .nt-version.is-current {background:#e5f3ee;border-color:var(--deep)}
+.nt .nt-versions+.nt-primary {margin-top:0}
+.nt-reflect {margin:18px 0 14px}
+.nt-check {justify-content:space-between;gap:6px;margin-top:9px}
+.nt-check>div {display:flex;gap:4px}
+.nt-check button {padding:6px;min-width:44px}
+.nt [aria-pressed=true]:not([data-nt^=mode],[data-nt^=round]),.nt button.is-playing {background:var(--deep);color:white}
+.nt .nt-advice {font-size:.94rem;margin-top:13px;border-top:1px solid var(--edge);padding-top:12px}
+.nt .nt-confirm {width:min(100%,480px);margin:auto}
+.nt:has(.nt-confirm) {width:min(94vw,480px)}
+@media(max-width:760px){
+  .nt-grid {display:block}
+  .nt .nt-top {padding:5px 13px;gap:8px}
+  .nt-top svg {width:28px}
+  .nt-top b {font-size:1.15rem}
+  .nt-identity {display:flex;align-items:center;gap:14px;padding:12px 16px}
+  .nt-identity img {width:74px;border-radius:50%;border:2px solid var(--gold)}
+  .nt-identity>div {position:static;background:none;padding:0}
+  .nt-identity h3 {font-size:1.38rem;margin:2px 0}
+  .nt-identity span {font-size:.85rem}
+  .nt-side {display:none}
+  .nt:is([data-stage=review],[data-stage=compare]) .nt-side {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 12px 12px}
+  .nt .nt-side>b {display:none}
+  .nt:is([data-stage=review],[data-stage=compare]) .nt-identity {padding-block:9px}
+  .nt:is([data-stage=review],[data-stage=compare]) .nt-identity img {width:50px}
+  .nt:is([data-stage=review],[data-stage=compare]) .nt-identity span {display:none}
+  .nt .nt-side button[data-nt^=round] {padding:7px 4px;display:block;text-align:center;font-size:.83rem;line-height:1.5;border:1px solid #4c6574;border-radius:9px}
+  .nt .nt-side button[aria-pressed=true] {border-color:#ffda98;background:#27465a}
+  .nt-side button span {display:none}
+  .nt-side small {display:block;margin:0;font-size:.78rem}
+  .nt-files {grid-template-columns:1fr 1fr;gap:7px;padding:12px 16px}
+  .nt .nt-files :is(button,a) {font-size:.85rem;padding:8px 5px}
+  .nt .nt-main {padding:16px}
+  .nt h2 {font-size:1.26rem}
+  .nt-coaches {grid-template-columns:1fr}
+  .nt .nt-coaches>div {padding:13px}
+  .nt .nt-modes {margin:13px 0}
+  .nt .nt-modes button {padding:10px 13px}
+  .nt .nt-audition button {font-size:.85rem;padding:7px}
+  .nt-check {font-size:.9rem}
+  .nt-versions {gap:7px}
+  .nt-track {gap:4px}
+  .nt-track canvas {height:25px}
+  .nt .nt-version {padding:10px}
+  .nt .nt-version .nt-actions button {font-size:.86rem;padding:7px 4px}
+  .nt .nt-version .nt-actions {gap:5px}
+  .nt-version summary {overflow-wrap:anywhere}
+  .nt-entries {display:block}
+  .nt-entries .nt-open {width:100%;padding:12px 14px;gap:11px}
+  .nt-open strong {display:none}
+  .nt-open b:after {content:" ↗";font:500 1rem system-ui}
+  .nt-open b {font-size:1.23rem}
+  .nt-open small {font-size:.84rem}
+  .nt-entries .call-in {display:block;padding:10px 15px;text-align:center;min-height:44px;font-size:.91rem}
+}
+@media(max-width:370px){
+  .nt .nt-top b {font-size:.96rem;white-space:nowrap}
+  .nt .nt-top {gap:5px;padding-inline:10px}
+  .nt .nt-top svg {width:22px}
+  .nt .nt-top button {padding-inline:0}
+  .nt .nt-top button span {font-size:1.05rem;margin:0}
+  .nt .nt-main {padding:13px}
+  .nt-identity img {width:62px}
+  .nt .nt-version .nt-row {display:block}
+  .nt-version small {display:block}
+  .nt .nt-version p {font-size:.9rem}
+  .nt-check {flex-direction:column;align-items:flex-start}
+  .nt .nt-actions button {padding-inline:8px}
+  .nt .nt-question {padding:10px}
+  .nt .nt-question .nt-row b {width:100%}
+  .nt-question .nt-row button {flex:1}
+}
+@media(max-height:670px) and (max-width:760px){
+  .nt-identity img {width:52px}
+  .nt-identity {padding-block:7px}
+  .nt-identity h3 {font-size:1.14rem}
+}

@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; media-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <link rel="icon" href="icons/apple-touch-icon.png">
   <title>Negotiation Studio · Well Said 商務談判實戰室</title>
   <link rel="stylesheet" href="negotiation.css">
   <link rel="stylesheet" href="ai-guide.css">
+  <link rel="stylesheet" href="negotiation-tape.css">
   <script type="module" src="js/negotiation.js"></script>
 </head>
 <body>
@@ -27,7 +29,10 @@
     <div class="scenes" id="scenes" role="group" aria-label="選擇情境"><button type="button" aria-pressed="true">01 · 降價一成</button><button type="button" aria-pressed="false">02 · 延誤與色差</button><button type="button" aria-pressed="false">03 · 索樣與驗貨</button><button type="button" aria-pressed="false">04 · 付款條件</button></div></div>
     <div class="progress"><div class="split"><b id="stage"></b><span id="round"></span></div><div id="ticks"></div></div>
   </div>
-  <a class="call-in" href="buyer-call.html"><b>換成用聽的：買家來電</b><span>四位買家打來，沒有字幕，當場回答 →</span></a>
+  <div class="nt-entries">
+    <button type="button" id="nt-open" class="nt-open" aria-haspopup="dialog"></button>
+    <a class="call-in" href="buyer-call.html">一般買家來電　→</a>
+  </div>
   <div class="desk">
     <section class="profile">
       <div class="portrait" id="photo">

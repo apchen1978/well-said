@@ -1,3 +1,4 @@
+import { tapeEntry, openNegotiationTape } from "./negotiation-tape.js";
 import { BUYER_CALLS, buyerLine, result, best, remember } from "./buyer-call.js";
 import { phoneIcon } from "./daily-call.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.js";
@@ -47,7 +48,8 @@ function ringing() {
     <p class="call-brief">${call.brief}</p>
     <div class="call-keys"><a class="call-key is-off" href="#list"><span>${phoneIcon}</span>晚點再接</a>
     <button class="call-key is-on" data-do="answer"><span>${phoneIcon}</span>接聽</button></div>
-    <p class="call-note">通話中沒有字幕。你的回答會改變${call.they}的態度。</p>`;
+    <p class="call-note">一般來電沒有字幕。選擇最接近你回答的策略，聽買家怎麼接話。</p>
+    <button class="nt-open" data-do="tape" aria-haspopup="dialog">${tapeEntry(id)}</button>`;
   heading("買家來電");
 }
 function answer() {
@@ -131,6 +133,7 @@ root.addEventListener("click", async event => {
   if (ask) { hear(Number(ask)); return; }
   if (button.dataset.pick) { pick(button.dataset.pick); return; }
   switch (button.dataset.do) {
+    case "tape": openNegotiationTape(id); break;
     case "answer": answer(); break;
     case "said": choose(); break;
     case "end": over(); break;
