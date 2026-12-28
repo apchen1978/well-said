@@ -1,0 +1,574 @@
+{
+  "bondi-0": {
+    "audio": "2876729f7bebe7208addd9ae0112f9f8ea2f1e8941905f5a6d3f06e6ea1b379c",
+    "script": "54f8002edc154a1649e2b6d8efe71df2349490f43a7f7280f991cf7cd0600e71"
+  },
+  "bondi-1": {
+    "audio": "445215601107defa8b6259e6ffc24f09188531ab930b0051653b386a1016682b",
+    "script": "7cb14a94dd5df39271e302034dd9dc1eb166a7f9920954b77b421347f2a9c812"
+  },
+  "borough-0": {
+    "audio": "d24292feb07e491a885ab9491ac8ac536e5bf74a17c25e65575af7b6e3b31310",
+    "script": "17475a0946215571f7fd46aea1a7840b18e0f679070820d9472a393587ab9a7c"
+  },
+  "borough-1": {
+    "audio": "d89e31368ceba5009f38642ce7a0eca16707535cadf91376b37f358ca4b1bdad",
+    "script": "fa7c1787cec88cea173bc1e36c629c978255e7ea610aec9cc53ecc4a9d57615b"
+  },
+  "brera-0": {
+    "audio": "e3e37eca181950306aff84df79f89d9ce3cb2e8e039f77468d39f134e3760efe",
+    "script": "71182cb66d2e63b5e4d2e16495d23f545c6ee2ee5956219b29d28bf119da5339"
+  },
+  "brera-1": {
+    "audio": "2f96b54b55040df39cf67483d79a1ed794384bf18a6b774de08e2787c7c8db23",
+    "script": "8def0c831501f45309b940740e499958b05151ee338eb8c5710fe37f23275475"
+  },
+  "capetown-0": {
+    "audio": "0c6860f66af64c5f67360bc58608f69892c07e16636eaa71a74decbe5f79c35d",
+    "script": "d80aa2de14c6dc76ef2dec5b01996c3be4c645b5eeafb97aba38b5d67e30a7f7"
+  },
+  "capetown-1": {
+    "audio": "f3a3c33bfa71c8f7a09afa757e74be166eb534abab53f29c352d9a85299c09c2",
+    "script": "9f2f0f3440343acc12c1981fff81a3eb0dab26fc1837741dae75eb500c8f691c"
+  },
+  "chope-0": {
+    "audio": "168a6d837d31c3df8a7d38a58d49ece8864a0ab0912e41e47ce42f1ec7bccb62",
+    "script": "bf87e09d609954faecc5c28007f752c34a03383eb8a257bc7eba149ce9ed7526"
+  },
+  "chope-1": {
+    "audio": "8667fcc47bc6ba909730b365e8c2f0d5897c85f3ebaaeb132223795ea14b2ab4",
+    "script": "096f26c997cab8cdb31f894f799ff687afc7edba5a07456a7a0eb05b2850a6b4"
+  },
+  "coffee-0": {
+    "audio": "fcc44584f4af741d59b50a6edb59aa6b1c13ecc7533d177188592a1068c97d6a",
+    "script": "b2e4f4441de0f12997c587f3bd107141068fd9243fa67cdccf1eb3b514c97a1d"
+  },
+  "coffee-1": {
+    "audio": "c92bfbacead222bec80ecb989fdafe101585504339e98d0a101cb0340bf5752b",
+    "script": "09726df6f92a0b30f1eb89c056dc3b8ae955cd839d7307dbf233b55feb14a381"
+  },
+  "creek-0": {
+    "audio": "b7a01516af5a607d18b24d3250b669ca7d64eaaa3e2f9e73e85c1f7cb13dd06a",
+    "script": "821a7c45272a20430a5960d94fa0665dda32a59d4ceca88429b16362559c5143"
+  },
+  "creek-1": {
+    "audio": "5ed4f56bbd6a8d414cd41086c1cb065fdfc7e7dcafb62c816fc26c32f7e5e77c",
+    "script": "8d27f00bd07520bac7f8d272afd93b3bcc281a22713949eafd7b6b32333d0923"
+  },
+  "crissy-0": {
+    "audio": "12e2618b29eb323732aa703c20f57e9f67d1932504b7636d2e6b81fa00217504",
+    "script": "dc5c696ffc87c99d63f76aaaa2cf6049954f089761b4b8180738d152b2beafa6"
+  },
+  "crissy-1": {
+    "audio": "eeb0dd647f15bb628915ce48ec8838509b7c1872a1ecc538c7f92e95090508f4",
+    "script": "ec648854312e8ac92af6231bb412f54319975260c1f455fb590bfef5ff6e333d"
+  },
+  "daikanyama-0": {
+    "audio": "bc787e8b574c5b949a27b2db112d7d468515b8435c22b88127f1f2feacf1b4e4",
+    "script": "eb539e508be241f05a914103adc372999abdbe0637c1899ca93af909caa1751a"
+  },
+  "daikanyama-1": {
+    "audio": "99968eb3cbb9d6030dec9a590d7d37042d056c057d7bf53dc5a284067a4c6af5",
+    "script": "eac38e0f122e3e9fe3296b536b96b4bf92de197591705b07946ee7705ffae100"
+  },
+  "deli-0": {
+    "audio": "910079495eb9ab2ff041957bff14536cad606fc196d09b00842f94f72923e1a7",
+    "script": "c365e92caca80b4aca66ba7d752d0c4d8806b92f0ef9035b42c0502268f3447b"
+  },
+  "deli-1": {
+    "audio": "ac89aa77b07e6e441a07d307fe0341294a2554eb07976dcb8fa32871a42ab2ba",
+    "script": "8d60ac523fc250e24d79d378fbe048cab7eb660f83a45ccf87d829b4f995e2de"
+  },
+  "dihua-0": {
+    "audio": "1e657f2bf735584a3619511d814e7b14698841788ce3366edb901961814380c7",
+    "script": "15070203a8957cc01473ace808281380351238cea482bc0f6c32e233a8ae59b9"
+  },
+  "dihua-1": {
+    "audio": "c1ef18e22b3132861ec2e0b39dd023af635355bcca6c51ea62154dcf9ac0dfd7",
+    "script": "9d6b07b8e5ee27d882ec41ca4792855a9e50e1276546dc22d5016c2b993c0267"
+  },
+  "dimsum-0": {
+    "audio": "4590303b474ebdc7f5ccab01ee23cef109ee649240ab9bfa07c0257a951583ff",
+    "script": "ebbe00fca2f3cc4017171364b0fc0c21fce6e8d4213b126ab369d7a7544b6472"
+  },
+  "dimsum-1": {
+    "audio": "43d077cfdc63bc3cace7f5106155043c3bc37e7d4587350e4cb2a5219d9a70c9",
+    "script": "06babccd6b3dc4dad66b3bb7841019c8f48cb9fa950ed1d741177d25dbb402e8"
+  },
+  "dingding-0": {
+    "audio": "f625cd4786fc097ba76116d6ebd45b69ce95c696d6bc207e70037d752b99c853",
+    "script": "b752acd37d0c42bae7bd541f4e9374001f174698cd7043ae19b3ef3420c8e027"
+  },
+  "dingding-1": {
+    "audio": "d82f2bc1a35e56597d1127789be79ab0a6104dab0a92c0ea32abe37558d57631",
+    "script": "f6fcf8f76b311b808d2291443af73897c6e70f5ba8ad295ca18a058b61d7e937"
+  },
+  "downtown-0": {
+    "audio": "f8578f4ad330a06cb59f95a66e22426e85c4a0e5a283fd25bf1673f78a80221f",
+    "script": "7a39a51de05619d001c2907eea66cca3205717db1c1b1b0457d7225a4414af87"
+  },
+  "downtown-1": {
+    "audio": "86932d8e49c1943fa3454ce2edf058b704887117ee56b9a9a251ab22cbdb2b31",
+    "script": "8dc1bf46a1f0ec54361c45c08c613ba2500a16798cd9c494e6a1cd58f475e40a"
+  },
+  "dubai-0": {
+    "audio": "3ec5f4bf0cb154194a5a0b188d67b803a82189c3630ca5711818e7044edd2f9e",
+    "script": "8553e5e5b83ce713205ec953359e642f052248d6d64ac2e7796e3b4291aebec4"
+  },
+  "dubai-1": {
+    "audio": "f744f2b01befc0921d95f19af0fe8da5385f4b2a746825a21d2bb609c7f7013f",
+    "script": "ccf6ee43d32be1aaa0deda6dd8032f83f139b2f6e18126b377fa7308e20be451"
+  },
+  "ferrybread-0": {
+    "audio": "58895790bf9ae860b22391d1782646e835194ce52568a1c6bcf9e7ef617d19a4",
+    "script": "b7346c945514192eb37439466865969e68be47f93f281be50e2e3695d281e3a7"
+  },
+  "ferrybread-1": {
+    "audio": "4d299daf14e23ffc45a27c21090533c67dd6384e23ba401164992b1658860fa7",
+    "script": "740f2b2bb9821d0b1ac2985885c8fc69e1516e0eaac010e550a03020f7667dd5"
+  },
+  "flatwhite-0": {
+    "audio": "46c65f6ba3eb17a1e3ef370b751be91428804dbf8b65c5932b46dabd4af750da",
+    "script": "172e7e69f800b94c24519b8ecf640945ff491ba9fc31d666047022a59016c30b"
+  },
+  "flatwhite-1": {
+    "audio": "16e0a1a483dd78a67b4c2b39fc5dab1c3971b1348b05025a94c3ec5c5b07008b",
+    "script": "94d0b97947cd55befa2e41fc87d5bc38671610f2d08dbf22230e32aa472a83e9"
+  },
+  "frankfurt-0": {
+    "audio": "0b166db48a06272afd194e7de2d2fe03b1a1a0592ba02153926e96c31ff1a9d2",
+    "script": "f25090b825dce04cd9df1ed726d84eedb1ed925206266c1a4baa97d9ab73b153"
+  },
+  "frankfurt-1": {
+    "audio": "cd0503d42f15a8bebb5a0c5f1bcf2de6a2a30e18fb41ba00f1a64ac13d192241",
+    "script": "0bab4061d196e8cb3658a713d3e69bc6a6b2a01b8c6b11dd193623debcca6195"
+  },
+  "ginza-budget-0": {
+    "audio": "f38906713782bdd08376f18cf35539a7466adbd2b53bab66c76462ee789430ab",
+    "script": "e0be0aebbafbc650ac9ffdba82e4f84c6348472654da49edbbe1e467ad35ecbb"
+  },
+  "ginza-keep-0": {
+    "audio": "5f18e02c6bbf734508b022ed43ae3e3ebe93f7a3021860e9d5b550c65af13ca3",
+    "script": "4499f68da4e9f7bcaf284e0cb3c72156ef35ae6bdd389d754baab307ce8ff465"
+  },
+  "greensauce-0": {
+    "audio": "601e83d1e47e6ade7ec99c6334b6b28167ba499e578583572c542dbe4638cfe3",
+    "script": "15c8e80c413375f565b48db369f6406e70ebc9115a9dcc6c09f4145078322e58"
+  },
+  "greensauce-1": {
+    "audio": "acba6a525599ba3f771af4af39c5647232355ee2cd5ed1909e1db64fae233731",
+    "script": "00e7ce1631c815119acf6332d45ac4f9f33912f3c9d863448b649084cfbaa551"
+  },
+  "gwangjang-0": {
+    "audio": "9832d197d472bbf7ec80094100b5dbd1df99669107441498a808bd0aad870234",
+    "script": "1827f93bea373d653fc808302cda5119793416e61f149630528206b5ba18e805"
+  },
+  "gwangjang-1": {
+    "audio": "9327501e88f0c5e97ad05c7690b48ff2b4e05cdfff0878b779c114eb9aa8e55b",
+    "script": "67e4d713ef0ba4f0f0a902cd2c685ffd941d006757e2189f4659877847ac6874"
+  },
+  "hangang-0": {
+    "audio": "beb3c7a47af7d256dad4a7be8788f0b7a114a806a8fcde9b8c13edb833f15e4d",
+    "script": "ea38492e8c01473fff30d2500515b920d177ae5bb3438441dd22856566d12783"
+  },
+  "hangang-1": {
+    "audio": "4eb4e617f64654ba5372456d87e4e35e1126687056209c253b003d175242f61a",
+    "script": "da86ecbcda92517ed7d15d9dea58c05d8ccd2aec71cb69aa44e20e8071659315"
+  },
+  "heimtextil-sample-0": {
+    "audio": "9fd6d607ea661a4d8b8d815b1d3f2a57459d48ad796789fe8ea8dcbd9bec1e4a",
+    "script": "06fd223a04d98db977aafff03ae36ae5b0a0cb90aafb065fe482f8e9388d7eb6"
+  },
+  "heimtextil-spec-0": {
+    "audio": "003bf473b929d038550251486698abd031501b3b6a264f7e5d311f461fcf9f9f",
+    "script": "ca72bc3a58091899865c2dc4697350d92cba34593af7276578f4d619680c44d0"
+  },
+  "hk-0": {
+    "audio": "c6ee6fef02ebd2d57b4ed1a28485ff1a3e4a4d550075a5b43a88e474edbf9bb8",
+    "script": "6ba824e236733b1a4a59dee3b6c7ae403c2a16560080ed80b9bd6500dcdd26dd"
+  },
+  "hk-1": {
+    "audio": "8c3263317119ebe9751ae91e83855103ea8bce489e95c1330bbdf81317db6ceb",
+    "script": "6d90a588206c035e826b5b1bb1690ffbae389cc4afdfb2db2a1d826468c70bf1"
+  },
+  "huaqiang-0": {
+    "audio": "3517b1cffb0f04f992762225972b188bad228955e1832558904bacc84f299869",
+    "script": "7a685f4f3d85d47c6e40ac25ac2e3e85a69fe10058d12701bb04280a143dde16"
+  },
+  "huaqiang-1": {
+    "audio": "e26e2f20be0172a0204ac9451800f6738ee7f50e5892230c74f9380d3c67e885",
+    "script": "2eb54f95ca67c52fdc68075b82a70b6ce37a6e449e7d191c1553be8c5ab9dc4a"
+  },
+  "hudson-needs-0": {
+    "audio": "64308318fca7f4cc709cfc8da8968446c1df7586117e868df96bc842a242821a",
+    "script": "02d46fae377d27d08850e2356b86c6a2f008f1efd9c586c5e6ed5be44b2e0d66"
+  },
+  "hudson-stock-0": {
+    "audio": "ddcd8c952fdabf001f9a5e480a5b4523fcda7753f1477d15892a0b53e7fb5977",
+    "script": "e1339b3dcbca9a640d38cb8b08b340d0e7620f7bd3314396383434bb872e6f29"
+  },
+  "hudson-touch-0": {
+    "audio": "55f8ede714b2a804ded470b94980922f903b193701b1798b3c6b30c44c2aef60",
+    "script": "2a20f02899799cb02ceb4b0616cef5f971e325355cac69ec4cd1132f3a5a2d0c"
+  },
+  "ibirapuera-0": {
+    "audio": "de33851ae115731549ef579565c7bec87511f8265816e92c1a9b577de8f52940",
+    "script": "ed3088dea4581290d12dcaf2a727448137e410d87ce6be39630d720929f42a2c"
+  },
+  "ibirapuera-1": {
+    "audio": "7559eeff94597d4d247fca8a28195e422d5b6c77cf015172a897ea456d89b838",
+    "script": "75e856ab0c914a0b7ee555ae808a545e7288c795bf571a7f15a1d6fdd6ffc607"
+  },
+  "joochiat-0": {
+    "audio": "e0c2bd2ccf2eb274f3d34b0074d7e3954f8697ff6be55304a25645854136e19d",
+    "script": "1e3d22358f9090cc1a392217d8a6433a7ed3bd55fa30530452af447f7297c155"
+  },
+  "joochiat-1": {
+    "audio": "9c5971b1590350ec70fe8c4f1d8972d3f713acaee9c5f8e1ad56a4d0d9324e14",
+    "script": "cfa5d83a658455115a7cbe2d99dc39b4e644113087f84eca020edeb56457f3c1"
+  },
+  "kopi-0": {
+    "audio": "9633dff4d61b6dedde87fc0aacd527856659fcf4cffd95be0877c065bcaf6694",
+    "script": "9898e2194575cbd830b53be69a63e3855a5e45a0b86f43871def49e6fbb8850e"
+  },
+  "kopi-1": {
+    "audio": "3a7ba2d1902f807393d6b80f47aaf2461c173e672862bc44bc752033932b0480",
+    "script": "8c8e3222c2262d2891226789c781306476d4420e4b37949ddc132117d6c13cf8"
+  },
+  "kowloon-pickup-0": {
+    "audio": "75264b735d981e61a11590b53602ffc5a7f0e02b360480b511f4c0909b960f52",
+    "script": "42ae44ad189410c9b84230f6536f750a37abcd55e38131dd72ccf2424150a0d7"
+  },
+  "kowloon-split-0": {
+    "audio": "060073775fa80b519c562be34c73d4d7db0111fcdd83c664769482a90b7e7687",
+    "script": "b7ca790f84341c4abb5b56f4f44dae6969f1500c4bdb363e20ae1fd1d67b4150"
+  },
+  "maison-craft-0": {
+    "audio": "39196cca3e63488edac238aaea02c484b16f0b1bb96f63860a9a4857c1120929",
+    "script": "4ab30ca440b40b04bf7bfaa1358f61c0d18b437d8acc52d19795df0cdf9a404c"
+  },
+  "maison-home-0": {
+    "audio": "4b4f0ea454e1e8e9b65eb492b3e27e25ea7b6e4e888cc30e5c725441eb65c60f",
+    "script": "0d7ad06fc5f3758047be7aa6134ccd5bf4476ff510943f541b57b067f6db30c9"
+  },
+  "maison-retail-0": {
+    "audio": "22f076bb04d89c21fe5e982c0987123c6b580875af8553e2e988c747b22beb6d",
+    "script": "98e483579759dd6bae40dcb9e4d7aaff92d1d74be8a47d7b8c3db39290738f92"
+  },
+  "marais-0": {
+    "audio": "45e09dd29a0701ff126c431e16106439ce403ee376b9ec7823cb10d9fc2d9e83",
+    "script": "376db24e5247eeafbc3ae97e873856fdad3fec52353b45a4f0250e00b7922376"
+  },
+  "marais-1": {
+    "audio": "d63e4306ac3959030cd58aac60a0856ab01e3449404f0f1f1651f2e435df0883",
+    "script": "21cbb754c8b5e198af8bf35d15aadc96d21b892bed45398f762326ea50a367f5"
+  },
+  "mercadao-0": {
+    "audio": "cedb82bb04af4525f85afd5db38f660301e420a317551452a25bd2d073460607",
+    "script": "ac0f60c8bdd9a2af205dfb44e1b2e64ce9114b4b505517d87bf14a931a8c1dbc"
+  },
+  "mercadao-1": {
+    "audio": "8d578ba9ccec4bd37b01560269cc71d9f0906e45da0e61a84a725cb6521bc817",
+    "script": "b678fb2a5ae0bd0c4a54799d1d20bebad7165d9266548cda4ba4c93242d4ef35"
+  },
+  "milan-0": {
+    "audio": "ca71544447378452bab41bbc29108be0141a894cac08c373cfd85427aa595375",
+    "script": "ee53df296daaaa378bf8484179d169a6e4ce15ba7703994f3556bfeb16db4e0e"
+  },
+  "milan-1": {
+    "audio": "cedc8695cba06ece73f83156c40aa0e99d9f618148c8bffba43dd84638cc0286",
+    "script": "c8fbaeffe8a3b830592e46d2874affc252c9656581f7f25ff21b5b975050d422"
+  },
+  "mockroom-0": {
+    "audio": "88b6a3d8dc3b16ece6c666205a90aa77920aabac9518153be2158c1960d59b5d",
+    "script": "f17cc88b94ba4c68024acb0f2ba31841d47e9e9db4a3de7219ec05f8894be42f"
+  },
+  "mockroom-1": {
+    "audio": "d632bad6357005de87f88d7dd0902bc0620273ce661d8997729048c536b4a321",
+    "script": "cbaed66698048237ed4c2e55c680d7fd4ccc4af7d214e9a47c150f3596823034"
+  },
+  "nyc-0": {
+    "audio": "6b33d201bcf633c8a1f8ebdcd400a0061f1b43fc37330a4463dd362cf2d5f6bb",
+    "script": "1e96046934d0813f171b127e1a5e36c1783ab173345cbfe6d89ee9309f3e2887"
+  },
+  "nyc-1": {
+    "audio": "4b25c0cc90d9f5d7fccbac2bdd5b5906695bb9855d6eed1d22b519d2f1d9eb50",
+    "script": "a8837362429bf77c693b0b20e981fd65844e72032909433362f114bd204f7b5d"
+  },
+  "orsay-0": {
+    "audio": "f07193f775ded9e83f470fe085a33b8ae0fea1c0359b1bd03560068f5c1911ed",
+    "script": "8e6a36c6278b98a42d8f14193b093a304de53cdb7305e797d17cc60d198b2610"
+  },
+  "orsay-1": {
+    "audio": "e00dd81c81cfd4eafac0dddbfb12f71885b5148a3117399789d3a8346c20da60",
+    "script": "e514a3bc317ad17e33b52aefec947600cf8bb7ab6bb8d475178992f0cdd5e545"
+  },
+  "paris-0": {
+    "audio": "6108081dcf7cba11eb7cde215daa557c1fb5d2fe9010f983e21d035e4c35af67",
+    "script": "63b6f39640be9bd42fcb1f328dcf4c9da7567fd19d8ee1b93d99a33a9aeff529"
+  },
+  "paris-1": {
+    "audio": "7c5e3f8be9ecff4e68de8a6ab3292cadaf6ea54de458537ddd7c7aaa9508b965",
+    "script": "1773b49a238161aaf57b4b5deec1447b91fbfbcf6b6ee4c55e53b9b8e02fb25d"
+  },
+  "raohe-0": {
+    "audio": "c52437c8bc63dea116b04c9ba038dea5355f9933134966ffefab1189b934148a",
+    "script": "acf3ad566c8e00641be1c261efd062006656c591ab0b65c4d3950e259f294504"
+  },
+  "raohe-1": {
+    "audio": "5fc519b414484318cbaa963b6dfdb773eaa56d87935274db904d8c1ec28156f7",
+    "script": "a0d8e630701a12200a2cdbef1da0cafc6b94f1dfaf553f819b24efa46721c536"
+  },
+  "robocafe-0": {
+    "audio": "a308498337e08b3bcce6a8be87f41cfeda5bbf77b940b1451af9d1c2073e3242",
+    "script": "fc3dd1ce54cc5bef907ea4aebec6075f5c386c811d2497a41a94bcb5ff2aee05"
+  },
+  "robocafe-1": {
+    "audio": "17c6cab2c1eda669afedaf655d58180fbac286f91c998e5d36b124f342913f41",
+    "script": "e6f365bfb64fcea5b972d4f676ff1807ce99e1285c5f6de0ef9c7c9ac17a229c"
+  },
+  "rocks-coffee-0": {
+    "audio": "c2d25ca139c17c7d6d9636ae494dc424aaaf6dc3f46ed0073570e4b58e8ddf10",
+    "script": "775b211a0b5a89b35c75061b822e7ddd8c1e19c8cf96d907aa163c4c38a46eb7"
+  },
+  "rocks-project-0": {
+    "audio": "80644c410bf7a036d2667d0853340aba0bd76ff6de87e20ea62aa3137c1754bd",
+    "script": "418c9a2e99a0948c6e16334eeb9af164ad9f50cbb9e58f2b07abcfd1aab7c638"
+  },
+  "rocks-walk-0": {
+    "audio": "de8a94f59e8a10e6805e13e306892aafe73ad7e7248957dedece4d5b2cbb0889",
+    "script": "9a47b2766b3cdc1e4340cd7a1631cfdb0a73636f1807cf9269b2253affa8d13c"
+  },
+  "romerberg-0": {
+    "audio": "3d46d250fd31b011800367f7cd94a51cc0d853b6a5f430ddce08d16b9394a5fb",
+    "script": "b71675b75509eaf031831f9670cc68eca06e5168e712b02556da55d707ff1d4a"
+  },
+  "romerberg-1": {
+    "audio": "fdf42ecc44d53806eb98be2140b81db0d85a4164292e422fcb156368acd72e62",
+    "script": "5d1784716346deab7198cbaf7503f29e2efc23f812d525cdfd52cd91950d5da3"
+  },
+  "salone-0": {
+    "audio": "8441ced8f09e4e785861e4fbc86f5be69d8b78e957d7203b84ea1ab49505136c",
+    "script": "7e4f943cdc0d79f8e323cf339891ca08f892ba4b9fcaecef2099c3d069d6e8fc"
+  },
+  "salone-1": {
+    "audio": "84443e55580e935a25e6892ad6262fed2d402aea0f6d29a90f6fde2f0b2f2b6b",
+    "script": "1df849bd7dfb5ce0a483bcbdc63eb395df6dbb21e39380fd60bea41385557a9a"
+  },
+  "saopaulo-0": {
+    "audio": "0047ccb87dd681607481ecc6989896d82117b7d204d1d1d6ab6b3bf323e3d7cc",
+    "script": "78b13c1a44c8ff0b0eba4f5a137426ece19fc13b321316057bc44e88d00f73ed"
+  },
+  "saopaulo-1": {
+    "audio": "df8f11f23dac1179784e5fbbde99764b637af7bfd14e257694ce7466c4f22698",
+    "script": "54be56239007df3e8ac2c3431f3c0cbcecdf4343d35461a55d339eef5aa7cd15"
+  },
+  "seongsu-0": {
+    "audio": "f7b56f47f7f8d008ccdead93e53ed884d9228d06004a812a0de846789c95e7fc",
+    "script": "3ab215cf5b20e773bed919851178025daeccc7c463c5566e64fc046aa55d77d6"
+  },
+  "seongsu-1": {
+    "audio": "45bb96d8ab1b4ac31069dcefa53c5f446155ba3f61a69bf996eae5f3ff3d299b",
+    "script": "fc17f217fc53c159a42ae8de53be18be8e6feb0818f137d34de07696f42d8feb"
+  },
+  "seoul-0": {
+    "audio": "551f64c3d6268267d2209701770ba1180414c7e5c0cb918ce6b2c108099de1f3",
+    "script": "aed0a9343298dcf2daef02e88d8dc1e07724c926020f6165cc91fa8e0838d271"
+  },
+  "seoul-1": {
+    "audio": "53666e2c785f72e90bd0f962832d17596c2529a51d705f06996c6e3c4e86bb08",
+    "script": "789b6998202e2b34dae64ffab3ebc03bbe14aa7957382eafe4c1a8ddf7678bee"
+  },
+  "sf-0": {
+    "audio": "aa0a93e51dc26a510c0fd258964cb00b0938e443af87d47d1b27e1422fec304e",
+    "script": "8b4af5be1e27a1cce37cb42c8ba6e6ffd9575eec01677f42db9c9d798876f1b5"
+  },
+  "sf-1": {
+    "audio": "ce0d84f9134b4b7a836c214b29a4481e1c148c403f876fbc08adfd2e561f0178",
+    "script": "afe0ac9efd08839c1eb4e27f415ece04659eeaca59fcdec0abc5099ffcbe5ef9"
+  },
+  "shanghai-0": {
+    "audio": "eeba2e17f04814596b73cb448e89fb88d55bde25c9e24ee1c61d5ec6b8626452",
+    "script": "16fe947bccc9f3ab8ca8c806fb153ecd63973ada6fabab57b01cbf7770526692"
+  },
+  "shanghai-1": {
+    "audio": "8467353b5eda40b42833477d36c9d98cb5e1f06927c3001e466072d40b01fb8d",
+    "script": "dcdbaeab0406971a9f9d56fcba5ea36b8b43bb7b4ff720774c8cb6e09b3644ed"
+  },
+  "shengjian-0": {
+    "audio": "5bbe447c4ac1e17a3614e1c957dfb3b241fed3902a35a11d8aa235d621a965f5",
+    "script": "c9d2bc94e1746989cff26ae917a3c300ad39e7eea9a69d5cb12f417f03b4730d"
+  },
+  "shengjian-1": {
+    "audio": "982d5e9bc70aca455d012c64be8236bef52b9c0e0b2fde692dba9aced2d30992",
+    "script": "7cf44415bbfb8a77774c6520a76920fc4ff738a957073d381b2c26e66e68a2fe"
+  },
+  "shenzhen-0": {
+    "audio": "14d2c4a3982e3cfc958829f5e3ae895076decd9fca10e459339bfab83df77689",
+    "script": "29947e141544a8836abe4bfc61001a5c42395bb56f5074f2952f5b607d0fb9c0"
+  },
+  "shenzhen-1": {
+    "audio": "1de38b3530f85ea00ccfa914c2ae805b1583de04eb163ff24a676d11f1d18874",
+    "script": "269b51b1e8fd912d69391b7e2448222625e7c8de8201d5a7770d427d9329e9df"
+  },
+  "singapore-0": {
+    "audio": "20ccd40dd94e3b12fb4ec62e4b255e69104fa46cceae91d1d24cce431af0e1f4",
+    "script": "c0e600cc6492e04166ca88049bcdcff3133a95c45507836bb1dba68aa9436e41"
+  },
+  "singapore-1": {
+    "audio": "c828a9db33ba56a6bc47aa0fb7d43c231a8cce2d5193bdba1576e3f65fefcfe0",
+    "script": "cd8dba463e3a44324e2306a543bb1259c7a8948f17b27e12481da9510d8ec348"
+  },
+  "smartsuite-arrival-0": {
+    "audio": "eb26ae57b05087a91f7f365cfb4b988c892ae4d3709fc2bfdf621e2ce513edaa",
+    "script": "feb573bc6b382abccad06e665ee2386007bd752247f1e7d829c84d5a6fe60c04"
+  },
+  "smartsuite-call-0": {
+    "audio": "238ffbedae96ba626457fef325a97030c13f85ef2f382768b48431ee34913f17",
+    "script": "933a754bd42e46408bf33d178e388c770d663a9a028fe43669664b193b9222f7"
+  },
+  "smartsuite-sleep-0": {
+    "audio": "7c6f28240e296f225fdcf28360ba7bb0de7d168bbf6aee01265066faf772fc7c",
+    "script": "d1b83cf36d53d76b376ced4159cd12b99e514fc92dd232e5e96d0b46fff376b1"
+  },
+  "soho-0": {
+    "audio": "f9a10a1d626134f7410d92bede49260c7e257a6393d901d979f51c42caa7b0bd",
+    "script": "189f79a747c4291260c7da7e10d04680c676d23001b58b45203bfe02dbd41bc1"
+  },
+  "soho-1": {
+    "audio": "eee1c974c835a2111a5c27994dcfea8503ae346bbbabdebf5d2ca9382010b577",
+    "script": "d46fb9e8dca2dd428189ee783af85c6de6fed78c0bcfbb49f324ad50edce9643"
+  },
+  "soma-0": {
+    "audio": "ac653b84913500e46a01373d81a6006857b53b412824e472d850227ff6ad9a39",
+    "script": "ea5b4d104e2e5355973d300add5511b9f68d2868a709770088cece37418f42fc"
+  },
+  "soma-1": {
+    "audio": "a59b6520f7ed981667837c3633e414c5e3f02a55fb51807396d7271034274cfb",
+    "script": "e176f6b86c780c37fec5e76a7415221d35cf5c18c9305b2b5b2682c236d37c63"
+  },
+  "souk-0": {
+    "audio": "17579677329f40561bfe6cb5cc654b1496af1fa46bb6124ced8f54ce9cf639a4",
+    "script": "a52acd0814afc35cdb9895ff243d40fb74c183153d1573cc082fe55abe481ac3"
+  },
+  "souk-1": {
+    "audio": "645dc4714e933992cd35e3402df496dce8230d97869060bd44addc72b5cd6aaa",
+    "script": "ddc797d13711cbbfdf4315388cde4841b196a01c8459e4111c4cd51526fde4c8"
+  },
+  "studio-color-0": {
+    "audio": "6706d6218aaa56282eba751bb9b8b08291c2dfd448320a7642fa7b781dacd0b6",
+    "script": "1c7da478c411fa77cb1d26383c0e45ea9e243083c393d3c62d81e6eaf8558ff8"
+  },
+  "studio-life-0": {
+    "audio": "7aae8a2969bcf39081be0a129cc9104b5cbf7f4cfc59281b65a41b0698cde249",
+    "script": "6846ac23387684c7fd614c474408ede26b1e3e5c00f1dc5dcd05552850970a13"
+  },
+  "studio-linen-0": {
+    "audio": "e4e464a59b127a5a3244105055fc8daf8f2572dc3c4a4fdaee6518cbf6377382",
+    "script": "79a3c4f3c6849ef7a9283a48520a89f9e32250ff480e3924d8a2ec1d6b77c123"
+  },
+  "sydney-0": {
+    "audio": "54d11f057a533f974d1186d8bf59f99873e742356c8ed5af66ff25572beb75d3",
+    "script": "c8d56938b5c2331df763b6ca622bd3aad9ee4532efd0ff4db3770de8435403f2"
+  },
+  "sydney-1": {
+    "audio": "6b061161c164dece5086712e65c62173ac6e1480532ff2ff83ea54035628a569",
+    "script": "1f154a3452d496363a3bf728870ad0cdf94322ee5728f46dcd99566baf5948eb"
+  },
+  "taipei-0": {
+    "audio": "2876926bdce11a257b2b6545628103dcf8e4fcc90b3b2e78e333d1f14a554b67",
+    "script": "720b10ca7924fa18647d696998cbab7b38a7ce42e0a22c3e6ba9c684ff096d06"
+  },
+  "taipei-1": {
+    "audio": "cd9ee5f6792c464bc66d39b0addb3dfafda20cf2ca6a87f375832b86cf1920d5",
+    "script": "fdf559c3736c2f608b19a80aae752a1bcbacabcc984e08d3ce5f10223f5500dd"
+  },
+  "taipei101-0": {
+    "audio": "cafb92ea87dffd7ede58c5b3282d3029e89bacc59df368fbf49090e2b41c8bb6",
+    "script": "de7214b9abc6a69a331992b18a29505c88799598b55e1f518337c241df38a69f"
+  },
+  "taipei101-1": {
+    "audio": "232a9a761c0858acc80f84ff1dbaf454ee250da464251b799ee3b679a41bc1c5",
+    "script": "2c021a9bf979060205e967f76675420f41d5129165a4639e2a5d95885670535d"
+  },
+  "tate-0": {
+    "audio": "a029a40b9e92e9c88ee18cb564797cfce7471b82d40e2e13d6efdf2f6716e394",
+    "script": "d0c9215f0984e119a1d2016dab806f0ababd4b17e7c136a282ee24755e774082"
+  },
+  "tate-1": {
+    "audio": "c31f9c33a5049254448deed42530b843c11b1e3d51d90e3e541ddfdc0e6643d9",
+    "script": "f8d4ec4f5b9d5a158553cd430a4e4b553e076f47f3697c564f665cc88df76248"
+  },
+  "thames-0": {
+    "audio": "e20ca6e7df90c488f85b4e2d530cbf3669ff98c7e273a316a5fbebf99a57d4c5",
+    "script": "67373c9b94ccabff67b3e80a9c69d518618fdb208e082e38fa7a839b6bb1382f"
+  },
+  "thames-1": {
+    "audio": "4300f300d569000032e186c9b3497c93d00b60ddc8f952e8bbffeef58a864fa4",
+    "script": "ff18427669d188af9f2231804b748f51d9de869cf8e9fb74c558a8ee1d384385"
+  },
+  "tokyo-0": {
+    "audio": "2ca309974536b813dc0aaf3915b00f02ecb687e581f7896e3054ada28f7328e6",
+    "script": "93da765b8fc4f1e1c84ed0e46891c4539fa8f04c4919e61fc625c0536c89b5d1"
+  },
+  "tokyo-1": {
+    "audio": "a5b5d1eb2a696723bbde7137a0f342aa46a78a6fc2fdceac65c351cc7e6c3afa",
+    "script": "d15ffa5fb7a96b3ff057b86a4cd6b67d3c2c2ec4b8fd27328d5fdb936ea82aac"
+  },
+  "tsukiji-0": {
+    "audio": "55d3cf78849ff9b88dac0e1bf9c37b6d8f7b1ac991fbd8adb56acb8178dc35c7",
+    "script": "af8b94880657acdfa90da1ff9d2099165c9f9dd92a2a3c5e14bbf52bb0940502"
+  },
+  "tsukiji-1": {
+    "audio": "cbad78c4204dd6f349ea3cdac10713cb83f7d6c4c766a5e09a005a8e28e418f5",
+    "script": "9e8575fa093351a0332bb79523e2f875dd31baee26d27ec38d9f9e20f7bd459d"
+  },
+  "vila-restock-0": {
+    "audio": "4e8c19d7475044fbec7064e110f9fafe6d745d460f18fa1097c52db9972d4c8a",
+    "script": "bbabe691ede4959cb2ee9b25f3fc42aec59b331b4db8fdced719249ead5764b2"
+  },
+  "vila-taste-0": {
+    "audio": "a067cba75768d2c1d708d7b2134dcbb607917138a3cb70a8952add698e075bea",
+    "script": "c000bb4e2b61941fe7ed43c2cf78da9768d572092e9fa467467c509837af53b7"
+  },
+  "vila-trial-0": {
+    "audio": "4bcd4980322d0b8d022b9988dd3b8127f3c75c70f74ac20cac27fc474681127a",
+    "script": "74c1f7b84a416b9f1db8c0b54bb51f3c246ea6baff725b8b14c35ed79767f43e"
+  },
+  "waterfront-0": {
+    "audio": "7a2e2972b6693cf4c2dc03480c835597b1c4b25374fab60df98928178f78db1c",
+    "script": "1c619a9eea1ede8c875313b2f7b90daf14a12fbcd337c45c090b42b247f6e835"
+  },
+  "waterfront-1": {
+    "audio": "c402e2a59fd9264c1c990c129a4d1f79d9b67f3c89d30220ba897fd4ffc6b9dd",
+    "script": "be702e07af97dcb3d5b32c4f3767b7e4d4e78e67dc58b4aef9e7a472e929bd76"
+  },
+  "watershed-pattern-0": {
+    "audio": "0ac8e3c3c54ced2052dd4dd6c651fc7f0207e7bdea54b50d1818fe36c6e9d923",
+    "script": "1fbae468faa527f1546b9bc9ad4827b4527d05bdc62ee74fdaecbdf1cc13b8cc"
+  },
+  "watershed-runner-0": {
+    "audio": "3a711b97535109a24c59a1609d76e271c280ff29c609efa23412a093f9d69d10",
+    "script": "5d25488530e7dba67ec4ff35e4a7c27039ef0f45e48e7b05ea31ea800b7ccd9c"
+  },
+  "watershed-weave-0": {
+    "audio": "550163c0c9b6aa08d220f9d80d34ef3de9d6b12ff71bc7cd38de2dd126e68217",
+    "script": "1178356226e8e31585fb8d477a588f25fb2c074f2dd44ecafa6ee187acdfa673"
+  },
+  "xintiandi-0": {
+    "audio": "17977bb2a06424af4f72892c2cf856c429d46e284e6c14f644a9ada293adaa89",
+    "script": "3b015a8647656c1d0098887a11f57f13cce29afa6f1fc75460f0d957e3be91ef"
+  },
+  "xintiandi-1": {
+    "audio": "ccfdc3fcd074b22d06006b3c8eaaf9dc844bfd85f1a0c5124bc57dda1758e90f",
+    "script": "5424343f2ab5dc307ffedbf4eda93a1b0ecadb82a93d32679af92c14aa58c227"
+  },
+  "zeitz-0": {
+    "audio": "470ebffd3866e1ce2c34ca3eb33d69756e7a6627fdfa25dfbeb04923f5672bee",
+    "script": "d97b3d47d5cdaad20117d5a90f1f9d204ce49f7b6edd0b4acd80483c2ba666c1"
+  },
+  "zeitz-1": {
+    "audio": "7b1b6c61417cad6ee1dced23e5bd95460404b37b132704c123871083f05aa1f6",
+    "script": "08e7e05666277f31001c452f1dea8d584463dbb164845f9defe9e67552c9f1b9"
+  }
+}
