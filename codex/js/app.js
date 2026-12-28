@@ -1115,17 +1115,17 @@ function renderHome(keepGroups = false) {
   app.innerHTML = `
     <header class="home-header">${homeHero}
       <nav class="learning-paths" aria-label="選擇學習目的">
-        <button type="button" data-action="home-jump" data-target="home-speaking"><span class="path-index">01 · SPEAK</span><strong>今天開口練習</strong><small>來電・Mini Tape</small></button>
+        <button type="button" data-action="toggle-calls" aria-controls="home-speaking" aria-expanded="false"><span class="path-index">01 · CALLS</span><strong>來電練習</strong><small>每日來電與接機</small></button>
         <button type="button" data-action="course-hub"><span class="path-index">02 · LEARN</span><strong>系統學習</strong><small>課程地圖 <span aria-hidden="true">→</span></small></button>
-        <a href="./negotiation.html"><span class="path-index">03 · BUSINESS</span><strong>商務實戰</strong><small>談判・客戶對話</small></a>
+        <a href="./negotiation.html"><span class="path-index">03 · WORK</span><strong>商務實戰</strong><small>談判・客戶對話</small></a>
       </nav>
     </header>
-    <section class="home-speaking" id="home-speaking" aria-label="今天開口練習">
+    <section class="home-speaking" id="home-speaking" aria-label="來電練習" hidden>
       ${callCardHtml()}
     </section>
     ${homeChapters()}
     ${studioLink}
-    <a class="buyer-call-link" href="buyer-call.html">☎ 四位買家來電，當場用英文回答 <span aria-hidden="true">→</span></a>
+    <a class="buyer-call-link" href="buyer-call.html">☎ 一般買家來電 · 不錄音，選策略聽回應 <span aria-hidden="true">→</span></a>
     ${courseHomeHtml()}
     ${resumeCardHtml(progressNow(), progressCtx())}
     ${homeNav(dueQuestions.length, focus)}
@@ -3181,6 +3181,13 @@ app.addEventListener("click", async (e) => {
     case "toggle-focus": { store.set(KEY_HOME_FOCUS, !homeFocus()); renderHome(true); break; }
     case "offline-download": startOfflineDownload(); break;
     case "offline-cancel": offline.controller?.abort(); break;
+    case "toggle-calls": {
+      const calls=document.getElementById("home-speaking");
+      calls.hidden=!calls.hidden;
+      t.setAttribute("aria-expanded",String(!calls.hidden));
+      if(!calls.hidden)calls.scrollIntoView({block:"nearest"});
+      break;
+    }
     case "home-jump": {
       const el = document.getElementById(d.target);
       // Open the target and every fold around it (the TOEIC area has folds inside a fold).

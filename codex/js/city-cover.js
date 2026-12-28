@@ -1,4 +1,6 @@
-import {cities, cityOf, cityImage, cityHash} from "./conversations.js";
+import {openCityTape,shortExchange} from "./city-tape.js";
+import {voiceDay,todayText,clearReminder} from "./voice-day.js";
+import {lessons, cities, cityOf, cityImage, cityHash} from "./conversations.js";
 import {homeConversation, progress} from "./conversation-progress.js";
 import {cityName, guideButton, openGuide, stamp} from "./city-guide.js";
 
@@ -48,6 +50,19 @@ export function mountCover(cover) {
     schedule();
   }
 
+  const updates=document.createElement("div");
+  updates.className="voice-updates";
+  slot.after(updates);
+  function refresh(){
+    const state=voiceDay();
+    const due=lessons.filter(l=>cityOf(l.id)&&state.again[l.id]<=state.day);
+    updates.innerHTML=(state.done.length ? '<span>✓ '+todayText(state)+'</span>' : "")+
+      due.map(l=>`<div><button data-quick="${l.id}">↻ 複習 · ${l.title}</button>
+        <button data-dismiss="${l.id}" aria-label="移除${l.title}提醒">移除</button></div>`).join("");
+  }
+  refresh();
+  listen(window,"storage",refresh);
+  listen(document,"visibilitychange",()=>{if(!document.hidden)refresh();});
   function show(city){
     current=wanted=city;
     link.href="conversation.html"+cityHash(city);
@@ -57,8 +72,11 @@ export function mountCover(cover) {
       <span class="destination-go">看話題 <span aria-hidden="true">↗</span></span>`;
     deck.querySelector(".postcard-count").textContent=two(cities.indexOf(city)+1)+" / "+two(cities.length);
     const hadFocus=slot.contains(document.activeElement);
-    slot.innerHTML=homeConversation(city.lesson,state,{directLesson:true});
-    if(hadFocus)slot.querySelector(".cover-go").focus({preventScroll:true});
+    slot.innerHTML=homeConversation(city.lesson,state,{directLesson:true,preview:lesson=>{
+      const {en,zh}=shortExchange(lesson).lines[0];
+      return [en,zh];
+    }});
+    if(hadFocus)slot.querySelector(".quick-voice").focus({preventScroll:true});
   }
 
   // Decode the new artwork before changing its link, caption or stamp.
@@ -105,6 +123,19 @@ export function mountCover(cover) {
   listen(cover,"click",event=>{
     const button=event.target.closest("button");
     if(!button)return;
+    if(button.dataset.dismiss){
+      if(clearReminder(button.dataset.dismiss))refresh();
+      return;
+    }
+    if(button.dataset.quick){
+      const lesson=lessons.find(l=>l.id===button.dataset.quick);
+      const city=cityOf(lesson.id);
+      const image=lesson.id===city.lesson ? city.art+"-480":"city-"+lesson.id;
+      playback(false);
+      const dialog=openCityTape(lesson,{quick:true,artwork:`<img src="images/${image}.webp" alt="">`});
+      dialog.addEventListener("close",refresh,{once:true});
+      return;
+    }
     if(button.dataset.guide){
       choosing=true;
       schedule();
@@ -144,12 +175,14 @@ export function mountCover(cover) {
 
   const image=art.querySelector("img");
   image.onerror=()=>{
+    if(image.hidden || !image.isConnected)return;
     image.hidden=true;
     art.insertAdjacentHTML("beforeend",stamp(current));
   };
   image.alt=current.alt;
   image.srcset=cityImage(current);
   image.src="images/"+current.art+"-480.webp";
+  if(image.complete && !image.naturalWidth)image.onerror();
   show(current);
   // Keep an unfinished lesson available independently of the rotating postcard.
   if(state.current){

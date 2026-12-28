@@ -1,3 +1,4 @@
+import {voiceActions as words,markVoice,todayText} from "./voice-day.js";
 import { BUYER_CALLS, remember } from "./buyer-call.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.js";
 import { MiniTape, canRecordTape, canMixTape } from "./mini-tape.js";
@@ -77,6 +78,7 @@ export function openNegotiationTape(id) {
   const original=new MiniTape(onRecord,30);
   const draft=new MiniTape(onRecord,30);
   const pair=new MiniTape();
+  original.onSaved=draft.onSaved=i=>markVoice("negotiation:"+id+":"+i);
   const recorder=()=>page==="retry"?draft:original;
   const busy=()=>original.busy||draft.busy||pair.busy;
   const take=()=>recorder().takes.get(round);
@@ -123,9 +125,9 @@ export function openNegotiationTape(id) {
     const {en,zh}=prompt();
     const show=redo || mode===0 || failed || (mode===1 && (final||take()));
     const promptBox=`<div class="nt-question">
-      <div class="nt-row"><b>${first} · ${final?"最後回應":"買家來電"}</b>${playButton("buyer","重聽")}${playButton("slow","慢速")}</div>
+      <div class="nt-row"><b>${first} · ${final?"最後回應":"買家來電"}</b>${playButton("buyer",words.hear)}${playButton("slow","慢速")}</div>
       ${show?quote(en,zh):final?'<p>聽完買家的回應，再回顧你剛才的選擇。</p>':take()?'<p>聽一下自己的回答，再選策略。</p>':'<p>先聽買家的問題，用自己的英文回答。</p>'}</div>`;
-    if(final)return `<small class="nt-eyebrow">CALL COMPLETE</small><h2>三輪談判結束</h2>${promptBox}
+    if(final)return `<small class="nt-eyebrow">CALL COMPLETE</small><h2>三輪談判結束</h2><p>${todayText()}</p>${promptBox}
       ${btn("review","看雙教練復盤　→","nt-primary")}`;
     const hint=coaching(id,round,"hold");
     return `<small class="nt-eyebrow">${redo?"TAKE B":"ROUND "+number(round)+" / 03"}　·　${modes[mode][1]}</small>
@@ -143,10 +145,10 @@ export function openNegotiationTape(id) {
     if(t.phase==="finishing")return `<p>正在檢查錄音…</p>${btn("cancel","取消")}`;
     if(t.phase==="recording")return `<div class="nt-live"><div class="nt-row"><b>●　錄音中</b><span>剩餘 <strong data-count>${cap}</strong> 秒</span></div>
       <canvas width="512" height="64" aria-label="即時麥克風音量"></canvas></div>
-      <div class="nt-actions">${btn("finish","■　停止錄音","nt-record")}${btn("cancel","取消")}</div>`;
-    if (!take()) return `${btn("record","●　錄下我的回答　·　"+cap+" 秒","nt-record")}
+      <div class="nt-actions">${btn("finish","■　"+words.finish,"nt-record")}${btn("cancel","取消")}</div>`;
+    if (!take()) return `${btn("record","●　"+words.record+"　·　"+cap+" 秒","nt-record")}
       <p class="nt-help">按下才開啟麥克風，時間到自動停止。${page==="retry"?"保留原音 A。":"錄完再選策略。"}</p>`;
-    return `<div class="nt-actions">${playButton("take","聽剛才的回答")}${btn("record","重新錄音")}</div>
+    return `<div class="nt-actions">${playButton("take",words.play)}${btn("record",words.redo)}</div>
       <h4>你剛才的意思最接近哪一項？</h4><p class="nt-help">依選項決定買家的回覆，沒有自動轉錄。</p>
       <div class="nt-options">${buyer.rounds[round].map(([kind,text],i)=>
         btn("pick-"+kind,`<span>${"ABC"[i]}</span>${text}`)).join("")}</div>`;
@@ -205,6 +207,7 @@ export function openNegotiationTape(id) {
         ${page==="review"||page==="compare"?`<div class="nt-files">${playButton("whole","回播原談判")}${fullLink()}</div>`:""}
       </div></div>
       <div class="nt-player"><span role="status"></span>${btn("stop","■ 停止")}</div>`;
+    q(".nt-identity img").onerror=e=>{e.target.hidden=true;};
     if(page==="compare") {
       drawTake(q('[data-version="A"]'),original.takes.get(round));
       drawTake(q('[data-version="B"]'),retry().take);

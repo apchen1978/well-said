@@ -273,3 +273,48 @@ body:has(.city-guide[open]) {overflow:hidden}
   .town-places a b {margin-top:4px}
   .conversations .city-scene + .lesson-head {margin-bottom:12px}
 }
+
+/* A single, audible first action. Keep the full lesson and passport nearby. */
+#app .cover-start {display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:18px 0 3px}
+#app .cover-start .cover-go,#app .cover-start .guide-open {justify-content:center}
+#app .cover-start .quick-voice {grid-column:1/-1;width:100%}
+#app .learning-paths [aria-controls=home-speaking] strong:after {content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0}
+#app .learning-paths [aria-expanded=true] strong:after {transform:rotate(225deg);margin-bottom:0}
+#app .cover-start .quick-voice {
+  min-height:54px;border:0;border-radius:14px;box-shadow:0 3px 0 var(--key-go-lip);
+  padding:12px 23px;background:var(--key-go);color:var(--key-go-ink);
+  cursor:pointer;font:700 1.1rem/1.5 system-ui,sans-serif;
+}
+#app .cover-start .cover-go,#app .cover-start .guide-open {
+  background:transparent;border:none;box-shadow:none;color:var(--sea);min-height:44px;
+  padding:6px 0;font:600 1rem/1.45 system-ui,sans-serif;
+}
+#app .cover-start .cover-go:hover {text-decoration:underline;text-underline-offset:4px}
+#app .voice-updates {display:grid;gap:4px;color:var(--sea);font-size:1rem;font-weight:650}
+#app .voice-updates>div {display:flex;justify-content:space-between;border-top:1px solid var(--rule);align-items:center;gap:8px}
+#app .voice-updates button {background:none;box-shadow:none;border:none;color:inherit;font:inherit;padding:7px 0;text-align:left;min-height:44px;cursor:pointer}
+#app .voice-updates [data-dismiss] {white-space:nowrap;color:var(--secondary);font-size:.92rem;min-width:44px}
+#app .home-speaking[hidden] {display:none}
+#app .learning-paths > :first-child {background:var(--paper);border:1px solid var(--rule)}
+#app .learning-paths > [aria-expanded=true] {background:var(--key-soft);border-color:var(--sea)}
+#app .home-header .learning-paths {margin-block:10px 18px}
+#app .home-header .learning-paths a,#app .home-header .learning-paths button {min-height:64px}
+@media(max-width:700px) {
+  #app .home-header .cover-quote p:not([lang]) {font-size:1.02rem;line-height:1.55}
+  #app .home-header .cover-quote [lang=en] {font-size:1.38rem;line-height:1.35}
+  #app .home-header .learning-paths {gap:6px}
+  #app .learning-paths .path-index {font-size:.68rem}
+  #app .learning-paths strong {font:650 .98rem/1.4 system-ui}
+  #app .learning-paths small {display:none}
+  #app .home-speaking .call-card small {font-size:.9rem;line-height:1.55}
+  #app .home-header .home-speaking {scroll-margin-bottom:96px}
+}
+@media(max-width:360px) {
+  #app .learning-paths strong {font-size:.9rem}
+}
+@media(max-width:360px){
+  #app .learning-paths .path-index {letter-spacing:0;font-size:.64rem}
+  #app .learning-paths strong {font-size:.89rem;white-space:nowrap}
+}
+.town-places .city-art-fallback,.city-scene .city-art-fallback {display:grid;place-items:center;min-height:138px;background:color-mix(in srgb,var(--sea) 6%,var(--paper))}
+.city-scene .city-art-fallback {min-height:200px}
