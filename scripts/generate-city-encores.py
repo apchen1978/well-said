@@ -30,6 +30,9 @@ async def main():
     folder.mkdir(exist_ok=True)
     manifest = folder / "manifest.json"
     entries = json.loads(manifest.read_text()) if manifest.exists() else {}
+    # Exact midpoint of the 650 ms gap, for splitting a paired MP3 in City Mini Tape.
+    cuts_file = voice.ROOT / "codex/js/city-cuts.js"
+    cuts = json.loads(cuts_file.read_text().split(" = ", 1)[1].strip().rstrip(";")) if cuts_file.exists() else {}
     pool = asyncio.Semaphore(3)
 
     async def build(key, entry):
@@ -39,13 +42,14 @@ async def main():
             raw = json.dumps(entry, ensure_ascii=False, separators=(",", ":")).encode()
             digest = hashlib.sha256(raw).hexdigest()
             saved = entries.get(key, {})
-            if target.exists() and saved.get("script") == digest and saved.get("audio") == hashlib.sha256(target.read_bytes()).hexdigest():
+            if key in cuts and target.exists() and saved.get("script") == digest and saved.get("audio") == hashlib.sha256(target.read_bytes()).hexdigest():
                 return
             files = [await voice.record(*voice.direction(text, role, locale, key, i))
                      for i, (text, role) in enumerate(lines)]
             parts = [voice.phrase(pcm, voice.GAIN_DB[locale][role])
                      for pcm, (_, role) in zip(voice.decode(files), lines)]
             data = voice.encode(voice.silence(650).join(parts))
+            cuts[key] = len(parts[0]) // 48 + 325
             target.write_bytes(data)
             entries[key] = {"script": digest, "audio": hashlib.sha256(data).hexdigest()}
             manifest.write_text(json.dumps(entries, sort_keys=True, indent=2)+"\n")
@@ -54,6 +58,7 @@ async def main():
     for result in results:
         if isinstance(result, Exception):
             raise result
+    cuts_file.write_text("export const cuts = " + json.dumps({k: cuts[k] for k in plan}, sort_keys=True, indent=2) + ";\n")
 
 if __name__ == "__main__":
     asyncio.run(main())

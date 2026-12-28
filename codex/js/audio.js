@@ -153,12 +153,12 @@ export function setListenRate(rate) {
   try { localStorage.setItem(LISTEN_RATE_KEY, String(value)); } catch { /* ignore */ }
 }
 
-export function playFile(url, rate = getListenRate()) {
+export function playFile(url, rate = getListenRate(), onTime) {
   stop();
-  return playRecording(url, token, rate);
+  return playRecording(url, token, rate, onTime);
 }
 
-function playRecording(url, myToken, rate) {
+function playRecording(url, myToken, rate, onTime) {
   if (!fileSupported()) { lastError = 'audio-file'; return Promise.resolve(false); }
   lastError = '';
   return new Promise((resolve) => {
@@ -184,7 +184,10 @@ function playRecording(url, myToken, rate) {
     releaseSpeech = done;
     player.onended = () => done(true);
     player.onerror = () => done(false, 'audio-file');
-    player.onplaying = player.ontimeupdate = watchdog;
+    player.onplaying = player.ontimeupdate = () => {
+      watchdog();
+      if (!settled && myToken === token) onTime?.(player.currentTime);
+    };
     watchdog();
     try { Promise.resolve(player.play()).catch(() => done(false, 'audio-file')); }
     catch { done(false, 'audio-file'); }
