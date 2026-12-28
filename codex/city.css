@@ -318,3 +318,41 @@ body:has(.city-guide[open]) {overflow:hidden}
 }
 .town-places .city-art-fallback,.city-scene .city-art-fallback {display:grid;place-items:center;min-height:138px;background:color-mix(in srgb,var(--sea) 6%,var(--paper))}
 .city-scene .city-art-fallback {min-height:200px}
+
+/* The daily prompt stays still while the travel postcard rotates. */
+#app .life-volumes:not(.show-scenes) .scene {background-image:none}
+#app .voice-journal {margin-block:5px 0;border-top:1px solid var(--rule);color:var(--ink-life)}
+#app .voice-journal summary {cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;color:var(--sea);font-weight:650;font-size:.97rem}
+#app .voice-journal summary::-webkit-details-marker {display:none}
+#app .voice-journal summary small {font:500 .91rem var(--ws-ui);color:var(--secondary)}
+#app .voice-journal summary small::after {content:" ＋";color:var(--sea)}
+#app .voice-journal[open] summary small::after {content:" －"}
+#app .voice-journal p {font:400 .94rem/1.6 var(--ws-ui);margin:6px 0;color:var(--secondary)}
+#app .voice-journal .life-progress {font-weight:650;color:var(--ink-life)}
+#app .voice-journal .cx-goal {background:var(--ws-panel);--cx-ink:var(--ink-life);--cx-accent:var(--sea);--cx-rule:var(--rule);--cx-paper:var(--ws-panel);--cx-soft:var(--ws-wash);--cx-serif:var(--book)}
+#app .voice-journal .activity-overview {padding:12px;margin:10px 0}
+#app .voice-journal .cx-goal-set {padding-inline:10px;border:1px solid var(--rule);border-radius:10px}
+@media(min-width:761px){.cover-page:has(.voice-journal[open]) {align-items:start}}
+#app .home-header .voice-journal .cx-goal-week {width:100%;justify-content:space-between;order:3}
+@media(max-height:740px) and (max-width:760px) {
+  #app .home-header .cover-page {padding-block:4px;gap:8px}
+  #app .home-header .cover-copy h1 .brand-sub-zh {margin-top:4px;font-size:1rem}
+  #app .home-header .cover-copy h1 .brand-gold {font-size:2.5rem}
+  #app .lesson-label small {display:none}
+  #app .home-header .city-postcard {--footer:62px;--mark:60px}
+  #app .home-header .postcard-art {aspect-ratio:auto;height:clamp(110px,20vh,144px)}
+  #app .home-header .cover-quote [lang=en] {font-size:1.3rem;line-height:1.28;text-wrap:pretty}
+  #app .home-header .cover-quote p:not([lang]) {font-size:1rem;line-height:1.44}
+  #app .home-header .lesson-label {margin:6px 0 0;letter-spacing:.02em;font-size:.92rem}
+  #app .home-header .cover-start {margin:9px 0 0}
+  #app .cover-start .quick-voice {min-height:50px}
+}
+@media(max-height:640px) and (max-width:760px) {
+  #app .home-header .postcard-art {height:92px}
+  #app .home-header .cover-page {gap:6px}
+  #app .home-header .cover-quote [lang=en] {font-size:1.16rem}
+  #app .home-header .cover-copy h1 .brand-gold {font-size:1.8rem}
+  #app .home-header .cover-copy h1 .brand-sub-zh {display:none}
+  #app .home-header .city-postcard {--mark:44px;--footer:64px}
+  #app .postcard-caption .destination i {font-size:.9rem;line-height:1.08}
+}

@@ -14,14 +14,24 @@ export function staticModules(entry = "app.js") {
   return [...seen];
 }
 // An inline script waits for the stylesheets above it, so the cover paints before the modules compete for the line.
-export const preloadBlock = () => `  <script>
-    for (const file of ${JSON.stringify(staticModules().map((file) => file.slice(0, -3)).join(" "))}.split(" ")) {
-      const link = document.createElement("link");
-      link.rel = "modulepreload";
-      link.href = "js/" + file + ".js";
-      document.head.append(link);
+export function preloadBlock() {
+  const first = new Set(["city-cover.js", ...staticModules("city-cover.js")]);
+  const list = files => JSON.stringify([...files].map(file=>file.slice(0,-3)).join(" "));
+  return `  <script>
+    function preloadModules(names) {
+      for (const file of names.split(" ")) {
+        const link = document.createElement("link");
+        link.rel = "modulepreload";
+        link.href = "js/" + file + ".js";
+        document.head.append(link);
+      }
+    }
+    preloadModules(${list(first)});
+    function preloadCourses() {
+      preloadModules(${list(staticModules().filter(file=>!first.has(file)))});
     }
   </script>`;
+}
 export const MARKS = ["  <!-- preloads: node scripts/update-preloads.mjs -->", "  <!-- /preloads -->"];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

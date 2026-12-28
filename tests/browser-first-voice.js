@@ -26,11 +26,11 @@ export default async function firstVoice(page,baseURL,width) {
   const data=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
   const click=k=>page.click('[data-ct="'+k+'"]');
   const record=async()=>{
-    await click("record");
+    await click(await page.locator(".ct-complete").count()?"edit":"record");
     await page.waitForSelector("[data-ct=finish]");
     await page.waitForTimeout(1400);
     await click("finish");
-    await page.waitForSelector("[data-ct=clip]");
+    await page.waitForSelector(".ct-complete [data-ct=clip]");
     check(await page.evaluate(()=>firstVoice.streams.every(s=>!s.active)),"microphone left open");
   };
   await page.goto(baseURL+"/codex/",{waitUntil:"domcontentloaded"});
@@ -45,18 +45,18 @@ export default async function firstVoice(page,baseURL,width) {
   await record();
   check((await data()).done.length===1,"redo inflated count");
   await click("remind");
-  await click("next");
+  await page.waitForSelector(".ct-postcard");
   await page.waitForSelector(".ct-download");
   check(await page.evaluate(()=>document.querySelector(".ct").scrollWidth<=document.querySelector(".ct").clientWidth+1),"overflow");
-  await click("exit");await click("leave");
-  await page.waitForSelector(".voice-updates span");
+  await click("done");
+  await page.waitForSelector(".voice-journal summary span");
   check(await page.evaluate(()=>!localStorage.getItem("wellsaid.conversations.v1")),"unexpected passport credit");
   // Advance the calendar to the next day in this isolated profile.
   const day=(await data()).again.taipei;
   check(!!day,"missing reminder");
   await page.clock.setFixedTime(new Date(day+"T12:00:00").getTime());
   await page.reload();
-  await page.click('.voice-updates [data-quick="taipei"]');
+  await page.getByRole("button",{name:/複習上次那句/}).click();
   await page.waitForSelector("[data-ct=record]");
   check(await page.evaluate(()=>firstVoice.starts[0][0])===prompt,"wrong reminder audio");
   await record();

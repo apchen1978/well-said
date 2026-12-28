@@ -1,9 +1,43 @@
+import {primeRecording} from "./audio.js";
 import {openCityTape,shortExchange} from "./city-tape.js";
 import {voiceDay,todayText,clearReminder} from "./voice-day.js";
-import {lessons, cities, cityOf, cityImage, cityHash} from "./conversations.js";
+import {dayKey, loadDaily, minutesOn, shownMinutes} from "./course-goal.js";
+import {lessons, cities, cityLessons, cityOf, cityImage, cityHash} from "./conversations.js";
 import {homeConversation, progress} from "./conversation-progress.js";
 import {cityName, guideButton, openGuide, stamp} from "./city-guide.js";
 
+// Mount as soon as the speaking modules arrive. The main app adopts this node.
+let firstCover;
+export function startCover(){
+  const node=document.querySelector("#app .cover-page");
+  if(!node || location.hash)return;
+  firstCover={node,markup:node.outerHTML};
+  mountCover(node);
+}
+export function takeFirstCover(){
+  const pending=firstCover;
+  firstCover=null;
+  return pending;
+}
+
+const dailyKey="wellsaid.daily-line.v1";
+const cityLessonsOnly=cities.flatMap(cityLessons);
+export function dailyLine(state,voice,now=new Date()){
+  const day=dayKey(now);
+  const due=cityLessonsOnly.filter(l=>voice.again[l.id]<=day)
+    .sort((a,b)=>voice.again[a.id].localeCompare(voice.again[b.id]));
+  let saved;
+  try {saved=JSON.parse(localStorage.getItem(dailyKey));}catch{}
+  let lesson=saved?.day===day && cityLessonsOnly.find(l=>l.id===saved.id);
+  if(!lesson){
+    const last=cityLessonsOnly.findIndex(l=>l.id===saved?.id);
+    lesson=due[0] || (last<0 && cityLessonsOnly.find(l=>l.id===state.current)) ||
+      (last<0 ? cityLessonsOnly.find(l=>l.id==="taipei")
+        : cityLessonsOnly[(last+1)%cityLessonsOnly.length]);
+    try {localStorage.setItem(dailyKey,JSON.stringify({day,id:lesson.id}));}catch{}
+  }
+  return {lesson,due};
+}
 const DELAY=8000;
 const two=n=>String(n).padStart(2,"0");
 const chevron='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg>';
@@ -20,7 +54,7 @@ export function mountCover(cover) {
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const connection=navigator.connection;
   let running=!paused && !reduced.matches && !connection?.saveData;
-  // The postcard, quote and lesson action always commit as one city.
+  // Automatic slides change the postcard only. Manual selection also previews a lesson.
   let current=cities.find(city=>cityHash(city)===link.hash) ?? cities[0];
   let wanted=current, visible=true, hovering=false, choosing=false, timer, pending=0;
   const events=new AbortController();
@@ -50,20 +84,30 @@ export function mountCover(cover) {
     schedule();
   }
 
+  let activeDay=dayKey(),previewing=false;
+  const journal=document.createElement("details");
+  journal.className="voice-journal";
+  journal.innerHTML='<summary></summary><p>口說按不同句子計算，重錄不重複。課程分鐘在完成一課後累計。</p>';
   const updates=document.createElement("div");
   updates.className="voice-updates";
-  slot.after(updates);
+  slot.after(updates,journal);
   function refresh(){
-    const state=voiceDay();
-    const due=lessons.filter(l=>cityOf(l.id)&&state.again[l.id]<=state.day);
-    updates.innerHTML=(state.done.length ? '<span>✓ '+todayText(state)+'</span>' : "")+
-      due.map(l=>`<div><button data-quick="${l.id}">↻ 複習 · ${l.title}</button>
-        <button data-dismiss="${l.id}" aria-label="移除${l.title}提醒">移除</button></div>`).join("");
+    const voice=voiceDay();
+    const {lesson,due}=dailyLine(progress(),voice);
+    if(activeDay!==voice.day){activeDay=voice.day;previewing=false;}
+    const answered=voice.done.includes("city:"+(lesson.branches?.[0].id ?? lesson.id)+":"+shortExchange(lesson).index);
+    if(!previewing)showLine(lesson,due.includes(lesson)?"複習上次那句":answered?"再練今日一句":"聽對方，練一句");
+    const minutes=minutesOn(loadDaily(),Date.now());
+    const summary=[todayText(voice),minutes?"課程 "+shownMinutes(minutes)+" 分鐘":""].filter(Boolean).join(" · ");
+    journal.querySelector("summary").innerHTML=`<span>${summary || "我的學習紀錄"}</span><small>${summary?"看紀錄":"目標與進度"}</small>`;
+    const others=due.filter(l=>previewing||l!==lesson);
+    updates.innerHTML=others.map(l=>`<div><button data-quick="${l.id}">↻ 複習 · ${l.title}</button>
+      <button data-dismiss="${l.id}" aria-label="移除${l.title}提醒">移除</button></div>`).join("");
   }
-  refresh();
-  listen(window,"storage",refresh);
+  listen(window,"storage",e=>{if(!e.key||e.key.startsWith("wellsaid."))refresh();});
   listen(document,"visibilitychange",()=>{if(!document.hidden)refresh();});
-  function show(city){
+  listen(window,"focus",()=>{if(dayKey()!==activeDay)refresh();});
+  function show(city,manual=false){
     current=wanted=city;
     link.href="conversation.html"+cityHash(city);
     link.setAttribute("aria-label",city.name+" "+cityName(city)+"，看 4 個會話話題");
@@ -71,11 +115,24 @@ export function mountCover(cover) {
       <span class="destination"><b>${city.name}</b><i lang="en">${cityName(city)}</i></span>
       <span class="destination-go">看話題 <span aria-hidden="true">↗</span></span>`;
     deck.querySelector(".postcard-count").textContent=two(cities.indexOf(city)+1)+" / "+two(cities.length);
+    if(manual){
+      previewing=true;
+      refresh();
+      showLine(cityLessons(city).find(l=>l.id===state.current) || cityLessons(city).find(l=>!state.done.includes(l.id)) || cityLessons(city)[0]);
+    }
+  }
+
+  function showLine(lesson,practiceLabel){
+    const city=cityOf(lesson.id);
     const hadFocus=slot.contains(document.activeElement);
-    slot.innerHTML=homeConversation(city.lesson,state,{directLesson:true,preview:lesson=>{
+    slot.innerHTML=homeConversation(city.lesson,state,{directLesson:true,chosen:lesson,practiceLabel,preview:lesson=>{
       const {en,zh}=shortExchange(lesson).lines[0];
       return [en,zh];
     }});
+    if(!navigator.connection?.saveData && !cover.dataset.firstCue){
+      cover.dataset.firstCue="1";
+      primeRecording(shortExchange(lesson).lines[0].url);
+    }
     if(hadFocus)slot.querySelector(".quick-voice").focus({preventScroll:true});
   }
 
@@ -112,14 +169,14 @@ export function mountCover(cover) {
       previous.alt="";
       previous.animate([{opacity:1},{opacity:0}],{duration:650,easing:"ease-out"}).onfinish=()=>previous.remove();
     }
-    show(city);
+    show(city,!automatic);
     schedule();
   }
   function move(amount,auto=false){
     change(cities[(cities.indexOf(wanted)+amount+cities.length)%cities.length],auto);
   }
 
-  // Manual selection, rotation and playback all use the same atomic city update.
+  // Switching cities is explicit. Automatic rotation must not move the practice target.
   listen(cover,"click",event=>{
     const button=event.target.closest("button");
     if(!button)return;
@@ -131,9 +188,10 @@ export function mountCover(cover) {
       const lesson=lessons.find(l=>l.id===button.dataset.quick);
       const city=cityOf(lesson.id);
       const image=lesson.id===city.lesson ? city.art+"-480":"city-"+lesson.id;
+      pending++;
       playback(false);
       const dialog=openCityTape(lesson,{quick:true,artwork:`<img src="images/${image}.webp" alt="">`});
-      dialog.addEventListener("close",refresh,{once:true});
+      dialog.addEventListener("close",()=>{refresh(); if(button.classList.contains("quick-voice"))slot.querySelector(".quick-voice")?.focus({preventScroll:true});},{once:true});
       return;
     }
     if(button.dataset.guide){
@@ -184,6 +242,7 @@ export function mountCover(cover) {
   image.src="images/"+current.art+"-480.webp";
   if(image.complete && !image.naturalWidth)image.onerror();
   show(current);
+  refresh();
   // Keep an unfinished lesson available independently of the rotating postcard.
   if(state.current){
     const resume=cover.querySelector(".cover-resume");

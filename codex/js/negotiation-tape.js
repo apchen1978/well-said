@@ -1,3 +1,4 @@
+import {liveMeter} from "./voice-meter.js";
 import {voiceActions as words,markVoice,todayText} from "./voice-day.js";
 import { BUYER_CALLS, remember } from "./buyer-call.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes } from "./course-goal.js";
@@ -30,37 +31,6 @@ export function tapeEntry(id) {
   const buyer=BUYER_CALLS[id];
   return `${icon}<span><b lang="en">Negotiation Mini Tape</b>
     <small>和 ${buyer.name.split(" ")[0]} 練口說 · 三回合錄音與雙教練復盤</small></span><strong>開始練習　↗</strong>`;
-}
-
-// The analyser observes an already granted recording stream. Never monitor
-// the speaker or connect microphone input to the audio output.
-function liveMeter(stream, canvas) {
-  let context,frame;
-  try {
-    context=new (globalThis.AudioContext||globalThis.webkitAudioContext)();
-    const source=context.createMediaStreamSource(stream);
-    const analyser=context.createAnalyser();
-    analyser.fftSize=1024;
-    source.connect(analyser);
-    const data=new Float32Array(analyser.fftSize);
-    const pen=canvas.getContext("2d");
-    const levels=new Float32Array(64);
-    function draw(){
-      analyser.getFloatTimeDomainData(data);
-      const power=data.reduce((sum,n)=>sum+n*n,0)/data.length;
-      levels.copyWithin(0,1);
-      levels[63]=Math.min(1,Math.sqrt(power)*6);
-      pen.clearRect(0,0,512,64);
-      pen.fillStyle="#f5c989";
-      levels.forEach((level,i)=>{
-        const h=Math.max(2,level*62);
-        pen.fillRect(i*8,32-h/2,5,h);
-      });
-      frame=requestAnimationFrame(draw);
-    }
-    draw();
-  } catch { canvas.hidden=true; }
-  return ()=>{cancelAnimationFrame(frame);context?.close().catch(()=>{});};
 }
 
 export function openNegotiationTape(id) {
@@ -143,9 +113,10 @@ export function openNegotiationTape(id) {
     const t=recorder(), cap=t.maxSeconds;
     if(t.phase==="asking")return `<p>等待麥克風權限…</p>${btn("cancel","取消")}`;
     if(t.phase==="finishing")return `<p>正在檢查錄音…</p>${btn("cancel","取消")}`;
-    if(t.phase==="recording")return `<div class="nt-live"><div class="nt-row"><b>●　錄音中</b><span>剩餘 <strong data-count>${cap}</strong> 秒</span></div>
+    if(t.phase==="recording")return `<div class="nt-actions">${btn("finish","■　"+words.finish,"nt-record")}${btn("cancel","取消")}</div>
+      <div class="nt-live"><div class="nt-row"><b>●　錄音中</b><span>剩餘 <strong data-count>${cap}</strong> 秒</span></div>
       <canvas width="512" height="64" aria-label="即時麥克風音量"></canvas></div>
-      <div class="nt-actions">${btn("finish","■　"+words.finish,"nt-record")}${btn("cancel","取消")}</div>`;
+      `;
     if (!take()) return `${btn("record","●　"+words.record+"　·　"+cap+" 秒","nt-record")}
       <p class="nt-help">按下才開啟麥克風，時間到自動停止。${page==="retry"?"保留原音 A。":"錄完再選策略。"}</p>`;
     return `<div class="nt-actions">${playButton("take",words.play)}${btn("record",words.redo)}</div>

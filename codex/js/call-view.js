@@ -1,3 +1,4 @@
+import {liveMeter} from "./voice-meter.js";
 import {voiceActions as words,markVoice,todayText} from "./voice-day.js";
 import { CALLS, callFor, markAnswered, phoneIcon } from "./daily-call.js";
 import { conversationRecording, conversationRole } from "./conversations.js";
@@ -34,7 +35,7 @@ function recordingControls(i) {
   if (!canRecordTape()) return '<p class="tape-note">此瀏覽器不支援錄音；仍可開口練習。</p>';
   if (tape.target === i) {
     if (tape.phase === "asking") return '<span>等待麥克風權限…</span><button data-tape="cancel">取消 · Cancel</button>';
-    if (tape.phase === "recording") return `<button class="tape-primary tape-live" data-tape="finish"><i class="rec-dot" aria-hidden="true"></i>■ ${words.finish} · Stop <span><span data-elapsed>${tape.elapsed}</span>/${MAX_TAKE_SECONDS} 秒</span></button><button data-tape="cancel">取消 · Cancel</button>`;
+    if (tape.phase === "recording") return `<button class="tape-primary tape-live" data-tape="finish"><i class="rec-dot" aria-hidden="true"></i>■ ${words.finish} · Stop <span><span data-elapsed>${tape.elapsed}</span>/${MAX_TAKE_SECONDS} 秒</span></button><canvas class="voice-meter" aria-label="即時收音波形" width="512" height="64"></canvas><button data-tape="cancel">取消 · Cancel</button>`;
     if (tape.phase === "finishing") return '<span>正在儲存錄音…</span>';
   }
   const disabled = tape.busy ? " disabled" : "";
@@ -53,7 +54,9 @@ function tracks() {
   }).join("");
 }
 
+let stopMeter;
 function paintTape() {
+  if(tape.phase!=="recording"){stopMeter?.();stopMeter=null;}
   root.dataset.tapePhase = tape.phase;
   root.querySelectorAll("[data-take-status]").forEach(el => {
     const has = tape.takes.has(Number(el.dataset.takeStatus));
@@ -71,12 +74,16 @@ function paintTape() {
     }
     const html = recordingControls(Number(el.dataset.tapeControls));
     if (el.innerHTML !== html) el.innerHTML = html;
+    const meter=el.querySelector(".voice-meter");
+    if(meter && !stopMeter)stopMeter=liveMeter(tape.stream,meter);
     const feedback = el.nextElementSibling;
     if (feedback?.classList.contains("take-feedback")) {
       feedback.textContent = editing === Number(el.dataset.tapeControls) ? tape.message : "";
     }
   });
   const live = root.querySelector("#turn");
+  const state=root.querySelector("#state");
+  if(state && live?.querySelector("[data-tape-controls]"))state.textContent=tape.phase==="recording"?"錄音中 · Recording":tape.takes.has(at+1)?"已錄好 · Ready to play":"換你說 · Your turn";
   live?.querySelectorAll("[data-do=said], [data-ask]").forEach(b => { b.disabled = tape.busy; });
   root.querySelectorAll("[data-line]").forEach(b => { b.disabled = tape.busy; });
   const info = root.querySelector("#tape-info");
