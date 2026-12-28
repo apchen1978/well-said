@@ -521,3 +521,13 @@ body:has(#app) .portfolio-share[hidden] {display:inline-flex!important;visibilit
   #app .listening-desk {grid-template-columns:minmax(0,1fr)}
   #app .listen-nav .btn {font-size:.94rem}
 }
+/* Listening lesson artwork is local to the lesson picker. */
+#app .listening-desk {grid-template-columns:minmax(0,1fr) 200px;column-gap:24px}
+#app .listening-desk .listen-cover {grid-column:2;grid-row:1 / span 6;align-self:center;width:100%;height:auto;border-radius:14px}
+@media(max-width:760px){
+  #app .listening-desk {grid-template-columns:minmax(0,1fr) clamp(82px,24vw,126px);column-gap:12px}
+  #app .listening-desk .listen-cover {grid-row:1 / span 2}
+  #app .listening-desk > :is(label,select,.listen-nav) {grid-column:1/-1}
+  #app .listening-desk .section-kicker {align-self:end}
+  #app .listening-desk h1 {align-self:start}
+}

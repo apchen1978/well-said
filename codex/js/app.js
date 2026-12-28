@@ -1659,6 +1659,7 @@ function renderLessons() {
   const today = new Date();
   const pick = Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()) / 86400000) % LESSONS.length;
   app.innerHTML = `<section class="card listening-desk">
+    <img class="listen-cover" src="images/listening-rail.webp" width="800" height="1000" decoding="async" alt="列車窗邊的耳機和手機，螢幕上有聲音波形與鐵橋水彩畫。">
     <p class="section-kicker">LISTENING　/　聽力小課程</p>
     <h1>今天想聽哪一段？</h1>
     <label for="listen-choice">選一課 · 共 ${LESSONS.length} 課，使用合成語音</label>
