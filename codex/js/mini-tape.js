@@ -56,7 +56,18 @@ export async function inspectTake(blob) {
   } catch { return "undecodable"; }
   finally { await context.close().catch(() => {}); }
 }
-export async function mixTape(sources, timeline) {
+// A small envelope for the two voices on a postcard, computed from the
+// same decoded samples as the WAV. Never persist it or infer a score.
+export function tapePeaks(samples, bars=56) {
+  const peaks=new Float32Array(bars);
+  for(let i=0;i<samples.length;i++){
+    const bin=Math.floor(i*bars/samples.length);
+    peaks[bin]=Math.max(peaks[bin],Math.abs(samples[i]));
+  }
+  return peaks;
+}
+
+export async function mixTape(sources, timeline, withPeaks=false) {
   const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
   if (!Context) throw Error("Audio decoding unavailable");
   const context = new Context();
@@ -71,7 +82,9 @@ export async function mixTape(sources, timeline) {
       if (!clip.length) throw Error("Empty clip");
       clips.push(mono(clip));
     }
-    return tapeWav(clips, context.sampleRate, undefined, timeline);
+    const wav=tapeWav(clips, context.sampleRate, undefined, timeline);
+    if(withPeaks && timeline) clips.forEach((clip,i)=>{timeline[i].peaks=tapePeaks(clip);});
+    return wav;
   } finally { await context.close().catch(() => {}); }
 }
 
@@ -175,7 +188,7 @@ export class MiniTape {
     // Mic release cannot be postponed by a blocked event queue.
     this.releaseMic();
   }
-  async prepare(sources) {
+  async prepare(sources,{withPeaks=false}={}) {
     if (this.wavUrl) return this.wavUrl;
     if (this.busy || !canMixTape()) return null;
     const epoch = ++this.epoch;
@@ -183,7 +196,7 @@ export class MiniTape {
     try {
       this.deadline = setTimeout(() => this.cancel("合成逾時，請檢查連線後重試。"), 40000);
       const timeline = [];
-      const wav = await mixTape(sources, timeline);
+      const wav = await mixTape(sources, timeline, withPeaks);
       if (epoch !== this.epoch) return null;
       this.timeline = timeline;
       this.wavUrl = URL.createObjectURL(wav);

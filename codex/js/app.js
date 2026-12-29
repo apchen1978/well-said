@@ -1046,7 +1046,7 @@ function dailyPick(items) {
 function studyTimeHtml() {
   const email = dailyPick(SW_WRITING.filter(item => item.kind === "email" && item.minutes === 10));
   return `<nav class="study-time" aria-label="依時間選練習">
-    <button type="button" data-action="short-lesson"><b>3 分鐘</b>聽一句、說一句</button>
+    <button type="button" data-action="short-lesson"><b>3 分鐘</b>練一句會議英文</button>
     <button type="button" data-action="sw-item" data-id="${email.id}" title="${esc(email.titleZh)}"><b>10 分鐘</b>寫一封信</button>
     <button type="button" data-action="ultimate"><b>${ultimateMinutes()} 分鐘</b>聽讀精選</button>
   </nav>`;
@@ -1057,7 +1057,7 @@ function meetingHomePreviewHtml() {
   if (!phrase) return "";
   const saved = loadSavedPhraseIds(store).has(phrase.id);
   return `<div id="daily-expression" class="home-preview mk-preview" data-phrase-id="${esc(phrase.id)}" aria-label="會議金句試聽與複製">
-    <p class="home-preview-tag">今天學一句 · ${esc(phrase.groupZh)}</p>
+    <p class="home-preview-tag">會議用語 · ${esc(phrase.groupZh)}</p>
     <p class="short-instructions" hidden>先聽一次，再跟著念。遮住英文後，看著中文試說，最後核對原句。</p>
     <p class="home-preview-en" lang="en" id="daily-en">${esc(phrase.en)}</p>
     <p class="home-preview-zh" lang="zh-Hant">${esc(phrase.zh)}</p>
@@ -1139,10 +1139,10 @@ function renderHome(keepGroups = false) {
     ${meetingHomePreviewHtml()}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
       ${areaImage("daily")}
-      <p class="section-kicker">DAILY PICK · 今日精選</p>
-      <h2 id="ult-title">今日精選 ${ultimateMinutes()} 分鐘</h2>
+      <p class="section-kicker">DAILY PICK · 聽力與閱讀</p>
+      <h2 id="ult-title">聽讀精選 ${ultimateMinutes()} 分鐘</h2>
       <p class="muted">聽四種口音，讀郵件和公告。每段都有中英對照和解說，隨時可以停下來。</p>
-      <button class="btn primary" data-action="ultimate">開始今日精選</button>
+      <button class="btn primary" data-action="ultimate">開始聽讀精選</button>
     </section>
     <header class="learning-group" id="business-path">
       <div id="business" class="work-moments">

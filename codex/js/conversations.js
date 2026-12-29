@@ -168,6 +168,7 @@ export const cities = [
   { lesson:"capetown", slug:"capetown", locale:"en-US", preview:"桌山起風，先去港邊吃烤魚。逛完美術館，再為海景客房挑織品。", topics:["waterfront","zeitz","watershed"], name:"開普敦", en:"Cape Town", art:"life-capetown-harbour", alt:"桌山頂上浮著一層白雲，兩位朋友在開普敦港邊迎風交談", intro:"在港邊望向桌山，山頂已經罩上一層雲。你和朋友想搭纜車，先確認今天的安排。" },
   { lesson:"paris", locale:"en-US", preview:"左岸喝咖啡，去奧賽看光影。逛完瑪黑區，再到展場介紹一條羊毛毯。", topics:["orsay","marais","maison"], name:"巴黎", en:"Paris", art:"life-paris-leftbank", alt:"左岸咖啡座的紅色遮棚下，兩位朋友翻看展覽摺頁，街道盡頭露出艾菲爾鐵塔", intro:"聖日耳曼的咖啡座裡，朋友攤開一張展覽摺頁。你們只有一個下午，想一起挑個展。" },
   { lesson:"nyc", slug:"new-york", locale:"en-US", preview:"走過布魯克林大橋，在熟食店點早餐。逛完蘇活區，練習一段電梯簡報。", topics:["deli","soho","hudson"], name:"紐約", en:"New York", art:"life-nyc-bridge", alt:"晨光穿過布魯克林大橋的鋼纜，兩位朋友迎著曼哈頓天際線邊走邊聊", intro:"一早從布魯克林出發，你想慢慢走過大橋，又怕朋友趕時間。試著問一句。" },
+  { lesson:"rovaniemi", slug:"rovaniemi", locale:"en-US", preview:"從河畔的橋燈到北極圈郵戳，和嘉雯一起等極光，再為小木屋挑選窗簾。", topics:["arcticpost","aurora","cabin"], name:"羅瓦涅米", en:"Rovaniemi", art:"life-rovaniemi", alt:"羅瓦涅米的雪岸暮色裡，台灣設計師和嘉雯一起看著手繪明信片，遠處是點亮的伐木工蠟燭橋", intro:"寄一點北方的光。你是從台灣來芬蘭出差的織品設計師，想把今晚的藍色暮光畫給家人看。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -762,6 +763,49 @@ lessons.push(
       "hudson-needs":["This is my floor","電梯門開了，她回頭道別"],
     },
   },
+);
+
+// Rovaniemi · 寄一點北方的光
+lessons.push(
+  { ...localLesson("rovaniemi","travel","Lumberjack’s Candle Bridge","橋燈像不像兩支蠟燭？","林嘉雯（Jia Wen）是從馬來西亞檳城移居芬蘭的華人。她帶你到凱米河畔，陪你把伐木工蠟燭橋（Jätkänkynttilä）畫在明信片上。",[
+    ["If you were sketching this bridge, where would you start?", "換成你畫這座橋，你會從哪裡畫起？"],
+    ["Those two lights at the top. Don’t they look like candles?", "頂上那兩盞燈。像不像兩支蠟燭？"],
+    ["They do. I’d paint those amber reflections on the river, too.", "很像。我還想把河上琥珀色的倒影也畫進去。"],
+    ["Leave a little room for a message. Your mom will want to hear from you.", "留點地方寫幾句話。你媽媽一定很想知道你的近況。"],
+  ],"If you were… 邀朋友換個角度想。對方用 Don’t they…? 問你像不像，回答 They do 就是認同。amber 是帶橘調的暖金色。","朋友問你畫裡最想保留哪個細節。說你想畫暖色的橋燈和背後的藍天。","I’d keep the warm lights against that deep blue sky."), cast:{M:"你",W:"Jia Wen · 朋友"} },
+  { ...localLesson("arcticpost","cafe","Santa Claus’ Main Post Office","寄一張有北極圈郵戳的明信片","你帶著畫了橋燈的明信片來到聖誕老人總郵局。嘉雯每年都寄一張回檳城。今年，你也想給在台灣收集郵戳的媽媽一個驚喜。",[
+    ["Could you help me mail a postcard to my mom in Taiwan?", "能幫我寄一張明信片給在台灣的媽媽嗎？"],
+    ["Of course. Do you have the card with you?", "當然。明信片帶來了嗎？"],
+    ["Right here. How do I get the special Arctic Circle postmark?", "在這裡。要怎樣才能蓋上特別的北極圈郵戳？"],
+    ["Just mail it from here. Every card we send gets that postmark.", "從這裡寄出去就可以了。我們寄出的每張明信片都會蓋上那個郵戳。"],
+  ],"stamp 是郵票，postmark 是郵局蓋的郵戳。用 How do I get…? 問清楚做法，能避免把買紀念郵票和寄出蓋戳的卡片混在一起。","你想另外買一張郵票留作紀念，請店員挑一張有冬天風景的。","Could I buy an extra stamp with a winter scene on it?"), cast:{M:"你",W:"郵局人員"} },
+  { ...localLesson("aurora","friends","Forest Trail","今晚看得到極光嗎？","你和嘉雯坐在木屋門廊下，等雲散開。雪落得好安靜，她忽然提起檳城的雨。",[
+    ["The forecast looks promising. Does that mean we’ll definitely see the northern lights?", "預報看起來很有機會。那我們今晚一定看得到極光嗎？"],
+    ["I wish! The clouds are still pretty thick. What if they don’t clear?", "我也希望啊！雲還滿厚的。要是雲不散呢？"],
+    ["Let’s make some hot chocolate and watch the sky from the cabin window.", "我們煮點熱可可，坐在木屋窗邊看天空吧。"],
+    ["Deal. Even if we miss the lights, we’ll have the whole evening to catch up.", "好啊。就算沒看到極光，也有一整晚可以聊聊彼此的近況。"],
+  ],"promising 只表示有希望。What if…? 可以問備案，Even if… 則能說出即使計畫落空也值得期待的事。","換你邀請朋友明天再試一次，今晚先待在暖和的屋裡。","How about we stay warm tonight and try again tomorrow?"), cast:{M:"你",W:"Jia Wen · 朋友"} },
+  discussion("cabin","Lakeside Cabin","留住星空，睡時怎麼遮光？","木屋的大窗正對雪林。你是織品設計師，帶著布樣和嘉雯來見旅宿經理。怎麼保留看天空的視野，又讓想早睡的客人遮光？",
+    {W:"Jia Wen · 朋友",M2:"Mikko · 旅宿經理"},[
+      ["We spent half the evening watching the sky through a window just like this one.", "昨晚我們有半個晚上都在一扇這樣的窗前看天空。","W"],
+      ["Guests love the view, but they also want a dark room. Where would you start?", "客人喜歡窗外的景色，睡覺又希望房裡夠暗。你會先從哪裡著手？","M2"],
+    ],[
+      reply("cabin-view","找出看天空的位置",[
+        ["Where do guests usually sit to watch the sky?", "客人通常坐在哪裡看天空？","M"],
+        ["Right here on the bed. The curtains block the corners, even when they’re open.", "就在這張床上。窗簾就算拉開了，還是會擋住窗戶兩角。","M2"],
+        ["There’s some wall space on either side. Would a longer track help?", "窗戶兩側還有些牆面。把軌道加長會有幫助嗎？","W"],
+      ],"從客人的視線找出問題。either side 指左右兩側，還得量過收起的窗簾各占多寬。","提議先量這一間，確認窗簾能不能完全收到玻璃外側。","Let’s measure this room first and see if the curtains can clear the glass."),
+      reply("cabin-light","循著漏光找原因",[
+        ["When you close the curtains, where does the light get in?", "拉上窗簾後，光從哪裡透進來？","M"],
+        ["I can see a thin line of light where the two panels meet.", "我看見兩片窗簾交接的地方透進一線光。","W"],
+        ["Would a heavier fabric fix that, or do we need more overlap?", "換厚一點的布就能解決，還是要讓兩片窗簾多重疊一點？","M2"],
+      ],"get in 在這裡指光透進來。布料透光和接縫漏光是兩件事，先試接縫，才知道要不要換布。","請他先在一間房裡試著增加重疊寬度，再決定是否換布。","Could we test a wider overlap in one room before we change the fabric?"),
+      reply("cabin-trial","先試一間再決定",[
+        ["Could we try these curtains in one cabin before we discuss the others?", "能不能先在一間木屋試掛，再談其他房間？","M"],
+        ["Sure, but can you give me an installation date for all the cabins now?", "可以，不過你現在能給我全部木屋的安裝日期嗎？","M2"],
+        ["The windows aren’t all the same size. Some go right up to the ceiling.", "每間的窗戶大小不一，有些還一路開到天花板。","W"],
+      ],"試掛一間和全館施工是兩個決定。先把要確認的事項說清楚，再回覆工期。","說明要先看試掛結果並確認各間尺寸，才能確認全館工期。","I’ll need the trial results and the window measurements before I can confirm a schedule."),
+    ],"選一句開場，聽兩人怎麼接。把視野和遮光分開測試，試掛前先約定從哪裡看、什麼時候看。","旅宿經理希望今晚就決定。提議先試一間，從床上看視野，再把窗簾拉上檢查漏光。","Could we try one room first? We can check the view from the bed, then close the curtains and look for light leaks."),
 );
 
 export function cityOf(id) {

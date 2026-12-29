@@ -25,14 +25,16 @@
     <div><div class="kicker" id="kicker">SALES NEGOTIATION　 /　 01</div>
     <h1 id="sceneTitle">The <em>10%</em> Discount</h1>
     <p id="lead">海外買家要你降價一成。你會怎麼接這句話？</p>
+    <details class="studio-help"><summary>怎麼練習？免設定即可開始</summary>
     <ol class="howto" aria-label="怎麼玩"><li>選一位買家</li><li>英文回覆，卡住按 Time Out</li><li>看教練回饋</li></ol>
-    <p class="howto-note">不用設定，直接開始。要即時對話，可按右上「用自己的 AI」。</p>
+    <p class="howto-note">文字練習使用預寫回應和規則提示。選「用自己的 AI」可切換模式。口說練習用固定配音，依你的自選策略復盤。</p></details>
     <div class="scenes" id="scenes" role="group" aria-label="選擇情境"><button type="button" aria-pressed="true">01 · 降價一成</button><button type="button" aria-pressed="false">02 · 延誤與色差</button><button type="button" aria-pressed="false">03 · 索樣與驗貨</button><button type="button" aria-pressed="false">04 · 付款條件</button></div></div>
-    <div class="progress"><div class="split"><b id="stage"></b><span id="round"></span></div><div id="ticks"></div></div>
+    <div class="progress"><small>文字談判</small><div class="split"><b id="stage"></b><span id="round"></span></div><div id="ticks"></div></div>
   </div>
-  <div class="nt-entries">
+  <div class="nt-entries" role="group" aria-label="選擇練習方式">
+    <button type="button" id="to-text"><b id="text-name"></b><small>文字 · 5 輪</small></button>
     <button type="button" id="nt-open" class="nt-open" aria-haspopup="dialog"></button>
-    <a class="call-in" href="buyer-call.html">一般買家來電　→</a>
+    <a class="call-in" href="buyer-call.html"><b>接來電</b><small>選策略 · 不錄音</small></a>
   </div>
   <div class="desk">
     <section class="profile">
@@ -50,6 +52,7 @@
     <section class="conversation">
       <div class="split bar"><h2>Negotiation <small>談判桌</small></h2><div id="reaction" hidden><span id="reactionFace" aria-hidden="true"></span><b id="reactionLabel"></b></div><button id="restart">↺　重練</button></div>
       <div id="log" aria-live="polite" tabindex="0" aria-label="本場對話"></div>
+      <div id="deal-check" role="status" hidden></div>
       <div id="funding" hidden>
         <div class="cash-title"><b>最高墊款試算</b><small>示範 · 額度 US$15,000</small></div>
         <div class="cash-options" role="group" aria-label="比較付款起算點">
@@ -75,7 +78,7 @@
         <div class="split"><button id="example">＋　試填一句</button><button id="submit" class="accent">回覆買家　→</button></div>
         <div id="ask-back" role="group" aria-labelledby="ask-title" hidden>
           <p id="ask-lead"></p>
-          <h3 id="ask-title" tabindex="-1">你剛才有答應價格、日期或品質嗎？</h3>
+          <h3 id="ask-title" tabindex="-1">這句有答應價格、費用、交期、品質或付款條件嗎？</h3>
           <div class="ask-options"><button type="button" data-answer="yes">有，我是在答應</button><button type="button" data-answer="no">沒有，我在提問或說明</button><button type="button" data-answer="unknown">我不確定</button></div>
           <button type="button" id="ask-edit">先改句子</button>
         </div>

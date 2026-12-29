@@ -1,6 +1,7 @@
 import {primeRecording} from "./audio.js";
 import {openCityTape,shortExchange} from "./city-tape.js";
-import {voiceDay,todayText,clearReminder} from "./voice-day.js";
+import {shortTasks} from "./short-tasks.js";
+import {voiceDay,todayText,clearReminder,lastRead} from "./voice-day.js";
 import {dayKey, loadDaily, minutesOn, shownMinutes} from "./course-goal.js";
 import {lessons, cities, cityLessons, cityOf, cityImage, cityHash} from "./conversations.js";
 import {homeConversation, progress} from "./conversation-progress.js";
@@ -85,24 +86,41 @@ export function mountCover(cover) {
     schedule();
   }
 
-  let activeDay=dayKey(),previewing=false;
+  let activeDay=dayKey(),preview=null,dailyCity;
   const journal=document.createElement("details");
   journal.className="voice-journal";
   journal.innerHTML='<summary></summary><p>口說按不同句子計算，重錄不重複。課程分鐘在完成一課後累計。</p>';
   const updates=document.createElement("div");
   updates.className="voice-updates";
   slot.after(updates,journal);
+  const readNote=document.createElement("p");
+  readNote.className="read-note";
+  journal.append(readNote);
   function refresh(){
     const voice=voiceDay();
     const {lesson,due}=dailyLine(progress(),voice);
-    if(activeDay!==voice.day){activeDay=voice.day;previewing=false;}
-    const answered=voice.done.includes("city:"+(lesson.branches?.[0].id ?? lesson.id)+":"+shortExchange(lesson).index);
-    if(!previewing)showLine(lesson,due.includes(lesson)?"複習上次那句":answered?"再練今日一句":"聽對方，練一句");
+    if(activeDay!==voice.day){activeDay=voice.day;preview=null;}
+    const destination=cityOf(lesson.id);
+    if(dailyCity!==destination){
+      dailyCity=destination;
+      if(!preview && current!==dailyCity)change(dailyCity,false,false);
+    }
+    const readId=lastRead();
+    const selected=preview || lesson;
+    const recorded=voice.done.includes("city:"+(selected.branches?.[0].id ?? selected.id)+":"+shortExchange(selected).index);
+    const reviewing=due.includes(selected);
+    const done=recorded || readId===selected.id;
+    const phase=reviewing?"到期複習":recorded?"已錄音 ✓":done?"已跟讀 ✓":selected===lesson?"今日口說":"自由練習";
+    showLine(selected,phase,reviewing?"複習上次那句":done?"再練一次":"聽對方，練一句");
+    const readLesson=cityLessonsOnly.find(l=>l.id===readId);
+    readNote.hidden=!readLesson;
+    if(readLesson)readNote.textContent="最近跟讀 · "+readLesson.title+"（自己確認）";
     const minutes=minutesOn(loadDaily(),Date.now());
-    const summary=[todayText(voice),minutes?"課程 "+shownMinutes(minutes)+" 分鐘":""].filter(Boolean).join(" · ");
+    const summary=[todayText(voice),readLesson?"已跟讀"+cityOf(readId).name:"",minutes?"課程 "+shownMinutes(minutes)+" 分鐘":""].filter(Boolean).join(" · ");
     journal.querySelector("summary").innerHTML=`<span>${summary || "我的學習紀錄"}</span><small>${summary?"看紀錄":"目標與進度"}</small>`;
-    const others=due.filter(l=>previewing||l!==lesson);
-    updates.innerHTML=others.map(l=>`<div><button data-quick="${l.id}">↻ 複習 · ${l.title}</button>
+    const others=due.filter(l=>l!==selected && l!==lesson);
+    const back=selected!==lesson?`<div><button data-today>← 回到今日口說 · ${cityOf(lesson.id).name}</button></div>`:"";
+    updates.innerHTML=back+others.map(l=>`<div><button data-quick="${l.id}">↻ 複習 · ${l.title}</button>
       <button data-dismiss="${l.id}" aria-label="移除${l.title}提醒">移除</button></div>`).join("");
   }
   listen(window,"storage",e=>{if(!e.key||e.key.startsWith("wellsaid."))refresh();});
@@ -111,22 +129,21 @@ export function mountCover(cover) {
   function show(city,manual=false){
     current=wanted=city;
     link.href="conversation.html"+cityHash(city);
-    link.setAttribute("aria-label",city.name+" "+cityName(city)+"，看 4 個會話話題");
+    link.setAttribute("aria-label","探索"+city.name+" "+cityName(city)+"，看 4 個會話話題");
     caption.innerHTML=`${stamp(city)}
-      <span class="destination"><b>${city.name}</b><i lang="en">${cityName(city)}</i></span>
+      <span class="destination"><b><small>探索</small>${city.name}</b><i lang="en">${cityName(city)}</i></span>
       <span class="destination-go">看話題 <span aria-hidden="true">↗</span></span>`;
     deck.querySelector(".postcard-count").textContent=two(cities.indexOf(city)+1)+" / "+two(cities.length);
     if(manual){
-      previewing=true;
+      preview=cityLessons(city).find(l=>l.id===state.current) || cityLessons(city).find(l=>!state.done.includes(l.id)) || cityLessons(city)[0];
       refresh();
-      showLine(cityLessons(city).find(l=>l.id===state.current) || cityLessons(city).find(l=>!state.done.includes(l.id)) || cityLessons(city)[0]);
     }
   }
 
-  function showLine(lesson,practiceLabel){
+  function showLine(lesson,phase,practiceLabel){
     const city=cityOf(lesson.id);
     const hadFocus=slot.contains(document.activeElement);
-    slot.innerHTML=homeConversation(city.lesson,state,{directLesson:true,chosen:lesson,practiceLabel,preview:lesson=>{
+    slot.innerHTML=homeConversation(city.lesson,state,{directLesson:true,chosen:lesson,phase,task:shortTasks[lesson.id],practiceLabel,preview:lesson=>{
       const {en,zh}=shortExchange(lesson).lines[0];
       return [en,zh];
     }});
@@ -138,7 +155,7 @@ export function mountCover(cover) {
   }
 
   // Decode the new artwork before changing its link, caption or stamp.
-  async function change(city, automatic=false){
+  async function change(city, automatic=false, selectLesson=!automatic){
     const request=++pending;
     clearTimeout(timer);
     wanted=city;
@@ -170,7 +187,7 @@ export function mountCover(cover) {
       previous.alt="";
       previous.animate([{opacity:1},{opacity:0}],{duration:650,easing:"ease-out"}).onfinish=()=>previous.remove();
     }
-    show(city,!automatic);
+    show(city,selectLesson);
     schedule();
   }
   function move(amount,auto=false){
@@ -197,6 +214,13 @@ export function mountCover(cover) {
   listen(cover,"click",event=>{
     const button=event.target.closest("button");
     if(!button)return;
+    if(button.hasAttribute("data-today")){
+      preview=null;
+      refresh();
+      change(dailyCity,false,false);
+      slot.querySelector(".quick-voice").focus();
+      return;
+    }
     if(button.dataset.dismiss){
       if(clearReminder(button.dataset.dismiss))refresh();
       return;

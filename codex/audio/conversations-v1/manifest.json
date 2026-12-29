@@ -1213,5 +1213,77 @@
     ],
     "transcript": "67f3d37abeb028230ed567e03c569cd106a18a05dbe1a688db4b946500208e51",
     "audio": "3e763d8e55a2c2808757860b185afa4e19688d45b352da4f8823b9316eb025ae"
+  },
+  "rovaniemi": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "ca4dcfb708339bc48dcc34dadf9479d60aaf7b553a2f2b426feaab42399b0aa5",
+    "audio": "cdd5bce3c0c7b430940e56630c0e99133cad898c76dac6bafc9f273dd003319b"
+  },
+  "arcticpost": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "5091abedad5ff6fe7809153fb78d3fea74864d2c73d0cadb53b01f3ef6aae93b",
+    "audio": "382fdafd7658a94f7bfffcf2ec3fd65fd7b92a86f9d5164e9b0bf0190dbf9344"
+  },
+  "aurora": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "bd9a1e7b80a18d5654835100652f34f19098b0d4ac5bf45691708168ee264d51",
+    "audio": "7e78405578110ed40048f01c6326e07a6f7cf45f953302c5f137339ae4ebc5ea"
+  },
+  "cabin": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "7fc74b8faa5e3ba999a0c8aa5745b18acaeca53c2bb9a3504a0d6f9d8d267d95",
+    "audio": "51b1927a6de214ad4b0972f81ef14db9d4021faf7999a869c0c7e226d85bc9c8"
+  },
+  "cabin-view": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "5c51267d2373fe673d403a128e9369893279121ae0fe47d90b1830a0f7d8d0e8",
+    "audio": "782ec5bd6325dcf0b3b8b23c151bfb928b35b0a312ccc77ebf407c96c5bab23c"
+  },
+  "cabin-light": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "aba91a0b871dfb3359126d3b8e87fe32dc3bbaa936fb3f088c8f63ce4f3b6041",
+    "audio": "36c48c5c47b0576bc2e6ebbc029e371bffcc1a9fff6160788ee79ec54a4a5e78"
+  },
+  "cabin-trial": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "2c2911f480275daf9d2b6a8686ef0f2fbc0fc04a0239ab71a69ed0585c55a922",
+    "audio": "4801d5e706be84af6c4759cff05f5e6513a15d77234bf89f3af1f306f50677e4"
   }
 }

@@ -201,3 +201,39 @@ dialog.nt {
   .nt-identity {padding-block:7px}
   .nt-identity h3 {font-size:1.14rem}
 }
+
+/* Practice formats share a scene, but each has its own role and turn count. */
+.nt-entries[role=group]{display:grid;grid-template-columns:1fr 1.65fr 1fr;align-items:stretch}
+.nt-entries[role=group] :is(#to-text,.call-in){display:grid;align-content:center;text-align:left;gap:4px;padding:15px 19px;color:#16394a}
+.nt-entries[role=group] b{font-size:1.03rem}
+.nt-entries[role=group] small{font:500 .92rem/1.5 system-ui,sans-serif}
+.nt-entries[role=group] .nt-open{padding:14px;gap:12px}
+.nt-entries[role=group] .nt-open b{font-size:1.25rem}
+.nt-entries[role=group] strong{display:none}
+.nt-entries #to-text:focus-visible{outline:3px solid #9b5727;outline-offset:-4px}
+.intro .progress>small{display:block;color:#f4cb8b;font-size:.85rem;margin-bottom:5px}
+#deal-check,.deal-ledger{padding:12px 15px;background:#fff1dd;color:#783718;border-left:4px solid #aa5028;line-height:1.6;font-size:.98rem}
+.deal-ledger{margin:0 0 16px;border-radius:9px}
+.deal-ledger button{margin:6px 5px 0 0;min-height:44px;border:1px solid #c79056;background:#fffaf2;color:#743712}
+.nt .nt-version .nt-row small{font-size:.88rem}
+
+.studio-help summary{cursor:pointer;display:list-item;width:fit-content;color:#ffe0a8;padding:10px 0;min-height:44px;font-size:.94rem}
+.studio-help .howto{margin:3px 0}
+.studio-help + .scenes{margin-top:3px}
+.nt-entries[role=group] .nt-open:focus-visible{outline-offset:-5px}
+@media(max-width:850px){
+ .nt-entries[role=group]{grid-template-columns:1fr 1.35fr 1.13fr}
+ .nt-entries[role=group] :is(#to-text,.call-in,.nt-open){text-align:center;justify-content:center;align-content:center;padding:11px 3px;gap:2px;border-radius:0}
+ .nt-entries[role=group] :is(small,b){line-height:1.5}
+ .nt-entries[role=group] small{font-size:clamp(.78rem,3.55vw,.94rem)}
+ .nt-entries[role=group] .nt-open b{font-size:1.12rem}
+ .nt-entries[role=group] .nt-open :is(svg,b span,small span),.nt-entries[role=group] .nt-open b:after {display:none}
+}
+@media(max-width:800px){
+ .intro .progress{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin-top:12px}
+ .intro .progress small{margin:0}
+ .intro .progress #ticks{grid-column:1/-1;margin-top:0}
+ .intro .kicker{display:none}
+ .intro .studio-help summary{font-size:.9rem}
+ .intro .scenes{margin-top:0}
+}

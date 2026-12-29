@@ -29,8 +29,8 @@ export const sceneBuyer=n=>Object.keys(BUYER_CALLS).find(id=>BUYER_CALLS[id].sce
 
 export function tapeEntry(id) {
   const buyer=BUYER_CALLS[id];
-  return `${icon}<span><b lang="en">Negotiation Mini Tape</b>
-    <small>和 ${buyer.name.split(" ")[0]} 練口說 · 三回合錄音與雙教練復盤</small></span><strong>開始練習　↗</strong>`;
+  return `${icon}<span><b lang="en"><span>Negotiation </span>Mini Tape</b>
+    <small>和 ${buyer.name.split(" ")[0]} · 錄 3 輪<span>，雙教練復盤</span></small></span><strong>開始練習　↗</strong>`;
 }
 
 export function openNegotiationTape(id) {
@@ -86,7 +86,7 @@ export function openNegotiationTape(id) {
       <h2>${id==="rahul"?"遲交五天，買家要求退兩成":buyer.topic}</h2><p>${buyer.brief}</p>
       <div class="nt-modes" role="group" aria-label="練習難度">${modes.map(([name,en,help],i)=>
         `<button data-nt="mode-${i}" aria-pressed="${mode===i}"><b>${name} <i lang="en">${en}</i></b><span>${help}</span></button>`).join("")}</div>
-      <p class="nt-help">每輪先錄音，再選最接近的意思。買家和教練依選項回應，不辨識語音。虛構情境與合成配音，錄音只留在本頁。</p>
+      <p class="nt-help">每輪先錄音，再選最接近的意思。買家與雙教練依選項回應，不辨識語音。虛構情境與合成配音，錄音只留在本頁。</p>
       ${canRecordTape()&&canMixTape()?btn("start","接聽 "+first+" 的來電　→","nt-primary"):"<p>這個瀏覽器無法錄製完整對話。可關閉後繼續文字或一般來電練習。</p>"}`;
   }
 
@@ -129,6 +129,7 @@ export function openNegotiationTape(id) {
     const a=coach(), {en,zh}=prompt();
     return `<small class="nt-eyebrow">ROUND ${number(round)}　/　雙教練復盤</small>
       <h2>${a.goal}</h2>
+      <p class="nt-help">依自選策略復盤 · 不分析原音。${picks.includes("give")?"請回看第 "+(picks.indexOf("give")+1)+" 輪的讓步，後續回覆不會自動撤回承諾。":""}</p>
       <div class="nt-row nt-audition">${playButton("buyer","買家問題")}${playButton("a","A · 我的原音")}${playButton("response","買家回應")}</div>
       <details class="nt-transcript"><summary>你選的策略　·　${a.intent}</summary>
         <b>買家原話</b>${quote(en,zh)}<b>這項策略的例句 · 並非錄音逐字稿</b><p class="nt-en" lang="en">${a.example}</p><b>買家接著說</b>${quote(a.response,a.translation)}</details>
@@ -142,18 +143,19 @@ export function openNegotiationTape(id) {
           <p>${a.effect}</p><b>下一次要守住</b><p>${a.boundary}</p></div>
       </div>
       ${retry()?btn("compare","聽 A / B 前後對照　→","nt-primary"):btn("retry","錄版本 B · 保留原音 A　→","nt-primary")}
-      <p class="nt-help">教練依你選的策略提示。回放原音，自己核對說法和承諾。</p>`;
+      <p class="nt-help">回放原音，自己核對說法和承諾。</p>`;
   }
   function compare() {
     const a=coach(), b=replay();
     const card=(version,tip,kind)=>`<div class="nt-version" data-version="${version}">
-      <div class="nt-row"><b>${version}　${version==="A"?"原答":"重練"}</b><small>${tags[kind]}</small></div>
+      <div class="nt-row"><b>${version}　${version==="A"?"原答":"重練"}</b><small>自選 · ${tags[kind]}</small></div>
       <div class="nt-track"><canvas width="440" height="68" aria-hidden="true"></canvas><span></span></div>
       <p>${tip.intent}</p>
       <div class="nt-actions">${playButton(version==="A"?"a":"b","我的錄音")}${playButton(version==="A"?"response":"alternate","買家")}</div>
       <details><summary>買家反應與影響</summary>${quote(tip.response,tip.translation)}<p>${tip.effect}</p></details></div>`;
     return `<small class="nt-eyebrow">ROUND ${number(round)}　/　A・B PLAYBACK</small>
       <div class="nt-row"><h2>同一題，兩次回答</h2>${playButton("buyer","原提問")}</div>
+      <p class="nt-help">波形來自你的錄音。買家依你選的策略回應，不分析聲音或評分。</p>
       <div class="nt-versions">${card("A",a,picks[round])}${card("B",b,retry().kind)}</div>
       ${btn("duo","▶　連聽 A → B","nt-primary")}
       <div class="nt-reflect"><b>聽完自己選 · 哪一版更清楚？</b>

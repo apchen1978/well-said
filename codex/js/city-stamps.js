@@ -193,6 +193,13 @@ const marks = {
     + ink("M22 79h116v24H22Zm6 5v11h10V84Zm94 0v11h10V84ZM50 84v11h7V84Zm11 0v11h7V84Zm11 0v11h7V84Zm11 0v11h7V84Zm11 0v11h7V84Zm11 0v11h5V84Z")
     + line("M52 62h23m9 0h16M75 57h17", 2.4)],
 
+  // Rovaniemi · the twin lights on the Lumberjack's Candle Bridge.
+  rovaniemi: ["round",
+    star(102,55,.82)+star(117,68,.52)+star(44,73,.6)
+    + ink("M61 61h6v48h-6zM71 61h6v48h-6zM61 58q-3-7 3-13 6 6 3 13zM71 58q-3-6 3-11 6 5 3 11z")
+    + line("M29 101h102M63 68L30 98M63 76L42 98M63 84L53 98M75 67L130 98M75 72L117 98M75 78L104 98M75 84L91 98",2.6)
+    + line("M42 109h13m28 0h34M65 114h9",2.5)+water],
+
   // Table Mountain, Lion's Head and the waterfront.
   capetown: ["arch",
     disk(104, 64, 9) + gull(50, 66, 0.85)

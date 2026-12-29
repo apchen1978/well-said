@@ -1,6 +1,6 @@
 import { tapeEntry, openNegotiationTape, sceneBuyer } from "./negotiation-tape.js";
 import {aiGuide} from "./ai-guide.js";
-import {respond,verdictLine} from "./negotiation-judge.js";
+import {respond,verdictLine,reviewPlan,reviewText} from "./negotiation-judge.js";
 import * as one from "./negotiation-rules.js";
 import * as two from "./negotiation-ep2.js";
 import * as four from "./negotiation-ep4.js";
@@ -55,8 +55,16 @@ $("fromSite").onclick=()=>{room().site=true;showFunding()};
 $("advance").onclick=()=>{room().advance=!room().advance;showFunding()};
 $("late").onclick=()=>{room().late=!room().late;showFunding()};
 $("nt-open").onclick=()=>openNegotiationTape(sceneBuyer(scene+1));
+$("to-text").onclick=()=>{
+  const target=turn()===5?$("recap").querySelector("select"):$("reply");
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:"center"});
+};
 function drawScene(){
+  say("text-name",turn()===5?"看回顧":"寫回覆");
+  $("to-text").setAttribute("aria-label",$("text-name").textContent+" · 文字談判 · "+agent()[0]+" · 五輪");
   $("nt-open").innerHTML=tapeEntry(sceneBuyer(scene+1));
+  $("nt-open").setAttribute("aria-label","Mini Tape · "+$("nt-open").querySelector("small").textContent);
   showFunding();
   const t=sc().intro;
   say("kicker",t.kicker);$("sceneTitle").innerHTML=t.title;say("lead",t.lead);say("briefText",t.brief);say("briefLimit",t.limit);
@@ -103,10 +111,19 @@ function showRecap(){
   const r=room(), box=$("recap");
   box.replaceChildren();
   if(turn()!==5)return;
-  const riskIndex=r.turns.findIndex(t=>t.verdict==="promise");
-  const doubtful=r.turns.findIndex(t=>t.face==="skeptical");
-  const focus=riskIndex>=0?riskIndex:doubtful>=0?doubtful:4;
-  const good=r.turns.findIndex((t,i)=>i!==focus && t.face==="open");
+  const {flags,focus,highlight:good}=reviewPlan(r.turns);
+  if(flags.length){
+    const ledger=node("div","deal-ledger","");
+    ledger.append(node("strong","","先回看這幾輪"),node("p","","買家反應不代表公司核准。點選項目，練習澄清原話。"));
+    for(const flag of flags){
+      addButton(ledger,"第 "+(flag.index+1)+" 輪 · "+flag.items,()=>{
+        pick.value=String(flag.index);
+        update();
+        field.focus();
+      });
+    }
+    box.append(ledger);
+  }
   if(good>=0){
     box.append(node("strong","","買家鬆口 · 第 "+(good+1)+" 輪"),node("blockquote","",r.turns[good].input));
   }
@@ -188,6 +205,9 @@ function draw(){
     bubble(true,r.input);
     bubble(false,...r.next,options[r.mode]+MOOD_TAG[r.face]);
   }
+  const reminder=reviewText(reviewPlan(room().turns).flags);
+  $("deal-check").hidden=done||!reminder;
+  say("deal-check",reminder);
   $("composer").hidden=done;$("finish").hidden=!done;
   $("reply").value=room().draft;
   hideAsk();
@@ -204,7 +224,7 @@ function finishTurn(input,t,source=mode){
   const r=room();
   if(sc()===four){
     r.site=four.trigger(input)??r.site;
-    r.advance=four.depositChoice(input)??r.advance;
+    r.advance=t.terms?.includes("訂金")?false:(four.depositChoice(input)??r.advance);
   }
   r.turns.push({input,...t,mode:source});
   r.review=r.turns.length-1;r.draft="";
@@ -256,10 +276,11 @@ for(const b of $("ask-back").querySelectorAll("[data-answer]"))b.onclick=()=>set
 $("ask-edit").onclick=()=>{hideAsk();$("reply").focus()};
 $("save").onclick=()=>{
   const r=room();
+  const ledger=reviewText(reviewPlan(r.turns).flags);
   const notes=r.turns.map((v,i)=>[sc().phases[i]+" · "+options[v.mode],"You: "+v.input,agent()[0]+": "+v.next[0],"判讀："+verdictLine(v),"買家反應："+FACE[v.face],...[v.note].filter(Boolean),...v.feedback,...(v.rewrite?["改寫："+v.rewrite,...rewriteCheck(v.rewrite,i)]:[])].join("\n")).join("\n\n");
   const snapshot=sc()===four?["試算快照（未核准）",$("terms").textContent,"最高墊款 "+$("peak").textContent+" · "+$("gap").textContent,$("timing").textContent].join("\n"):"";
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob(["\uFEFFWell Said · Simulation\n",agent()[0],"\n",agent()[4],"\n\n",notes,snapshot?"\n\n"+snapshot:""],{type:"text/plain;charset=utf-8"}));
+  a.href=URL.createObjectURL(new Blob(["\uFEFFWell Said · Simulation\n",agent()[0],"\n",agent()[4],"\n\n",ledger?ledger+"\n\n":"",notes,snapshot?"\n\n"+snapshot:""],{type:"text/plain;charset=utf-8"}));
   a.download="Well-Said-Review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 function abort(){call?.abort();call=null;if($("key"))$("key").value=""}

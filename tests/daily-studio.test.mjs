@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {dailyLine} from "../codex/js/city-cover.js";
+import {homeConversation} from "../codex/js/conversation-progress.js";
+import {shortTasks} from "../codex/js/short-tasks.js";
+import {cities,cityLessons} from "../codex/js/conversations.js";
+import {shortExchange} from "../codex/js/city-tape.js";
+import {tapePeaks} from "../codex/js/mini-tape.js";
 import {voiceDay,remindVoice,markVoice} from "../codex/js/voice-day.js";
 import {isAllowedPath} from "../codex/serve.mjs";
 import {staticModules} from "../scripts/update-preloads.mjs";
@@ -38,4 +43,22 @@ test("the speaking entry can load without the quiz bank and its dependencies are
     assert.ok(isAllowedPath("/js/"+name),name);
     assert.ok(worker.includes('"js/'+name+'"'),name);
   }
+});
+
+test("all city tasks keep the partner clip, full lesson and practice action together",()=>{
+  for(const city of cities)for(const lesson of cityLessons(city)){
+    const partner=shortExchange(lesson).lines[0];
+    const html=homeConversation(city.lesson,{done:[]},{
+      directLesson:true,chosen:lesson,task:shortTasks[lesson.id],phase:"今日口說",
+      preview:()=>[partner.en,partner.zh]
+    });
+    for(const expected of ["今日口說 · "+city.name, shortTasks[lesson.id], partner.en,
+      'data-quick="'+lesson.id+'"','href="conversation.html#'+lesson.id+'"','data-guide="passport"'])
+      assert.ok(html.includes(expected),lesson.id+" "+expected);
+  }
+});
+
+test("voice postcard envelopes retain peaks from both polarities and silence",()=>{
+  assert.deepEqual([...tapePeaks(Float32Array.of(0,.5,-.75,0,0,0),3)],[.5,.75,0]);
+  assert.equal(tapePeaks(new Float32Array(1200)).every(n=>n===0),true);
 });

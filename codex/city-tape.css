@@ -143,5 +143,54 @@ dialog.ct.ct-quick .ct-status {color:var(--sea);line-height:1.5}
 .ct-checks legend {font-size:.92rem;padding-right:10px;color:var(--secondary)}
 .ct-checks label {display:flex;align-items:center;gap:5px;font-size:.91rem;min-height:44px}
 .ct-checks input {width:17px;height:17px;margin:0;accent-color:var(--sea)}
-.ct-quick [data-ct=compare] {flex-basis:100%}
 .ct-quick .ct-prompt p[lang=en]{font:1.4rem/1.35 var(--book)}
+
+.ct .ct-task{font-size:.96rem;line-height:1.55;padding:9px 12px;margin:9px 0;border-radius:10px;background:var(--ws-wash);color:var(--ink-life)}
+.ct .ct-task b{color:var(--sea);white-space:nowrap}
+@media(max-height:720px){
+ .ct.ct-quick[data-screen=turn] .ct-art{height:60px}
+ .ct.ct-quick[data-screen=turn] .ct-art>div{bottom:6px}
+ .ct.ct-quick[data-screen=turn] .ct-art strong{font-size:1.25rem}
+ .ct.ct-quick[data-screen=turn] .ct-task{padding:6px 10px;margin-block:5px}
+}
+
+/* On the short recording, the two clickable waveforms are the track controls. */
+.ct-quick.ct-complete .ct-body {padding-block:14px max(12px,env(safe-area-inset-bottom))}
+.ct .ct-note-heading {display:flex;align-items:baseline;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;margin:5px 0 13px;font-size:.94rem;color:var(--secondary)}
+.ct .ct-note-heading b {color:var(--sea);font-size:.9rem}
+.ct .ct-player {padding:9px 14px 14px;background:#112e42;color:#ffda98;border-radius:14px}
+.ct .ct-player .ct-track {
+  width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) 38px;align-items:center;
+  gap:10px;color:inherit;font:550 .93rem/1.4 var(--ws-ui);padding:0;min-height:46px;
+  background:none;border:none;box-shadow:none;border-radius:4px
+}
+.ct .ct-track+.ct-track {border-top:1px solid #ffffff30;color:#93ebd7}
+.ct .ct-track time {font:500 .88rem/1.2 var(--ws-ui);font-variant-numeric:tabular-nums}
+.ct .ct-track svg {width:100%;height:32px;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;opacity:.8}
+.ct .ct-player .ct-track.ct-playing {background:#ffffff12;color:white}
+.ct .ct-track.ct-playing svg {opacity:1}
+.ct .ct-player .ct-play-pair {
+  display:flex;width:100%;justify-content:center;align-items:center;margin-top:8px;
+  min-height:48px;background:#ffdc9d;color:#112e42;font:700 1.03rem/1.4 var(--ws-ui);border-radius:9px
+}
+.ct .ct-player button:focus-visible {outline:2px solid white;outline-offset:3px}
+.ct .ct-practice {display:flex;gap:4px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-block:4px}
+.ct .ct-practice button,.ct .ct-practice p,.ct .ct-practice span {
+  color:var(--sea);font:600 .94rem/1.4 var(--ws-ui);padding:4px 0;min-height:44px;
+  display:inline-flex;align-items:center;box-shadow:none;border:0;background:transparent;margin:0
+}
+.ct .ct-practice button:hover,.ct .ct-track:hover span {text-decoration:underline;text-underline-offset:4px}
+.ct .ct-reflect summary,.ct .ct-onward summary {font:550 .95rem/1.5 var(--ws-ui);color:var(--secondary);cursor:pointer;padding-block:11px;min-height:44px}
+.ct .ct-reflect p[lang=en] {font:italic 1.22rem/1.4 var(--book);margin-block:6px}
+.ct .ct-onward {width:100%;text-align:center}
+.ct .ct-onward button {width:100%}
+.ct.ct-quick.ct-complete .ct-controls {gap:7px 10px;margin-top:4px}
+.ct.ct-quick.ct-complete .ct-controls > p {font-size:.91rem}
+.ct.ct-quick.ct-complete .ct-controls :is(.ct-download,[data-ct=done]) {
+  flex:1 1 120px;font-size:.96rem;min-height:46px
+}
+.ct.ct-quick.ct-complete .ct-controls .ct-download {background:transparent;border-color:var(--sea);color:var(--sea)}
+@media(max-width:365px) {
+  .ct .ct-practice button {font-size:.875rem}
+  .ct .ct-player {padding-inline:10px}
+}
