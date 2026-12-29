@@ -171,6 +171,7 @@ export const cities = [
   { lesson:"rovaniemi", slug:"rovaniemi", locale:"en-US", preview:"從河畔的橋燈到北極圈郵戳，和嘉雯一起等極光，再為小木屋挑選窗簾。", topics:["arcticpost","aurora","cabin"], name:"羅瓦涅米", en:"Rovaniemi", art:"life-rovaniemi", alt:"羅瓦涅米的雪岸暮色裡，台灣設計師和嘉雯一起看著手繪明信片，遠處是點亮的伐木工蠟燭橋", intro:"寄一點北方的光。你是從台灣來芬蘭出差的織品設計師，想把今晚的藍色暮光畫給家人看。" },
   { lesson:"kl", slug:"kuala-lumpur", locale:"en-US", preview:"從椰漿飯、山竹、沙嗲，聊到雙子星塔旁的旅館生意。", topics:["manggis","alor","klcc"], name:"吉隆坡", en:"Kuala Lumpur", art:"life-kl", alt:"嘉雯和台灣朋友在甘榜峇魯吃椰漿飯，遠處是雙子星塔", intro:"在吉隆坡的早餐桌上，朋友指著參巴醬提醒你，先試一小口。"},
   { lesson:"baires", slug:"buenos-aires", locale:"en-US", name:"布宜諾斯艾利斯", en:"Buenos Aires", art:"life-baires", topics:["dorrego","milonga","hemline"], preview:"從一張沒有日期的照片，追到聖特爾莫的老劇院。", alt:"聖特爾莫的咖啡館裡，攝影師林凱把舊照片遞給裁縫 Mateo", intro:"咖啡還冒著熱氣，對桌的裁縫卻盯著你的照片，一句話也沒說。" },
+  { lesson:"lisbon", slug:"lisbon", locale:"en-US", name:"里斯本", en:"Lisbon", art:"life-lisbon", topics:["nata","azulejo","forno"], preview:"搭上黃色電車，到阿爾法瑪的老餅店試吃蛋塔，找出那隻朝家飛的燕子。", alt:"黃色電車停在里斯本的坡道上，阿澤向銀髮畫師 Teresa 問路。她捧著一塊畫了燕子的藍白彩磚。", intro:"黃色電車靠站了。旁邊的老太太手上，捧著一隻用鈷藍畫成的燕子。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -895,6 +896,50 @@ lessons.push(
         ["I can check the hem on the table. Just leave me room to work.","我可以在桌上檢查裙襬。留點空間給我就好。","M2"],
       ],"What if we…? 提出一個不影響修補的替代方案。close-up 是局部特寫。","說明你現在能拍細節，全身照等舞衣準備好再拍。","I can get the detail shots now. We’ll wait until the dress is ready for the full-length ones."),
     ],"把自己能安排的拍攝和還要確認的修補進度分開說。","舞者希望你保證開演前能拍好。告訴她你能調整的部分和要等誰確認。","I can move the photo session, but I need Mateo to confirm when the dress will be ready."),
+);
+
+// Lisbon · The Last Swallow
+const tilePainter={M:"你 · Ze",W:"Teresa · 彩磚畫師"};
+lessons.push(
+  { ...localLesson("lisbon","travel","Elétrico 28","可以跟你一起下車嗎？","你是台灣烘焙師阿澤。老同學 Inês 邀你來里斯本幫忙重開家裡的餅店。電車進站了，一位銀髮女士抱著一小包東西，紙角露出一截藍尾巴。",[
+    ["Excuse me. Is this the right tram for the lookout in Alfama?","不好意思，去阿爾法瑪的觀景台是搭這班電車嗎？"],
+    ["It is. I’m getting off there, just past the bend.","對。我也在那裡下車，就在轉彎過去一點。"],
+    ["Mind if I follow you when you get off? I’m looking for a bakery with blue birds on the wall.","我可以跟你一起下車嗎？我在找一家牆上有藍色小鳥的餅店。"],
+    ["Swallows. I painted every single one of them.","是燕子。每一隻都是我畫的。"],
+  ],"Mind if I…? 是口語裡徵求同意的問法。加上 when you get off，讓對方知道你只想跟著下車認站。","你怕下錯站，請同車乘客在快到時提醒你。","Could you let me know when we’re getting close?"),cast:tilePainter },
+  { ...localLesson("nata","cafe","Pastel de Nata","第一爐，先留兩個","餅店裡，Inês 把剛出爐的葡式蛋塔推到你面前。你正想拿一個，卻發現瓷磚牆上空了一格。剛才那位女士是她的外婆。",[
+    ["Can I try one while it’s still warm?","我能趁熱嚐一個嗎？","M"],
+    ["Go ahead. Just leave two for my grandmother. She likes hers with cinnamon.","吃吧。記得給外婆留兩個。她喜歡撒肉桂。","W2"],
+    ["Two? Is she expecting someone?","兩個？她在等誰嗎？","M"],
+    ["She won’t tell me. She just keeps asking if the little table by the door is still there.","她不肯說，只一直問我門邊那張小桌子還在不在。","W2"]
+  ],"She likes hers with cinnamon. 裡的 hers 指她那份蛋塔。換成自己的口味，可以說 I like mine plain. 數量聽來有點意外，重複 Two? 就能自然接著問。","替朋友留兩個蛋塔，一個撒肉桂，一個原味。","Could you set two aside, one with cinnamon and one plain?"),cast:{M:"你 · Ze",W2:"Inês · 店主"} },
+  { ...localLesson("azulejo","friends","Atelier de Teresa","這隻燕子飛反了嗎？","午後，Teresa 帶你到樓上的工作室。從窗邊看出去，紅瓦一路鋪到塔霍河。她拆開早上的紙包，燕子的頭卻朝著另一邊。",[
+    ["Did you mean to paint this one facing the other way?","你是刻意把這一隻畫成朝另一邊的嗎？"],
+    ["Of course. All the others are flying out to the river.","當然。其他的都往河邊飛。"],
+    ["So where’s this one going?","那這一隻要去哪裡？"],
+    ["Home. My granddaughter finally came back to open the bakery. This one’s hers.","回家啊。我的外孫女終於回來開餅店了。這隻是畫給她的。"],
+  ],"Did you mean to…? 是先問用意。看到作品有個地方和其他地方不同，別急著說 You got it wrong. 聽完再追問，故事才有機會出來。","你發現店裡的一張椅子特別矮，想知道是不是刻意挑的。","Did you mean to pick a lower chair for this table?"),cast:tilePainter },
+  discussion("forno","A Padaria","開幕那天，還剩幾個蛋塔？","旅館想在開幕當天早上八點前收到 120 個蛋塔。你負責排烤爐，Inês 負責接單。第一爐最多 72 個，第二爐時間和送貨車都還沒確認。",
+    {...tilePainter,W2:"Inês · 店主"},[
+      ["The hotel wants a hundred and twenty tarts by eight. Can I say yes?","旅館八點前要一百二十個蛋塔。我能答應嗎？","W2"],
+      ["And what will we serve the people waiting outside our own door?","那排在我們店門口的人要吃什麼呢？","W"],
+    ],[
+      reply("forno-time","先問八點的意思",[
+        ["Do they need all the boxes at the hotel by eight, or can they pick them up here?","是八點前所有盒子都要送到旅館，還是他們可以來店裡取？","M"],
+        ["They said delivery. I’ll ask when the first guests sit down.","他們說要送到。我來問第一批客人幾點入座。","W2"],
+        ["Allow time for packing, too. Those boxes don’t fold themselves.","也要留時間裝盒。盒子可不會自己摺好。","W"],
+      ],"by eight 只說明截止時間。加上 at the hotel 或 ready for pickup，才分得出送達和備妥。","先核對裝盒和車程，再回覆送達時間。","I’ll check packing and travel time before I confirm when we can deliver."),
+      reply("forno-split","試談分兩批送",[
+        ["Would the hotel consider taking sixty first and the rest later?","旅館願不願意先收六十個，剩下的晚點送？","M"],
+        ["That would leave twelve from the first batch for the shop.","那樣第一爐就剩十二個給店裡。","W"],
+        ["I can ask. What time could the second batch actually get there?","我可以問問。第二爐實際幾點送得到？","W2"],
+      ],"第一爐做滿 72 個才會剩 12 個。Would they consider…? 只是在提方案，還要等旅館同意，也得確認第二爐與第二趟車。","請店主先問能否分批，你去查第二爐的時間。","Could you ask about a split delivery while I check the second batch?"),
+      reply("forno-reserve","先替街坊留一盤",[
+        ["What if we set aside twenty-four for the shop before we reply?","回覆前，我們先替店裡留二十四個，怎麼樣？","M"],
+        ["Then the hotel could get forty-eight at most from the first batch.","這樣第一爐最多只能給旅館四十八個。","W2"],
+        ["That’s if every tart comes out right. Shall we do a test run?","那還得每一個都烤得好。要不要先試烤一次？","W"],
+      ],"at most 是上限。試烤前只有理論數量，不能把 48 個當成已確認交貨量。","告訴店主先試烤，再回覆第一批能交多少。","Let’s do a test run before we promise a quantity for the first delivery."),
+    ],"先拆開數量、時間和取貨方式。你能查排程，能不能接單還要由店主確認。","旅館等著答覆。告訴店主你要先核對烤爐和送貨時間。","Let me check the oven schedule and delivery time before we say yes."),
 );
 
 export function cityOf(id) {

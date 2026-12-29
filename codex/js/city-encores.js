@@ -372,4 +372,19 @@ export const encores = {
   "hemline-first":[pair("W/M","先告知團隊","What should I tell the stage manager?", "我該怎麼跟舞台監督說？","The repair comes first. I’ll let him know the photos can wait.", "修補優先。我會告訴他拍照可以等。")],
   "hemline-cost":[pair("M2/M","誰能批准","Can you approve the extra cost for her?", "你可以代她同意加價嗎？","I can pass on the estimate, but she’ll need to approve it herself.", "我能轉達估價，但得由她親自同意。")],
   "hemline-backup":[pair("W/M","把兩代放在一起","Could we put my mother’s picture next to the moon?", "能把媽媽的照片放在月亮旁邊嗎？","Of course. Let’s get both in the same frame.", "當然。我們把兩個都放進同一個畫面吧。")],
+  lisbon: [
+    pair("M/W","隔著紙包","Is that a bird on the tile?", "磚上畫的是鳥嗎？","A swallow. Careful, the corner’s sharp.", "是燕子。小心，邊角很利。"),
+    pair("M/W","錯過一站","What if we miss our stop?", "要是坐過站怎麼辦？","Then you get a longer tour for the same price.", "那你就用一樣的票價多逛一段啦。"),
+  ],
+  nata: [
+    pair("M/W2","怕燙又想吃","How long should I wait before I take a bite?", "要等多久才能咬一口？","Long enough to make coffee. Trust me, I learned the hard way.", "等煮好咖啡就差不多了。相信我，我可是燙過才知道。"),
+    pair("M/W2","多帶兩個","Could you wrap these two separately?", "這兩個能分開包嗎？","Sure. Which one gets the cinnamon?", "可以啊。哪一個要撒肉桂？"),
+  ],
+  azulejo: [
+    pair("M/W","回來的那天","When did you start painting this one?", "你從什麼時候開始畫這隻的？","The night she called to ask if the old oven still worked.", "她打電話來問那座老烤爐還能不能用的那天晚上。"),
+    pair("M/W","留一個空位","Did anyone ever ask about that empty space?", "有人問過那個空位嗎？","Every morning. One little boy even drew me a bird to put there.", "每天早上都有人問。還有個小男孩幫我畫了一隻鳥要貼上去。"),
+  ],
+  "forno-time":[pair("W2/M","來電催答覆","What can I tell them right now?", "我現在能跟他們說什麼？","Tell them we’re checking the timing. Eight is still a request.", "告訴他們我們在查時間。八點仍是對方的要求。")],
+  "forno-split":[pair("W2/M","不接受分批","What if they need everything in one delivery?", "如果他們堅持一次送齊呢？","Then let’s ask whether a later delivery would work.", "那就問問他們能不能晚點收貨。")],
+  "forno-reserve":[pair("W/M","留給門邊的客人","Did you count the two by the door?", "門邊那兩個你算進去了嗎？","Yes. They’re part of the twenty-four, not two more.", "有啊。那兩個算在二十四個裡面，沒有另外多算。")],
 };
