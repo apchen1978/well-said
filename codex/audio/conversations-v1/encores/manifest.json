@@ -1,4 +1,12 @@
 {
+  "alor-0": {
+    "audio": "e3eced6e73cb019b7138ed5a7c3431b1512a09635cb258bc9cebcd239aa3e305",
+    "script": "4a014d09d4ea4f34c5bc37e2e7097d9d73ccead0abf09e6f80ee69a77b0fb594"
+  },
+  "alor-1": {
+    "audio": "90e922c85f9abf0b3b9390c6fe7326cc31d89acdefe9aba2e9d7ab942ab48330",
+    "script": "b4a982a070546ae339161ba18116b4051fc3559b714b333f8c39a741bf8bef09"
+  },
   "arcticpost-0": {
     "audio": "feee46d74220d357c1bd4b7690643bcb70e8721af36f1431f6e6a9c0f795ea5d",
     "script": "a537107772114eec0f4aa9fdc8c9e742a3c2a7af0d6e2293b88d1f05fe15816e"
@@ -255,6 +263,26 @@
     "audio": "9c5971b1590350ec70fe8c4f1d8972d3f713acaee9c5f8e1ad56a4d0d9324e14",
     "script": "cfa5d83a658455115a7cbe2d99dc39b4e644113087f84eca020edeb56457f3c1"
   },
+  "kl-0": {
+    "audio": "5c3eb4b47e39d8cd1f546263a29d134d704f5b84c12f6696885d28f64d1428bb",
+    "script": "1f76ca2fae626d8861f16f051b90d42a7dfaa203e24a0a206395f8b8e6fb2458"
+  },
+  "kl-1": {
+    "audio": "1a614aefabe7830c8d2a8b603a355506fc8467bfdb695d5515d06f1bceaad5c6",
+    "script": "1c003a3fed53dd1fbe9106574d312fac95ee518ed1ca59514a11b6dca2524fd4"
+  },
+  "klcc-care-0": {
+    "audio": "d4e5d42be4dc7218eded061163b38a3cf93f8dc093fd7f731b17ac4bc022438e",
+    "script": "1b5d0ed4636c6899dead59b4ce2b343eca766f77276a0b4d854adb2bdce69463"
+  },
+  "klcc-light-0": {
+    "audio": "3439ffcbaf76e2cb5a5bfc610bd5eef1fd6f5ab0c902097788a03f04b16e0e08",
+    "script": "d3c79b79c66e6b0ce52c1fc5a2e24827722e865873acd092980158280fc50001"
+  },
+  "klcc-trial-0": {
+    "audio": "491b2d47084a38cd44bd826e3ac706587aabf0e54ec70266a26f50b7164c7289",
+    "script": "655fe77e99f5ed56a269fad4d9f5a224a0c99764149b0a5981fca31255fe46c7"
+  },
   "kopi-0": {
     "audio": "9633dff4d61b6dedde87fc0aacd527856659fcf4cffd95be0877c065bcaf6694",
     "script": "9898e2194575cbd830b53be69a63e3855a5e45a0b86f43871def49e6fbb8850e"
@@ -282,6 +310,14 @@
   "maison-retail-0": {
     "audio": "22f076bb04d89c21fe5e982c0987123c6b580875af8553e2e988c747b22beb6d",
     "script": "98e483579759dd6bae40dcb9e4d7aaff92d1d74be8a47d7b8c3db39290738f92"
+  },
+  "manggis-0": {
+    "audio": "228addb31bc5cbc24fb05a89b58e9a99075142fb772d3485a703c2e667919471",
+    "script": "9589abd57aefffd73545d22623669f067b08eb2df19a68e5972e9a2a0b586277"
+  },
+  "manggis-1": {
+    "audio": "59fe49336e02bf590eb9ffd4c2272ad9cb43a50ae589f4f46b462d7382ddd416",
+    "script": "d888d76d96a5e7e44b80489a35ed7fbaed9288adb334a72ede18bc2a68615fa2"
   },
   "marais-0": {
     "audio": "45e09dd29a0701ff126c431e16106439ce403ee376b9ec7823cb10d9fc2d9e83",

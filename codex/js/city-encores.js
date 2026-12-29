@@ -342,4 +342,19 @@ export const encores = {
   "cabin-trial": [
     pair("M2/M", "對方明天要開會", "What can I tell the owners at tomorrow’s meeting?", "明天開會時，我可以怎麼跟業主說？", "We’re planning a one-room trial. The schedule for the other cabins is still open.", "我們正在規劃試掛一間，其他木屋的施工時間還沒定。"),
   ],
+  kl: [
+    pair("M/W","鏡頭先吃","Can I take a picture before we dig in?", "開動前我能拍張照嗎？","Too late. I already stole one of your anchovies.", "來不及了。我已經偷吃了一條你的小魚乾。"),
+    pair("M/W","一口救火","Could I have a little more rice?", "可以再給我一點飯嗎？","Here. I’m guessing you don’t need any more sambal.", "給你。我猜你應該不用再加參巴醬了。"),
+  ],
+  manggis: [
+    pair("M/W","那顆毛茸茸的呢","What’s the red one with all the little hairs?", "那顆紅紅的、長滿細毛的是什麼？","That’s a rambutan. Peel it and you’ll see why it reminds people of lychee.", "那是紅毛丹。剝開就知道大家為什麼會想到荔枝了。"),
+    pair("M/W","想家的味道","Which fruit do you miss most when you’re in Finland?", "你在芬蘭最想念哪種水果？","Mangosteens. My mom used to chill them for me after school.", "山竹。以前媽媽會先冰好，等我放學吃。"),
+  ],
+  alor: [
+    pair("M/W","第一次吃榴槤","Could we share a small piece of durian first?", "我們可以先分一小塊榴槤嗎？","Sure. If you don’t like it, I’ll finish it for you.", "好啊。你要是不喜歡，我就幫你吃光。"),
+    pair("M/W","雙塔亮了","Can we walk over to the park and see the towers all lit up?", "我們可以走到公園去看雙子星塔的夜景嗎？","Let’s go. You can get both towers and their reflections in one shot.", "走吧。在那裡兩座塔和倒影可以一起入鏡。"),
+  ],
+  "klcc-light":[pair("W2/M","晚上再看","What if both colors look too warm?", "要是兩種顏色看起來都太暖呢？","I can bring a cooler shade so we can compare all three.", "我可以多帶一個偏冷的色調，三個一起比較。")],
+  "klcc-care":[pair("W2/M","清洗之後","What should we compare after the wash?", "洗過之後要比什麼？","Let’s keep an unwashed sample and compare the color and size.", "我們留一塊沒洗的樣品，比對顏色和尺寸。")],
+  "klcc-trial":[pair("W2/M","採購的會議","What can I tell my team this afternoon?", "下午我能怎麼跟團隊說？","We’re discussing six for the trial. The other fifty-four are still open.", "我們在談先試六個。其餘五十四個還沒定。")],
 };
