@@ -193,6 +193,12 @@ const marks = {
     + ink("M22 79h116v24H22Zm6 5v11h10V84Zm94 0v11h10V84ZM50 84v11h7V84Zm11 0v11h7V84Zm11 0v11h7V84Zm11 0v11h7V84Zm11 0v11h7V84Zm11 0v11h5V84Z")
     + line("M52 62h23m9 0h16M75 57h17", 2.4)],
 
+  // The two tapering towers and their shared skybridge.
+  kl: ["octagon",
+    [60,100].map(x=>at(x,0,
+      ink("M-12 113V85h3V72h3V60h3v-8h6v8h3v12h3v13h3v28ZM-8 90h16v3H-8ZM-8 98h16v3H-8ZM-8 106h16v3H-8ZM-5 78H5v3H-5Z")
+      +line("M0 52V42",3))).join("")
+    +line("M69 84H91M71 98L80 84 89 98M38 114H122M48 121H112",3)+star(80,57,.84)],
   // Rovaniemi · the twin lights on the Lumberjack's Candle Bridge.
   rovaniemi: ["round",
     star(102,55,.82)+star(117,68,.52)+star(44,73,.6)

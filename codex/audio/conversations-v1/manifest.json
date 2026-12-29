@@ -1285,5 +1285,77 @@
     ],
     "transcript": "2c2911f480275daf9d2b6a8686ef0f2fbc0fc04a0239ab71a69ed0585c55a922",
     "audio": "4801d5e706be84af6c4759cff05f5e6513a15d77234bf89f3af1f306f50677e4"
+  },
+  "kl": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "d1f620f111c1e2f02bdc0da5ba78e2e43e3507565194ab39950dda9fd9d8e0df",
+    "audio": "72d7747760898d003c854da8c54ee3d522a33642819e9048430c3344b9be41be"
+  },
+  "manggis": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "e91685840d1ce20b3e26926a1b3d98b15c0014c6063e60aaf77b07aa219839fb",
+    "audio": "05e5c876cb185a6c0cbfebe5899a7b49a0bcd61d19caf3ad381dc8ca02b9080d"
+  },
+  "alor": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "38dd96b87ca8086a05bbfc8e9eeba58529858f2586f81460f3d4baba3ba43b1c",
+    "audio": "8003aaf66b025960041ace7a854a39fed51cecb6dd47d4580070b107c5a46803"
+  },
+  "klcc": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "0f89ca495b68f6ef8028251d15cf5845fe3db50d1070e1f77be1f633b68d0ece",
+    "audio": "14e41331d534e27b1c44dc8d2df64a2836aee58597a5b278fe8330857d494a1b"
+  },
+  "klcc-light": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "1efb0154d6eb55399f6f56e9b8cec77b0cecc9626ca4f074a99f5dab0aa32682",
+    "audio": "6f108c1a5a08f6b05cb73b03de12938f03a7d2e515dec6c8d1c801adb2a20f25"
+  },
+  "klcc-care": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "b5f746154a66b6f03863e94a531fb21888bd6692209ba65bb25084d300034fc3",
+    "audio": "ec8dfb1307b05af595b5a8a8aed0426463b51a807f5ceb576df41ac4a8478422"
+  },
+  "klcc-trial": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "9a799d3b815c567426c648fefcd191a4da600618bc76c72cba6a6f1bd34ff6c2",
+    "audio": "81d26bf8744e89566694d8bb39aa0342237ae035a1905ac019e0b05823e1c8d3"
   }
 }

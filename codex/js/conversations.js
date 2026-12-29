@@ -169,6 +169,7 @@ export const cities = [
   { lesson:"paris", locale:"en-US", preview:"左岸喝咖啡，去奧賽看光影。逛完瑪黑區，再到展場介紹一條羊毛毯。", topics:["orsay","marais","maison"], name:"巴黎", en:"Paris", art:"life-paris-leftbank", alt:"左岸咖啡座的紅色遮棚下，兩位朋友翻看展覽摺頁，街道盡頭露出艾菲爾鐵塔", intro:"聖日耳曼的咖啡座裡，朋友攤開一張展覽摺頁。你們只有一個下午，想一起挑個展。" },
   { lesson:"nyc", slug:"new-york", locale:"en-US", preview:"走過布魯克林大橋，在熟食店點早餐。逛完蘇活區，練習一段電梯簡報。", topics:["deli","soho","hudson"], name:"紐約", en:"New York", art:"life-nyc-bridge", alt:"晨光穿過布魯克林大橋的鋼纜，兩位朋友迎著曼哈頓天際線邊走邊聊", intro:"一早從布魯克林出發，你想慢慢走過大橋，又怕朋友趕時間。試著問一句。" },
   { lesson:"rovaniemi", slug:"rovaniemi", locale:"en-US", preview:"從河畔的橋燈到北極圈郵戳，和嘉雯一起等極光，再為小木屋挑選窗簾。", topics:["arcticpost","aurora","cabin"], name:"羅瓦涅米", en:"Rovaniemi", art:"life-rovaniemi", alt:"羅瓦涅米的雪岸暮色裡，台灣設計師和嘉雯一起看著手繪明信片，遠處是點亮的伐木工蠟燭橋", intro:"寄一點北方的光。你是從台灣來芬蘭出差的織品設計師，想把今晚的藍色暮光畫給家人看。" },
+  { lesson:"kl", slug:"kuala-lumpur", locale:"en-US", preview:"從椰漿飯、山竹、沙嗲，聊到雙子星塔旁的旅館生意。", topics:["manggis","alor","klcc"], name:"吉隆坡", en:"Kuala Lumpur", art:"life-kl", alt:"嘉雯和台灣朋友在甘榜峇魯吃椰漿飯，遠處是雙子星塔", intro:"在吉隆坡的早餐桌上，朋友指著參巴醬提醒你，先試一小口。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -806,6 +807,49 @@ lessons.push(
         ["The windows aren’t all the same size. Some go right up to the ceiling.", "每間的窗戶大小不一，有些還一路開到天花板。","W"],
       ],"試掛一間和全館施工是兩個決定。先把要確認的事項說清楚，再回覆工期。","說明要先看試掛結果並確認各間尺寸，才能確認全館工期。","I’ll need the trial results and the window measurements before I can confirm a schedule."),
     ],"選一句開場，聽兩人怎麼接。把視野和遮光分開測試，試掛前先約定從哪裡看、什麼時候看。","旅宿經理希望今晚就決定。提議先試一間，從床上看視野，再把窗簾拉上檢查漏光。","Could we try one room first? We can check the view from the bed, then close the curtains and look for light leaks."),
+);
+
+// Kuala Lumpur · the light and flavors Jia Wen missed in the snow.
+lessons.push(
+  { ...localLesson("kl","cafe","Kampung Baru","第一口就這麼辣？","在芬蘭等極光時，嘉雯說過最想念檳城老家的雨。這回你們在吉隆坡碰面，雙子星塔就在身後。她才說辣醬要慢慢加，你已經拌了一大匙。",[
+    ["Is it too late to ask how spicy this is?", "現在才問這個有多辣，會不會太遲了？"],
+    ["You just mixed in all the sambal! Want a sip of my iced tea?", "你把參巴醬全拌進去了！要不要喝一口我的冰茶？"],
+    ["Please! Next time, could I get the sambal on the side?", "拜託了！下次可以請店家把參巴醬另外放嗎？"],
+    ["Sure. Try the rice on its own, too. Can you taste the coconut?", "當然。你也單吃一口飯看看，吃得出椰香嗎？"],
+  ],"on the side 請店家把醬另外放。on its own 則是單吃一樣東西，試試它本來的味道。","你想再點一份椰漿飯，請店家把辣醬另外放。","Could I have another order of nasi lemak with the sambal on the side?"),cast:{M:"你",W:"Jia Wen · 嘉雯"} },
+  { ...localLesson("manggis","friends","Chow Kit Market","這顆山竹，我們分一半","走進秋傑市場，紅毛丹和山竹堆成一座座小山。嘉雯剝開一顆山竹，分給你一瓣。她要你閉上眼睛，形容第一口。",[
+    ["How do you pick a good mangosteen?", "你怎麼挑好吃的山竹？"],
+    ["I look for one that gives a little when you press it. Here, try this one.", "我會挑輕輕按下去有點彈性的。來，試試這顆。"],
+    ["It’s sweet at first, and then there’s this little tang at the end.", "一開始很甜，最後又帶一點微酸。"],
+    ["Exactly! Save me a piece. You nearly finished the last one yourself.", "對吧！留一瓣給我。上一顆差點被你一個人吃光。"],
+  ],"give 在這裡指輕壓時稍微往內陷。a little tang 是讓人眼睛一亮的那點酸。","朋友還沒吃過山竹。用你熟悉的水果比喻它，再分他一瓣。","It reminds me of a peach, but it’s a little tangier. Want a piece?"),cast:{M:"你",W:"Jia Wen · 嘉雯"} },
+  { ...localLesson("alor","travel","Jalan Alor","先點幾串？","阿羅街的炭火冒著煙，隔壁桌的雞肉沙嗲剛端上來。你和嘉雯還想留點胃口吃榴槤，先商量怎麼點。",[
+    ["Should we get ten skewers to share?", "要不要點十串一起吃？"],
+    ["Remember the durian stall we passed? I’m saving room for that.", "還記得剛才經過的榴槤攤嗎？我想留點胃口。"],
+    ["Let’s start with five, then. We can always order more.", "那就先來五串吧。不夠再點就好。"],
+    ["Deal. And this time, taste the sauce before you pour it all over everything.", "好。這次把醬全淋下去之前，記得先試一口。"],
+  ],"save room for 是留胃口。We can always… 表示之後還有選擇，很適合和旅伴一起做決定。","想試兩種口味，問攤主能不能雞肉和牛肉各半。","Could we get half chicken and half beef?"),cast:{M:"你",W:"Jia Wen · 嘉雯"} },
+  discussion("klcc","KLCC","把夜市的顏色帶進旅館","昨晚在雙子星塔前，嘉雯指著你拍的照片說：「你拍的都是顏色。」今天你把兩塊布樣放上旅館的藤椅。採購想在開幕前換一批抱枕。",
+    {W:"Jia Wen · 嘉雯",W2:"Nadia · 旅館採購"},[
+      ["That gold reminds me of the lights over the satay grill last night.", "那個金色讓我想起昨晚沙嗲烤爐上方的燈。","W"],
+      ["I love it here, but our lobby looks very different after dark. What would you suggest?", "在這裡看很漂亮，但大廳天黑後看起來很不一樣。你會怎麼建議？","W2"],
+    ],[
+      reply("klcc-light","等入夜再看",[
+        ["Could we put both samples on this chair and check them again after dark?", "可以把兩塊布樣都放在這張椅子上，等天黑再看一次嗎？","M"],
+        ["Yes, the lamps make some yellows look orange.", "可以，燈光會讓有些黃色看起來偏橘。","W2"],
+        ["Shall I take a photo from the same spot tonight?", "我今晚要不要站在同一個位置再拍一張？","W"],
+      ],"after dark 是入夜後。比較前先固定椅子和位置，只換光線。","請對方用大廳平常的燈光比較。","Let’s compare them under the lights you normally use at night."),
+      reply("klcc-care","先看怎麼清洗",[
+        ["Before we pick a color, how often do you wash the covers?", "選顏色之前，想請問你們多久清洗一次抱枕套？","M"],
+        ["We spilled coffee on one this morning. Could we test a spare cover?", "早上才有一個沾到咖啡。可以拿備用套測試嗎？","W2"],
+        ["I can ask housekeeping which detergent they use.", "我可以問房務用哪種洗劑。","W"],
+      ],"spare 指備用的。先核對洗程和洗劑，別直接保證不褪色。","請房務先洗一個樣品確認顏色。","Could we wash one sample first and check the color?"),
+      reply("klcc-trial","先試大廳一角",[
+        ["Could we try one seating area before you place the full order?", "整批下單前，能不能先試一個座位區？","M"],
+        ["That sounds good. How many chairs are in that corner?", "聽起來不錯。那個角落有幾張椅子？","W"],
+        ["Six. If I approve those, can you deliver all sixty by opening night?", "六張。如果這六個我同意了，你能在開幕當晚前交齊六十個嗎？","W2"],
+      ],"同意試做六個，仍需另查整批布量、產能與運送時間。","先說明要查哪些資料，別先答應到貨。","I’ll check fabric availability and transit time before I confirm a delivery date."),
+    ],"先問清楚大廳怎麼使用，再決定要測什麼。","買家想要你當場答應整批到貨。先提出試做，再說明交期仍要確認。","Let’s start with a trial. I’ll check the production schedule before confirming delivery."),
 );
 
 export function cityOf(id) {
