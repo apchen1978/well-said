@@ -46,7 +46,7 @@ async def main():
                 return
             files = [await voice.record(*voice.direction(text, role, locale, key, i))
                      for i, (text, role) in enumerate(lines)]
-            parts = [voice.phrase(pcm, voice.GAIN_DB[locale][role])
+            parts = [voice.phrase(pcm, voice.GAIN_DB[locale][voice.voice_role(key, role)])
                      for pcm, (_, role) in zip(voice.decode(files), lines)]
             data = voice.encode(voice.silence(650).join(parts))
             cuts[key] = len(parts[0]) // 48 + 325

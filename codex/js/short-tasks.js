@@ -1,5 +1,9 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  istanbul: "對方把你認成了別人。開個玩笑，說希望沒讓他失望。",
+  lokum: "嚐一口開心果軟糖。說說口感，再問粉紅色那款是什麼。",
+  mosaic: "師傅想知道你要錄什麼。說好只錄玻璃，使用前先放給她聽。",
+  lanterns: "兩片藍玻璃看起來不一樣。提議讓買家在現場燈光下比較。",
   lisbon: "Teresa 也在那站下車。問能否跟著她，再說你在找哪家餅店。",
   nata: "店主說要替外婆留兩個蛋塔。問外婆是不是在等人。",
   azulejo: "其他燕子都往河邊飛。問問這隻要去哪裡。",

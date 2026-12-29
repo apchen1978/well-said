@@ -75,6 +75,8 @@ function storyNote(city,next,earned) {
   if(!story || (!earned && index<0))return "";
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
+    ${earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
+      <figcaption lang="en">${story.lastLine}</figcaption></figure>`:""}
     ${photoClue(story,index,earned)}</div>`;
 }
 
@@ -383,8 +385,13 @@ function stop() {
 const lessonRate=()=>slower?0.86:1;
 function voiceTools(includeDialogue=false, includeOpening=false){
   const accent=conversationLocale(item)==="en-GB"?"英式":"美式";
-  return `<div class="tools lesson-voice">
-    ${includeDialogue?listen("all",item.branches?"聽客戶開場":"聽完整對話"):includeOpening?listen("opening","聽兩人開場"):""}
+  const city=includeDialogue ? cityOf(item.id) : null;
+  const scene=city && stories[city.lesson]?.soundscape;
+  const label=scene ? scene.labels[cityLessons(city).indexOf(item)] : "";
+  return `${label?`<button type="button" class="sound-scene" data-play="scene">
+      <span aria-hidden="true">▶</span><b>電影版 · ${label}</b><small>合成音景＋${item.branches?"開場":"對話"}</small>
+    </button>`:""}<div class="tools lesson-voice">
+    ${includeDialogue?listen("all",label?"只聽對話":item.branches?"聽客戶開場":"聽完整對話"):includeOpening?listen("opening","聽兩人開場"):""}
     <span class="accent-name">${accent}英語</span>
     <label><input type="checkbox" id="slow" ${slower?"checked":""}> 慢速</label>
   </div>`;
@@ -404,18 +411,22 @@ async function play(button, key=button.dataset.play) {
   const run=playing={button,original:button.innerHTML};
   const status=document.getElementById("voice-status");
   status.textContent="";
-  button.textContent="■ 停止";
+  button.textContent=key==="scene"?"■　停止電影版":"■ 停止";
   let ok=false;
   try {
     ok=await audio.playFile(file,lessonRate());
     if(playing!==run)return;
-    const fallback=!ok && audio.shouldFallbackFromRecording(audio.lastErrorCode())
+    const fallback=!ok && key!=="scene" && audio.shouldFallbackFromRecording(audio.lastErrorCode())
       && audio.availableVoices().some(v=>v.lang.replace("_","-").toLowerCase()===locale.toLowerCase());
     if(fallback){
       (extra ?? button).after(status);
       status.textContent="音檔暫時無法播放，這次使用裝置語音。";
       const lines=script.lines.map(([text],i)=>({speaker:conversationRole(script,i),text,gap:800}));
       const fallbackLines=pair ? pair.lines.map(([text,,speaker])=>({text,speaker,gap:650})) : key==="all"?lines:key==="example"?[{speaker:"M",text:script.example}]:[lines[Number(key)]];
+      // M identifies the learner in a tape, not the gender of the character.
+      if(cityOf(item.id)?.lesson==="istanbul"){
+        for(const line of fallbackLines)line.speaker=line.speaker==="M2"?"M":"W";
+      }
       const rate=slower?0.72:0.85;
       ok=await audio.playScript(fallbackLines,{rate,locale});
     }
@@ -423,7 +434,7 @@ async function play(button, key=button.dataset.play) {
   if(playing!==run)return;
   if(!ok){
     (extra ?? button).after(status);
-    status.textContent=audio.errorMessage()||"目前無法播放，請先看文字跟讀。";
+    status.textContent=key==="scene"?"電影版暫時無法播放，請試下方的純對話。":audio.errorMessage()||"目前無法播放，請先看文字跟讀。";
   }
   button.innerHTML=run.original;
   playing=null;

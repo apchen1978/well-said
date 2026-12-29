@@ -387,4 +387,19 @@ export const encores = {
   "forno-time":[pair("W2/M","來電催答覆","What can I tell them right now?", "我現在能跟他們說什麼？","Tell them we’re checking the timing. Eight is still a request.", "告訴他們我們在查時間。八點仍是對方的要求。")],
   "forno-split":[pair("W2/M","不接受分批","What if they need everything in one delivery?", "如果他們堅持一次送齊呢？","Then let’s ask whether a later delivery would work.", "那就問問他們能不能晚點收貨。")],
   "forno-reserve":[pair("W/M","留給門邊的客人","Did you count the two by the door?", "門邊那兩個你算進去了嗎？","Yes. They’re part of the twenty-four, not two more.", "有啊。那兩個算在二十四個裡面，沒有另外多算。")],
+  istanbul:[
+    pair("M/M2","問起第二杯茶","Who was the other glass for?","另一杯原本是給誰的？","A hotel buyer. She just texted me. She missed the ferry.","旅館的採購。她剛傳訊息來，沒趕上船。"),
+    pair("M/M2","把玩笑接下去","Does the tea come with the seat?","這個位子還附茶嗎？","Only if you tell me what you’re recording.","那得先告訴我你在錄什麼。"),
+  ],
+  lokum:[
+    pair("M/M2","留一點給自己","Should we get a few extra for the ride back?","回程要不要多買幾塊？","Only if you can make them last that long.","前提是你能忍到回程再吃。"),
+    pair("M/M2","聽市場的聲音","Did you hear that scoop hit the tin?","剛剛有聽到勺子敲到鐵罐嗎？","You really do listen to everything, don’t you?","你真的什麼聲音都在聽，對吧？"),
+  ],
+  mosaic:[
+    pair("M/W2","聲音像什麼","Do you hear it? It reminds me of a spoon against a tea glass.","你聽到了嗎？好像茶匙碰到茶杯。","Then you’ve already heard my favorite sound in this city.","那你已經聽過我在這座城市最愛的聲音了。"),
+    pair("M/W2","尊重她的意思","Would you rather I kept this recording private?","你希望這段錄音不要公開嗎？","Yes, please. I’d like to hear the finished piece first.","對，麻煩你了。我想先聽完成的作品。"),
+  ],
+  "lanterns-color":[pair("W2/M","還沒收到書面回覆","She liked the darker blue. Is that enough?","她喜歡深一點的藍。這樣夠了嗎？","Let’s wait for her to confirm the range in writing.","等她書面確認範圍吧。")],
+  "lanterns-six":[pair("M2/M","剩下的燈","Can we put a date on the other eighteen?","另外十八盞可以訂日期嗎？","Not yet. We need the inspection results first.","還不行，要先有檢查結果。")],
+  "lanterns-time":[pair("M2/M","一句話重申","What exactly are we promising by noon?","我們答應中午前給什麼？","An update on inspection and transport. The delivery date is still open.","檢查和運輸的進度。到貨日還沒定。")],
 };

@@ -67,6 +67,12 @@ RELAXED = {
     "shengjian": [1], "creek": [1], "singapore": [1], "chope": [0, 1], "kopi": [3],
 }
 
+def voice_role(name, role):
+    # The practice slot is still M. Claire uses the established US female voice.
+    if role == "M" and name.split("-")[0] in {"istanbul", "lokum", "mosaic", "lanterns"}:
+        return "W"
+    return role
+
 def direction(text, speaker, locale, name, i):
     spoken = text.replace("’", "'").replace("“", "").replace("”", "")
     for word, reading in PRONUNCIATION.items():
@@ -80,7 +86,7 @@ def direction(text, speaker, locale, name, i):
     else:
         rate = "-22%" if question else "-19%"
     pitch = "+1Hz" if question else "+0Hz"
-    return spoken, VOICES[locale][speaker], rate, pitch
+    return spoken, VOICES[locale][voice_role(name, speaker)], rate, pitch
 
 async def record(text, voice, rate, pitch):
     key = hashlib.sha256(json.dumps([text,voice,rate,pitch]).encode()).hexdigest()
@@ -181,7 +187,7 @@ def reusable(lesson, entry):
     # Reuse an existing take only when text, roles, voices and MP3 bytes match.
     if entry["transcript"] != transcript_hash(lesson):
         return False
-    if entry["voices"] != [VOICES[lesson["locale"]][role] for role in lesson["roles"]]:
+    if entry["voices"] != [VOICES[lesson["locale"]][voice_role(lesson["id"], role)] for role in lesson["roles"]]:
         return False
     digest = hashlib.sha256()
     for key in clip_keys(lesson):
@@ -193,7 +199,7 @@ def reusable(lesson, entry):
 
 def assemble(lesson, files):
     gains = GAIN_DB[lesson["locale"]]
-    clips = [phrase(pcm, gains[role]) for role, pcm in zip(lesson["roles"], decode(files))]
+    clips = [phrase(pcm, gains[voice_role(lesson['id'], role)]) for role, pcm in zip(lesson["roles"], decode(files))]
     name = lesson["id"]
     # The complete take uses one play gesture on mobile. Leave about 0.85s
     # between speakers including the preserved lead-in and tail of each clip.
@@ -204,7 +210,7 @@ def assemble(lesson, files):
         digest.update(data)
         (DEST / f"{name}-{key}.mp3").write_bytes(data)
     return {
-        "voices": [VOICES[lesson["locale"]][role] for role in lesson["roles"]],
+        "voices": [VOICES[lesson["locale"]][voice_role(lesson["id"], role)] for role in lesson["roles"]],
         "transcript": transcript_hash(lesson),
         "audio": digest.hexdigest(),
     }
