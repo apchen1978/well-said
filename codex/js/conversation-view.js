@@ -39,12 +39,28 @@ function illustration(l, city) {
   return `<img src="images/${city.art}-480.webp" srcset="${cityImage(city)}" sizes="(max-width:760px) 100vw,740px" alt="${city.alt}">`;
 }
 
+function photoClue(story,index,earned=false) {
+  const photo=story?.keepsake;
+  if(!photo)return "";
+  const text=earned?photo.dedication:photo.clues[index];
+  const translation=earned?"給教我跟著音樂走路的媽媽。":photo.translations[index];
+  return `<details class="film-envelope">
+    <summary><span>${earned?"讀 Lucía 的題字":"看看舊照片"}</span>
+      <small lang="en">${earned?"On the back":"Frame 0"+(index+1)}</small></summary>
+    <figure class="${earned?"film-dedication":""}">
+      ${earned?"":`<img src="${photo.src}" alt="${photo.alt}" width="600" height="400" loading="lazy">`}
+      <figcaption><span lang="en">${text}</span>${translation}</figcaption>
+    </figure>
+  </details>`;
+}
+
 function storyNote(city,next,earned) {
   const story=stories[city.lesson];
   const index=cityLessons(city).indexOf(next);
   if(!story || (!earned && index<0))return "";
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
-    <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p></div>`;
+    <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
+    ${photoClue(story,index,earned)}</div>`;
 }
 
 function cityPage(city) {
@@ -54,9 +70,11 @@ function cityPage(city) {
   const story=stories[city.lesson];
   const phrase=group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
-    ${story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
+    ${story?.subtitle?`<figure class="film-opening"><img src="${story.panorama}" alt="${story.alt}">
+      <figcaption lang="en">${story.subtitle}</figcaption></figure>`
+      :story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
     <div class="town-intro">
-      <div><i lang="en">${cityName(city)}</i><h1>${city.name}街頭會話</h1>
+      <div><i lang="en">${cityName(city)}</i><h1>${city.name}${story?.subtitle?"":"街頭會話"}</h1>
         <span>${record.earned?"已集章 · ":""}已完成 ${record.count} / ${record.total} 課</span></div>
       ${stamp(city)}
     </div>
@@ -413,6 +431,7 @@ function showStep() {
     <div id="voice-status" role="status"></div>
     ${voiceTools(step===0,step===1 && isGroup(item) && !item.speakFirst)}
     ${city && step<2 ? cityTapeButton : ""}
+    ${city && step===0 ? photoClue(stories[city.lesson],cityLessons(city).indexOf(item)) : ""}
     ${activity()}
     <div class="actions">${step?'<button data-do="back">← 上一步</button>':isGroup(item)?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",item.branches && step===0?"選一句回應":steps[step+1])}</div>

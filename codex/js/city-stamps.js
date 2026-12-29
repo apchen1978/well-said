@@ -61,6 +61,13 @@ function lettering(name, frame) {
 }
 
 const marks = {
+  // Bellows of a bandoneon under the dressmaker's crescent.
+  baires: ["round",
+    ink("M88 42a13 13 0 1 0 6 18 11 11 0 0 1-6-18Z")
+    +star(101,55,.63)
+    +line("M32 70l21 4-6 37-20-7zM128 70l-21 4 6 37 20-7zM53 75q27 12 54 0M47 110q33 16 66 0",3.4)
+    +Array.from({length:7},(_,n)=>line(`M${59+n*7} ${80-Math.abs(n-3)}l${n-3} 34`,2.6)).join("")
+    +[0,1,2].map(n=>disk(42-1.5*n,81+9*n,2)+disk(118+1.5*n,81+9*n,2)).join("")],
   // Liberty holding the torch above New York Harbor.
   nyc: ["ticket",
     ink("M28 113V85h9v-9h8v37h4V94h9v19h40V77h5V66h4V53h3v13h4v11h5v36h4V91h11v24H28Z")

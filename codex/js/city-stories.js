@@ -1,6 +1,31 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  baires: {
+    title:"那張沒有日期的照片",
+    subtitle:"The Photograph Without a Date",
+    panorama:"images/san-telmo.webp",
+    alt:"暮色中的布宜諾斯艾利斯，藍花楹掩映著聖特爾莫的街角咖啡館",
+    scenes:[
+      "星期天早上。你買的舊相機包裡，還藏了一張別人的照片。背面空白，只有街角那扇窗看著眼熟。",
+      "中午的多雷戈廣場。Mateo 已經走過了攤子，你卻在一張褪色的海報前停下來。",
+      "舞池亮了。照片裡的女人有個女兒，叫 Lucía。她把手伸向你，等你把相機放下。",
+      "離開演還有四十分鐘。裙襬裂了，裁縫把燈移近了些。肩頭那彎小月亮還好好的。"
+    ],
+    keepsake:{
+      src:"images/rosa-print.webp",
+      alt:"一張舊黑白相片，舞者背對鏡頭，肩頭繡著一彎月亮，身後是街角咖啡館。",
+      clues:[
+        "Can you make out the window above the café?",
+        "Look at the little moon on her shoulder.",
+        "That’s my mother. I know the way she holds her head.",
+        "Could we get the photo and the moon in the same frame?"
+      ],
+      translations:["你看得清咖啡館樓上那扇窗嗎？","看看她肩上那彎小月亮。","那是我媽媽。我認得她抬頭的樣子。","能把照片和月亮拍進同一個畫面嗎？"],
+      dedication:"For Mom, who taught me to walk to the music."
+    },
+    ending:"散場後，你把照片送給 Lucía。她翻到背面，寫下今天的日期。你正想提醒她，她笑了。「我知道。今天是我拿到它的日子。」"
+  },
   coffee: {
     title:"拿鐵還熱著",
     scenes:[

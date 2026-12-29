@@ -170,6 +170,7 @@ export const cities = [
   { lesson:"nyc", slug:"new-york", locale:"en-US", preview:"走過布魯克林大橋，在熟食店點早餐。逛完蘇活區，練習一段電梯簡報。", topics:["deli","soho","hudson"], name:"紐約", en:"New York", art:"life-nyc-bridge", alt:"晨光穿過布魯克林大橋的鋼纜，兩位朋友迎著曼哈頓天際線邊走邊聊", intro:"一早從布魯克林出發，你想慢慢走過大橋，又怕朋友趕時間。試著問一句。" },
   { lesson:"rovaniemi", slug:"rovaniemi", locale:"en-US", preview:"從河畔的橋燈到北極圈郵戳，和嘉雯一起等極光，再為小木屋挑選窗簾。", topics:["arcticpost","aurora","cabin"], name:"羅瓦涅米", en:"Rovaniemi", art:"life-rovaniemi", alt:"羅瓦涅米的雪岸暮色裡，台灣設計師和嘉雯一起看著手繪明信片，遠處是點亮的伐木工蠟燭橋", intro:"寄一點北方的光。你是從台灣來芬蘭出差的織品設計師，想把今晚的藍色暮光畫給家人看。" },
   { lesson:"kl", slug:"kuala-lumpur", locale:"en-US", preview:"從椰漿飯、山竹、沙嗲，聊到雙子星塔旁的旅館生意。", topics:["manggis","alor","klcc"], name:"吉隆坡", en:"Kuala Lumpur", art:"life-kl", alt:"嘉雯和台灣朋友在甘榜峇魯吃椰漿飯，遠處是雙子星塔", intro:"在吉隆坡的早餐桌上，朋友指著參巴醬提醒你，先試一小口。"},
+  { lesson:"baires", slug:"buenos-aires", locale:"en-US", name:"布宜諾斯艾利斯", en:"Buenos Aires", art:"life-baires", topics:["dorrego","milonga","hemline"], preview:"從一張沒有日期的照片，追到聖特爾莫的老劇院。", alt:"聖特爾莫的咖啡館裡，攝影師林凱把舊照片遞給裁縫 Mateo", intro:"咖啡還冒著熱氣，對桌的裁縫卻盯著你的照片，一句話也沒說。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -850,6 +851,50 @@ lessons.push(
         ["Six. If I approve those, can you deliver all sixty by opening night?", "六張。如果這六個我同意了，你能在開幕當晚前交齊六十個嗎？","W2"],
       ],"同意試做六個，仍需另查整批布量、產能與運送時間。","先說明要查哪些資料，別先答應到貨。","I’ll check fabric availability and transit time before I confirm a delivery date."),
     ],"先問清楚大廳怎麼使用，再決定要測什麼。","買家想要你當場答應整批到貨。先提出試做，再說明交期仍要確認。","Let’s start with a trial. I’ll check the production schedule before confirming delivery."),
+);
+
+// Buenos Aires · The Photograph Without a Date
+const atelierCast={M:"你 · Kai",M2:"Mateo · 裁縫"};
+lessons.push(
+  { ...localLesson("baires","cafe","San Telmo","你認得這條街嗎？","你是台灣攝影師林凱（Kai）。剛買的舊相機包裡，夾著一張女子走過街角的背影照。咖啡館裡，你把照片遞給對桌的男人。",[
+    ["Excuse me. Does this street look familiar to you?","不好意思，你覺得這條街眼熟嗎？","M"],
+    ["Familiar? I used to live right above that café.","眼熟？我以前就住在那間咖啡館樓上。","M2"],
+    ["There’s no date on the back. Do you recognize the dancer?","背面沒寫日期。你認得這位舞者嗎？","M"],
+    ["I can’t see her face. But that little moon on her shoulder... I stitched it by hand.","看不清她的臉。可她肩上那彎小月亮……是我一針一線繡的。","M2"],
+  ],"look familiar 是「看起來眼熟」，recognize 才是「認出來」。先問熟不熟悉，對方不必立刻給你肯定的答案。","你在舊書裡找到一張照片，想問店主能不能認出背景裡的建築。","Does the building in the background look familiar to you?"),cast:atelierCast },
+  { ...localLesson("dorrego","travel","Plaza Dorrego","海報上的金月亮","週日午後，裁縫 Mateo 帶你穿過多雷戈廣場的古董市集。在一疊舊節目單旁，你看見一張探戈海報。",[
+    ["Wait. Isn’t that the same dress?","等一下，那不是同一件舞衣嗎？","M"],
+    ["It is. That’s my sister, Rosa. This was her very first show.","沒錯。那是我妹妹 Rosa。這是她第一次登台。","M2"],
+    ["Could we ask the vendor if we can take a picture of the poster?","我們可以先問攤主能不能拍這張海報嗎？","M"],
+    ["Good idea. My niece is dancing tonight. She’s never seen this picture of her mother.","好主意。我外甥女今晚演出，她沒見過媽媽這張照片。","M2"],
+  ],"Isn’t that…? 帶著一點驚喜，邀對方一起確認。回覆 It is. 就是「對，是那一件」。","你發現攤位裡有張老海報。直接向攤主徵求拍照許可。","Would it be all right if I took a photo of this poster?"),cast:atelierCast },
+  { ...localLesson("milonga","friends","La Milonga","相機先放一邊","傍晚，Mateo 的外甥女 Lucía 在舞會上看完照片，把手機還給你。樂隊拉起下一首曲子，她朝舞池點了點頭。",[
+    ["Are you asking me to dance?","你是在邀我跳舞嗎？"],
+    ["Unless you’d rather dance with that camera.","除非你比較想跟那台相機跳。"],
+    ["I’d love to. Just so you know, I’ve never done this before.","好啊。先說一聲，我以前沒跳過。"],
+    ["Then let’s just walk to the music. That’s how my mom taught me.","那我們先跟著音樂走就好。我媽媽就是這樣教我的。"],
+  ],"Just so you know… 很適合接在答應邀請之後，輕鬆說出自己的顧慮。也可以用 sit this one out 婉拒這一曲。","你還有點緊張，想先看一首，下一首再加入。","Could I sit this one out and join you for the next one?"),cast:{M:"你 · Kai",W:"Lucía · 舞者"} },
+  discussion("hemline","Backstage","開演前的四十分鐘","Lucía 今晚要穿媽媽當年的舞衣。裙襬卻裂開了。你原本要替她拍登台照，現在得幫兩人排出修補、試跳和拍攝的先後。",
+    {...atelierCast,W:"Lucía · 舞者"},[
+      ["The hem just tore. Can we still get the photos before the show?","裙襬剛剛裂了。開演前還能拍照嗎？","W"],
+      ["We’ve got forty minutes. I need to see how far the tear goes.","還有四十分鐘。我得先看看裂了多長。","M2"],
+    ],[
+      reply("hemline-first","把試跳排在拍照前",[
+        ["Can we check the hem first and save the photos for later?","我們能先檢查裙襬，照片晚點拍嗎？","M"],
+        ["Yes. I’ll pin it now, but I need to stitch it before she moves.","好。我先用別針固定，她開始動之前得縫好。","M2"],
+        ["Let me try a turn once the pins are out and the seam is secure.","別針都取下、縫線確認牢靠後，讓我試轉一圈。","W"],
+      ],"save something for later 是先把一件事留到稍後。攝影師能調整拍攝順序，修好與否交由裁縫確認。","告訴兩人，你可以等試跳完再拍照。","I can wait until after the movement check to take the photos."),
+      reply("hemline-cost","問清楚急件費用",[
+        ["Would there be an extra charge for a rush repair?","趕著修好會另外收費嗎？","M"],
+        ["Only if I need help. I’ll check the seam and give you an estimate first.","只有需要請人幫忙才會。我先檢查縫線，再估個價。","M2"],
+        ["Please check with me before you bring anyone else in.","要再找人之前，請先問過我。","W"],
+      ],"an estimate 是估價。問出可能的加價條件後，要把決定留給付款的人。","請裁縫先向舞者確認額外費用，再開始加項。","Could you clear any extra charges with her before you go ahead?"),
+      reply("hemline-backup","改拍一張特寫",[
+        ["What if we take a close-up of the gold moon while you check the hem?","你檢查裙襬時，我先拍一張金月亮的特寫，如何？","M"],
+        ["I’d love that. My mother used to touch it before every show.","好啊。媽媽以前每次登台前都會摸一下它。","W"],
+        ["I can check the hem on the table. Just leave me room to work.","我可以在桌上檢查裙襬。留點空間給我就好。","M2"],
+      ],"What if we…? 提出一個不影響修補的替代方案。close-up 是局部特寫。","說明你現在能拍細節，全身照等舞衣準備好再拍。","I can get the detail shots now. We’ll wait until the dress is ready for the full-length ones."),
+    ],"把自己能安排的拍攝和還要確認的修補進度分開說。","舞者希望你保證開演前能拍好。告訴她你能調整的部分和要等誰確認。","I can move the photo session, but I need Mateo to confirm when the dress will be ready."),
 );
 
 export function cityOf(id) {
