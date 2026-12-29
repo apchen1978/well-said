@@ -172,6 +172,7 @@ export const cities = [
   { lesson:"kl", slug:"kuala-lumpur", locale:"en-US", preview:"從椰漿飯、山竹、沙嗲，聊到雙子星塔旁的旅館生意。", topics:["manggis","alor","klcc"], name:"吉隆坡", en:"Kuala Lumpur", art:"life-kl", alt:"嘉雯和台灣朋友在甘榜峇魯吃椰漿飯，遠處是雙子星塔", intro:"在吉隆坡的早餐桌上，朋友指著參巴醬提醒你，先試一小口。"},
   { lesson:"baires", slug:"buenos-aires", locale:"en-US", name:"布宜諾斯艾利斯", en:"Buenos Aires", art:"life-baires", topics:["dorrego","milonga","hemline"], preview:"從一張沒有日期的照片，追到聖特爾莫的老劇院。", alt:"聖特爾莫的咖啡館裡，攝影師林凱把舊照片遞給裁縫 Mateo", intro:"咖啡還冒著熱氣，對桌的裁縫卻盯著你的照片，一句話也沒說。" },
   { lesson:"lisbon", slug:"lisbon", locale:"en-US", name:"里斯本", en:"Lisbon", art:"life-lisbon", topics:["nata","azulejo","forno"], preview:"搭上黃色電車，到阿爾法瑪的老餅店試吃蛋塔，找出那隻朝家飛的燕子。", alt:"黃色電車停在里斯本的坡道上，阿澤向銀髮畫師 Teresa 問路。她捧著一塊畫了燕子的藍白彩磚。", intro:"黃色電車靠站了。旁邊的老太太手上，捧著一隻用鈷藍畫成的燕子。" },
+  { lesson:"istanbul",slug:"istanbul",locale:"en-US",name:"伊斯坦堡",en:"Istanbul",art:"life-istanbul",topics:["lokum","mosaic","lanterns"],preview:"一杯認錯人的紅茶，帶你走進香料市場、彩燈工坊與旅館。",alt:"伊斯坦堡渡輪上，戴著耳機的若晴望向 Emir。兩杯紅茶映著晨光，海鷗飛過遠處的圓頂。",intro:"靠窗的位置空著。桌上的兩杯茶，卻有一杯還沒有人碰。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -940,6 +941,50 @@ lessons.push(
         ["That’s if every tart comes out right. Shall we do a test run?","那還得每一個都烤得好。要不要先試烤一次？","W"],
       ],"at most 是上限。試烤前只有理論數量，不能把 48 個當成已確認交貨量。","告訴店主先試烤，再回覆第一批能交多少。","Let’s do a test run before we promise a quantity for the first delivery."),
     ],"先拆開數量、時間和取貨方式。你能查排程，能不能接單還要由店主確認。","旅館等著答覆。告訴店主你要先核對烤爐和送貨時間。","Let me check the oven schedule and delivery time before we say yes."),
+);
+
+// Istanbul · The Second Glass of Tea. M remains the learner slot.
+const claire={M:"你 · Claire",M2:"Emir · 燈具設計師",W2:"Leyla · 玻璃工藝師"};
+lessons.push(
+  { ...localLesson("istanbul","travel","Bosphorus Ferry","這個位子有人坐嗎？","你是台灣錄音師許若晴，正在收集伊斯坦堡的聲音。渡輪上，一個男人把第二杯茶推向你。看見你的耳機，他又把手縮了回去。",[
+    ["Is this seat taken?","這個位子有人坐嗎？","M"],
+    ["I was saving it for someone. I thought that was you.","我在替人留位子。我還以為你就是她。","M2"],
+    ["Well, I hope I haven’t disappointed you.","那我希望沒讓你太失望。","M"],
+    ["That depends. Do you like tea?","那得看你喜不喜歡喝茶了。","M2"],
+  ],"Is this seat taken? 是自然的問座位方式。I hope I haven’t disappointed you. 帶點自嘲，適合對方已經露出笑意時。","你想坐靠窗的位置，但不確定對方是不是在等人。","Are you saving the window seat for someone?"),cast:{M:claire.M,M2:claire.M2} },
+  { ...localLesson("lokum","cafe","Mısır Çarşısı","哪一塊甜得剛剛好？","原來 Emir 等的是旅館採購。她錯過了船，把會面改到傍晚。下船後，他帶你穿過香料市場，替工坊的 Leyla 挑一盒土耳其軟糖。",[
+    ["Which one would you pick for someone who doesn’t like things too sweet?","如果對方不喜歡太甜的東西，你會選哪種？","M"],
+    ["The pistachio one. Try a piece before you decide.","開心果的。決定之前先嚐一塊。","M2"],
+    ["I like the crunch. What’s the pink one next to it?","我喜歡咬下去脆脆的口感。旁邊粉紅色的是什麼？","M"],
+    ["Rose. That’s her favorite, actually. Let’s get half of each.","玫瑰。其實那才是她最喜歡的。我們各買一半吧。","M2"],
+  ],"the crunch 指咬下去的脆感。問旁邊那款用 the pink one 就好，不必一直重複 Turkish delight。","你想買小盒的，兩種口味各半。","Could I get a small box, half rose and half pistachio?"),cast:{M:claire.M,M2:claire.M2} },
+  { ...localLesson("mosaic","friends","Karaköy","可以只錄玻璃的聲音嗎？","夕陽照進 Leyla 的工坊。她把一小片玻璃放回盤子，清脆的一響，像早上茶匙碰到杯沿。你還沒按下錄音鍵。",[
+    ["Would you mind if I recorded that sound?","我想錄下剛剛那個聲音，你介意嗎？","M"],
+    ["Just the glass, or my voice, too?","只錄玻璃，還是連我的聲音也錄？","W2"],
+    ["Just the glass. I’ll play it back for you before I use it.","只錄玻璃。我會先放給你聽，再決定怎麼用。","M"],
+    ["All right. Come a little closer. Listen to the blue pieces.","好啊。再靠近一點。聽聽那些藍色碎片。","W2"],
+  ],"Would you mind if I…? 先徵求同意。對方限定只錄玻璃，就別把談話一起錄進去。公開使用前還要另問。","你想在展覽裡使用這段聲音，請對方聽完後再決定。","Could you listen to this and let me know if I can use it in the exhibition?"),cast:{M:claire.M,W2:claire.W2} },
+  discussion("lanterns","Hotel Lobby","開幕前，能先亮幾盞燈？","你替旅館開幕展做聲音設計，也幫兩人整理英文回覆。採購希望週五收到 24 盞燈。只有 6 盞已通過工坊檢查，色差與送貨時間仍待確認。",
+    claire,[
+      ["The hotel wants all twenty-four lamps here by Friday. What should we tell them?","旅館希望週五前二十四盞都送到。我們該怎麼回？","M2"],
+      ["Only six have passed inspection. And look at these two shades of blue.","只有六盞通過檢查。再看看這兩種藍。","W2"],
+    ],[
+      reply("lanterns-color","先確認兩種藍",[
+        ["Could we show the buyer both shades under these lights?","我們可以在這裡的燈光下讓買家看兩種藍嗎？","M"],
+        ["Good. They look closer in daylight than they do here.","好。這兩種藍在日光下看起來比這裡接近。","W2"],
+        ["I’ll ask her to mark the range she can accept.","我會請她標出能接受的範圍。","M2"],
+      ],"both shades 是兩種色調。買家還在比較時，別把其中一片當成整批認可的標準。","請對方書面確認可接受的色差範圍。","Could you confirm the acceptable color range in writing?"),
+      reply("lanterns-six","先談大廳的六盞",[
+        ["Would six be enough for the lobby on opening night?","開幕當晚，大廳先放六盞夠嗎？","M"],
+        ["Maybe. I’ll check where they want the first six.","有可能。我會問他們第一批六盞想放在哪裡。","M2"],
+        ["I still need to pack them. Has anyone booked a van?","我還得裝箱。有人訂好車了嗎？","W2"],
+      ],"通過檢查和能夠送達是兩件事。先確認分批是否可行，再核對包裝與車程。","請先確認第一批送貨時間，另外十八盞還在檢查。","Let’s check delivery for the first six. The other eighteen are still under review."),
+      reply("lanterns-time","只約回覆時間",[
+        ["Can we send an update by noon tomorrow instead of promising delivery?","我們能不能約好明天中午前回報進度，先不承諾送達？","M"],
+        ["I can finish checking the glass by ten. I can’t promise all of it will pass.","我十點前可以檢查完玻璃，但沒辦法保證全部通過。","W2"],
+        ["I’ll check transport. Let’s put both answers in the same message.","我來查運輸。兩個結果一起回覆。","M2"],
+      ],"by noon 修飾 send an update，買家收到的是檢查進度和運輸資訊。","告知採購你們明天中午會回報，但週五送達還未確認。","We’ll update you by noon tomorrow. Friday delivery is still unconfirmed."),
+    ],"把能控制的下一步說清楚。工坊檢查、買家驗色和到貨承諾要分開。","先把六盞已通過檢查的狀態說清楚，再說要向誰查車程。","Six have passed inspection. I’ll check with the driver before confirming delivery."),
 );
 
 export function cityOf(id) {

@@ -61,6 +61,11 @@ function lettering(name, frame) {
 }
 
 const marks = {
+  // Galata Tower and a passing ferry on the Golden Horn.
+  istanbul: ["round",
+    ink("M43 72l14-25 14 25zM47 78h20v25H47zM51 81v7h4v-7zM59 81v7h4v-7z")
+    +line("M57 42v7M42 75h30M29 104h41M71 111h46l13-10H63zM73 99v-9h42v9M81 91v-8h24v8M92 82v-9h6v9",3)
+    +gull(88,59,1)+gull(110,70,.84)+water],
   // A fork-tailed swallow over tram 28.
   lisbon: ["round",
     ink("M78 50q-2-7-13-12 13 1 17 8 7-9 20-10-12 6-16 14l7 7-12-4-10 6z")

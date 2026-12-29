@@ -1501,5 +1501,77 @@
     ],
     "transcript": "7ed0a1071348b160c05334fffff8a798744fdf69ec1a28502ca73ccc5628e9c5",
     "audio": "a968d3f7ec563ffb58880e4102f7545f401c9e88fc83bec7754256847d059077"
+  },
+  "istanbul": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "f707a023a94823ab2b22a46888657ea2b54a66d99d4f1093c8cf050c98b9f283",
+    "audio": "c8a2025f3fbf1c983ad843e592b99139db3e59596b2624f5352cf7831ff709bd"
+  },
+  "lokum": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "5527279059431f25b4d3ac5f4891cc86eed1409c42475f63f79e719556f61c8f",
+    "audio": "fe73aec8c0e1714731a0f4956b2fadf7418c29780960a2d080b957b0a3a6b4bc"
+  },
+  "mosaic": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "db9cfb28cbe138f731a6be29acfb25223895d77e401267653b79a7c899c1e9c5",
+    "audio": "5add17359890183e496109d8d9375c1eef62e8f2cff47c333b73c2d14245aa5c"
+  },
+  "lanterns": {
+    "voices": [
+      "en-US-ChristopherNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "d09ed66ebb093b5807360b74d2ecfe88d8d3e6299576734a795e4a33d3a54f45",
+    "audio": "6b01b5d27983455dddf00bbbe9e57b1bfea050ce9068356cf2af081ef63bab02"
+  },
+  "lanterns-color": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "4d3542dfada00aee72765428caf62feaec1d29304523b83d89a9897c7367dbc3",
+    "audio": "766cc1622c552b20ebd25e563b85eb81c84024fc71ab111256aa954f8a07c376"
+  },
+  "lanterns-six": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "a085b7906be39cb84b9c419fd7a4cf6f0b84f0916f40c10c390465f00838a112",
+    "audio": "8a9a33167f48b7d8bdd6f937634c5dc33fca850bf34c8b87b13bd7534365b830"
+  },
+  "lanterns-time": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "ddc54bccb8a2647ce55e80adb6d6a244884094e21a5dd3ad2522107652403144",
+    "audio": "a26ecea8c8b96b1871f7e3dc2e1f325d7731976caddcd3ed59931f18d97a3c17"
   }
 }

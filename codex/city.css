@@ -555,3 +555,29 @@ body:has(.city-guide[open]) {overflow:hidden}
 
 .film-envelope .film-dedication {background:repeating-linear-gradient(#fcf3db 0 30px,#eeddb8 30px 31px);padding:24px 18px;text-align:left}
 .film-envelope .film-dedication figcaption span[lang]{font-size:1.42rem;line-height:1.45;margin-bottom:16px}
+
+/* Istanbul · an optional listening pass. The recording studio stays dry. */
+.film-opening[data-tour=istanbul] figcaption {background:#0d4850;color:#ffdea4}
+.city-scene:is([data-place=istanbul],[data-place=lokum],[data-place=mosaic],[data-place=lanterns]) img,
+.town-places a.wide-scene:is([href="#istanbul"],[href="#lokum"],[href="#mosaic"],[href="#lanterns"]) img {
+  height:auto;aspect-ratio:1.5;object-position:center top
+}
+.city-scene:is([data-place=istanbul],[data-place=lokum],[data-place=mosaic],[data-place=lanterns]) figcaption {
+  position:static;background:#0d4850;color:#fff6df;font-size:1rem;line-height:1.45;border-radius:0;padding:7px 14px
+}
+.conversations button.sound-scene {
+  display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:4px 9px;border:1px solid #27626a;background:#10434a;color:#ffdea4;
+  padding:11px 15px;margin-block:14px 6px;border-radius:13px;cursor:pointer;text-align:left
+}
+.conversations .sound-scene b {color:inherit;font:650 1.02rem/1.4 var(--ws-ui)}
+.conversations .sound-scene small {color:#fffcf3;margin-left:auto;font:450 .91rem/1.5 var(--ws-ui)}
+.conversations .sound-scene:focus-visible {outline:3px solid #9f5320;outline-offset:4px}
+.conversations .sound-scene:hover {background:#19515b}
+.night-crossing {margin:14px 0 0;border-radius:12px;overflow:hidden;background:#102e41}
+.night-crossing img {width:100%;height:auto;display:block}
+.night-crossing figcaption {color:#ffdea4;padding:12px 16px;font:italic 1.3rem/1.4 var(--book)}
+@media(max-width:370px) {
+  .conversations .sound-scene small {margin:0}
+  .conversations button.sound-scene {padding-inline:9px}
+}

@@ -303,6 +303,14 @@
     "audio": "7559eeff94597d4d247fca8a28195e422d5b6c77cf015172a897ea456d89b838",
     "script": "75e856ab0c914a0b7ee555ae808a545e7288c795bf571a7f15a1d6fdd6ffc607"
   },
+  "istanbul-0": {
+    "audio": "c47869ab068435a8efa69709b1a24b25281000c24d8077b71a8a6bad45e7fa4f",
+    "script": "dcfac2968586e6818b0ca6e790155020f814424feb6b512b862002f70a606757"
+  },
+  "istanbul-1": {
+    "audio": "1001b64769d93dc086c997612323d1ec6ec60f75243368236ef7547e731a02f0",
+    "script": "72f6f7ffc41246606c7f307da8982c5c4b7aa9f1db32079f89848c61e0c67d2e"
+  },
   "joochiat-0": {
     "audio": "e0c2bd2ccf2eb274f3d34b0074d7e3954f8697ff6be55304a25645854136e19d",
     "script": "1e3d22358f9090cc1a392217d8a6433a7ed3bd55fa30530452af447f7297c155"
@@ -347,6 +355,18 @@
     "audio": "060073775fa80b519c562be34c73d4d7db0111fcdd83c664769482a90b7e7687",
     "script": "b7ca790f84341c4abb5b56f4f44dae6969f1500c4bdb363e20ae1fd1d67b4150"
   },
+  "lanterns-color-0": {
+    "audio": "d91d88425b84cd4b97c1fecd6cfe00bbdb8fecdf319c0504facb8d45730f47f0",
+    "script": "d226fd29fa3641a6daff31102a1711e8627a63dc3754347b690bcc711d6562f5"
+  },
+  "lanterns-six-0": {
+    "audio": "91e052f595b76899c96677fc8a030b5a4427d67f5f62f33888d0059c5f642913",
+    "script": "d4a5590e557336aaf0395781e58328fe651c6d1792b765b1c590e9482949161c"
+  },
+  "lanterns-time-0": {
+    "audio": "75abe7a56f206ce1afa4812000b5c65ceba7aa0ba4bcf747ea911082d7ff2672",
+    "script": "29c8eda56b472ee4699bd0704e825df57fa8ce57ba6d5534061d361d9263a009"
+  },
   "lisbon-0": {
     "audio": "76e81b80eb2175db55aeed786980c562be1328fdb54a996d3f9e52a81a3401a1",
     "script": "256c92c84806a6252e3faae613a2f748b155437372dad97945532f49a88fda38"
@@ -354,6 +374,14 @@
   "lisbon-1": {
     "audio": "d135134dcbaa2def248ae4b6d15f2e29dd6a390e05e232f223fd49b8a14b3995",
     "script": "84593fa6cfc047b748328240b27b7e706b74fa70666b1cdf74d4d437c19fe56a"
+  },
+  "lokum-0": {
+    "audio": "ec07d24ff2c65d2570c4426f4864bdf94da2655a936702c99100e3be21fdb8cf",
+    "script": "14fbf1078cc82728bbcf2110c940672d777078c001a64e84ea0b5f615dd7104d"
+  },
+  "lokum-1": {
+    "audio": "c4150575b9b055e4444e4d43a2ee9df0388328be03f8b4add4e5199c69edf6fc",
+    "script": "cec3e4f52b597b919cbe13284b20a32b6acb02fd39801a8b655aff3fa2691a47"
   },
   "maison-craft-0": {
     "audio": "39196cca3e63488edac238aaea02c484b16f0b1bb96f63860a9a4857c1120929",
@@ -414,6 +442,14 @@
   "mockroom-1": {
     "audio": "d632bad6357005de87f88d7dd0902bc0620273ce661d8997729048c536b4a321",
     "script": "cbaed66698048237ed4c2e55c680d7fd4ccc4af7d214e9a47c150f3596823034"
+  },
+  "mosaic-0": {
+    "audio": "6b7f50036e3eedf2eb8ddee3b17fc89fb96928013365fc9f89ab205f83e4dc38",
+    "script": "032264d45d5466e5ea3e91c6c782e8b197dbda643e08e00b4bee74d448351323"
+  },
+  "mosaic-1": {
+    "audio": "aab12ece584d51aed57cea3f5392a4e3170fb1bc665f1c56ecb5391cb401fce8",
+    "script": "95abc59cb28b48e78a37823c56e61a1d9a2d855c8676394e8aa03d8e1dcd23fc"
   },
   "nata-0": {
     "audio": "4543e219bb067c23cb11fcf0824d3532ce0e537fc34a299e93dc3943a55c969f",

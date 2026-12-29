@@ -1,6 +1,25 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  istanbul: {
+    title:"渡輪上的第二杯茶",
+    subtitle:"The Second Glass of Tea",
+    panorama:"images/golden-horn.webp",
+    alt:"金角灣渡輪穿過海鷗的影子，加拉塔塔立在夕陽中的山坡上。",
+    scenes:[
+      "早班船離岸時，你想錄下海鷗的聲音。靠窗的男人看見你，先把桌上的兩杯茶分開了。",
+      "沒趕上船的旅館採購約了傍晚碰面。多出來的半天，Emir 說要帶你去聽一盞燈。",
+      "午後的卡拉柯伊。Leyla 推開窗，讓你把耳機戴好。玻璃輕輕碰了一下，你想起了早上那杯茶。",
+      "旅館大廳的燈亮了。採購想趕上週五開幕，你們把兩片藍玻璃放到燈下，才看得出差別。"
+    ],
+    soundscape:{
+      labels:["甲板上的海鷗","市集裡的銅勺","玻璃的餘音","大廳裡的茶匙"],
+      image:"images/second-tea.webp",
+      alt:"夜航的渡輪上，若晴和 Emir 並肩看著對岸的燈，桌上有兩杯紅茶和一台關著的錄音機。"
+    },
+    ending:"回程的船上，若晴把錄音機關了。桌上又是兩杯茶。她問：「這次也在等人嗎？」Emir 把茶推到她面前。",
+    lastLine:"This time, I saved it for you."
+  },
   lisbon: {
     title:"最後一隻燕子",
     subtitle:"The Last Swallow",

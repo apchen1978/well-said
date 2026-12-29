@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+39);
+  assert.equal(recordingScripts.length, lessons.length+42);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,9 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      istanbul:["M","M2","M","M2","M"], lokum:["M","M2","M","M2","M"],
+      mosaic:["M","W2","M","W2","M"], lanterns:["M2","W2","M"],
+      "lanterns-color":["M","W2","M2","M"], "lanterns-six":["M","M2","W2","M"], "lanterns-time":["M","W2","M2","M"],
       nata:["M","W2","M","W2","M"], forno:["W2","W","M"],
       "forno-time":["M","W2","W","M"], "forno-split":["M","W","W2","M"], "forno-reserve":["M","W2","W","M"],
       baires:["M","M2","M","M2","M"], dorrego:["M","M2","M","M2","M"],
@@ -56,6 +59,7 @@ test("every conversation take matches its text, speaker order and accent", () =>
       mockroom:["M2","W","M","M2","W","M","M2","M","M2","M"],
     }[item.id] ?? [first,other,first,other,"M"];
     const guests = {W2:"en-US-JennyNeural", M2:"en-US-ChristopherNeural"};
+    if(["istanbul","lokum","mosaic","lanterns"].includes(item.id.split("-")[0]))guests.M="en-US-AriaNeural";
     assert.deepEqual(voices, roles.map(role=>guests[role] ??
       dialog.voices.find(v=>v.role===role).voice
     ));
