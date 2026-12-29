@@ -8,13 +8,13 @@ import {KEY, inChapter, chapterOf, nextLesson, progress, remember, homeChapters,
 
 test("four complete conversation topics with unique routes and bilingual exchanges",()=>{
   assert.equal(chapters.length,4);
-  assert.equal(lessons.length,95);
+  assert.equal(lessons.length,99);
   assert.equal(new Set([...chapters,...lessons].map(x=>x.id)).size,lessons.length+chapters.length);
   chapters.forEach((chapter,i)=>{
-    assert.equal(inChapter(i).length,[25,23,24,23][i]);
+    assert.equal(inChapter(i).length,[26,24,25,24][i]);
     for(const lesson of inChapter(i)){
       assert.equal(chapterOf(lesson),chapter);
-      assert.equal(lesson.lines.length,({soma:7,mockroom:9,ginza:2,kowloon:2,heimtextil:2,studio:2,smartsuite:2,rocks:2,vila:2,watershed:2,maison:2,hudson:2,cabin:2,klcc:2})[lesson.id]??4);
+      assert.equal(lesson.lines.length,({soma:7,mockroom:9,ginza:2,kowloon:2,heimtextil:2,studio:2,smartsuite:2,rocks:2,vila:2,watershed:2,maison:2,hudson:2,cabin:2,klcc:2,hemline:2})[lesson.id]??4);
       for(const [en,zh] of lesson.lines){
         assert.match(en,/[a-z]/i);
         assert.match(zh,/\p{Script=Han}/u);
@@ -100,7 +100,7 @@ test("city walks each contain four distinct illustrated topics and a learner que
       assert.ok(bytes.length<100000);
     }
   }
-  assert.equal(ids.size,76);
+  assert.equal(ids.size,80);
 });
 
 test("Singapore appends four sessions without moving the original routes or losing progress",()=>{
@@ -112,7 +112,7 @@ test("Singapore appends four sessions without moving the original routes or losi
   assert.equal(nextLesson(state).id,"singapore");
   assert.deepEqual(cityLessons(cityOf("singapore")).map(l=>l.id),["singapore","chope","kopi","joochiat"]);
   assert.match(homeConversation("singapore"),/#city-singapore/);
-  assert.match(homeChapters(),/31 \/ 95/);
+  assert.match(homeChapters(),/31 \/ 99/);
 });
 
 test("Seoul follows the original 35 lessons and preserves saved review choices",()=>{
@@ -184,11 +184,11 @@ test("three city walks follow the original 47 lessons and preserve the review qu
 
 test("each choice leads to distinct guest replies and follow-up without adding a progress ID",()=>{
   const talks=lessons.filter(l=>l.branches);
-  assert.deepEqual(talks.map(l=>l.id),["ginza","kowloon","heimtextil","studio","smartsuite","rocks","vila","watershed","maison","hudson","cabin","klcc"]);
+  assert.deepEqual(talks.map(l=>l.id),["ginza","kowloon","heimtextil","studio","smartsuite","rocks","vila","watershed","maison","hudson","cabin","klcc","hemline"]);
   for(const talk of talks){
     const guests=["watershed","klcc"].includes(talk.id)?["W","W2"]:["M2","W"];
     assert.deepEqual(talk.lines.map(l=>l[2]).sort(),guests);
-    assert.equal(talk.branches.length,talk.room || ["rocks","vila","cabin","klcc"].includes(talk.id) ? 3 : 2);
+    assert.equal(talk.branches.length,talk.room || ["rocks","vila","cabin","klcc","hemline"].includes(talk.id) ? 3 : 2);
 
     for(const branch of talk.branches){
       assert.ok(!lessons.some(l=>l.id===branch.id));
@@ -348,7 +348,30 @@ test("Rovaniemi follows NYC without granting a stamp for three lessons or branch
   state.done.push("cabin","cabin");
   assert.equal(cityRecord(city,state).count,4);
   assert.equal(cityRecord(city,state).earned,true);
-  assert.match(passport(state),/18 \/ 19 枚/);
+  assert.match(passport(state),/18 \/ 20 枚/);
+});
+
+test("Buenos Aires follows Kuala Lumpur with four photo clues and a single closing credit",()=>{
+  const city=cityOf("hemline"),group=cityLessons(city);
+  const original=lessons.slice(0,95).map(l=>l.id);
+  assert.equal(nextLesson({done:original,last:"klcc"}).id,"baires");
+  assert.deepEqual(group.map(l=>l.id),["baires","dorrego","milonga","hemline"]);
+  assert.match(homeConversation("baires"),/#city-buenos-aires/);
+  assert.ok(group.every(l=>l.cast.M.includes("Kai")));
+  const {keepsake,panorama}=stories.baires;
+  assert.equal(keepsake.clues.length,4);
+  assert.equal(keepsake.translations.length,4);
+  for(const f of [panorama,keepsake.src]){
+    const bytes=readFileSync(new URL("../codex/"+f,import.meta.url));
+    assert.equal(bytes.toString("ascii",8,12),"WEBP");
+    assert.ok(bytes.length<120000);
+  }
+  const state={done:[...original,"dorrego","milonga","baires","hemline-first","hemline-cost","hemline-backup"]};
+  assert.equal(cityRecord(city,state).count,3);
+  assert.equal(cityRecord(city,state).earned,false);
+  state.done.push("hemline");
+  assert.equal(cityRecord(city,state).earned,true);
+  assert.match(passport(state),/20 \/ 20 枚/);
 });
 
 test("Kuala Lumpur continues Jia Wen's story and a trial does not commit the hotel order",()=>{

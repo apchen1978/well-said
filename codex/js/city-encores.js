@@ -357,4 +357,19 @@ export const encores = {
   "klcc-light":[pair("W2/M","晚上再看","What if both colors look too warm?", "要是兩種顏色看起來都太暖呢？","I can bring a cooler shade so we can compare all three.", "我可以多帶一個偏冷的色調，三個一起比較。")],
   "klcc-care":[pair("W2/M","清洗之後","What should we compare after the wash?", "洗過之後要比什麼？","Let’s keep an unwashed sample and compare the color and size.", "我們留一塊沒洗的樣品，比對顏色和尺寸。")],
   "klcc-trial":[pair("W2/M","採購的會議","What can I tell my team this afternoon?", "下午我能怎麼跟團隊說？","We’re discussing six for the trial. The other fifty-four are still open.", "我們在談先試六個。其餘五十四個還沒定。")],
+  baires: [
+    pair("M/M2","再靠近一點","Would you like a closer look?", "你想靠近一點看嗎？","Yes, please. My eyes were better when I sewed that moon.", "好啊。當年我繡那彎月亮時，眼睛可好多了。"),
+    pair("M/M2","請他帶路","Could you show me where the café used to be?", "可以帶我看看以前咖啡館在哪裡嗎？","You’re sitting in it. They moved the door to the other side.", "你就坐在裡面啊。他們把門搬到另一邊了。"),
+  ],
+  dorrego: [
+    pair("M/M2","照片要留給誰","Do you think she’d like to keep the original?", "你覺得她會想留著那張原照嗎？","Ask her tonight. She keeps a whole box of family photos.", "今晚問她吧。她存了整整一盒全家人的照片。"),
+    pair("M/M2","是什麼顏色","What color was the dress? It’s hard to tell in black and white.", "舞衣是什麼顏色？黑白照看不出來。","The color of red wine. I still have a scrap of that silk.", "像紅酒的顏色。我還留著一小塊那種絲布。"),
+  ],
+  milonga: [
+    pair("M/W","先看一曲","Would you mind if I watched this one?", "我想先看完這曲，你介意嗎？","Not at all. I’ll come find you when the next one starts.", "一點也不。下一曲開始我再來找你。"),
+    pair("M/W","怕踩到她","What if I step on your toes?", "要是我踩到你的腳呢？","Then you owe me a coffee.", "那你就欠我一杯咖啡了。"),
+  ],
+  "hemline-first":[pair("W/M","先告知團隊","What should I tell the stage manager?", "我該怎麼跟舞台監督說？","The repair comes first. I’ll let him know the photos can wait.", "修補優先。我會告訴他拍照可以等。")],
+  "hemline-cost":[pair("M2/M","誰能批准","Can you approve the extra cost for her?", "你可以代她同意加價嗎？","I can pass on the estimate, but she’ll need to approve it herself.", "我能轉達估價，但得由她親自同意。")],
+  "hemline-backup":[pair("W/M","把兩代放在一起","Could we put my mother’s picture next to the moon?", "能把媽媽的照片放在月亮旁邊嗎？","Of course. Let’s get both in the same frame.", "當然。我們把兩個都放進同一個畫面吧。")],
 };

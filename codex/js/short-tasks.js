@@ -1,5 +1,9 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  baires: "裁縫認出了街角。告訴他照片沒日期，再問他認不認得舞者。",
+  dorrego: "你發現一張舊海報。提議先問攤主能不能拍照。",
+  milonga: "舞者笑你只跟相機跳舞。答應邀請，再坦白你是第一次跳。",
+  hemline: "裁縫還要檢查裙襬。提議先修舞衣，晚點再拍照。",
   coffee: "在倫敦咖啡店點拿鐵，告訴店員你想換哪種奶。",
   tate: "朋友剛逛完泰特。你只有一小時，請他挑個重點。",
   borough: "攤主推薦了切達起司。說出你的口味，再問能不能試吃。",
