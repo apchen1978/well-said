@@ -23,6 +23,14 @@
     "audio": "c47eb24cc16e94f532cd95e392de0d92efd85d518a4dfa42bb23b67ab90e1f91",
     "script": "94e85492d3707cb9804b6ef39cf0e426a4502200c0ac52aa66f90c1376294276"
   },
+  "azulejo-0": {
+    "audio": "702b782b8913c49c19e108bd63a9ea2fc1eceb028b04e7a64df88e47e2e618a8",
+    "script": "04e5bb00710881a1e02d243ee242d47999797f209db4eaf98354c7767ef45bfc"
+  },
+  "azulejo-1": {
+    "audio": "d8f68d5b43fbf01ea41d217e13636f429a135b6df95d5d271c285867612c9ad5",
+    "script": "9c1a95ad4e1435917574d768a3f6435d955b34ee4bc8c0653f9718e094a04a50"
+  },
   "baires-0": {
     "audio": "6b4145994cbf2c823ceefe93a806371d31384d19ff04f3f800633b2152b96b79",
     "script": "a779c84bcf1b25afc4afc55dc5cad5ac9c6cd9a9dbe9c95a67d8cd0bd5354f92"
@@ -187,6 +195,18 @@
     "audio": "16e0a1a483dd78a67b4c2b39fc5dab1c3971b1348b05025a94c3ec5c5b07008b",
     "script": "94d0b97947cd55befa2e41fc87d5bc38671610f2d08dbf22230e32aa472a83e9"
   },
+  "forno-reserve-0": {
+    "audio": "d7ad9e0131af4fafba866615d4106e970cbd17f3170e3bb52f544e894111f79c",
+    "script": "428e85f7fca2414664c219b7b69d6f974075c378b1b611b901db17f6a9c4145e"
+  },
+  "forno-split-0": {
+    "audio": "643c46e08532daa73bbd9cf25f069252913137093aa91c604851df20223f4f20",
+    "script": "2571bc16f3d926a14f81bd251e99f1ca10794057e89298e466dae95e297d497f"
+  },
+  "forno-time-0": {
+    "audio": "f9ae8ee7315f1e5a0bc1bea9c7cb288f4df40b1ac63c616afd06ee0ed070e9c5",
+    "script": "fa52d230b3a9635ad166917bd19cf9a77322a3722b73ce3c865b3304cdb339ef"
+  },
   "frankfurt-0": {
     "audio": "0b166db48a06272afd194e7de2d2fe03b1a1a0592ba02153926e96c31ff1a9d2",
     "script": "f25090b825dce04cd9df1ed726d84eedb1ed925206266c1a4baa97d9ab73b153"
@@ -327,6 +347,14 @@
     "audio": "060073775fa80b519c562be34c73d4d7db0111fcdd83c664769482a90b7e7687",
     "script": "b7ca790f84341c4abb5b56f4f44dae6969f1500c4bdb363e20ae1fd1d67b4150"
   },
+  "lisbon-0": {
+    "audio": "76e81b80eb2175db55aeed786980c562be1328fdb54a996d3f9e52a81a3401a1",
+    "script": "256c92c84806a6252e3faae613a2f748b155437372dad97945532f49a88fda38"
+  },
+  "lisbon-1": {
+    "audio": "d135134dcbaa2def248ae4b6d15f2e29dd6a390e05e232f223fd49b8a14b3995",
+    "script": "84593fa6cfc047b748328240b27b7e706b74fa70666b1cdf74d4d437c19fe56a"
+  },
   "maison-craft-0": {
     "audio": "39196cca3e63488edac238aaea02c484b16f0b1bb96f63860a9a4857c1120929",
     "script": "4ab30ca440b40b04bf7bfaa1358f61c0d18b437d8acc52d19795df0cdf9a404c"
@@ -386,6 +414,14 @@
   "mockroom-1": {
     "audio": "d632bad6357005de87f88d7dd0902bc0620273ce661d8997729048c536b4a321",
     "script": "cbaed66698048237ed4c2e55c680d7fd4ccc4af7d214e9a47c150f3596823034"
+  },
+  "nata-0": {
+    "audio": "4543e219bb067c23cb11fcf0824d3532ce0e537fc34a299e93dc3943a55c969f",
+    "script": "76fd15bb89faa61711bc214291b529a882409c31c4cececce0b4af9331a492b5"
+  },
+  "nata-1": {
+    "audio": "632017c48dc0a299aecd0282149a22a3053bcd6dce20405d069843c5a3b716c5",
+    "script": "64d28f0a05fcda6f5178a131380ca5a5ccfd45692af64e10adba17c9f6ae5c72"
   },
   "nyc-0": {
     "audio": "6b33d201bcf633c8a1f8ebdcd400a0061f1b43fc37330a4463dd362cf2d5f6bb",

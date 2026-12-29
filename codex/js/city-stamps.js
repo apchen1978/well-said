@@ -61,6 +61,11 @@ function lettering(name, frame) {
 }
 
 const marks = {
+  // A fork-tailed swallow over tram 28.
+  lisbon: ["round",
+    ink("M78 50q-2-7-13-12 13 1 17 8 7-9 20-10-12 6-16 14l7 7-12-4-10 6z")
+    +line("M41 118h77M43 109h74l-6-42H49ZM45 88h70M65 68v19M95 68v19M44 62h71M52 110l-4 9m60-9 4 9",3.6)
+    +disk(80,98,6)+line("M54 98h10m32 0h10M55 124h50",2.5)],
   // Bellows of a bandoneon under the dressmaker's crescent.
   baires: ["round",
     ink("M88 42a13 13 0 1 0 6 18 11 11 0 0 1-6-18Z")

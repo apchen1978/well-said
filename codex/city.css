@@ -440,6 +440,37 @@ body:has(.city-guide[open]) {overflow:hidden}
   font:italic 500 clamp(1.1rem,4.8vw,1.6rem)/1.3 var(--book);letter-spacing:.01em
 }
 .film-opening + .town-intro {margin-top:0}
+.film-opening[data-tour=lisbon] figcaption {background:#183e70;border-color:#edb84c}
+.swallow-wall {margin-top:13px;color:#204e85}
+.swallow-wall summary {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  min-height:48px;cursor:pointer;list-style:none;font:600 .94rem/1.45 var(--ws-ui)
+}
+.swallow-wall summary::-webkit-details-marker {display:none}
+.swallow-wall .tiles,.swallow-wall .tiles span {color:#224e9c}
+.swallow-wall .tiles {display:flex;gap:2px}
+.swallow-wall .tiles>* {
+  width:clamp(32px,10vw,48px);height:auto;aspect-ratio:1;
+  background:#fffdf1;border:1px solid #5277a9;box-shadow:inset 0 0 0 2px #fffdf1,inset 0 0 0 3px #a8bdd4
+}
+.swallow-wall .tiles>svg {transform:scaleX(-1)}
+.swallow-wall .tiles span {display:grid;place-items:center;border:1px dashed #345e92}
+.swallow-wall:not([open]) .tiles span svg {display:none}
+.swallow-wall:not([open]) .tiles span::before {content:"＋";font:600 1.2rem system-ui}
+.swallow-wall[open] .tiles span {background:#ffe7a8;border-style:solid}
+.swallow-wall[open] summary::after {content:"−";margin-left:0}
+@media(max-width:385px) { .swallow-wall[open] summary::after {display:none} }
+.swallow-wall img {display:block;width:100%;height:auto;margin-top:12px;border-radius:10px}
+.swallow-wall i {display:block;color:#183e70;font:italic 1.23rem/1.45 var(--book)}
+.city-postcard:has([href$="#city-lisbon"]) .postcard-menu {top:calc(var(--gutter) + 4px);left:calc(var(--gutter) + 6px)}
+.city-postcard:has([href$="#city-lisbon"]) .postcard-art img {object-position:center 35%}
+.city-scene:is([data-place=lisbon],[data-place=nata],[data-place=azulejo],[data-place=forno]) img,
+.town-places a.wide-scene:is([href="#lisbon"],[href="#nata"],[href="#azulejo"],[href="#forno"]) img {
+  height:auto;aspect-ratio:1.5;object-position:center top
+}
+.city-scene:is([data-place=lisbon],[data-place=nata],[data-place=azulejo],[data-place=forno]) figcaption {
+  position:static;background:#183e70;color:#fff9e8;font-size:1rem;line-height:1.45;border-radius:0;padding:7px 14px
+}
 .film-opening figcaption {text-wrap:balance}
 .film-opening + .town-intro h1 {font-size:clamp(1.4rem,6vw,2.1rem)}
 @media(max-width:440px) {

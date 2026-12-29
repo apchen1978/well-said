@@ -39,7 +39,22 @@ function illustration(l, city) {
   return `<img src="images/${city.art}-480.webp" srcset="${cityImage(city)}" sizes="(max-width:760px) 100vw,740px" alt="${city.alt}">`;
 }
 
+// This is a visual hint, never a graded choice or a separate progress record.
+function tileClue(tile,index,earned){
+  const bird=`<svg aria-hidden="true" viewBox="0 0 64 64" fill="currentColor">
+    <path d="M7 30l8-4q5-4 11 0Q34 13 57 6L34 29l24 9-25-4 16 11-21-9Q35 48 43 58 22 48 19 33Z"/>
+    <circle cx="19" cy="28" r="1.2" fill="white"/></svg>`;
+  const [en,zh]=earned?[tile.line,tile.translation]:tile.clues[index];
+  return `<details class="swallow-wall" ${earned?"open":""}>
+    <summary><span class="tiles" aria-hidden="true">${bird.repeat(3)}<span>${bird}</span></span>
+      ${earned?"開門那一刻":"看看空著的那一格"}</summary>
+    ${earned?`<img src="${tile.image}" alt="${tile.alt}" loading="lazy">`:""}
+    <p><i lang="en">${en}</i>${zh}</p>
+  </details>`;
+}
+
 function photoClue(story,index,earned=false) {
+  if(story?.tile)return tileClue(story.tile,index,earned);
   const photo=story?.keepsake;
   if(!photo)return "";
   const text=earned?photo.dedication:photo.clues[index];
@@ -70,7 +85,7 @@ function cityPage(city) {
   const story=stories[city.lesson];
   const phrase=group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
-    ${story?.subtitle?`<figure class="film-opening"><img src="${story.panorama}" alt="${story.alt}">
+    ${story?.subtitle?`<figure class="film-opening" data-tour="${city.lesson}"><img src="${story.panorama}" alt="${story.alt}">
       <figcaption lang="en">${story.subtitle}</figcaption></figure>`
       :story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
     <div class="town-intro">
@@ -431,7 +446,7 @@ function showStep() {
     <div id="voice-status" role="status"></div>
     ${voiceTools(step===0,step===1 && isGroup(item) && !item.speakFirst)}
     ${city && step<2 ? cityTapeButton : ""}
-    ${city && step===0 ? photoClue(stories[city.lesson],cityLessons(city).indexOf(item)) : ""}
+    ${city && step===0 && stories[city.lesson]?.keepsake ? photoClue(stories[city.lesson],cityLessons(city).indexOf(item)) : ""}
     ${activity()}
     <div class="actions">${step?'<button data-do="back">← 上一步</button>':isGroup(item)?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",item.branches && step===0?"選一句回應":steps[step+1])}</div>

@@ -1,6 +1,31 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  lisbon: {
+    title:"最後一隻燕子",
+    subtitle:"The Last Swallow",
+    panorama:"images/santa-luzia.webp",
+    alt:"聖露西亞觀景台的藍白彩磚和粉紅九重葛，遠處是阿爾法瑪紅瓦屋頂與塔霍河。",
+    scenes:[
+      "你第一次來里斯本。老同學 Inês 傳來一句話：「迷路了就跟著燕子走。」電車來了，你只看見一個紙包。",
+      "店門還沒開，奶油香先飄到巷口。牆上的燕子排得整整齊齊，偏偏門邊留了一格空白。",
+      "Teresa 把窗推開。河面上有帆船，桌上有一隻朝反方向飛的燕子。你差一點就說她畫錯了。",
+      "明早要重新開門了。旅館打來訂一百二十個蛋塔，鄰居也來敲門。大家都想吃到第一爐。"
+    ],
+    tile:{
+      clues:[
+        ["What’s in the parcel?","紙包裡是什麼？先看露出來的那截藍尾巴。"],
+        ["Who’s the second tart for?","第二個蛋塔要留給誰？門邊的小桌子只有兩張椅子。"],
+        ["Which way is it flying?","這一隻往哪裡飛？其他燕子的嘴都朝著河。"],
+        ["Could you save us two seats?","能替我們留兩個位子嗎？店裡最小的那張桌子還空著。"]
+      ],
+      image:"images/padaria-dawn.webp",
+      alt:"藍色店門開了，Inês 在門口招呼街坊，Teresa 坐在一旁。",
+      line:"Sit with me. This one’s yours.",
+      translation:"陪我坐一會兒。這個是你的。"
+    },
+    ending:"Inês 掛好最後一塊磚。外婆把兩個蛋塔往桌上一放，一個撒肉桂，一個原味。Inês 還想回去顧烤爐，外婆已經替她拉開了椅子。"
+  },
   baires: {
     title:"那張沒有日期的照片",
     subtitle:"The Photograph Without a Date",

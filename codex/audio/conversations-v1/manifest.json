@@ -1429,5 +1429,77 @@
     ],
     "transcript": "a0435ebb82b99476817f4c949e6aae2a5b2940d3fadf918d159eb4433864a1b8",
     "audio": "3788e0f3ef6bc2d30378168a00acc54fb60e87eaef0883053f9c0f1f4a259993"
+  },
+  "lisbon": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "1bf46397f9a9b56ab8bb105cf36fae04c664f9e86282a2b533a2d95e9c60d967",
+    "audio": "cd08de660928355e1ee567ffb568faefa4ab222d1a2cf1181e8be6e56da5cf12"
+  },
+  "nata": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "7b00584e04985e67ff540ec745ffe1b9e1c87ffbd542fda97e38e82c022bbb57",
+    "audio": "f0dc4c03befdbe3e7fd44234f472666e0bf95f58b0575203621c5e337bb87b0c"
+  },
+  "azulejo": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "af37d525460a51c2892dd98b103469133fe80f2466842e8fe5992fc2fd091f87",
+    "audio": "9da97d47ca764219be4a0de334498da983067831b14b1f096d6d966a0a09aa71"
+  },
+  "forno": {
+    "voices": [
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "f24ab87caf754de86da9a400e5b2b50810828df730b8eb30d3416c5438d5521d",
+    "audio": "82d613473d6ee06c79a3119ecb3c8d0e862f66e6ffaeccf24a6ea770ae32b55e"
+  },
+  "forno-time": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "afe6a78707e0fde515ecc46b28ef0f91a03075a09b9d3f0f8fe1dc0e69a7667f",
+    "audio": "0c0a428ab9d6c8ef3db7f92a28694165feaf0f0fffa29838ad35bac68483c49b"
+  },
+  "forno-split": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "fc05d7ba0f6ee6d575e6d512bd9febcf838217c0c84f29b2f22cad451748f28a",
+    "audio": "580badb843feb7318de7bc879f320d9b2e815e209475b625abaa9419e01353a3"
+  },
+  "forno-reserve": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "7ed0a1071348b160c05334fffff8a798744fdf69ec1a28502ca73ccc5628e9c5",
+    "audio": "a968d3f7ec563ffb58880e4102f7545f401c9e88fc83bec7754256847d059077"
   }
 }
