@@ -1651,15 +1651,15 @@ function renderGalleryLesson() {
 
 function listeningCard(lesson, index, fromGallery = false) {
   const stop = galleryLessons.find(item => item.lesson === lesson.id);
-  return `<article class="card lesson-card"><p class="section-kicker">LESSON ${index + 1} · ${esc(lesson.accent)}</p><h2>${esc(lesson.title)}</h2>${lesson.image ? `<img class="question-image" src="${esc(lesson.image)}" alt="Part 1 練習照片">` : ""}<audio controls preload="none" src="${esc(lesson.audio)}" data-lesson-audio="${esc(lesson.id)}">此瀏覽器無法播放音檔。</audio><div class="row"><button class="btn small" data-action="lesson-retry" data-lesson="${esc(lesson.id)}">重新載入並播放</button><span class="muted lesson-status" role="status"></span></div><details><summary>查看中文概要</summary><p>${esc(lesson.summary)}</p></details><details><summary>查看英文逐字稿</summary><p lang="en" style="white-space: pre-line">${esc(lesson.transcript)}</p></details>${lesson.transcriptZh ? `<details><summary>查看中文逐字稿</summary><p lang="zh-Hant" style="white-space: pre-line">${esc(lesson.transcriptZh)}</p></details>` : ""}<details><summary>實用片語</summary><ul>${lesson.phrases.map(([phrase, meaning]) => `<li><b lang="en">${esc(phrase)}</b> · ${esc(meaning)}</li>`).join('')}</ul></details>${lessonQuizHtml(lesson)}${stop && !fromGallery ? galleryLink(stop, "zh") : ""}</article>`;
+  return `<article class="card lesson-card"><p class="section-kicker">LESSON ${index + 1} · ${esc(lesson.accent)}</p><h2>${esc(lesson.title)}</h2>${lesson.image ? `<img class="question-image" src="${esc(lesson.image)}" alt="Part 1 練習照片">` : ""}<audio controls preload="none" src="${esc(lesson.audio)}" data-lesson-audio="${esc(lesson.id)}">此瀏覽器無法播放音檔。</audio><div class="row"><button class="btn primary lesson-play" data-action="lesson-play">▶　播放這一課</button><button class="btn small" data-action="lesson-retry" data-lesson="${esc(lesson.id)}" hidden>重新載入並播放</button><span class="muted lesson-status" role="status"></span></div><details><summary>查看中文概要</summary><p>${esc(lesson.summary)}</p></details><details><summary>查看英文逐字稿</summary><p lang="en" style="white-space: pre-line">${esc(lesson.transcript)}</p></details>${lesson.transcriptZh ? `<details><summary>查看中文逐字稿</summary><p lang="zh-Hant" style="white-space: pre-line">${esc(lesson.transcriptZh)}</p></details>` : ""}<details><summary>實用片語</summary><ul>${lesson.phrases.map(([phrase, meaning]) => `<li><b lang="en">${esc(phrase)}</b> · ${esc(meaning)}</li>`).join('')}</ul></details>${lessonQuizHtml(lesson)}${stop && !fromGallery ? galleryLink(stop, "zh") : ""}</article>`;
 }
 
 function renderLessons() {
   stopTimer(); audio.stop();
   const today = new Date();
   const pick = Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()) / 86400000) % LESSONS.length;
-  app.innerHTML = `<section class="card listening-desk">
-    <img class="listen-cover" src="images/listening-rail.webp" width="800" height="1000" decoding="async" alt="列車窗邊的耳機和手機，螢幕上有聲音波形與鐵橋水彩畫。">
+  app.innerHTML = `<section class="card listening-desk has-cover">
+    <img class="listen-cover" src="images/listening-rail-400.webp" srcset="images/listening-rail-400.webp 400w, images/listening-rail.webp 800w" sizes="(max-width: 760px) 126px, 200px" width="800" height="1000" decoding="async" alt="列車窗邊的耳機和手機，螢幕上有聲音波形與鐵橋水彩畫。">
     <p class="section-kicker">LISTENING　/　聽力小課程</p>
     <h1>今天想聽哪一段？</h1>
     <label for="listen-choice">選一課 · 共 ${LESSONS.length} 課，使用合成語音</label>
@@ -1688,6 +1688,8 @@ function renderLessons() {
       visited.set(index, stage.firstElementChild);
     }
     const player = stage.querySelector("audio");
+    // A card put back on the page missed its own pause event while it was away.
+    labelLessonPlay(player);
     player.onended = () => {
       if (player.isConnected && auto.checked && !next.disabled) show(index + 1, true);
     };
@@ -3204,12 +3206,18 @@ app.addEventListener("click", async (e) => {
     }
     case "resume-go": goToPosition(currentPosition(progressNow())); break;
     case "resume-restart": goToPosition(startPosition(d.unit ?? currentPosition(progressNow())?.unit)); break;
+    case "lesson-play": {
+      const player = t.closest('.lesson-card').querySelector('audio');
+      if (!player.paused) { player.pause(); break; }
+      player.play().catch((err) => { if (err.name !== 'AbortError') lessonFailed(player); });
+      break;
+    }
     case "lesson-retry": {
       const card = t.closest('.lesson-card');
       const player = card.querySelector('audio');
-      const status = card.querySelector('.lesson-status');
-      player.load(); status.textContent = '';
-      player.play().catch(() => { status.textContent = '無法播放，請檢查連線後重試。'; });
+      card.querySelector('.lesson-status').textContent = '';
+      player.load();
+      player.play().catch((err) => { if (err.name !== 'AbortError') lessonFailed(player); });
       break;
     }
     case "sample": sampleVoice(d.role, t); break;
@@ -3398,13 +3406,36 @@ app.addEventListener("change", (e) => {
 
 app.addEventListener('error', (e) => {
   if (!e.target.matches?.('audio[data-lesson-audio]')) return;
-  e.target.closest('.lesson-card').querySelector('.lesson-status').textContent = '音檔載入失敗，請檢查連線後按「重新載入並播放」。';
+  lessonFailed(e.target);
+}, true);
+// The reload button only appears when a lesson could not be played.
+function lessonFailed(player) {
+  const card = player.closest('.lesson-card');
+  card.querySelector('.lesson-status').textContent = '音檔載入失敗，請檢查連線後按「重新載入並播放」。';
+  card.querySelector('[data-action="lesson-retry"]').hidden = false;
+  card.querySelector('.lesson-play').hidden = true;
+}
+function labelLessonPlay(player) {
+  player.closest('.lesson-card').querySelector('.lesson-play').textContent = !player.paused ? '❚❚　暫停'
+    : player.currentTime > 0 && !player.ended ? '▶　繼續播放' : '▶　播放這一課';
+}
+app.addEventListener('pause', (e) => {
+  if (e.target.matches?.('audio[data-lesson-audio]')) labelLessonPlay(e.target);
 }, true);
 
 app.addEventListener('play', (e) => {
   if (!e.target.matches?.('audio[data-lesson-audio]')) return;
   for (const player of app.querySelectorAll('audio[data-lesson-audio]')) if (player !== e.target) player.pause();
-  e.target.closest('.lesson-card').querySelector('.lesson-status').textContent = '';
+  const card = e.target.closest('.lesson-card');
+  card.querySelector('.lesson-status').textContent = '';
+  labelLessonPlay(e.target);
+}, true);
+// Sound is really coming out: put the play button back after a reload.
+app.addEventListener('playing', (e) => {
+  if (!e.target.matches?.('audio[data-lesson-audio]')) return;
+  const card = e.target.closest('.lesson-card');
+  card.querySelector('.lesson-play').hidden = false;
+  card.querySelector('[data-action="lesson-retry"]').hidden = true;
 }, true);
 
 init();
