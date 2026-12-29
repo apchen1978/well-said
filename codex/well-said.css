@@ -509,9 +509,12 @@ body:has(#app) .portfolio-share[hidden] {display:inline-flex!important;visibilit
 #app .listen-nav {display:flex;gap:8px}
 #app .listen-nav .btn {flex:1;min-width:0;min-height:44px;padding:6px}
 #app .listen-nav .btn:disabled {opacity:.48}
-#app .listen-nav .btn:last-child {background:var(--sea);color:var(--paper)}
+#app #daily-next {background:var(--sea);color:var(--paper)}
 #app [data-daily-section][hidden]{display:none}
-#app #listen-stage audio {width:100%}
+#app .lesson-card audio {width:100%}
+#app .lesson-play {min-height:50px;min-width:min(100%,220px)}
+#app .lesson-card .btn[hidden] {display:none}
+#app .lesson-card audio + .row {margin:10px 0 16px}
 @media(max-width:760px){
   #app .work-choices {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #app .work-choices>:is(a,button) {padding:12px;justify-content:start;gap:6px;min-height:102px}
@@ -522,12 +525,12 @@ body:has(#app) .portfolio-share[hidden] {display:inline-flex!important;visibilit
   #app .listen-nav .btn {font-size:.94rem}
 }
 /* Listening lesson artwork is local to the lesson picker. */
-#app .listening-desk {grid-template-columns:minmax(0,1fr) 200px;column-gap:24px}
-#app .listening-desk .listen-cover {grid-column:2;grid-row:1 / span 6;align-self:center;width:100%;height:auto;border-radius:14px}
+#app .listening-desk.has-cover {grid-template-columns:minmax(0,1fr) 200px;column-gap:24px}
+#app .listening-desk.has-cover .listen-cover {grid-column:2;grid-row:1 / span 6;align-self:center;width:100%;height:auto;border-radius:14px}
 @media(max-width:760px){
-  #app .listening-desk {grid-template-columns:minmax(0,1fr) clamp(82px,24vw,126px);column-gap:12px}
-  #app .listening-desk .listen-cover {grid-row:1 / span 2}
-  #app .listening-desk > :is(label,select,.listen-nav) {grid-column:1/-1}
-  #app .listening-desk .section-kicker {align-self:end}
-  #app .listening-desk h1 {align-self:start}
+  #app .listening-desk.has-cover {grid-template-columns:minmax(0,1fr) clamp(82px,24vw,126px);column-gap:12px}
+  #app .listening-desk.has-cover .listen-cover {grid-row:1 / span 2}
+  #app .listening-desk.has-cover > :is(label,select,.listen-nav) {grid-column:1/-1}
+  #app .listening-desk.has-cover .section-kicker {align-self:end}
+  #app .listening-desk.has-cover h1 {align-self:start}
 }

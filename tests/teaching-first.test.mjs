@@ -128,6 +128,8 @@ test("gallery routes reuse a single listening lesson and keep existing progress"
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(app.innerHTML.match(/data-lesson-audio=/g)?.length, 1);
     assert.ok(app.innerHTML.includes('data-lesson-audio="' + id + '"'));
+    assert.match(app.innerHTML, /class="btn primary lesson-play" data-action="lesson-play"/);
+    assert.match(app.innerHTML, /data-action="lesson-retry"[^>]* hidden>/);
     assert.ok(app.innerHTML.includes("https://paulstradecraft.com/gallery/?lang=" + lang + "#" + slug));
   }
   location.hash = "#gallery/unknown/en";
