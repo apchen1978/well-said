@@ -39,3 +39,20 @@ export function clearReminder(id,now=new Date()) {
   return save(state);
 }
 export const voiceActions={hear:"聽對方",record:"錄下我的回答",finish:"停止錄音",play:"回聽",redo:"重錄"};
+
+// A learner can finish by reading aloud. Keep only the latest self-confirmed
+// line and date. Never award recording, course, timer or passport credit.
+const READ_ALONG="wellsaid.read-along.v1";
+export function lastRead(now=new Date()){
+  try {
+    const entry=JSON.parse(localStorage.getItem(READ_ALONG));
+    return entry?.day===dayKey(now)&&valid(entry.id)?entry.id:null;
+  } catch {return null;}
+}
+export function markRead(id,now=new Date()){
+  if(!valid(id))return false;
+  const state=voiceDay(now);
+  try {localStorage.setItem(READ_ALONG,JSON.stringify({id,day:state.day}));}
+  catch {return false;}
+  return !(state.again[id]<=state.day) || clearReminder(id,now);
+}

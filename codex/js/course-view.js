@@ -120,7 +120,7 @@ export function courseHomeHtml() {
     </a>`;
   }).join("");
   return `<section class="card cx-home" id="nav-course" aria-labelledby="cx-home-title">
-    <p class="cx-eyebrow">TODAY · 今天</p>
+    <p class="cx-eyebrow">COURSES</p>
     <h2 id="cx-home-title" class="cx-h2">分級課程與複習</h2>
     ${todayHtml(progress, srs)}
     <h3 class="cx-home-sub">五條學習路線 <span class="cx-muted">單字、片語、文法、閱讀、商務情境各自分級；每課 3–10 分鐘，學完就小測</span></h3>
@@ -139,8 +139,8 @@ export function todayHtml(progress = loadProgress(), srs = loadSrs()) {
   const total = due.reduce((sum, [, n]) => sum + n, 0);
   const talks = dueTalks(srs).length;
   const review = total
-    ? `<button type="button" class="cx-today-card cx-today-review" data-action="course-go" data-hash="#learn/${due[0][0]}/review"><span class="cx-eyebrow">今日複習</span><b>${total} 個到期</b><small>${due.map(([id, n]) => `${esc(trackById(id).title)} ${n}`).join(" · ")}</small><span class="cx-today-arrow" aria-hidden="true">↻</span></button>`
-    : talks ? "" : `<div class="cx-today-card cx-today-idle"><span class="cx-eyebrow">今日複習</span><b>今天沒有到期的字</b><small>學完新課，單字、片語和會話都會自動排進複習</small></div>`;
+    ? `<button type="button" class="cx-today-card cx-today-review" data-action="course-go" data-hash="#learn/${due[0][0]}/review"><span class="cx-eyebrow">到期複習</span><b>${total} 個到期</b><small>${due.map(([id, n]) => `${esc(trackById(id).title)} ${n}`).join(" · ")}</small><span class="cx-today-arrow" aria-hidden="true">↻</span></button>`
+    : talks ? "" : `<div class="cx-today-card cx-today-idle"><span class="cx-eyebrow">到期複習</span><b>今天沒有到期的字</b><small>學完新課，單字、片語和會話都會自動排進複習</small></div>`;
   return `<div class="cx-today">${resume}${talks ? talkCardHtml(talks) : ""}${review}</div>${goalHtml()}`;
 }
 

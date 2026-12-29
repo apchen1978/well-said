@@ -1,4 +1,5 @@
 import { cityTapeButton, openCityTape } from "./city-tape.js";
+import { stories } from "./city-stories.js";
 import { encores, encoreRecording } from "./city-encores.js";
 import {mountPitchClock} from "./pitch-clock.js";
 import {cityRecord, cityName, guideButton, openGuide, stamp} from "./city-guide.js";
@@ -38,18 +39,29 @@ function illustration(l, city) {
   return `<img src="images/${city.art}-480.webp" srcset="${cityImage(city)}" sizes="(max-width:760px) 100vw,740px" alt="${city.alt}">`;
 }
 
+function storyNote(city,next,earned) {
+  const story=stories[city.lesson];
+  const index=cityLessons(city).indexOf(next);
+  if(!story || (!earned && index<0))return "";
+  return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
+    <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p></div>`;
+}
+
 function cityPage(city) {
   const state=progress();
   const group=cityLessons(city);
   const record=cityRecord(city,state);
+  const story=stories[city.lesson];
   const phrase=group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
+    ${story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
     <div class="town-intro">
       <div><i lang="en">${cityName(city)}</i><h1>${city.name}街頭會話</h1>
         <span>${record.earned?"已集章 · ":""}已完成 ${record.count} / ${record.total} 課</span></div>
       ${stamp(city)}
     </div>
-    ${record.earned?`<div class="city-keepsake"><b>${city.name} · 收藏這一句</b><p lang="en">${phrase[0]}</p><p>${phrase[1]}</p></div>`:`<p>${city.preview}</p>`}
+    ${storyNote(city,record.next,record.earned)}
+    ${record.earned?`<div class="city-keepsake"><b>${city.name} · 收藏這一句</b><p lang="en">${phrase[0]}</p><p>${phrase[1]}</p></div>`:""}
     <div class="town-places">${group.map((l,i)=>`<a href="#${l.id}"${record.next===l ? ' data-up-next' : ""}${l.wide || l.cast || (l.id===city.lesson && l.id!=="taipei") ? ' class="wide-scene"' : ""}>
       ${illustration(l,city)}
       <div><small class="place-name"><span class="stop-no">${String(i+1).padStart(2,"0")}</span><i lang="en">${l.place || city.landmark || city.en}</i>${l.branches?'<em>分支對話</em>':'<em>兩種接法</em>'}</small><strong>${l.title}</strong>
@@ -393,7 +405,7 @@ function showStep() {
   const state=progress();
   const saved=remember({...state,current:item.id,step});
   root.innerHTML=`${cityBack(city)}
-    ${city && step===0 ? `<figure class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.landmark || city.en}</figcaption></figure>` : ""}
+    ${city && step===0 ? `<figure data-place="${item.id}" class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.landmark || city.en}</figcaption></figure>` : ""}
     <div class="lesson-head"><div><b>${city ? city.name+" · 第 "+(cityLessons(city).indexOf(item)+1)+" 站 ／ 共 "+cityLessons(city).length+" 站" : chapter.title+"　/　"+number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${(city && step===0) || item.branches ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
@@ -440,6 +452,7 @@ function finish() {
     <div><button data-do="mark" aria-pressed="${state.revisit.includes(item.id)}">${state.revisit.includes(item.id)?"已加入再練 · 移除":"＋ 加入再練"}</button></div>
     ${saved?weekStripHtml():""}
     ${saved?'<p class="note">這一句會排進「今日複習」，到期時在首頁提醒你。</p>':""}
+    ${city && saved?storyNote(city,next,collected):""}
     <div class="actions"><button data-do="again">重練本課</button>
     ${next?lessonLink(next,"下一課 · "+next.title):'<a class="primary" href="./">回首頁</a>'}</div>
     </section>`;
@@ -499,7 +512,7 @@ root.addEventListener("click",e=>{
     rehearsal?.pause();
     const branch=root.querySelector("[data-script]")?.dataset.script;
     const selected=root.querySelector("[data-encore]")?.dataset.encore;
-    return openCityTape(item, {branch, selected, slow:slower, onComplete:enrolTalk,
+    return openCityTape(item, {branch, selected, slow:slower, onComplete:enrolTalk,storyNote,
       artwork:illustration(item,cityOf(item.id))});
   }
   if(button.dataset.guide){

@@ -47,7 +47,7 @@ export function nextLesson({ done, current, last }) {
     [...lessons.slice(offset), ...lessons.slice(0,offset)].find(item => !done.includes(item.id));
 }
 
-export function homeConversation(selected, state=progress(), {directLesson=false,preview,chosen,practiceLabel}={}) {
+export function homeConversation(selected, state=progress(), {directLesson=false,preview,chosen,practiceLabel,task,phase}={}) {
   const requested = cities.find(city => city.lesson === selected);
   const record = requested && cityRecord(requested, state);
   const lesson = chosen ?? (requested ? record.next ?? cityLessons(requested)[0] : nextLesson(state));
@@ -59,8 +59,9 @@ export function homeConversation(selected, state=progress(), {directLesson=false
   const [en,zh] = preview && lesson ? preview(lesson) : lesson ? (lesson.branches?.[0].lines[0] ?? lesson.lines.find((_,i)=>conversationRole(lesson,i)==="M"))
     : ["Well said!","全部都練過了，挑一段再說一次。"];
   return `<div class="lesson-label">
-      ${lesson?`<span>${location && !lesson.title.includes(location)?location+" · ":""}${lesson.title}</span><small>${preview?"今日一句":"約 3 分鐘"}</small>`:"已完成全部會話"}
+      ${task?`<span>${phase} · ${location}</span><small>約 3 分鐘</small>`:lesson?`<span>${location && !lesson.title.includes(location)?location+" · ":""}${lesson.title}</span><small>約 3 分鐘</small>`:"已完成全部會話"}
     </div>
+    ${task?`<p class="daily-task">${task}</p>`:""}
     <div class="cover-quote"><p lang="en">${en}</p><p>${zh}</p></div>
     <div class="cover-start">
       ${preview&&lesson?`<button type="button" class="quick-voice" data-quick="${lesson.id}">▶　${practiceLabel || "聽對方，練一句"}</button>`:""}

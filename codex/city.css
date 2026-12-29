@@ -357,23 +357,41 @@ body:has(.city-guide[open]) {overflow:hidden}
   #app .postcard-caption .destination i {font-size:.9rem;line-height:1.08}
 }
 
-/* A brass reading tab sits on the paper edge, clear of the stamp and controls. */
-#app .city-postcard .start-tag {
-  position:absolute;right:calc(var(--gutter) - 3px);bottom:calc(var(--footer) + 13px);
-  display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:7px 16px;
-  background:#ffda83;color:#132f40;border:1px solid #9c6115;border-radius:22px 4px 4px 22px;
-  box-shadow:inset 0 0 0 3px #ffedbc,0 3px 9px #37260d38;
-  font:700 1rem/1.35 system-ui;letter-spacing:.04em;cursor:pointer
+
+/* Keep the guide on the page, clear of the illustration. */
+.studio-brand {position:relative}
+#app .studio-brand .start-tag {
+  position:absolute;right:0;bottom:-5px;min-height:44px;padding:5px 0 5px 8px;
+  font:600 .93rem/1.4 system-ui;color:var(--ws-brass);gap:6px
 }
-#app .city-postcard .start-tag:disabled {visibility:hidden}
-#app .city-postcard .start-tag:hover {background:#ffe7a9}
+#app .studio-brand .start-tag:disabled {visibility:hidden}
+#app .studio-brand .start-tag:hover {text-decoration:underline;text-underline-offset:5px}
 #app .start-tag:focus-visible,#start-guide :focus-visible {outline:3px solid #007267;outline-offset:3px;box-shadow:0 0 0 6px white}
-@media(max-width:760px){
-  #app .city-postcard .start-tag {bottom:calc(var(--footer) + 7px);font-size:.93rem;padding-inline:13px;min-height:44px}
+#app .home-header .daily-task {font:600 1.04rem/1.6 var(--ws-ui);text-wrap:pretty;color:var(--ink-life);margin:0 0 12px}
+#app .home-header .lesson-label {margin:20px 0 5px;gap:6px 10px}
+#app .home-header .lesson-label small {display:inline-block;padding-left:10px;font-size:.91rem}
+#app .postcard-caption .destination b small {display:inline-block;font:600 .76rem var(--ws-ui);margin-right:5px;color:var(--ws-brass)}
+#app .voice-journal .read-note {color:var(--sea);font-weight:600}
+#app .cover-start .quick-voice {padding-inline:10px}
+#app .voice-journal summary small {flex:none}
+@media(min-width:761px) and (max-width:1050px) {
+  #app .studio-brand .start-tag {position:static;padding:0}
+  #app .home-header .lesson-label {margin-top:6px}
 }
-@media(max-width:760px) and (max-height:640px){
-  #app .city-postcard .postcard-menu {left:12px;top:10px;right:auto}
-  #app .city-postcard .start-tag {bottom:calc(var(--footer) + 2px)}
+@media(max-width:760px){
+  #app .studio-brand .start-tag {top:3px;bottom:auto}
+  #app .home-header .lesson-label {margin-top:12px}
+  #app .home-header .daily-task {font-size:1rem;line-height:1.5;margin-bottom:8px}
+}
+@media(max-width:370px){
+  #app .home-header .city-postcard {--mark:42px}
+  #app .postcard-caption .destination b {font-size:.92rem}
+  #app .postcard-caption .destination i {font-size:.87rem}
+}
+@media(max-height:740px) and (max-width:760px) {
+  #app .studio-brand .start-tag {top:-6px}
+  #app .home-header .lesson-label {margin-top:8px}
+  #app .home-header .daily-task {margin-bottom:4px}
 }
 #start-guide {
   width:min(454px,calc(100% - 24px));max-height:90dvh;margin:auto;padding:0;
@@ -397,3 +415,39 @@ body:has(.city-guide[open]) {overflow:hidden}
 #start-guide .start-ways b {font:700 1.12rem/1.4 system-ui}
 #start-guide .start-ways span {grid-column:1/-1;color:#405565;font:400 .98rem/1.55 system-ui}
 #start-guide>p {font:400 .88rem/1.5 system-ui;color:#54626d;margin:12px 20px 18px}
+
+/* A short passage between the actual stops, including out-of-order visits. */
+.story-note {margin:16px 0 19px;padding:14px 0;border-block:1px solid var(--rule);text-align:left;color:var(--ink-life)}
+.story-note>div {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.story-note span {color:var(--russet);font:600 .91rem/1.4 system-ui;letter-spacing:.09em}
+.story-note strong {font:650 1.2rem/1.4 var(--book)}
+.conversations .story-note p,.ct .story-note p {margin:6px 0 0;font:400 1rem/1.65 var(--ws-ui);text-wrap:pretty}
+@media(max-width:760px) and (max-height:600px) {
+  body:has(.cover-page) .portfolio-bar {padding-block:0}
+  #app .home-header .city-postcard {--footer:50px}
+  #app .home-header .cover-quote p {margin-block:2px}
+  #app .home-header .lesson-label {margin:6px 0 2px}
+  #app .home-header .daily-task {margin-bottom:2px;line-height:1.42}
+  #app .cover-start .quick-voice {min-height:46px;padding-block:8px}
+}
+
+.conversations .tour-panorama {display:block;width:100%;aspect-ratio:2.4;object-fit:cover;border-radius:15px;margin-block:10px 18px}
+.tour-panorama + .town-intro {margin-top:0}
+/* Give the sketch, hand stamp and night sky their full frame. */
+.city-postcard:has([href$="#city-rovaniemi"]) .postcard-menu {
+  left:22%;top:calc(var(--gutter) + 6px)
+}
+.city-postcard:has([href$="#city-rovaniemi"]) .postcard-art img {object-position:center 41%}
+.city-scene:is([data-place=rovaniemi],[data-place=arcticpost],[data-place=aurora],[data-place=cabin]) img {
+  height:auto;aspect-ratio:1.75;object-position:center 46%
+}
+.city-scene:is([data-place=rovaniemi],[data-place=arcticpost],[data-place=aurora],[data-place=cabin]) figcaption {
+  position:static;background:var(--ws-navy);font-size:.95rem;line-height:1.4;border-radius:0;padding:7px 14px
+}
+.town-places a.wide-scene:is([href="#rovaniemi"],[href="#arcticpost"],[href="#aurora"],[href="#cabin"]) img {
+  aspect-ratio:1.75;object-position:center 46%
+}
+@media(max-width:760px){
+  .city-postcard:has([href$="#city-rovaniemi"]) .postcard-menu .guide-open {font-size:.86rem;gap:4px;padding-inline:9px}
+  .city-postcard:has([href$="#city-rovaniemi"]) .postcard-menu svg {display:none}
+}

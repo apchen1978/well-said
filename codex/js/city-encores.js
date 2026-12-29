@@ -321,4 +321,25 @@ export const encores = {
   "hudson-needs": [
     pair("W/M", "下次見到 Grace 時再問", "Shelf space. We can only give you one shelf.", "貨架空間。我們只能給你一層。", "How wide is it? I can suggest a mix that fits.", "那層多寬？我可以推薦放得下的組合。"),
   ],
+  "rovaniemi": [
+    pair("M/W", "在卡片上留一句話", "How would you describe this blue to someone who’s never been here?", "你會怎麼向沒來過這裡的人形容這種藍？", "I’d say it’s the color of the sky just before the first star comes out.", "我會說，那是第一顆星星出現前的天空顏色。"),
+    pair("M/W", "請朋友幫忙取景", "Should I include the whole bridge or just the lights?", "我要畫整座橋，還是只畫燈就好？", "Just the lights. Your mom can ask you about the bridge when you get home.", "只畫燈吧。等你回家，媽媽就可以問你這座橋的故事。"),
+  ],
+  "arcticpost": [
+    pair("M/W", "多留一個郵戳", "Could I mail one to myself, too?", "我也能寄一張給自己嗎？", "Sure. You’ll have a little piece of your trip waiting for you in the mail.", "當然。收到信時，你又能重溫這段旅程了。"),
+    pair("M/W", "背面快寫滿了", "Have I left enough room for the stamp?", "我留給郵票的位置夠嗎？", "Yes, there’s just enough space in the top right corner.", "夠，右上角剛好放得下。"),
+  ],
+  "aurora": [
+    pair("M/W", "窗上的光是哪裡來的", "Is that a glow in the sky, or am I seeing things?", "天空是不是亮了一點，還是我看錯了？", "Let me turn off the lamp. It might be a reflection.", "我先把燈關掉。說不定是反光。"),
+    pair("M/W", "從檳城到雪國", "In the winter, what do you miss most about Penang?", "冬天的時候，你最想念檳城的什麼？", "The rain on my mom’s roof. It’s so quiet when it snows. I still wake up expecting to hear the rain.", "雨打在媽媽家屋頂上的聲音。下雪時好安靜，我醒來還以為會聽見雨聲。"),
+  ],
+  "cabin-view": [
+    pair("M2/M", "窗邊沒有多餘空間", "What if there isn’t enough wall space on one side?", "要是其中一側牆面不夠寬呢？", "We could try drawing both panels to the other side and check the view again.", "可以試著把兩片窗簾都收到另一側，再看看視野。"),
+  ],
+  "cabin-light": [
+    pair("M2/M", "從床上驗收", "How will we know if the overlap is enough?", "怎麼知道重疊的寬度夠不夠？", "Let’s check from both sides of the bed while it’s still light outside.", "趁外面天還亮著，我們從床的兩側都看一次吧。"),
+  ],
+  "cabin-trial": [
+    pair("M2/M", "對方明天要開會", "What can I tell the owners at tomorrow’s meeting?", "明天開會時，我可以怎麼跟業主說？", "We’re planning a one-room trial. The schedule for the other cabins is still open.", "我們正在規劃試掛一間，其他木屋的施工時間還沒定。"),
+  ],
 };

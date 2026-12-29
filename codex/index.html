@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Well Said">
-  <link rel="stylesheet" href="styles.css?v=250">
+  <link rel="stylesheet" href="styles.css?v=251">
   <link rel="stylesheet" href="conversation.css">
   <link rel="stylesheet" href="buttons.css">
   <link rel="stylesheet" href="city.css">
@@ -54,17 +54,20 @@
             </div>
             <div class="postcard-caption"><span class="destination"><b>台北</b><i lang="en">Taipei</i></span></div>
           </a>
-          <button type="button" class="start-tag" disabled aria-haspopup="dialog" aria-controls="start-guide">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M16 5v7l2-1.5 2 1.5V5"/></svg>
-            新手導讀
-          </button>
           <div class="postcard-menu"></div>
           <div class="postcard-player"><span class="postcard-count" aria-hidden="true"></span><div class="postcard-controls"></div></div>
         </div>
         <div class="cover-copy">
-          <h1><span class="brand-gold">Well Said</span><span class="brand-sub-zh" lang="zh-Hant">把英文說得自然、清楚、得體</span></h1>
+          <div class="studio-brand">
+            <h1><span class="brand-gold">Well Said</span><span class="brand-sub-zh" lang="zh-Hant">把英文說得自然、清楚、得體</span></h1>
+            <button type="button" class="start-tag" disabled aria-haspopup="dialog" aria-controls="start-guide">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M16 5v7l2-1.5 2 1.5V5"/></svg>
+              新手導讀
+            </button>
+          </div>
           <div id="cover-lesson" aria-live="off" class="opening-line">
-            <div class="lesson-label"><span>台北早餐店，怎麼介紹蛋餅？</span><small>今日一句</small></div>
+            <div class="lesson-label"><span>今日口說 · 台北</span><small>約 3 分鐘</small></div>
+            <p class="daily-task">旅客指著你的早餐。先告訴他這道小吃叫什麼。</p>
             <div class="cover-quote"><p lang="en">That looks good. What’s it called?</p><p>那個看起來很好吃。它叫什麼？</p></div>
             <div class="cover-start"><a class="cover-go" href="conversation.html#city-taipei">探索台北話題 <span aria-hidden="true">→</span></a></div>
           </div>
@@ -126,7 +129,7 @@
         document.head.append(link);
       }
     }
-    preloadModules("city-cover audio city-tape voice-day course-goal conversations conversation-progress city-guide voice-meter city-encores city-cuts mini-tape city-stamps");
+    preloadModules("city-cover audio city-tape short-tasks voice-day course-goal conversations conversation-progress city-guide voice-meter city-encores city-cuts mini-tape city-stamps");
     function preloadCourses() {
       preloadModules("daily-call conversation-review listening-times vocabulary grammar vocab-picks preexam listening-lessons srs scoring mock-section skills timer quick-form official-listening graphic pace reading-rotation choice-legacy tips abilities part-guide question-types not-questions plan drill phrases industry-packs offline eve-study eve-zh speak-write sw-view tone-view meeting-view meeting-kit tone-calibration portfolio-view ultimate entry-levels business-scenarios course-view backbar business-view level-guide motion resume course-srs choice-order-v3 choice-order-v4 portfolio entry-vocab entry-phrases entry-grammar course grammar-why course-glossary reading-summaries course-placement course-recap course-mg reading-links biz-warmup");
     }
@@ -138,7 +141,7 @@
     // Let the browser dispatch the opening audio before the course requests.
     if (!location.hash) await new Promise(resolve=>setTimeout(resolve,0));
     preloadCourses();
-    const src="js/app.js?v=250";
+    const src="js/app.js?v=251";
     await import("./" + src);
   </script>
   <script type="module" src="js/site-share.js"></script>

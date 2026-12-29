@@ -446,21 +446,15 @@ body:has(.desk) :is(.desk,.scenes) button,body:has(.mast) .toolbar button {min-h
 .voice-studio .tape-controls [data-tape="finish"] {flex-basis:100%}
 .ct-complete .ct-art {border-bottom:3px solid #bc8b46}
 .ct-complete .ct-postmark {font:italic 1.02rem/1.4 var(--ws-book);color:var(--ws-brass);margin-bottom:4px}
-.ct-complete .ct-postcard {padding:10px 0;border-block:1px solid var(--ws-rule);margin:12px 0}
-.ct-complete .ct-postcard b {color:var(--ws-accent);font-size:1rem}
-.ct-complete .ct-note-line {margin:12px 0;display:flex;align-items:baseline;gap:12px;background:var(--ws-panel);padding:12px;border-radius:10px;border-left:3px solid var(--ws-gold)}
-.ct-complete .ct-note-line p {margin:0}
-.ct-complete .ct-note-line span {font-size:.9rem;color:var(--ws-brass);flex:none}
 .ct.ct-complete .ct-controls [data-ct="done"] {color:#fffaf0;background:var(--ws-navy);border:1px solid #7895a2;flex:1 0 100%;min-height:48px}
-.ct.ct-quick.ct-complete .ct-art {height:clamp(132px,20vh,196px)}
+.ct.ct-quick.ct-complete .ct-art {height:clamp(108px,17vh,170px)}
 .ct.ct-complete .ct-art img {object-position:center 35%}
 .ct.ct-quick.ct-complete .ct-controls .ct-link {border-color:var(--ws-rule)}
 .ct.ct-quick.ct-complete .ct-controls > p {flex-basis:100%;text-align:center}
 .ct.ct-quick.ct-complete .ct-controls [data-ct="lesson"] {border:none}
 .ct.ct-complete .ct-controls [data-ct="station"] {flex-basis:100%;border:none}
-.ct.ct-complete .ct-note-line p[lang=en] {font:italic 1.2rem/1.35 var(--ws-book)}
 .ct .ct-deck :is(button,a):focus-visible,.nt .nt-rail button:focus-visible,.call-page:not(.voice-studio) :focus-visible {outline-color:#f4cb8b}
-@media(max-height:700px){.ct.ct-quick.ct-complete .ct-art{height:102px}.ct-complete .ct-postcard{margin:6px 0;padding:6px 0}.ct-complete .ct-note-line{margin:6px 0;padding:8px}}
+@media(max-height:700px){.ct.ct-quick.ct-complete .ct-art{height:102px}}
 
 .ct[data-screen=turn] .ct-controls:has([data-ct=record],[data-ct=finish]) {align-content:start;min-height:152px}
 .ct .ct-controls .ct-record {flex-basis:100%}

@@ -1,4 +1,20 @@
 {
+  "arcticpost-0": {
+    "audio": "feee46d74220d357c1bd4b7690643bcb70e8721af36f1431f6e6a9c0f795ea5d",
+    "script": "a537107772114eec0f4aa9fdc8c9e742a3c2a7af0d6e2293b88d1f05fe15816e"
+  },
+  "arcticpost-1": {
+    "audio": "91c5b3b2618eaf732a0edcadce8ee275499216512a4d1bfb47a84ea6ac1f5a34",
+    "script": "2027a871532f3af361b52d9e6e566fbaef1240ee6b2cc6d6c881c315e4d29946"
+  },
+  "aurora-0": {
+    "audio": "52444bdeb781d9dc7b7f2aa348a391bc6a3d4113000b6c037d378c6703282a13",
+    "script": "9829bc92b6d5b082838ca1d87eda64dc21dc92443ce2896f40d8e5bad720793d"
+  },
+  "aurora-1": {
+    "audio": "c47eb24cc16e94f532cd95e392de0d92efd85d518a4dfa42bb23b67ab90e1f91",
+    "script": "94e85492d3707cb9804b6ef39cf0e426a4502200c0ac52aa66f90c1376294276"
+  },
   "bondi-0": {
     "audio": "2876729f7bebe7208addd9ae0112f9f8ea2f1e8941905f5a6d3f06e6ea1b379c",
     "script": "54f8002edc154a1649e2b6d8efe71df2349490f43a7f7280f991cf7cd0600e71"
@@ -22,6 +38,18 @@
   "brera-1": {
     "audio": "2f96b54b55040df39cf67483d79a1ed794384bf18a6b774de08e2787c7c8db23",
     "script": "8def0c831501f45309b940740e499958b05151ee338eb8c5710fe37f23275475"
+  },
+  "cabin-light-0": {
+    "audio": "e22a67f9218b848f5d5f4df89fb5e8e3ed5ae67c4f74af53adb40f34b712b93d",
+    "script": "9b70799d0e4bea1c1323087fd60db41fdd9e17a379d0dbb2985f49b14c8a478a"
+  },
+  "cabin-trial-0": {
+    "audio": "08ebcb4b6f18cd0e8c16e9dd227d17b559cbcd6bb0eb22e8b1ab6f0d2f93e88e",
+    "script": "30377d442b2ccde3ce07b63550825b49d7f45f234ad92a0a5d14ba46ed6ecc91"
+  },
+  "cabin-view-0": {
+    "audio": "3aabc721d56e1035a03741dc76ec859ea196fee91edfe146ee0853dcac0e9bae",
+    "script": "e0c2201be7a9e74657a8159043becf3f88a66ef059b09beb156883a5ccd3fc0b"
   },
   "capetown-0": {
     "audio": "0c6860f66af64c5f67360bc58608f69892c07e16636eaa71a74decbe5f79c35d",
@@ -346,6 +374,14 @@
   "romerberg-1": {
     "audio": "fdf42ecc44d53806eb98be2140b81db0d85a4164292e422fcb156368acd72e62",
     "script": "5d1784716346deab7198cbaf7503f29e2efc23f812d525cdfd52cd91950d5da3"
+  },
+  "rovaniemi-0": {
+    "audio": "c7bc5e92e6602590974b6504d506c6b912d708da5e3d6f5ccdd0d0b99241a760",
+    "script": "b297ae2100125721fd8ee321cf25ec5b52b800a075c70138553ce8d70ee60563"
+  },
+  "rovaniemi-1": {
+    "audio": "5e7c5cd072b8ed615701b35ad67f57a3b1688f58ce2cd3653692c31c4a9e050a",
+    "script": "2e72ca58e729eaabff632bfcd446e35074f5a2c85363afda4171de2b91f38948"
   },
   "salone-0": {
     "audio": "8441ced8f09e4e785861e4fbc86f5be69d8b78e957d7203b84ea1ab49505136c",
