@@ -402,6 +402,21 @@ export const encores = {
   "lanterns-color":[pair("W2/M","還沒收到書面回覆","She liked the darker blue. Is that enough?","她喜歡深一點的藍。這樣夠了嗎？","Let’s wait for her to confirm the range in writing.","等她書面確認範圍吧。")],
   "lanterns-six":[pair("M2/M","剩下的燈","Can we put a date on the other eighteen?","另外十八盞可以訂日期嗎？","Not yet. We need the inspection results first.","還不行，要先有檢查結果。")],
   "lanterns-time":[pair("M2/M","一句話重申","What exactly are we promising by noon?","我們答應中午前給什麼？","An update on inspection and transport. The delivery date is still open.","檢查和運輸的進度。到貨日還沒定。")],
+  cdmx:[
+    pair("M/W","想加點酸味","Could I get a wedge of lime, too?","可以再給我一角萊姆嗎？","Here you go. Try it with the green sauce.","給你。試試配綠醬。"),
+    pair("M/W","辣度不對勁","Did you switch the bowls?","你把兩碗醬的位置對調了嗎？","No, but I did warn you about the green one!","沒有，但我提醒過你綠醬很辣！"),
+  ],
+  fresco:[
+    pair("M/W","聽她講外婆","Did she teach you how to stitch?","是她教你刺繡的嗎？","Yes. We started with a single petal.","對。我們從一片花瓣開始。"),
+    pair("M/W","換個視角","Can you see it from down here?","你從下面這裡也看得到嗎？","Just the red. The hand disappears.","只看到紅色。手看不見了。"),
+  ],
+  dahlia:[
+    pair("M/W","署名","How would you like to be credited?","你希望怎麼署名？","Please use the name of our workshop.","請用我們工作室的名字。"),
+    pair("M/W","換個角度","Is this light good enough?","這樣的光線夠嗎？","Let’s move a little closer to the door.","我們再往門邊移一點。"),
+  ],
+  "pilotorder-range":[pair("W/M","兩件都收嗎","Would you take both versions?","兩種你都會收嗎？","Let me show them to my team first.","讓我先給團隊看看。")],
+  "pilotorder-cost":[pair("W2/M","運費試算","Where should I get a shipping quote for?","需要估算寄到哪裡的運費？","Taipei, please. Just a quote for now.","請估到台北。目前先報價就好。")],
+  "pilotorder-time":[pair("W2/M","期限到了","Shall I release the slot at noon?","中午就把時段釋出嗎？","Yes, unless you have written confirmation from us.","對，除非你收到我們的書面確認。")],
   nola:[
     pair("M/W","先把畫護好","Could you hold this end while I zip up my bag?","我拉上背包拉鍊的時候，可以幫我扶一下這頭嗎？","Sure. I’ve got it. Take your time.","好，我扶著了。慢慢來。"),
     pair("M/W","原來是鄰居","How did you know which table was mine?","你怎麼知道哪個是我的攤位？","I saw your name on the list. It’s on your bag, too.","我在名單上見過你的名字。你包包上也有啊。"),

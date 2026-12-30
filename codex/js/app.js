@@ -1,3 +1,4 @@
+import {tabBar, mountDaybook, spaceId} from "./daybook.js";
 import {mountCover, takeFirstCover} from "./city-cover.js";
 import {homeChapters} from "./conversation-progress.js";
 import {callCardHtml} from "./daily-call.js";
@@ -493,7 +494,8 @@ function init() {
   // Back / forward between course pages and home.
   window.addEventListener("popstate", () => {
     if (isCourseHash()) renderCourseRoute(app);
-    else if (app.querySelector(".cx-page")) renderHome();
+    else if (app.querySelector(".day-tabs")) app.querySelector(".day-tabs").selectSpace(spaceId(),location.hash!=="#business");
+    else if (app.querySelector(".cx-page") || spaceId() !== "today") renderHome();
   });
 }
 
@@ -528,7 +530,7 @@ async function loadPractice() {
   if (pending) {
     const review = reviewQueue();
     pending.outerHTML = practiceHtml(review, homeFocus());
-    app.querySelector('.home-nav [data-target="toeic"]')?.insertAdjacentHTML("beforeend", reviewBadge(review.dueQuestions.length));
+    app.querySelector('.day-rail [data-target="toeic"]')?.insertAdjacentHTML("beforeend", reviewBadge(review.dueQuestions.length));
     applyLevelBadges(app);
     paintVocab();
   }
@@ -578,7 +580,6 @@ function todayStrip(wrongDue, history) {
 
 // Words, phrases and grammar live in the course now; the old reference cards open as their own pages.
 const HOME_NAV = [["life-heading", "會話"], ["nav-course", "課程"], ["daily-path", "精選"], ["business-path", "商務"], ["toolkit-fold", "聽力"], ["toeic", "TOEIC"]];
-const HOME_NAV_EXTRA = new Set(["nav-practice"]);
 let entryTab = "words";
 let businessSceneId = "greeting";
 // A guided lesson may differ from the learner's saved Business Everyday choice.
@@ -948,25 +949,6 @@ function examPrepBlocks() {
 function reviewBadge(reviewCount) {
   return reviewCount ? `<span class="home-nav-count" aria-label="${reviewCount} 項待複習">${reviewCount > 99 ? "99+" : reviewCount}</span>` : "";
 }
-function homeNav(reviewCount, focus = false) {
-  return `<nav class="home-nav" aria-label="首頁快速跳轉">${HOME_NAV.filter(([id]) => !(focus && HOME_NAV_EXTRA.has(id))).map(([id, label], i) => `<button type="button" class="home-nav-item${i === 0 ? " is-active" : ""}" data-action="home-jump" data-target="${id}">${label}${id === "toeic" ? reviewBadge(reviewCount) : ""}</button>`).join("")}</nav>`;
-}
-
-let navFrame = 0;
-function syncHomeNav() {
-  navFrame = 0;
-  const items = document.querySelectorAll(".home-nav-item");
-  if (!items.length) return;
-  const line = window.innerHeight * 0.35;
-  let current = HOME_NAV[0][0];
-  for (const [id] of HOME_NAV) {
-    const el = document.getElementById(id);
-    if (el && el.offsetParent !== null && el.getBoundingClientRect().top <= line) current = id;
-  }
-  items.forEach((item) => item.classList.toggle("is-active", item.dataset.target === current));
-}
-window.addEventListener("scroll", () => { if (!navFrame) navFrame = requestAnimationFrame(syncHomeNav); }, { passive: true });
-
 // ---- 離線聽力 ----
 const KEY_OFFLINE_HINT = "toeic950.codex.offlineHint.v1";
 const offline = { entries: null, cached: 0, running: false, failed: 0, controller: null, error: "" };
@@ -1151,6 +1133,7 @@ function updateReturnPlan() {
 function refreshReturnDay() {
   if (!app.querySelector("#return-slot")) return;
   updateReturnPlan();
+  app.querySelector(".day-tabs")?.refreshSummary?.();
   const shelf = app.querySelector("#nav-course .cx-today");
   if (shelf) {
     const template = document.createElement("template");
@@ -1190,7 +1173,7 @@ function renderHome(keepGroups = false) {
     <a class="buyer-call-link" href="buyer-call.html"><b>接聽買家來電</b><small>練習選擇回應策略，聽買家怎麼追問。這裡不錄音。</small> <span aria-hidden="true">→</span></a>
     ${courseHomeHtml()}
     ${resumeCardHtml(progressNow(), progressCtx())}
-    ${homeNav(dueQuestions.length, focus)}
+    ${tabBar()}
     ${levelDividerHtml()}
     ${studyTimeHtml()}
     <div class="practice-pair">
@@ -1306,6 +1289,7 @@ function renderHome(keepGroups = false) {
     if (group?.tagName === "DETAILS") group.open = true;
   }
   document.getElementById('speech-rate').value = String(audio.getRate());
+  mountDaybook(app,reviewBadge(dueQuestions.length));
   applyLevelBadges(app);
   afterEntryRender();
   paintVocab();
@@ -2827,9 +2811,10 @@ app.addEventListener("click", async (e) => {
   const t = e.target.closest("[data-action]");
   if (!t) return;
   const d = t.dataset;
+  app.querySelector(".day-tabs")?.rememberSpace?.();
   if (app.querySelector(".home-header") && !d.action.startsWith("ws-")) {
     // The home area the click sits in: the last area marker that comes before it on the page.
-    const area = HOME_NAV.filter(([id]) => { const m = document.getElementById(id); return m && (m === t || m.contains(t) || (m.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)); }).pop();
+    const area = HOME_NAV.filter(([id]) => { const m = document.getElementById(id); return m && m.offsetParent !== null && (m === t || m.contains(t) || (m.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)); }).pop();
     const section = t.closest("section[id], details[id]");
     homeSpot = area ? { target: section?.id ?? area[0], label: area[1] } : null;
   }
@@ -3179,9 +3164,10 @@ app.addEventListener("click", async (e) => {
     }
     case "view": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id)); break;
     case "toggle-all": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id), d.all === "1"); break;
-    case "home": stopSpeakWrite(); renderHome(); window.scrollTo(0, 0); break;
+    case "home": stopSpeakWrite(); renderHome(); if(spaceId()==="today") window.scrollTo(0, 0); break;
     case "ws-home": case "ws-up": {
       stopSpeakWrite();
+      if (d.action==="ws-up" && spaceId()!=="today") {renderHome();break;}
       if (location.hash) history.pushState(null, "", location.pathname + location.search);
       renderHome();
       const el = d.action === "ws-up" && document.getElementById(d.target);

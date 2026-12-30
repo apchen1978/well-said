@@ -1645,5 +1645,77 @@
     ],
     "transcript": "1e2902575d779e8123946bffb2199d6e482ee1ee9afebd5b658edc8cbed5acb9",
     "audio": "3ae2fbd8919eef037cb7007ff8a2180fbda52a7b7ed12967452d525753b907a6"
+  },
+  "cdmx": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "c8550114185d6b11505383083dd8ce789a81b9489932e7ce9c56ab63391cf4af",
+    "audio": "842be84ef83e84bb5d6fcb66f0724b77cf0681b4ddfa594405d0c10e7e7684ab"
+  },
+  "fresco": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "9eb7200b3d632a4f55c14f8a8e9b1da132d183e4f16f0d7b064c5cac84115d10",
+    "audio": "11ac4ada2af5e365ad84ab8e80b852ffed257bc440c0ab3b1c5b0616d3dfc5b0"
+  },
+  "dahlia": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "60dbe9f382fe7b98d3dc302430647ea74aa0f089e7d8fba89a0ad3542a284e7b",
+    "audio": "c4886e1bcc2b1592397158e3b434a1410a3218da27d374376c080d38649ed44f"
+  },
+  "pilotorder": {
+    "voices": [
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "d7d10511b8ceedd1d9158697297a894c426de5d82fd4dca152d2675c387ad61d",
+    "audio": "a4b9d7ee46e330fdd4f4045094addd9cda48b40c7833cb577d4fcbe5b529d36c"
+  },
+  "pilotorder-range": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "409393051af93bfedc81038add7833871c6917f48cb90f857b542f0ff03f5c3e",
+    "audio": "c4b409548cbf71b42ae3411ee2a6df5ea499f06566e1eb33f97d0cdb2bc68225"
+  },
+  "pilotorder-cost": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "49ba27b605a5d41a03ee87cf43e625f7369369fa5fb25b43b9ce656075d4e824",
+    "audio": "0eee70f4974a47f55807c63230fb1a747a0f29afb02ec6d537ad87de1b0f9100"
+  },
+  "pilotorder-time": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "1048811dbbebbf2bdd6712b0d0927c05a5cae1b8103e594ce549f212ab1bbbaf",
+    "audio": "02b3d84127ff413447e1a1b7d212c2acec66a4c1db68ab416ec4de7deed9bbb2"
   }
 }

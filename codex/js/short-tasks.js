@@ -1,5 +1,9 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  cdmx: "兩種醬都想試。請店家把醬另外放。",
+  fresco: "Luz 問畫裡的人拿著什麼。猜猜看，是不是她袋子上的大理花？",
+  dahlia: "你想拍下刺繡，向 Luz 說清楚照片會給誰看。",
+  pilotorder: "還沒答應下單。請先看看手繡的花樣會差多少。",
   nola: "Del 讓你躲雨。告訴她畫筒裡裝了什麼，順便問市集怎麼走。",
   beignets: "Del 提醒你小心糖粉，可惜太遲了。問她痕跡明不明顯。",
   linocut: "Del 在等人走進畫裡。問她雨這麼大，沒人出門怎麼辦。",
