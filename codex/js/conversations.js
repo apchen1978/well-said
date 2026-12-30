@@ -173,6 +173,7 @@ export const cities = [
   { lesson:"baires", slug:"buenos-aires", locale:"en-US", name:"布宜諾斯艾利斯", en:"Buenos Aires", art:"life-baires", topics:["dorrego","milonga","hemline"], preview:"從一張沒有日期的照片，追到聖特爾莫的老劇院。", alt:"聖特爾莫的咖啡館裡，攝影師林凱把舊照片遞給裁縫 Mateo", intro:"咖啡還冒著熱氣，對桌的裁縫卻盯著你的照片，一句話也沒說。" },
   { lesson:"lisbon", slug:"lisbon", locale:"en-US", name:"里斯本", en:"Lisbon", art:"life-lisbon", topics:["nata","azulejo","forno"], preview:"搭上黃色電車，到阿爾法瑪的老餅店試吃蛋塔，找出那隻朝家飛的燕子。", alt:"黃色電車停在里斯本的坡道上，阿澤向銀髮畫師 Teresa 問路。她捧著一塊畫了燕子的藍白彩磚。", intro:"黃色電車靠站了。旁邊的老太太手上，捧著一隻用鈷藍畫成的燕子。" },
   { lesson:"istanbul",slug:"istanbul",locale:"en-US",name:"伊斯坦堡",en:"Istanbul",art:"life-istanbul",topics:["lokum","mosaic","lanterns"],preview:"一杯認錯人的紅茶，帶你走進香料市場、彩燈工坊與旅館。",alt:"伊斯坦堡渡輪上，戴著耳機的若晴望向 Emir。兩杯紅茶映著晨光，海鷗飛過遠處的圓頂。",intro:"靠窗的位置空著。桌上的兩杯茶，卻有一杯還沒有人碰。" },
+  { lesson:"nola", slug:"new-orleans", locale:"en-US", name:"紐奧良", en:"New Orleans", art:"life-nola", topics:["beignets","linocut","rainplan"], preview:"從聖查爾斯大道的電車站到法國區的版畫攤，一把黃傘把兩個陌生人帶到同一張桌子前。", alt:"紐奧良的綠色電車進站，阿元護著畫筒，在 Del 的黃傘下躲雨。", intro:"電車鈴響了。有人把傘往你這邊挪了一半。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -985,6 +986,50 @@ lessons.push(
         ["I’ll check transport. Let’s put both answers in the same message.","我來查運輸。兩個結果一起回覆。","M2"],
       ],"by noon 修飾 send an update，買家收到的是檢查進度和運輸資訊。","告知採購你們明天中午會回報，但週五送達還未確認。","We’ll update you by noon tomorrow. Friday delivery is still unconfirmed."),
     ],"把能控制的下一步說清楚。工坊檢查、買家驗色和到貨承諾要分開。","先把六盞已通過檢查的狀態說清楚，再說要向誰查車程。","Six have passed inspection. I’ll check with the driver before confirming delivery."),
+);
+
+// New Orleans · Don't Pack Up Yet
+const printmakers={M:"你 · Yuan",W:"Del · 版畫家"};
+lessons.push(
+  { ...localLesson("nola","travel","St. Charles Avenue","傘下還有一個位子嗎？","你是來紐奧良參加版畫市集的台灣插畫家阿元。聖查爾斯大道突然下起大雨，電車還沒到，你懷裡的畫筒已經開始滴水。",[
+    ["Mind if I squeeze in under your umbrella?","介意我擠一下，跟你一起撐傘嗎？"],
+    ["Come on in. What’s in that tube that’s worth getting soaked for?","快進來。筒子裡是什麼寶貝，值得你淋成這樣？"],
+    ["My prints. I’ve got a table at the art market. Do you know the way?","我的版畫。我在藝術市集有個攤位。你知道怎麼去嗎？"],
+    ["I should hope so. I’m at the table next to yours.","我當然得知道了。我的攤位就在你隔壁。"],
+  ],"squeeze in 是擠進一個小空間。Del 說 I should hope so. 時是在逗你，意思接近「我可不能不知道」。","電車來了。旁邊的乘客挪了挪袋子，你想問能不能坐進去。","Mind if I squeeze in next to you?"),cast:printmakers },
+  { ...localLesson("beignets","cafe","French Quarter","糖粉沾到了嗎？","法國區的咖啡館裡，剛炸好的貝涅甜甜圈蓋著厚厚一層糖粉。Del 把餐巾遞給你，指了指你新買的棕色背心。",[
+    ["How do you eat one of these without getting sugar everywhere?","這個要怎麼吃，才不會弄得到處都是糖粉？"],
+    ["You don’t. Just don’t breathe in when you take a bite.","辦不到。咬下去的時候，記得別吸氣。"],
+    ["Too late. Does it show?","太遲了。看得出來嗎？"],
+    ["Only when you stand up. Or sit down. Here, take another napkin.","只有站起來的時候。還有坐下來的時候。來，再拿張餐巾。"],
+  ],"Does it show? 可以問衣服上的痕跡明不明顯，也可以問心情是不是寫在臉上。回答第一句就停一下，笑點在後半句。","上台前你有點緊張，想問朋友看不看得出來。","I’m a little nervous. Does it show?"),cast:printmakers },
+  { ...localLesson("linocut","friends","Print Studio","為什麼留一塊空白？","雨還沒停。Del 帶你去她的小工作室晾畫，掀起一張剛印好的街景。紙上的店面、欄杆都有了，騎樓下卻空著一塊。",[
+    ["Did you leave that space blank on purpose?","你是故意把那一塊留白的嗎？"],
+    ["I did. I’m waiting to see who walks into the picture.","對啊。我在等，看誰會走進這幅畫。"],
+    ["What if nobody comes out in this rain?","如果這麼大的雨，沒人出門呢？"],
+    ["Somebody did. He got powdered sugar all over his vest.","已經有人出門啦。他把背心弄得全是糖粉。"],
+  ],"on purpose 是「特地、故意」。問藝術家是不是刻意留白，比直接說漏印了一塊更能打開話題。","朋友的海報只用了兩個顏色。問他是不是刻意這麼做。","Did you use just two colors on purpose?"),cast:printmakers },
+  discussion("rainplan","The Art Market","換到騎樓，客人找得到嗎？","開市前半小時，主辦人 Nia 提議把版畫攤移到有遮雨棚的走廊。你和 Del 已各付一個攤位的費用。位置、加價和通知客人，哪件事要先問？",
+    {...printmakers,W2:"Nia · 市集主辦人"},[
+      ["I can get you under the awning, but there’s only one table left. Are you in?","我能讓你們搬到雨棚下，但只剩一張桌子了。要搬嗎？","W2"],
+      ["We paid for two tables. And people are expecting us by the fountain.","我們付了兩張桌子的錢。客人還以為我們在噴泉旁邊。","W"],
+    ],[
+      reply("rainplan-space","先量量桌子",[
+        ["How wide is the table, and can we keep the prints away from the rain?","桌子有多寬？版畫能放在淋不到雨的地方嗎？","M"],
+        ["Six feet across. The end by the steps still gets wet.","六英尺寬。靠階梯那頭還是會淋到。","W2"],
+        ["Let’s lay out one print each and see how much dry space we actually have.","我們各擺一張畫，看看真正能保持乾燥的地方有多大。","W"],
+      ],"six feet across 是整張桌子的寬度。先確認可用面積，還要留出包裝和收款空間。","提議先試擺，再決定能不能共用。","Could we try the layout before we agree to share?"),
+      reply("rainplan-fee","兩份攤租怎麼算",[
+        ["If we share one table, what happens to the second fee?","如果我們共用一張桌子，第二筆攤租怎麼處理？","M"],
+        ["I’d rather have a refund than a credit for next time.","比起下次折抵，我比較想要退款。","W"],
+        ["I can request a refund, but the market manager has to approve it.","我可以申請退款，但得由市集經理核准。","W2"],
+      ],"request a refund 是提出申請。先問誰會確認、何時回覆，別把申請當成已退款。","你要回覆搭檔。說明主辦人能申請，但退款還沒核准。","She can put in a request, but the refund hasn’t been approved yet."),
+      reply("rainplan-sign","把黃傘當路標",[
+        ["Could we put a sign by the fountain and use the yellow umbrella as a landmark?","可以在噴泉旁放指示牌，用黃傘當路標嗎？","M"],
+        ["I’ll check with the manager about the sign. Where will the umbrella be?","牌子得先問經理。你們會把傘放在哪裡？","W2"],
+        ["Right by our table. I’ll tie it to the railing so it won’t blow away.","就在桌子旁邊。我會把傘綁在欄杆上，免得吹走。","W"],
+      ],"landmark 也可以是約好辨認的物件。指示牌尚待同意，別先告訴客人已經立好。","告訴客人到雨棚下找黃傘。","Look for the yellow umbrella under the awning."),
+    ],"Are you in? 是在問你是否參加。先確認共用的條件，再和搭檔決定。","主辦人要你立即決定。先請她保留桌子五分鐘，讓你和搭檔討論。","Could you hold the table for five minutes while I check with my partner?"),
 );
 
 export function cityOf(id) {

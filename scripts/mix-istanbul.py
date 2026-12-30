@@ -1,6 +1,6 @@
-"""Mix the four public scene takes with their Sound ambience masters.
+"""Mix a city's public scene takes with its Sound ambience masters.
 
-Usage: python scripts/mix-istanbul.py <directory with the four ambient WAVs>
+Usage: python scripts/mix-istanbul.py <directory with the four ambient WAVs> [istanbul|nola]
 Only the listening pass uses these mixes. Never read or write learner takes.
 """
 import subprocess
@@ -11,6 +11,8 @@ DEST = Path(__file__).resolve().parents[1] / "codex/audio/conversations-v1"
 # Rotate the ambient bed to open on an identifiable detail, e.g. a gull.
 SCENES = {"istanbul": ("ferry", 6.8, 13), "lokum": ("bazaar", 0.4, 14),
           "mosaic": ("glass", 10.3, 27), "lanterns": ("hotel", 7.4, 20)}
+NEW_ORLEANS = {"nola": ("streetcar", 1.1, 18), "beignets": ("sugar", 6.75, 7),
+               "linocut": ("printing", 0.1, 12), "rainplan": ("awning", 3.05, 23)}
 
 def mix(folder, scene, source, offset, gain):
     voice = DEST / (scene + "-all.mp3")
@@ -35,5 +37,6 @@ def mix(folder, scene, source, offset, gain):
                     DEST / (scene+"-scene.mp3")],check=True)
 
 if __name__ == "__main__":
-    for name, settings in SCENES.items():
+    city = sys.argv[2] if len(sys.argv)>2 else "istanbul"
+    for name, settings in {"istanbul": SCENES, "nola": NEW_ORLEANS}[city].items():
         mix(Path(sys.argv[1]), name, *settings)

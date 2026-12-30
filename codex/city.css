@@ -581,3 +581,23 @@ body:has(.city-guide[open]) {overflow:hidden}
   .conversations .sound-scene small {margin:0}
   .conversations button.sound-scene {padding-inline:9px}
 }
+
+/* A warm paper margin and indigo ink for the New Orleans print series. */
+.film-opening[data-tour=nola] figcaption {background:#263957;color:#ffdf93;border-color:#dba12f}
+.story-note .curtain-call {padding:16px 0 0}
+.curtain-call summary {cursor:pointer;padding-block:12px;min-height:44px;color:var(--sea);font-weight:650}
+.story-note .curtain-call p[lang=en] {font:italic 1.18rem/1.45 var(--book);color:#263957}
+.story-note .curtain-call p[lang=en]+p[lang=en] {padding-left:12px;border-left:3px solid #dba12f}
+.city-scene:is([data-place=nola],[data-place=beignets],[data-place=linocut],[data-place=rainplan]) img,
+.town-places a.wide-scene:is([href="#nola"],[href="#beignets"],[href="#linocut"],[href="#rainplan"]) img {
+  height:auto;aspect-ratio:1.5;object-position:center top
+}
+.city-scene:is([data-place=nola],[data-place=beignets],[data-place=linocut],[data-place=rainplan]) figcaption {
+  position:static;background:#263957;color:#fff6df;font-size:1rem;line-height:1.45;border-radius:0;padding:7px 14px
+}
+.city-postcard:has([href$="#city-new-orleans"]) .postcard-menu {top:auto;bottom:calc(var(--footer) + 6px);left:auto;right:calc(var(--gutter) + 6px)}
+.city-postcard:has([href$="#city-new-orleans"]) .postcard-art img {object-position:center 31%}
+@media(max-width:430px){
+  .city-postcard:has([href$="#city-new-orleans"]) .postcard-menu .guide-open {font-size:.89rem;padding-inline:9px}
+  .city-postcard:has([href$="#city-new-orleans"]) .postcard-menu svg {display:none}
+}

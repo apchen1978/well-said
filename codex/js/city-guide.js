@@ -2,6 +2,7 @@ import { cities, cityHash, cityLessons } from "./conversations.js";
 import { cityStamp } from "./city-stamps.js";
 
 const inks = {
+  nola:"#63375e",
   istanbul:"#00656c",
   lisbon:"#264d9a",
   baires:"#882948",

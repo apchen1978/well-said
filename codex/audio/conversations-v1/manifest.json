@@ -1573,5 +1573,77 @@
     ],
     "transcript": "ddc54bccb8a2647ce55e80adb6d6a244884094e21a5dd3ad2522107652403144",
     "audio": "a26ecea8c8b96b1871f7e3dc2e1f325d7731976caddcd3ed59931f18d97a3c17"
+  },
+  "nola": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "f7ace8d363f5eff224d54a2a1b466e5698a545dc1158945fd17682d3380a2634",
+    "audio": "630568b5cb895813a14804c7b646130c6cf548479f360c0e0e0615e62ffbc8db"
+  },
+  "beignets": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "0eea797039eb52cf99952e7c4c0d95251bd80d735dd1472d37287cb628989c5b",
+    "audio": "02f0d8aeb13e8d412f19814e8ae147ae5b9608229240e7d08a8de01437120dcc"
+  },
+  "linocut": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6b36c8f20444796d7d643a6606538fbbc125bd07b318ea8ab86a2b1a17f451dc",
+    "audio": "2f426d52a70b2052445fbec31f59a678ee8f3f872cf3fabfa3da4a2f87d9e9c8"
+  },
+  "rainplan": {
+    "voices": [
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "3560665722240e302064febaf326886fdca277f24a132a9696c0d896ff34212a",
+    "audio": "964d183857ee2fb46b930e2c9963e10b1990aab7bdfc1b7680d41f9d274ff342"
+  },
+  "rainplan-space": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "203552c6cf6af544a69da1ff69f2f1e4e68c1bbb50e91cfc12e15ce4019a9641",
+    "audio": "c803d540597788d539b8c228ec7f533501a3ebb2e193ac8c2146c16ae325ea7a"
+  },
+  "rainplan-fee": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6bbe694cd46acb73186817b8c3035d7edf4ecf8a487b2afc9831f6a5fc5d000c",
+    "audio": "28a0f1e74282539c703adb1d62206bfb08f5e7e8e202410fbfe06a29487f0c66"
+  },
+  "rainplan-sign": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "1e2902575d779e8123946bffb2199d6e482ee1ee9afebd5b658edc8cbed5acb9",
+    "audio": "3ae2fbd8919eef037cb7007ff8a2180fbda52a7b7ed12967452d525753b907a6"
   }
 }

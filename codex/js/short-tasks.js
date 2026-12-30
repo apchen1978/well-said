@@ -1,5 +1,9 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  nola: "Del 讓你躲雨。告訴她畫筒裡裝了什麼，順便問市集怎麼走。",
+  beignets: "Del 提醒你小心糖粉，可惜太遲了。問她痕跡明不明顯。",
+  linocut: "Del 在等人走進畫裡。問她雨這麼大，沒人出門怎麼辦。",
+  rainplan: "兩個攤位要共用一張桌子。先問桌寬和哪些地方淋得到雨。",
   istanbul: "對方把你認成了別人。開個玩笑，說希望沒讓他失望。",
   lokum: "嚐一口開心果軟糖。說說口感，再問粉紅色那款是什麼。",
   mosaic: "師傅想知道你要錄什麼。說好只錄玻璃，使用前先放給她聽。",

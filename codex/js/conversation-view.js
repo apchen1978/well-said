@@ -73,10 +73,18 @@ function storyNote(city,next,earned) {
   const story=stories[city.lesson];
   const index=cityLessons(city).indexOf(next);
   if(!story || (!earned && index<0))return "";
+  const encore=earned && story.curtainCall;
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
     ${earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
       <figcaption lang="en">${story.lastLine}</figcaption></figure>`:""}
+    ${encore?`<div class="curtain-call">
+      <strong>散場後，再接一句</strong><p>${encore.prompt}</p>
+      <details><summary>先試著說，再看兩人怎麼接</summary>
+        <p lang="en">${encore.answer}</p>
+        <p lang="en">${encore.reply}</p><p>${encore.translation}</p>
+      </details>
+    </div>`:""}
     ${photoClue(story,index,earned)}</div>`;
 }
 

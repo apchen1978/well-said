@@ -16,7 +16,7 @@ export default async function checkSoundscapes(page, baseURL) {
   await page.goto(url+"istanbul");
   await page.waitForSelector(".sound-scene");
   assert.equal(mixes.length,0,"no preload of a scene or automatic playback");
-  for(const id of ["istanbul","lokum","mosaic","lanterns"]) {
+  for(const id of ["istanbul","lokum","mosaic","lanterns","nola","beignets","linocut","rainplan"]) {
     await page.goto(url+id);
     await page.waitForSelector('[data-place="'+id+'"]');
     await page.tap(".sound-scene");

@@ -402,4 +402,19 @@ export const encores = {
   "lanterns-color":[pair("W2/M","還沒收到書面回覆","She liked the darker blue. Is that enough?","她喜歡深一點的藍。這樣夠了嗎？","Let’s wait for her to confirm the range in writing.","等她書面確認範圍吧。")],
   "lanterns-six":[pair("M2/M","剩下的燈","Can we put a date on the other eighteen?","另外十八盞可以訂日期嗎？","Not yet. We need the inspection results first.","還不行，要先有檢查結果。")],
   "lanterns-time":[pair("M2/M","一句話重申","What exactly are we promising by noon?","我們答應中午前給什麼？","An update on inspection and transport. The delivery date is still open.","檢查和運輸的進度。到貨日還沒定。")],
+  nola:[
+    pair("M/W","先把畫護好","Could you hold this end while I zip up my bag?","我拉上背包拉鍊的時候，可以幫我扶一下這頭嗎？","Sure. I’ve got it. Take your time.","好，我扶著了。慢慢來。"),
+    pair("M/W","原來是鄰居","How did you know which table was mine?","你怎麼知道哪個是我的攤位？","I saw your name on the list. It’s on your bag, too.","我在名單上見過你的名字。你包包上也有啊。"),
+  ],
+  beignets:[
+    pair("M/W","再點一份","Should we get another order of beignets to share?","要不要再點一份貝涅甜甜圈一起吃？","Only if we get a whole stack of napkins this time.","可以啊，只是這次我們得先拿一整疊餐巾。"),
+    pair("M/W","咖啡裡的味道","What’s that flavor in the coffee?","咖啡裡那股味道是什麼？","Chicory. I like mine with plenty of warm milk.","菊苣。我喜歡加很多溫牛奶。"),
+  ],
+  linocut:[
+    pair("M/W","讓我也試試","Could I try lifting the paper?","可以讓我試著掀紙嗎？","Start at the corner. Slowly. That’s it.","從角落開始。慢慢來。對，就是這樣。"),
+    pair("M/W","先說好一件事","Could you leave out the sugar stains?","你能不能省略那些糖粉印？","And lose the best part of the story?","那不就少了故事裡最精彩的部分？"),
+  ],
+  "rainplan-space":[pair("W/M","留點空間","Where will we wrap the prints?","我們要在哪裡包畫？","Let’s leave the middle clear for that.","就把中間留出來包畫吧。")],
+  "rainplan-fee":[pair("W2/M","先給抵用金","Would a credit work for both of you?","改成抵用金，你們兩位都能接受嗎？","I can’t speak for both of us. Let me ask her first.","我沒辦法代表兩個人決定。我先問問她。")],
+  "rainplan-sign":[pair("W2/M","不能放牌子","What if we can’t put up a sign?","如果不能立牌子呢？","Could you post the new location on the market page?","可以在市集網頁上公布新位置嗎？")],
 };

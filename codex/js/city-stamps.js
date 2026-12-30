@@ -61,6 +61,12 @@ function lettering(name, frame) {
 }
 
 const marks = {
+  // An umbrella beneath the ironwork of a French Quarter gallery.
+  nola: ["arch",
+    line("M28 60h104M28 65h104M34 66v52m92-52v52M34 90q0-23 23-23m69 23q0-23-23-23",3)
+    +ring(44,75,5,2.5)+ring(116,75,5,2.5)
+    +ink("M43 102q7-27 37-27t37 27q-10-8-19 0-18-8-36 0-9-8-19 0ZM76 79q-13 4-16 18l4-1q2-9 12-17ZM84 79q10 8 12 17l4 1Q97 83 84 79Z")
+    +line("M80 72v6m0 16v20a7 7 0 0 0 14 0M36 122h23m42 0h23",3.5)],
   // Galata Tower and a passing ferry on the Golden Horn.
   istanbul: ["round",
     ink("M43 72l14-25 14 25zM47 78h20v25H47zM51 81v7h4v-7zM59 81v7h4v-7z")
