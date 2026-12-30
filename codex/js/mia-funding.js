@@ -1,3 +1,4 @@
+import {reviewContext,briefButton} from './review-brief.js'
 import {marketCoach,validMarket} from './market-fx.js'
 // A private exercise after the five turns. Never append financial data to buyer prompts.
 export function proposal(room,trial){
@@ -15,7 +16,9 @@ export function fundingDesk(radar,t){
   let win,channel,timer,receive,last,asked,answer,revision=0
   const el=id=>document.getElementById(id)
   const note=text=>{if(el('fundNote'))el('fundNote').textContent=text}
+  let supportsBrief=false
   function stop(){
+    supportsBrief=false
     window.removeEventListener('message',receive)
     clearTimeout(timer)
     channel?.postMessage({type:'end',v:1})
@@ -25,7 +28,7 @@ export function fundingDesk(radar,t){
     if(el('privateMoney'))el('privateMoney').replaceChildren()
   }
   window.addEventListener('pagehide',stop)
-  function open(ticket){
+  function open(ticket,context){
     stop()
     win=window.open(radar+'/prototype/before-sailing/mia.html?lang='+t('zh','en'),'_blank')
     if(!win){note(t('請允許開啟試算分頁後重試。','Allow a new tab and try again.'));return}
@@ -38,6 +41,7 @@ export function fundingDesk(radar,t){
       channel=pair.port1
       channel.onmessage=({data:d})=>{
         if(d?.v!==1)return
+        if(d.type==='brief:ready'){supportsBrief=true;return}
         if(d.type==='end'){stop();note(t('試算已關閉，可重新開啟。','Worksheet closed. Reopen to start over.'));return}
         if(d.type==='invalidate'&&Number.isSafeInteger(d.revision)&&d.revision>revision){
           revision=d.revision;last=asked=answer=null
@@ -53,6 +57,7 @@ export function fundingDesk(radar,t){
         paint()
       }
       win.postMessage(ticket,radar,[pair.port2])
+      if(context)channel.postMessage(context)
       timer=setTimeout(()=>{stop();note(t('試算已到期，請重開。','Expired. Reopen the worksheet.'))},1200000)
     }
     window.addEventListener('message',receive)
@@ -62,19 +67,28 @@ export function fundingDesk(radar,t){
     const box=el('privateMoney')
     if(!last||!box)return
     note('')
-    if(last.type==='market')return marketCoach(box,last,t,rule=>{
-      const field=el('hold')
-      if(!field.value.includes(rule)){
-        const next=(field.value.trim()+'\n'+rule).trim()
-        if(next.length>field.maxLength){el('learnNote').textContent=t('請先精簡手冊草稿。','Shorten your draft first.');return}
-        field.value=next;field.dispatchEvent(new Event('input'))
-      }
-      field.focus()
-    },()=>{
-      if(!channel||win.closed){note(t('請重新開啟試算。','Reopen the worksheet.'));return}
-      channel.postMessage({type:'extend',v:1,revision})
-      win.focus()
-    },answer,()=>{answer=true})
+    if(last.type==='market'){
+      marketCoach(box,last,t,rule=>{
+        const field=el('hold')
+        if(!field.value.includes(rule)){
+          const next=(field.value.trim()+'\n'+rule).trim()
+          if(next.length>field.maxLength){el('learnNote').textContent=t('請先精簡手冊草稿。','Shorten your draft first.');return}
+          field.value=next;field.dispatchEvent(new Event('input'))
+        }
+        field.focus()
+      },()=>{
+        if(!channel||win.closed){note(t('請重新開啟試算。','Reopen the worksheet.'));return}
+        channel.postMessage({type:'extend',v:1,revision})
+        win.focus()
+      },answer,()=>{answer=true})
+      if(supportsBrief)briefButton(box,t,()=>{
+        if(!channel||win.closed){note(t('請重開試算。','Reopen the worksheet.'));return}
+        channel.postMessage({v:1,type:'brief:open',revision,spoken:!!answer})
+        win.focus()
+        note(t('請切回試算分頁查看主管簡報。','Switch to the worksheet to see the brief.'))
+      })
+      return
+    }
     const {pct,min,gap}=last
     const money=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2})
     const target=gap&&min!==null?Math.ceil(min/5)*5:null
@@ -124,7 +138,7 @@ export function fundingDesk(radar,t){
     box.scrollIntoView({block:'start'})
     el('pitch').focus({preventScroll:true})
   }
-  function mount(room,trial){
+  function mount(room,trial,review){
     const ticket=proposal(room,trial)
     if(!ticket)return
     const panel=el('funding')
@@ -135,7 +149,7 @@ export function fundingDesk(radar,t){
     <p id="fundNote" role="status"></p></section>`
     el('capital').onclick=()=>{
       if(channel&&win&&!win.closed){win.focus();note(t('試算仍在原分頁，可繼續調整。','Continue in the open worksheet.'));return}
-      open(ticket)
+      open(ticket,reviewContext(room,review))
     }
     paint()
   }

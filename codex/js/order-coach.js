@@ -1,3 +1,4 @@
+import {reviewContext,briefButton} from './review-brief.js'
 import {marketCoach,validMarket} from './market-fx.js'
 import {validOhio,ohioCoach} from './ohio-coach.js'
 import {plan} from './deal-ticket.js'
@@ -68,7 +69,9 @@ export function orderDesk(radar,t,name){
     last=null;spoken=false
     el('privateMoney')?.replaceChildren()
   }
+  let supportsBrief=false
   function stop(){
+    supportsBrief=false
     clearTimeout(timer)
     window.removeEventListener('message',receive)
     port?.postMessage({v:1,type:'end'})
@@ -77,7 +80,7 @@ export function orderDesk(radar,t,name){
     revision=0
   }
   window.addEventListener('pagehide',stop)
-  function open(){
+  function open(context){
     if(port&&!win.closed){win.focus();status(t('請切回試算分頁。','Switch to the worksheet tab.'));return}
     stop()
     win=window.open(radar+'/prototype/before-sailing/orders.html?lang='+t('zh','en'),'_blank')
@@ -90,6 +93,7 @@ export function orderDesk(radar,t,name){
       port=pair.port1
       port.onmessage=({data:r})=>{
         if(r?.v!==1)return
+        if(r.type==='brief:ready'){supportsBrief=true;return}
         if(r.type==='end'){stop();status(t('試算已關閉。','Worksheet closed.'));return}
         if(!Number.isSafeInteger(r.revision)||r.revision<revision)return
         if(r.type==='invalidate'){
@@ -104,6 +108,7 @@ export function orderDesk(radar,t,name){
         revision=r.revision;last=r;spoken=false;paint()
       }
       win.postMessage(ticket,radar,[pair.port2])
+      if(context)port.postMessage(context)
       timer=setTimeout(()=>{stop();status(t('試算已到期。','Worksheet expired.'))},1200000)
     }
     window.addEventListener('message',receive)
@@ -121,12 +126,21 @@ export function orderDesk(radar,t,name){
       }
       field.focus()
     }
-    if(['market','ohio'].includes(last.type))return (last.type==='ohio'?ohioCoach:marketCoach)(box,last,t,learn,()=>{
-      if(!port||win.closed){status(t('請重開試算。','Reopen the worksheet.'));return}
-      port.postMessage({type:'extend',revision,v:1})
-      win.focus()
-      status(t('請切回《一碼之後》試算新匯率。','Return to After the Rate Decision to test a new rate.'))
-    },spoken,()=>{spoken=true})
+    if(['market','ohio'].includes(last.type)){
+      (last.type==='ohio'?ohioCoach:marketCoach)(box,last,t,learn,()=>{
+        if(!port||win.closed){status(t('請重開試算。','Reopen the worksheet.'));return}
+        port.postMessage({type:'extend',revision,v:1})
+        win.focus()
+        status(t('請切回《一碼之後》試算新匯率。','Return to After the Rate Decision to test a new rate.'))
+      },spoken,()=>{spoken=true})
+      if(supportsBrief)briefButton(box,t,()=>{
+        if(!port||win.closed){status(t('請重開試算。','Reopen the worksheet.'));return}
+        port.postMessage({v:1,type:'brief:open',revision,spoken:!!spoken})
+        win.focus()
+        status(t('請切回試算分頁查看主管簡報。','Switch to the worksheet to see the brief.'))
+      })
+      return
+    }
     const {gap,after,hold,stage}=last
     const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'})
     const c=lines(ticket,t)
@@ -163,7 +177,7 @@ export function orderDesk(radar,t,name){
     el('learn').onclick=()=>learn(c.rule)
     box.scrollIntoView({block:'start'})
   }
-  function mount(room,trial){
+  function mount(room,trial,review){
     ticket=routeTicket(room,trial)
     if(!ticket)return
     el('funding').innerHTML=`<div id="privateMoney"></div><section class="fundCard">
@@ -172,7 +186,7 @@ export function orderDesk(radar,t,name){
       <p>${name()} · ${t('先算首批資金，再回來談。','Check funding before you counter.')}</p>
       <button id="capital">${t('帶方案 C 進入《離港之前》','Open Plan C in Before Sailing')} ↗</button>
       <p id="fundNote" role="status"></p></section>`
-    el('capital').onclick=open
+    el('capital').onclick=()=>open(reviewContext(room,review))
     paint()
   }
   return {stop,mount}
