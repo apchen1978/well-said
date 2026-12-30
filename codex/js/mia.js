@@ -3,6 +3,7 @@ import {opening as miaOpening,answer as miaAnswer,publicPrompt,parseBuyer,askGem
 import {market,connect,radar,figures} from './mia-bridge.js'
 
 import {summary,caption} from './deal-ticket.js'
+import {example,caseC,board,titleC,judge,debrief,practice} from './alternatives.js'
 import {planBoard,handNotes,londonReply,planLine} from './london.js'
 
 if(!market){
@@ -18,7 +19,10 @@ const t=(cn,en)=>zh?cn:en
 const london=market==='uk'
 const freshLab=()=>({focus:'C',art:7,overlap:4})
 let lab=freshLab(),used=null,brief=null
-const context=()=>brief?.room
+const samplePlans=!london&&!window.opener?example(market):null
+const context=()=>brief?.room??(!brief?samplePlans:null)
+const expanded=()=>!london&&!!context()
+const notesFor=(t,data,state)=>london?handNotes(t,data,state):caseC(data,state,t)
 function buyer(t){
   const c=table(market,t)
   if(market==='ae'&&context())return {...c,hold:t('同批樣、測報與驗貨日都要核實。','Check batch, report and inspection date.'),title:t('走廊裡的第三卷','The third roll'),deck:t('核對批次和交付條件。','Check lots and dispatch terms.'),facts:[[t('卷寬','Width'),'106 cm'],[t('需求','Enquiry'),'300']],notes:[t('飯店走廊工程','Hotel corridor')],persona:'A hotel specifier who needs consistent shades and cannot sign a purchase order. Ask about inspection, reports and dispatch. Ask only about the specification and inspection.',
@@ -29,17 +33,8 @@ const team=()=>market==='au'?null:buyer(t)
 let name=team()?.buyer||'Mia Lawson'
 let opening=team()?.opening||miaOpening
 function answer(items,msg){
-  if(!team())return miaAnswer(items,msg)
-  const response=reply(market,items,msg)
-  if(market==='ae'&&context()){
-    const end=items.length===4
-    return {...response,tag:response.tag==='risk'?'risk':'check',
-      en:end?'I will check the reports with our consultant. No delivery date is agreed.':'Could your factory show the lot numbers and a sample under corridor lighting?',
-      zh:end?'我會請顧問看報告，交期尚未確定。':'能提供批號和走廊照明下的樣品嗎？',
-      english:['用 “subject to an inspection” 限定條件。','Make it subject to an inspection.'],
-      commercial:['請顧問先核對同批實樣與測報。','Obtain a lot sample and test report.'],
-      better:'Could we check adjacent drops under the specified lighting before release?'}
-  }
+  const response=team()?reply(market,items,msg):miaAnswer(items,msg)
+  if(expanded())return judge(market,items,msg,response)
   return london?londonReply(items,msg,response):response
 }
 const money=n=>(n<0?'−':'')+'US$'+Number((Math.abs(n)/100).toFixed(2))
@@ -48,7 +43,7 @@ let mode=0,port=null,status=window.opener?'waiting':'demo',controller=null
 let review=null, timer, translated=false
 const modes=()=>[t('預寫練習','Guided'),t('複製貼回','Paste back'),'Gemini']
 const holdDefault=()=>t('採購未書面確認餘蓋的付款人、金額和結清日，先不答應折扣。','Hold the discount until procurement confirms who pays for unused lids, how much and by when in writing.')
-const rule=()=>brief||team()?.demo||{
+const rule=()=>brief||(market==='ae'&&context()?{when:t('飯店走廊工程','Hotel wallcovering'),check:t('核對同批實樣、卷號與留庫責任。','Check physical lot samples, numbers and reserve liability.'),hold:team().hold,question:'',mode:0,value:0}:team()?.demo)||{
   when:t('客戶願意代存訂製零件','A customer offers to store custom parts'),
   check:t('分開確認貨主、倉租與取消專案時的報廢成本。','Separate ownership, storage fees and disposal costs on cancellation.'),
   hold:holdDefault(),question:'',cut:'5',share:0
@@ -61,7 +56,7 @@ const examples=[
   'Let’s keep the original price open while procurement reviews the remaining points.'
 ]
 const hotel=()=>market==='ae'&&context()
-const choice=()=>hotel()?'Could your consultant check the shade and test report before dispatch?':turns.length===0&&rule().question?rule().question:london&&context()&&!turns.length?planLine(context().primary,context()[context().primary]):(team()?.suggest||examples)[Math.min(4,turns.length)]
+const choice=()=>turns.length===0&&rule().question?rule().question:expanded()?practice(market,Math.min(turns.length,4)):london&&context()&&!turns.length?planLine(context().primary,context()[context().primary]):(team()?.suggest||examples)[Math.min(4,turns.length)]
 const openingTip=()=>hotel()?t('先查同批卷號與送審資料。','Check lot numbers and submittals.'):team()?.notes[2]||t('先問清楚誰付錢，再決定讓不讓價。','Find out who pays before offering a discount.')
 const toggle=(id,show)=>$(id).hidden=!show
 function drawStatus(){
@@ -107,7 +102,7 @@ function render(){
   txt('close','×')
   $('close').setAttribute('aria-label',t('關閉','Close'))
   txt('your',t('你的英文回覆','Your reply'))
-  if(london&&context())$('timeout').textContent=t('Ⅱ 暫停想一想','Ⅱ Time Out')
+  if(context())$('timeout').textContent=t('Ⅱ 暫停想一想','Ⅱ Time Out')
   txt('suggest',turns.length===0&&rule().question?t('帶入我的追問','Use my question'):!turns.length?t('＋ 試填第一句','＋ Try a first line'):t('＋ 試填一句','＋ Try a line'))
   $('draft').placeholder=t('用英文回覆，或先按 Time Out。','Reply to '+(c?.first||'Mia')+' or take a Time Out first…')
   txt('send',t('預演回覆','Reply to '+(c?.first||'Mia'))+'　→')
@@ -144,9 +139,9 @@ function drawTalk(){
 }
 function coach(){
   const last=turns.at(-1),r=rule()
-  const business=last?t(...last.commercial):london&&context()?t('先問今天能不能簽傘樣。若設計師不在，按 Time Out 試試分開簽。','Ask whether the umbrella can be approved today. If design is away, test a split approval in Time Out.'):openingTip()
+  const business=last?t(...last.commercial):expanded()?t(...caseC(context(),lab,t).c.owner):london&&context()?t('先問今天能不能簽傘樣。若設計師不在，按 Time Out 試試分開簽。','Ask whether the umbrella can be approved today. If design is away, test a split approval in Time Out.'):openingTip()
   const c=team()
-  const english=last?t(...last.english):c?c.lesson:t('先接住對方的好意，再用 “Who would…” 問責任歸屬。','Acknowledge the offer, then use “Who would…” to ask about liability.')
+  const english=last?t(...last.english):expanded()?t(...caseC(context(),lab,t).c.english):c?c.lesson:t('先接住對方的好意，再用 “Who would…” 問責任歸屬。','Acknowledge the offer, then use “Who would…” to ask about liability.')
   $('analysis').innerHTML=`<div><small>COMMERCIAL</small><p>${esc(business)}</p></div>
     <div><small>ENGLISH</small><p>${esc(english)}</p>${last?`<q lang="en">${esc(last.better)}</q>`:''}</div>`
   $('playbook').innerHTML=`<small>MY TRADE PLAYBOOK</small>
@@ -163,12 +158,12 @@ function coach(){
       const x=summary(market,data[key],t)
       return `<div class="plan-row"><b>${data.A?key:'●'}</b><div>${x.label}${key===data.primary?t(' · 主案',' · Lead'):''}<p>${x.note}</p></div><strong>${x.value}</strong></div>`
     }).join('')
-    if(used)$('ledger').innerHTML+='<p>'+t('已試擬 C · ','C drafted · ')+handNotes(t,data,used).day+t('，未核准',' · Not approved')+'</p>'
-    if(!hotel())$('ledger').innerHTML+='<button id="inspect">'+(london?t('試試方案 C →','Explore plan C →'):t('單項試算 →','Isolate one term →'))+'</button>'
+    if(used)$('ledger').innerHTML+='<p>'+t('已試擬 C · ','C drafted · ')+notesFor(t,data,used).day+t('，未核准',' · Not approved')+'</p>'
+    $('ledger').innerHTML+='<button id="inspect">'+t('試試方案 C →','Explore plan C →')+'</button>'
     $('playbook').querySelector('details p:last-child').textContent=caption(data,t)
     const main=summary(market,data[data.primary],t)
     $('planStrip').hidden=false
-    $('planStrip').textContent=t('私人主案','Private lead')+(data.A?' '+data.primary:'')+' · '+main.label+' · '+main.value+(london?t('　試方案 C →','　Try C →'):'')
+    $('planStrip').textContent=(brief?t('私人主案','Private lead'):t('示範主案','Demo lead'))+(data.A?' '+data.primary:'')+' · '+main.label+' · '+main.value+t('　試方案 C →','　Try C →')
   }
   if($('inspect'))$('inspect').onclick=()=>{timeout();if(!london&&$('showCost'))$('showCost').click()}
 }
@@ -239,7 +234,7 @@ function ruleCue(proposal){
     :t('已提到準則中的關鍵詞，仍需對方書面確認。','You mentioned these points. Written confirmation is still needed.')
 }
 function timeout(){
-  if(london&&context())return explore()
+  if(context())return explore()
   return strategy()
 }
 $('planStrip').onclick=timeout
@@ -248,9 +243,10 @@ function explore(){
   const trial={...lab}
   const paint=focus=>{
     const top=$('modal').scrollTop
-    show('TIME OUT　/　LONDON',t('第三條路，拆開簽樣','Plan C · Split the approval'),planBoard(data,trial,t))
+    if(london)show('TIME OUT　/　LONDON',t('第三條路，拆開簽樣','Plan C · Split the approval'),planBoard(data,trial,t))
+    else show('TIME OUT　/　'+name.toUpperCase(),titleC(market,t),board(data,trial,t))
     if(focus){$('modal').scrollTop=top;$( 'body').querySelector(focus)?.focus({preventScroll:true})}
-    $('body').querySelectorAll('[data-lane],[data-overlap],[data-art]').forEach(b=>b.onclick=()=>{
+    $('body').querySelectorAll('[data-lane],[data-overlap],[data-art],[data-x],[data-y]').forEach(b=>b.onclick=()=>{
       const [field,value]=Object.entries(b.dataset)[0]
       if(field==='lane')trial.focus=value
       else{trial[field]=+value;trial.focus='C'}
@@ -262,7 +258,7 @@ function explore(){
       const sentence=$('body').querySelector('blockquote').innerText
       if(!insert(sentence))return
       lab={...trial}
-      if(lab.focus==='C')used={...lab}
+      used=lab.focus==='C'?{...lab}:null
       coach()
     }
   }
@@ -333,7 +329,7 @@ function strategy(){
     note.className='fine'
     note.textContent=t('以下只重算單一條件，完整方案不變。','Single-term exercise only. Full plans stay intact.')
     $('strategy').querySelector('.worksheet').prepend(note)
-    if(london){
+    {
       const back=document.createElement('button')
       back.textContent=t('← 回方案 A／B／C','← Back to A / B / C')
       back.onclick=explore
@@ -453,31 +449,31 @@ $('send').onclick=()=>{
 }
 function recap(){
   const risky=turns.find(turn=>turn.tag==='risk')
-  const focus=risky||turns.find(turn=>turn.tag==='check')||turns[0]
+  const focus=risky||turns.find(h=>h.tag==='conditional')||turns.find(turn=>turn.tag==='check')||turns[0]
   const next=turns.find(turn=>turn.tag==='check'&&turn.seller.endsWith('?')&&turn.seller.length<=360)
-  const third=london&&used&&context()?handNotes(t,context(),used):null
+  const third=used&&context()?notesFor(t,context(),used):null
   const splitSpoken=london&&turns.some(h=>/artwork|frame|fabric|unprinted/i.test(h.seller))
-  const nextQuestion='Could you confirm which materials can be signed off separately and who would cover rework?'
+  const nextQuestion=expanded()?caseC(context(),lab,t).c.ask:'Could you confirm which materials can be signed off separately and who would cover rework?'
   const prior=rule().hold
-  const revised=third?prior+'\n'+third.note:prior
+  const revised=third&&!prior.includes(third.note)?prior+'\n'+third.note:prior
   review??={question:third?nextQuestion:hotel()?focus.better:next?.seller||team()?.counter||examples[0],hold:revised.length<=360?revised:prior}
   const actions=london?[
     [t('買家原先想要','Original request'),t('今天簽包樣，一週後簽傘，50 天內出貨。','Bag today, umbrella next week, dispatch within 50 days.')],
     [t('你提出的交換','Your trade-off'),splitSpoken?t('已談到拆分工序，買方與工廠都還沒核准。','Separate work stages mentioned. Neither party has signed off.'):t('還沒談到分開核准材料和圖稿。','No material and artwork split discussed yet.')],
     [t('尚未換到的條件','Still to secure'),t('誰能簽材料、工廠能提前幾天、改稿費誰付。','Material signatory, feasible overlap and rework liability.')],
     [t('下一步','Next step'),t('先拿到工廠書面排程，再請採購與設計各自確認。','Request a written factory schedule, then confirm with procurement and design.')]
-  ]:[]
+  ]:expanded()?debrief(market,turns,t):[]
   show('AFTER ACTION REVIEW',t('把經驗留給下一次','A rule for next time'),`
-    ${london?`<div class="pc-recap"><small>LONDON　/　${t('本輪復盤','DEBRIEF')}</small>
+    ${actions.length?`<div class="pc-recap"><small>${london?'LONDON':esc(name.toUpperCase())}　/　${t('本輪復盤','DEBRIEF')}</small>
       ${context()?'<p>'+esc(caption(context(),t))+'</p>':''}
       ${third?'<p>'+esc(third.note)+'</p>':''}
-      <dl>${actions.map(([key,value])=>'<div><dt>'+key+'</dt><dd>'+value+'</dd></div>').join('')}</dl></div>`:''}
+      <dl>${actions.map(([key,value])=>'<div><dt>'+key+'</dt><dd>'+esc(value)+'</dd></div>').join('')}</dl></div>`:''}
     <div class="reviewgrid"><div><small>${risky?t('可能過度承諾的一句','A POSSIBLE COMMITMENT'):t('回看你的說法','YOUR WORDS')}</small>
     <blockquote lang="en">${esc(focus.seller)}</blockquote>
     <p>${esc(t(...focus.commercial))}</p>
     <details><summary>${t('重看買方當時的回應','Revisit the buyer’s reply')}</summary><p lang="en">${esc(focus.en)}</p></details>
     <small>${t('可以這樣說','TRY THIS')}</small><p class="quote" lang="en">${esc(focus.better)}</p>
-    <h3>${t('保留待核','Still open')}</h3><p>${team()?.hold||t('Mia 提出代存。餘蓋承購、結清日期、折扣與簽核都需要書面確認。','Mia offered storage only. Get written terms for the lids, settlement date, discount and approval.')}</p>
+    <h3>${t('保留待核','Still open')}</h3><p>${expanded()?esc(t(...caseC(context(),lab,t).c.owner)):team()?.hold||t('Mia 提出代存。餘蓋承購、結清日期、折扣與簽核都需要書面確認。','Mia offered storage only. Get written terms for the lids, settlement date, discount and approval.')}</p>
     <button id="download">${t('下載五回合筆記','Download review')} ↓</button></div>
     <section class="worksheet"><small>MY TRADE PLAYBOOK</small>
     <details><summary>${t('對照原本的準則','Compare the original rule')}</summary><p>${esc(rule().hold)}</p></details>
@@ -493,7 +489,7 @@ function recap(){
     $(id).oninput=()=>{review[key]=$(id).value}
   }
   $('improve').onclick=()=>{
-    const suggestion=team()?.hold||t('代存不代表承購。換色或取消時，誰付、付多少、哪天結清，都要採購書面確認。首批讓價另送主管核准。','Storage does not transfer cost. Require written terms for payer, amount and due date on colour change or cancellation. Escalate the discount separately.')
+    const suggestion=expanded()?t(...caseC(context(),lab,t).c.owner):team()?.hold||t('代存不代表承購。換色或取消時，誰付、付多少、哪天結清，都要採購書面確認。首批讓價另送主管核准。','Storage does not transfer cost. Require written terms for payer, amount and due date on colour change or cancellation. Escalate the discount separately.')
     if(review.hold!==rule().hold&&!confirm(t('取代編輯中的條件？','Replace the edited condition?')))return
     $('hold').value=review.hold=suggestion
   }
