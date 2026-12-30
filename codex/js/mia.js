@@ -493,7 +493,7 @@ function recap(){
     $(id).value=review[key]
     $(id).oninput=()=>{review[key]=$(id).value}
   }
-  if(finance&&context())finance.mount(context(),used||lab)
+  if(finance&&context())finance.mount(context(),used||lab,{rounds:turns.length,risk:!!risky,fromRadar:!!brief?.room,drafted:!!used})
   $('improve').onclick=()=>{
     const suggestion=expanded()?t(...caseC(context(),lab,t).c.owner):team()?.hold||t('代存不代表承購。換色或取消時，誰付、付多少、哪天結清，都要採購書面確認。首批讓價另送主管核准。','Storage does not transfer cost. Require written terms for payer, amount and due date on colour change or cancellation. Escalate the discount separately.')
     if(review.hold!==rule().hold&&!confirm(t('取代編輯中的條件？','Replace the edited condition?')))return
