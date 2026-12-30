@@ -908,3 +908,43 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
 #app .grammar-quiz .btn.grammar-wrong {background:var(--ws-tint);border-color:var(--ws-brass);box-shadow:inset 0 0 0 1px var(--ws-brass)}
 #app .grammar-quiz .btn {min-height:44px}
 #app .cx-done-actions .cx-btn:first-child {box-shadow:none}
+
+/* Returning learners: one compact bookmark, above the daily speaking prompt. */
+#return-slot:empty {display:none}
+#app .return-plan {
+  --label:5rem;display:grid;isolation:isolate;border-radius:15px;
+  background:#16364b;color:#fffaf0;margin:15px 0 18px;
+  border:1px solid #284b5f;box-shadow:var(--ws-shadow);text-align:left
+}
+#app .return-plan > * {
+  display:grid;grid-template-columns:var(--label) minmax(0,1fr) auto;align-items:center;
+  gap:10px;margin:0;padding:10px 16px;font:500 1rem/1.5 var(--ws-ui);
+  color:inherit;background:none;text-align:left;border:0;min-width:0;
+  width:100%;overflow-wrap:anywhere;box-sizing:border-box
+}
+#app .return-plan > *+* {border-top:1px solid #ffffff30}
+#app .return-plan > :is(a,button) {
+  min-height:51px;cursor:pointer;text-decoration:none;border-radius:0;white-space:normal
+}
+#app .return-plan > :last-child {border-radius:0 0 14px 14px}
+#app .return-plan span {font-weight:600;color:#ffda98;font-size:.9rem}
+#app .return-plan .return-note {font-size:.96rem}
+#app .return-plan .return-note b {grid-column:2/-1;font-weight:500}
+#app .return-plan p {color:#cee6e3;font-size:.94rem}
+#app .return-plan b {font-weight:650}
+#app .return-plan i {font:1.4rem/1 var(--ws-book);color:#ffda98}
+#app .return-plan :is(button,a):not(:is(button,a) ~ *) {background:#105e59}
+#app .return-plan :is(button,a):hover {background:#216866}
+#app .return-plan :is(button,a):focus-visible {outline:3px solid #ffdc91;outline-offset:-4px}
+#app .return-plan :is(button,a):active {background:#103c42}
+@media(max-width:760px) {
+  #app .home-header .cover-page:has(.return-plan) .postcard-art {height:clamp(90px,13vh,126px);aspect-ratio:auto}
+  #app .home-header .cover-page:has(.return-plan) .cover-quote [lang=en] {font-size:1.32rem;line-height:1.28}
+  #app .return-plan {margin:10px 0 12px;--label:4.3rem}
+  #app .return-plan > * {gap:7px;padding:9px 12px}
+  #app .return-plan span {font-size:.875rem}
+}
+@media(max-width:359px) {
+  #app .return-plan {--label:4rem}
+  #app .return-plan > * {gap:5px;padding:9px}
+}
