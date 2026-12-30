@@ -247,16 +247,16 @@ function sentences(text) {
 }
 
 /** lines: [{speaker:'M'|'W'|'N', text, gap?}]. Resolves true if it played to the end, false if stopped. */
-export async function playScript(lines, { rate = getRate(), locale = null, localOnly = false } = {}) {
+export async function playScript(lines, { rate = getRate(), locale = null, localOnly = false, englishPractice = false } = {}) {
   if (!supported()) { lastError = 'unsupported'; return false; }
   stop();
   const myToken = token;
   lastError = '';
   for (const line of lines) {
     const voices = availableVoices().filter(v => !localOnly || v.localService);
-    if (localOnly && !voices.length) { lastError = "language-unavailable"; return false; }
+    if ((localOnly || englishPractice) && !voices.length) { lastError = "language-unavailable"; return false; }
     const selected = locale ? voices.filter((voice) => voice.lang.toLowerCase().replace('_', '-') === locale.toLowerCase()) : voices;
-    const v = pickVoice(localOnly && !selected.length ? voices : selected, line.speaker);
+    const v = pickVoice((localOnly || englishPractice) && !selected.length ? voices : selected, line.speaker);
     const lineRate = rate * (line.rateScale ?? 1);
     for (const s of [line.text]) {
       if (myToken !== token) return false;
@@ -265,6 +265,20 @@ export async function playScript(lines, { rate = getRate(), locale = null, local
     await pause(line.gap ?? 500);
   }
   return myToken === token;
+}
+
+// Flashcard terms reviewed for explicit English reading. Do not mutate printed
+// vocabulary, other lessons, listening transcripts or numeric answer options.
+const FLASH_SPOKEN = Object.freeze({
+  FYI:"F Y I",EOD:"E O D",SOP:"S O P",RSVP:"R S V P",ETA:"E T A",
+  "employee ID":"employee I D",HR:"H R",FTE:"F T E",SKU:"skew","net 30":"net thirty",
+  ATM:"A T M","ACH transfer":"A C H transfer",RFP:"R F P",CRM:"C R M",PPE:"P P E",
+  QC:"Q C",NDA:"N D A",RFQ:"R F Q",FAQ:"F A Q",LOI:"L O I",VAT:"vat",WMS:"W M S",
+  "DND sign":"D N D sign",KPI:"K P I",TBC:"T B C",CFO:"C F O",ROI:"R O I",CEO:"C E O",ASAP:"A S A P"
+});
+export function flashSpokenText(text) { return Object.hasOwn(FLASH_SPOKEN,text) ? FLASH_SPOKEN[text] : text; }
+export function playFlashPronunciation(word) {
+  return playScript([{ speaker: "N", text: flashSpokenText(word), gap: 0 }], { locale: "en-US", englishPractice: true });
 }
 
 /** Part 1/2 style: stimulus, then each option introduced by its letter. */

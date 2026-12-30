@@ -201,3 +201,12 @@ export const MEETING_GROUPS = [
 export const ALL_MEETING_PHRASES = MEETING_GROUPS.flatMap((g) =>
   g.phrases.map((p) => ({ ...p, groupId: g.id, groupZh: g.labelZh, groupEn: g.labelEn }))
 );
+
+/** Spoken spelling for the 24 meeting phrases. Display and copy remain unchanged. */
+export function meetingSpokenText(text) {
+  return text.replace(/\bQ([1-4])\b/g, (_, n) => "cue " + ["one","two","three","four"][Number(n)-1])
+    .replace(/\bAPAC\b/g, "AY-pack")
+    .replace(/\bQA\b/g, "cue ay")
+    .replace(/\b4 PM\b/g, "four P M")
+    .replace(/\b12 days\b/g, "twelve days");
+}
