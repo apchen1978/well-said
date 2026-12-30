@@ -230,3 +230,19 @@ body:not([data-market=au]) .mast p{max-width:68%}
   html[lang=en] body:not([data-market=au]) .mast h1{font-size:clamp(24px,7.2vw,31px)}
   .profile #deal h3{text-wrap:balance}
 }
+
+.fundCard,.moneyCoach{padding:20px 24px;margin:0 0 18px;border-radius:12px}
+.fundCard{background:linear-gradient(115deg,#0c2435,#145351);color:#fffaf0}
+.fundCard small{color:#f3cc90;letter-spacing:.16em}
+.fundCard h3,.moneyCoach h3{font:600 25px/1.3 var(--serif);color:inherit}
+.fundCard p{color:#e9efeb}
+.fundCard button{background:#f2d7a4;border:0;color:#122f3b;min-height:46px}
+.fundCard p:empty,#learnNote:empty{display:none}
+.moneyCoach{border:1px solid #c6d8d0;background:#eff5ef}
+.moneyCoach button{min-height:44px;margin:6px 8px 4px 0}
+.moneyCoach button[hidden]{display:none}
+.moneyCoach blockquote{font:20px/1.42 var(--serif);margin:10px 0;color:#143d4b}
+#miaCounter:not(:empty){margin:16px 0;border-top:1px solid #c9d9d0}
+#privateMoney{scroll-margin-top:96px}
+@media(max-width:600px){.fundCard,.moneyCoach{padding:16px}.moneyCoach blockquote{font-size:18px}.fundCard h3{font-size:22px}}
+.counterName{display:flex;align-items:center;gap:12px;color:#185451;font-weight:650;font-size:15px;margin-top:14px}.counterName img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 28%}

@@ -1,3 +1,4 @@
+import {fundingDesk} from './mia-funding.js'
 import {table,reply,worksheet,adjust} from './buyer-table.js'
 import {opening as miaOpening,answer as miaAnswer,publicPrompt,parseBuyer,askGemini,MODEL} from './mia-engine.js'
 import {market,connect,radar,figures} from './mia-bridge.js'
@@ -16,6 +17,7 @@ const txt=(id,value)=>{$(id).textContent=value}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let zh=new URLSearchParams(location.search).get('lang')!=='en'
 const t=(cn,en)=>zh?cn:en
+const finance=market==='au'?fundingDesk(radar,t):null
 const london=market==='uk'
 const freshLab=()=>({focus:'C',art:7,overlap:4})
 let lab=freshLab(),used=null,brief=null
@@ -203,6 +205,7 @@ $('suggest').onclick=()=>insert(choice())
 $('draft').oninput=()=>txt('notice','')
 $('reset').onclick=()=>{
   if((turns.length||$('draft').value||review)&&!confirm(t('清除本次對話與草稿？手冊原文會保留。','Clear this rehearsal and drafts? Saved rules will stay intact.')))return
+  finance?.stop()
   turns.length=0;review=null;translated=false;lab=freshLab();used=null;scenario=initialScenario()
   $('draft').value='';txt('notice','');render()
 }
@@ -464,6 +467,7 @@ function recap(){
     [t('下一步','Next step'),t('先拿到工廠書面排程，再請採購與設計各自確認。','Request a written factory schedule, then confirm with procurement and design.')]
   ]:expanded()?debrief(market,turns,t):[]
   show('AFTER ACTION REVIEW',t('把經驗留給下一次','A rule for next time'),`
+    ${finance&&context()?'<div id="funding"></div>':''}
     ${actions.length?`<div class="pc-recap"><small>${london?'LONDON':esc(name.toUpperCase())}　/　${t('本輪復盤','DEBRIEF')}</small>
       ${context()?'<p>'+esc(caption(context(),t))+'</p>':''}
       ${third?'<p>'+esc(third.note)+'</p>':''}
@@ -488,6 +492,7 @@ function recap(){
     $(id).value=review[key]
     $(id).oninput=()=>{review[key]=$(id).value}
   }
+  if(finance&&context())finance.mount(context(),used||lab)
   $('improve').onclick=()=>{
     const suggestion=expanded()?t(...caseC(context(),lab,t).c.owner):team()?.hold||t('代存不代表承購。換色或取消時，誰付、付多少、哪天結清，都要採購書面確認。首批讓價另送主管核准。','Storage does not transfer cost. Require written terms for payer, amount and due date on colour change or cancellation. Escalate the discount separately.')
     if(review.hold!==rule().hold&&!confirm(t('取代編輯中的條件？','Replace the edited condition?')))return
