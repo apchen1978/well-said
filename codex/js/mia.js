@@ -1,3 +1,4 @@
+import {orderDesk} from './order-coach.js'
 import {fundingDesk} from './mia-funding.js'
 import {table,reply,worksheet,adjust} from './buyer-table.js'
 import {opening as miaOpening,answer as miaAnswer,publicPrompt,parseBuyer,askGemini,MODEL} from './mia-engine.js'
@@ -17,7 +18,7 @@ const txt=(id,value)=>{$(id).textContent=value}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let zh=new URLSearchParams(location.search).get('lang')!=='en'
 const t=(cn,en)=>zh?cn:en
-const finance=market==='au'?fundingDesk(radar,t):null
+const finance=market==='au'?fundingDesk(radar,t):orderDesk(radar,t,()=>name)
 const london=market==='uk'
 const freshLab=()=>({focus:'C',art:7,overlap:4})
 let lab=freshLab(),used=null,brief=null
