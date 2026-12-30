@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Well Said">
-  <link rel="stylesheet" href="styles.css?v=256">
+  <link rel="stylesheet" href="styles.css?v=257">
   <link rel="stylesheet" href="conversation.css">
   <link rel="stylesheet" href="buttons.css">
   <link rel="stylesheet" href="city.css">
@@ -75,16 +75,18 @@
         </div>
       </div>
       <nav class="learning-paths" aria-label="選擇學習目的">
-        <button type="button" data-action="toggle-calls" aria-controls="home-speaking" aria-expanded="false"><span class="path-index">01 · CALLS</span><strong>來電練習</strong><small>每日來電與接機</small></button>
-        <button type="button" data-action="course-hub"><span class="path-index">02 · LEARN</span><strong>系統學習</strong><small>課程地圖 <span aria-hidden="true">→</span></small></button>
-        <a href="#business"><span class="path-index">03 · WORK</span><strong>商務實戰</strong><small>挑一個客戶狀況</small></a>
+        <button type="button" data-action="toggle-calls" aria-controls="home-speaking" aria-expanded="false"><span class="path-index">01 · CALLS</span><strong>來電練習</strong><small>不看字幕，聽完接話</small></button>
+        <button type="button" data-action="course-hub"><span class="path-index">02 · LEARN</span><strong>系統學習</strong><small>選程度，學完小測 <span aria-hidden="true">→</span></small></button>
+        <a href="#business"><span class="path-index">03 · WORK</span><strong>商務實戰</strong><small>回應殺價、催貨和客訴</small></a>
       </nav>
     </header>
     <template id="studio-entry">
       <a class="negotiation-feature" href="./negotiation.html">
-        <span class="negotiation-feature-copy"><span class="negotiation-feature-kicker" lang="en">NEGOTIATION STUDIO</span><strong>商務談判實戰室</strong><span class="negotiation-feature-caption">18 位買家 · 4 場談判練習</span></span>
-        <span class="studio-faces" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="negotiation-feature-arrow" aria-hidden="true">↗</span>
+        <img class="feature-art" src="images/home-negotiation-480.webp" srcset="images/home-negotiation-480.webp 480w, images/home-negotiation.webp 880w" sizes="(max-width: 640px) 92vw, 520px" width="880" height="586" loading="lazy" decoding="async" alt="">
+        <span class="negotiation-feature-copy"><span class="negotiation-feature-kicker" lang="en">NEGOTIATION STUDIO</span><strong>商務談判實戰室</strong><span class="negotiation-feature-caption"><i lang="en">“Can you take 10% off your price?”</i>練習先問清楚比價條件，再回應折扣要求。</span>
+          <span class="studio-invite">選買家，練習談判 <span aria-hidden="true">→</span></span></span>
+        <span class="studio-cast"><span class="studio-faces" aria-hidden="true"><i></i><i></i><i></i></span>
+        <small>18 位買家 · 4 個情境</small></span>
       </a>
     </template>
     <noscript>請開啟 JavaScript 以使用互動課程。</noscript>
@@ -141,7 +143,7 @@
     // Let the browser dispatch the opening audio before the course requests.
     if (!location.hash) await new Promise(resolve=>setTimeout(resolve,0));
     preloadCourses();
-    const src="js/app.js?v=256";
+    const src="js/app.js?v=257";
     await import("./" + src);
   </script>
   <script type="module" src="js/site-share.js"></script>

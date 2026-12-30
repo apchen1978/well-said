@@ -43,7 +43,7 @@ export function levelGuideHtml(open = true) {
 }
 
 export function levelDividerHtml() {
-  return `<header class="learning-group" id="daily-path"><h2>按時間選練習 <span lang="en">Practice Menu</span></h2><p>從一句會議英文到一封信，選一個你用得上的練習。</p></header>`;
+  return `<header class="learning-group" id="daily-path"><h2>你有幾分鐘？ <span lang="en">Practice Menu</span></h2><p>時間短就跟讀一句，有空再寫封信或聽一段對話。</p></header>`;
 }
 
 export function levelNoteHtml(level) {

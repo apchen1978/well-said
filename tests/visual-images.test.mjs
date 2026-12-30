@@ -3,6 +3,19 @@ import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
 
 const root = new URL("../codex/", import.meta.url);
+test("home illustrations stay local, lazy, responsive and under the existing budget",()=>{
+  for (const [name,view] of [["library","js/course-view.js"],["negotiation","index.html"],["studio","js/app.js"]]){
+    const file="images/home-"+name;
+    const markup=readFileSync(new URL(view,root),"utf8");
+    const tag=markup.match(new RegExp('<img [^>]*src="'+file+'-480.webp"[^>]*>'))?.[0];
+    assert.ok(tag?.includes('loading="lazy"')&&tag.includes(file+'.webp 880w'),file);
+    for(const suffix of ["","-480"]){
+      const bytes=readFileSync(new URL(file+suffix+".webp",root));
+      assert.equal(bytes.toString("ascii",8,12),"WEBP");
+      assert.ok(bytes.length<120000);
+    }
+  }
+});
 const names = ["entry-easy-start", "business-everyday", ...["greeting", "phone", "email", "meeting", "quote", "order", "complaint"].map((id) => `biz-scene-${id}`)];
 
 test("nine illustrations have both WebP sizes under 120 KB", () => {

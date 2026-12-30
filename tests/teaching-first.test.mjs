@@ -105,6 +105,19 @@ test("level buttons open lessons and preserve the independent Business Everyday 
   for (const [key, value] of original) if (key.includes(".business-")) assert.equal(data.get(key), value);
 });
 
+test("learners can see what to practise before choosing a chapter, subject or work situation",()=>{
+  const labels=(name)=>[...home.matchAll(new RegExp('<span class="'+name+'">([^<]+)</span>',"g"))].map(m=>m[1]);
+  for(const [name,n] of [["chapter-goal",4],["track-goal",5],["work-skill",6]]){
+    const goals=labels(name);
+    assert.equal(goals.length,n,name);
+    assert.equal(new Set(goals).size,n);
+    assert.ok(goals.every(goal=>/\p{Script=Han}/u.test(goal)));
+  }
+  assert.equal((home.match(/<q lang="en">/g)||[]).length,4);
+  assert.match(home,/id="tone-sampler".*data-tone-preview/s);
+  assert.equal((home.match(/data-action="home-tone-pick"/g)||[]).length,3);
+});
+
 test("time shortcuts use the daily expression, a ten-minute email and the daily plan", () => {
   const menu = home.match(/<nav class="study-time"[^>]*>(.*?)<\/nav>/s)[1];
   assert.match(menu, /data-action="short-lesson"><b>3 分鐘/);

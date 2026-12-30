@@ -963,7 +963,7 @@ function offlineIsDone() {
 }
 
 function offlineCardHtml() {
-  const head = `<p class="section-kicker">OFFLINE AUDIO</p><h2 id="offline-title">離線聽力</h2>`;
+  const head = `<p class="section-kicker">OFFLINE AUDIO</p><h2 id="offline-title">離線聽力</h2><p class="offline-invite">通勤前先下載，沒訊號也能練聽力。</p>`;
   if (typeof caches === "undefined") return head + `<p class="muted">這個瀏覽器目前不支援離線儲存（需要 https 網址）。</p>`;
   const entries = offline.entries;
   const hint = entries ? null : offlineHint();
@@ -1046,8 +1046,8 @@ function dailyPick(items) {
 function studyTimeHtml() {
   const email = dailyPick(SW_WRITING.filter(item => item.kind === "email" && item.minutes === 10));
   return `<nav class="study-time" aria-label="依時間選練習">
-    <button type="button" data-action="short-lesson"><b>3 分鐘</b>練一句會議英文</button>
-    <button type="button" data-action="sw-item" data-id="${email.id}" title="${esc(email.titleZh)}"><b>10 分鐘</b>寫一封信</button>
+    <button type="button" data-action="short-lesson"><b>3 分鐘</b>聽懂再跟讀</button>
+    <button type="button" data-action="sw-item" data-id="${email.id}" title="${esc(email.titleZh)}"><b>10 分鐘</b>回一封信</button>
     <button type="button" data-action="ultimate"><b>${ultimateMinutes()} 分鐘</b>聽讀精選</button>
   </nav>`;
 }
@@ -1057,8 +1057,8 @@ function meetingHomePreviewHtml() {
   if (!phrase) return "";
   const saved = loadSavedPhraseIds(store).has(phrase.id);
   return `<div id="daily-expression" class="home-preview mk-preview" data-phrase-id="${esc(phrase.id)}" aria-label="會議金句試聽與複製">
-    <p class="home-preview-tag">會議用語 · ${esc(phrase.groupZh)}</p>
-    <p class="short-instructions" hidden>先聽一次，再跟著念。遮住英文後，看著中文試說，最後核對原句。</p>
+    <p class="home-preview-tag">跟讀練習 · ${esc(phrase.groupZh)}</p>
+    <p class="short-instructions" hidden>先聽再跟讀，遮住英文後試著自己說。</p>
     <p class="home-preview-en" lang="en" id="daily-en">${esc(phrase.en)}</p>
     <p class="home-preview-zh" lang="zh-Hant">${esc(phrase.zh)}</p>
     <div class="row home-preview-actions">
@@ -1130,31 +1130,34 @@ function renderHome(keepGroups = false) {
     </section>
     ${homeChapters()}
     ${studioLink}
-    <a class="buyer-call-link" href="buyer-call.html">☎ 一般買家來電 · 不錄音，選策略聽回應 <span aria-hidden="true">→</span></a>
+    <a class="buyer-call-link" href="buyer-call.html"><b>接聽買家來電</b><small>練習選擇回應策略，聽買家怎麼追問。這裡不錄音。</small> <span aria-hidden="true">→</span></a>
     ${courseHomeHtml()}
     ${resumeCardHtml(progressNow(), progressCtx())}
     ${homeNav(dueQuestions.length, focus)}
     ${levelDividerHtml()}
     ${studyTimeHtml()}
+    <div class="practice-pair">
     ${meetingHomePreviewHtml()}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
       ${areaImage("daily")}
       <p class="section-kicker">DAILY PICK · 聽力與閱讀</p>
       <h2 id="ult-title">聽讀精選 ${ultimateMinutes()} 分鐘</h2>
-      <p class="muted">聽四種口音，讀郵件和公告。每段都有中英對照和解說，隨時可以停下來。</p>
-      <button class="btn primary" data-action="ultimate">開始聽讀精選</button>
+      <p class="muted">練習聽出時間和數字，再從郵件與公告找出誰該做什麼。附中英對照。</p>
+      <button class="btn primary" data-action="ultimate">開始聽讀練習</button>
     </section>
+    </div>
     <header class="learning-group" id="business-path">
       <div id="business" class="work-moments">
         <p class="section-kicker">BUSINESS ENGLISH　/　商務英文</p>
-        <h2>今天遇到什麼狀況？</h2>
+        <h2>客戶這樣問，你怎麼回？</h2>
+        <p class="work-focus">挑一句你聽過的話，練習下一句怎麼接。</p>
         <div class="work-choices">
-          <a href="./negotiation.html?ep=1"><b>客戶要我降價</b><small lang="en">Negotiate a discount</small></a>
-          <a href="./negotiation.html?ep=4"><b>對方要 90 天帳期</b><small lang="en">Discuss payment terms</small></a>
-          <button type="button" data-action="work-scene" data-scene="order"><b>客戶在催交期</b><small lang="en">Give a delivery update</small></button>
-          <a href="./negotiation.html?ep=2"><b>客戶投訴色差</b><small lang="en">Handle a colour complaint</small></a>
-          <a href="./negotiation.html?ep=3"><b>買家要求免費寄樣</b><small lang="en">Agree on sample costs</small></a>
-          <button type="button" data-action="work-scene" data-scene="meeting"><b>開會要確認細節</b><small lang="en">Clarify the details</small></button>
+          <a href="./negotiation.html?ep=1"><b>客戶要我降價</b><small lang="en">Can you go any lower?</small><span class="work-skill">核對比價條件</span></a>
+          <a href="./negotiation.html?ep=4"><b>對方要 90 天帳期</b><small lang="en">Can we pay in 90 days?</small><span class="work-skill">問清起算日</span></a>
+          <button type="button" data-action="work-scene" data-scene="order"><b>客戶在催交期</b><small lang="en">When can you ship?</small><span class="work-skill">說明出貨進度</span></button>
+          <a href="./negotiation.html?ep=2"><b>客戶投訴色差</b><small lang="en">Why is the color off?</small><span class="work-skill">先致歉，再查證</span></a>
+          <a href="./negotiation.html?ep=3"><b>買家要求免費寄樣</b><small lang="en">Are samples free?</small><span class="work-skill">談樣品和運費</span></a>
+          <button type="button" data-action="work-scene" data-scene="meeting"><b>開會要確認細節</b><small lang="en">Could you clarify that?</small><span class="work-skill">重述會議決定</span></button>
         </div>
       </div>
       <div class="row">
@@ -1165,22 +1168,23 @@ function renderHome(keepGroups = false) {
         <a class="btn primary small negotiation-shortcut" href="./negotiation.html">商務談判實戰室 · Negotiation Studio ↗</a>
       </div>
     </header>
+    <div class="work-lessons">
     ${businessHomeCard(selectedBusinessLevel())}
     <section class="card sw-card" id="nav-sw" aria-labelledby="sw-title">
-      ${areaImage("speak")}
+      <img class="area-art" src="images/home-studio-480.webp" srcset="images/home-studio-480.webp 480w, images/home-studio.webp 880w" sizes="(max-width: 640px) 92vw, 340px" width="880" height="586" loading="lazy" decoding="async" alt="">
       <p class="section-kicker">02 · SPEAK &amp; WRITE</p>
       <h2 id="sw-title">商務說與寫</h2>
-      <p class="muted">試著回覆客戶來信，或錄下自己的說法，再對照範例。草稿和錄音只留在這台裝置。</p>
-      <button class="btn primary" data-action="sw-open">開始說與寫</button>
+      <p class="muted"><em lang="en">Could we move it to Friday?</em>試寫改期回信，提出兩個時段。也可錄音回答問題，對照範例。草稿和錄音只留在本機。</p>
+      <button class="btn primary" data-action="sw-open">試寫回信或錄音</button>
     </section>
 
     <section class="card mk-card" id="nav-meeting" aria-labelledby="mk-title">
       ${areaImage("meeting")}
       <p class="section-kicker">03 · MEETING SURVIVAL KIT</p>
       <h2 id="mk-title">會議急救包</h2>
-      <p class="muted">從開場、插話到確認意思，挑一句跟著念，或收藏下次開會要用的句子。</p>
+      <p class="muted"><em lang="en">May I jump in for ten seconds?</em>練習禮貌插話、請對方重複數字，或在散會前確認分工。</p>
       <div class="row">
-        <button class="btn primary" data-action="mk-open">開啟會議急救包（24 句）</button>
+        <button class="btn primary" data-action="mk-open">挑一句練習（24 句）</button>
         <button class="btn" data-action="mk-saved">★ 我的常用句庫（${loadSavedPhraseIds(store).size}）</button>
       </div>
     </section>
@@ -1189,21 +1193,22 @@ function renderHome(keepGroups = false) {
       ${areaImage("tone")}
       <p class="section-kicker">04 · TONE CALIBRATION</p>
       <h2 id="tone-title">語氣光譜</h2>
-      <p class="muted">催進度、婉拒或表達不同意見時，比較三種說法，找到禮貌又清楚的語氣。</p>
-      ${toneHomePreviewHtml()}
-      <button class="btn primary" data-action="tone-open">開啟語氣光譜（8 情境）</button>
+      <p class="muted">催進度時，怎麼既有禮貌又說清期限？比較三種寫法，看對方可能怎麼理解。</p>
+      <details class="tone-sampler" id="tone-sampler"><summary>試試看，哪一句最適合催回覆？</summary>${toneHomePreviewHtml()}</details>
+      <button class="btn primary" data-action="tone-open">比較 8 種情境的說法</button>
     </section>
 
+    </div>
     <details class="card fold toolkit-fold" id="toolkit-fold">
-      <summary><h2>聽力、行業字彙包與速查</h2><span class="fold-hint">聽力小課程、4 大行業字彙包、依程度速學、文法與片語速查</span></summary>
-      <header class="learning-group home-extra"><h2>聽懂對話 <span lang="en">Listening</span></h2><p>跟不上英文對話時，先聽一小段，再對照逐字稿找出沒聽清楚的地方。</p></header>
-      <section class="card lesson-entry home-extra" id="nav-practice"><p class="section-kicker">LISTENING LESSONS</p><h2>聽力小課程</h2><p>聽美、英、加、澳四種口音，搭配中文概要和實用片語。</p><button class="btn primary" data-action="lessons">開始聽小課程</button></section>
+      <summary><h2>聽力、行業字彙包與速查</h2><span class="fold-hint">練聽力、學行業用詞，或查文法和片語。</span></summary>
+      <header class="learning-group home-extra"><h2>聽懂對話 <span lang="en">Listening</span></h2><p>聽不清楚的地方，回頭對照逐字稿。</p></header>
+      <section class="card lesson-entry home-extra" id="nav-practice"><img src="images/listening-rail-400.webp" width="400" height="500" alt="" loading="lazy" decoding="async"><p class="section-kicker">LISTENING LESSONS</p><h2>聽力小課程</h2><p>聽美、英、加、澳四種口音，練習抓出關鍵字和數字。共 ${LESSONS.length} 課。</p><button class="btn primary" data-action="lessons">開始聽小課程</button></section>
       <header class="learning-group"><h2>字彙與文法 <span lang="en">Words &amp; Grammar</span></h2><p>想把句子說得更自然？從工作常用詞、句型和片語中挑一個主題看例句。</p></header>
       <section class="card industry-card" id="nav-industry" aria-labelledby="industry-title">
         ${areaImage("industry")}
         <p class="section-kicker">INDUSTRY PACKS · 行業字彙包</p>
         <h2 id="industry-title">行業字彙包</h2>
-        <p class="muted">貿易與出口、財會與風控、建材與居家裝飾、AI 與自動化工作，各 30 筆真實商務郵件例句；附中英對照與挖空自測。</p>
+        <p class="muted">從貿易、財會、家飾與 AI 工作郵件學專業用詞，再用填空練習選對字。</p>
         <button class="btn primary" data-action="industry-open">開啟行業字彙包（${INDUSTRY_PACKS.length} 包）</button>
       </section>
       <details id="learn-start">
@@ -1215,14 +1220,14 @@ function renderHome(keepGroups = false) {
       <section class="card ref-card" id="nav-reference" aria-labelledby="ref-title">
         <p class="section-kicker">REFERENCE · 速查</p>
         <h2 id="ref-title">文法與片語速查</h2>
-        <p class="muted">系統學習請走上方課程；這裡是查表和快練：${GRAMMAR.length} 個文法主題、${COLLOCATIONS.length} 組搭配詞、${PARAPHRASES.length} 組同義改寫、${EMAIL_PHRASES.length} 句 Email 常用句。</p>
+        <p class="muted">寫信卡住了？查一下搭配詞，或用五題找出容易出錯的地方。<br>${GRAMMAR.length} 個文法主題、${COLLOCATIONS.length} 組搭配詞、${PARAPHRASES.length} 組同義改寫、${EMAIL_PHRASES.length} 句 Email 常用句。</p>
         <div class="row"><button type="button" class="btn" data-action="grammar-ref">文法速查</button><button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button><button type="button" class="btn" data-action="phrases-ref">片語速查</button></div>
       </section>
     </details>
     ${activityOverview()}
 
     <details class="card fold more-details" id="toeic">
-      <summary><h2>TOEIC 練習區</h2><span class="fold-hint">完整模考、成績、錯題與考前準備</span></summary>
+      <summary><h2>TOEIC 練習區</h2><span class="fold-hint">完整模考、成績與錯題複習</span></summary>
       ${bank ? practiceHtml(review, focus) : '<p id="practice-pending" role="status">正在準備練習資料…</p>'}
     </details>
     ${homeFooter()}
@@ -1500,7 +1505,7 @@ function practiceHtml({ queueCount, dueQuestions }, focus) {
 function homeFooter() {
   return `
     <section class="card offline-card${offlineIsDone() ? " is-done" : ""}" id="offline-card" aria-labelledby="offline-title">${offlineCardHtml()}</section>
-    <details class="card fold" id="voicecard"><summary><h2>聽力音色</h2><span class="fold-hint">試聽與語速設定</span></summary><p class="muted">先試聽，再開始。音色依此裝置與瀏覽器提供，清單優先排列較自然的候選音色。</p><label for="speech-rate">語速</label> <select class="btn" id="speech-rate"><option value="0.85">0.85× · 精聽</option><option value="1">1× · 正常</option><option value="1.1">1.1× · 挑戰</option></select><div id="voices" class="muted">載入語音中…</div></details>
+    <details class="card fold" id="voicecard"><summary><h2>聽力音色</h2><span class="fold-hint">試聽裝置語音，調整播放速度。</span></summary><p class="muted">先試聽，再開始。音色依此裝置與瀏覽器提供，清單優先排列較自然的候選音色。</p><label for="speech-rate">語速</label> <select class="btn" id="speech-rate"><option value="0.85">0.85× · 精聽</option><option value="1">1× · 正常</option><option value="1.1">1.1× · 挑戰</option></select><div id="voices" class="muted">載入語音中…</div></details>
       <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
     <p class="home-collab-note muted"><b>Paul × AI</b> 一起學習：Paul 決定方向與取捨，AI 一起腦力激盪、協助出題，並整理文法與題型，再由 Paul 實際練習、回饋、調整。</p>
   `;

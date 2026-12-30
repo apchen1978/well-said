@@ -106,6 +106,10 @@ function go(hash) {
 }
 
 // ---------- home section ----------
+const trackGoal = {
+  vocab:"用例句記單字", phrase:"練常用搭配和改寫", grammar:"用規則找出語病",
+  reading:"讀懂郵件與公告", biz:"練報價和開會用語"
+};
 export function courseHomeHtml() {
   const progress = loadProgress();
   const srs = loadSrs();
@@ -116,14 +120,20 @@ export function courseHomeHtml() {
     return `<a class="cx-track-card cx-${track.color}" href="#learn/${track.id}" data-action="course-open" data-track="${track.id}">
       <span class="cx-track-icon">${icon[track.id]}</span>
       <span class="cx-track-text"><b>${esc(track.title)}</b><small>${esc(track.titleEn)}</small></span>
+      <span class="track-goal">${trackGoal[track.id]}</span>
       <span class="cx-track-meta">${esc(meta)}${stats && stats.done ? ` · 完成 ${stats.done}` : ""}${REVIEW_TRACKS.has(track.id) && dueKeys(srs, track.id).length ? ` · <b class="cx-due">待複習 ${dueKeys(srs, track.id).length}</b>` : ""}</span>
     </a>`;
   }).join("");
   return `<section class="card cx-home" id="nav-course" aria-labelledby="cx-home-title">
-    <p class="cx-eyebrow">COURSES</p>
-    <h2 id="cx-home-title" class="cx-h2">分級課程與複習</h2>
+    <header class="library-intro">
+      <div><p class="cx-eyebrow">THE LIBRARY</p>
+        <h2 id="cx-home-title" class="cx-h2">分級課程與複習</h2>
+        <p>每課 3–10 分鐘，從例句學會怎麼用。</p>
+      </div>
+      <img class="feature-art" src="images/home-library-480.webp" srcset="images/home-library-480.webp 480w, images/home-library.webp 880w" sizes="(max-width: 640px) 92vw, 520px" width="880" height="586" loading="lazy" decoding="async" alt="">
+    </header>
     ${todayHtml(progress, srs)}
-    <h3 class="cx-home-sub">五條學習路線 <span class="cx-muted">單字、片語、文法、閱讀、商務情境各自分級；每課 3–10 分鐘，學完就小測</span></h3>
+    <h3 class="cx-home-sub">五條學習路線 <span class="cx-muted">依程度選課，學完做個小測驗。</span></h3>
     <div class="cx-track-grid">${cards}</div>
     <a class="cx-link" href="#learn" data-action="course-hub">看完整課程地圖 →</a>
   </section>`;

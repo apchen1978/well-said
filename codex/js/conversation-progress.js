@@ -71,18 +71,23 @@ export function homeConversation(selected, state=progress(), {directLesson=false
     ${requested && !directLesson?`<a class="cover-index" href="conversation.html#${lesson.id}">${current?"繼續練習":record.earned?"再練一次":"直接開始"} · ${lesson.title} →</a>`:""}`;
 }
 
+const chapterGoals = {
+  cafe:"點餐、挑選和詢價", travel:"問路、搭車和約地點",
+  friends:"聊近況和回應邀約", work:"寒暄和協調時間"
+};
 export function homeChapters() {
   const {done,revisit} = progress();
   return `<section class="life-shelf" aria-labelledby="life-heading">
     <div class="shelf-title"><h2 id="life-heading">生活會話 <i lang="en">Everyday English</i></h2><a href="conversation.html#all">全部 ${lessons.length} 課 →</a></div>
     <p class="life-progress">生活會話累計完成 ${done.length} / ${lessons.length} 課</p>
-    <p>聽對話，接話，再換情境說。</p>
+    <p>先聽一遍，再接一句。最後換個情境，試著自己說。</p>
     ${revisit.length ? '<a class="revisit" href="conversation.html#review">再練一次 · '+revisit.length+' 課 →</a>' : ""}
     <div class="life-volumes">${chapters.map((c,i)=>{
       const group = inChapter(i);
       return `<a href="conversation.html#${c.id}" class="volume">
         <span aria-hidden="true" class="scene scene-${i}"></span>
         <strong>${c.title}</strong><span lang="en">${c.en}</span>
+        <span class="chapter-goal">${chapterGoals[c.id]}</span><q lang="en">${group[0].lines[0][0]}</q>
         <small>${group.filter(l=>done.includes(l.id)).length} / ${group.length} 課 <span aria-hidden="true">→</span></small></a>`;
     }).join("")}</div></section>`;
 }
