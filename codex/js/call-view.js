@@ -185,7 +185,7 @@ function hangUp(finished) {
       <div class="tape-face"><div><p class="studio-eyebrow">MINI TAPE / SIDE A</p><h2>${sceneName}</h2><p class="tape-note">${roundNumber(replyIndices.length)} ROUNDS · ${roundNumber(lesson.lines.length)} BEATS</p></div><div class="tape-reels" aria-hidden="true"><i></i><i></i></div></div>
       <div class="tape-heading"><b>對話順序 · ${fixed ? "司機" : "對方"} → 我</b><span id="tape-info"></span></div>
       <div id="tape-tracks"></div>
-      <p class="tape-note tape-legend">▶ 回聽 · ＋ 補錄。每輪先聽對方，再聽自己的聲音。</p>
+      <p class="tape-note tape-legend">▶ 回聽 · ＋ 補錄。先補錄空白的回合。錄齊後，挑一句試著換個說法。</p>
       <div id="tape-actions" class="tape-controls"></div><p id="tape-status" role="status"></p>
       ${canMixTape() ? "" : '<p class="tape-note">此瀏覽器不支援合成 WAV，仍可逐句回聽。</p>'}
       <p class="tape-note tape-save">離開前請先下載。 Save before leaving.</p></section>

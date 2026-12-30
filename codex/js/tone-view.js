@@ -127,6 +127,8 @@ function renderSummary() {
     return idx !== undefined && s.options[idx]?.tone === "wellSaid";
   }).length;
 
+  const answered = TONE_SCENARIOS.filter(s => state.answers[s.id] !== undefined).length;
+  const pending = total - answered;
   const rows = TONE_SCENARIOS.map(
     (s, i) => `
     <li class="tone-summary-item">
@@ -135,6 +137,7 @@ function renderSummary() {
         <button type="button" class="btn small" data-action="tone-copy" data-phrase="${esc(s.keyPhrase)}">複製</button>
       </div>
       <h3>${esc(s.titleZh)}</h3>
+      <p class="tone-pick-note">${state.answers[s.id] === undefined ? "這輪未作答" : "你選的語氣 · " + esc(TONE_LABELS[s.options[state.answers[s.id]].tone].zh)}</p>
       <p class="tone-key-phrase">${esc(s.keyPhrase)}</p>
       <p class="muted">${esc(s.takeawayZh)}</p>
     </li>`
@@ -147,9 +150,10 @@ function renderSummary() {
     </div>
 
     <section class="card tone-stage">
-      <p class="section-kicker">TONE CALIBRATION · 完成總結</p>
-      <h1>你的商務語氣精準度：${correct} / ${total}</h1>
-      <p class="muted">以下 8 句可直接複製存進你的工作筆記，在寫外商 Email 或跨國會議前快速套用。</p>
+      <header class="lesson-cover lc-tone"><p class="section-kicker">TONE · 本輪回顧</p>
+        <h1>語氣合適 ${correct} / ${answered} 題</h1></header>
+      <p class="practice-cue">${pending ? `還有 ${pending} 題未作答，未列入本輪結果。` : correct === total ? "挑一句最常用的說法，換成自己的工作情境。" : "找一句太直接或太客套的回覆，對照下面的建議再說一次。"}</p>
+      ${pending ? '<button class="btn primary" data-action="tone-resume">接著練未答題 →</button>' : ""}
       <ol class="tone-summary-list">${rows}</ol>
       <div class="row tone-actions">
         <button type="button" class="btn" data-action="home">回首頁</button>
@@ -161,11 +165,26 @@ function renderSummary() {
 
 export function toneAction(app, action, data, btn) {
   const item = TONE_SCENARIOS[state.index];
+  if (action === "tone-resume") {
+    const pending = TONE_SCENARIOS.findIndex(s => state.answers[s.id] === undefined);
+    if (pending < 0) return;
+    state.done = false;
+    state.index = pending;
+    renderToneCalibration(app);
+    return;
+  }
   if (action === "tone-pick" && item && state.answers[item.id] === undefined) {
     const idx = Number(data.idx);
     if (!Number.isNaN(idx) && item.options[idx]) {
       state.answers[item.id] = idx;
       renderToneCalibration(app);
+      const verdict = app.querySelector(".tone-opts")?.children[idx];
+      const note = verdict?.querySelector(".tone-verdict");
+      if (note) {
+        note.tabIndex = -1;
+        note.focus({ preventScroll: true });
+        verdict.scrollIntoView({ block: "center" });
+      }
     }
     return;
   }
@@ -187,12 +206,5 @@ export function toneAction(app, action, data, btn) {
     renderToneCalibration(app, true);
     return;
   }
-  if (action === "tone-copy" && data.phrase) {
-    navigator.clipboard?.writeText(data.phrase).catch(() => {});
-    if (btn) {
-      const prev = btn.textContent;
-      btn.textContent = "已複製 ✓";
-      setTimeout(() => { btn.textContent = prev; }, 1600);
-    }
-  }
+
 }

@@ -29,3 +29,30 @@ test("home page links to Tone Calibration and offline shell caches its modules",
   assert.match(sw, /"js\/tone-calibration\.js"/);
   assert.match(sw, /"js\/tone-view\.js"/);
 });
+
+test("resuming at the last scenario counts only this round and keeps the answer when filling gaps", async () => {
+  const {renderToneCalibration, toneAction, toneIndex} = await import("../codex/js/tone-view.js");
+  const previous = globalThis.window;
+  const app = {querySelector: () => null};
+  globalThis.window = {scrollTo() {}};
+  try {
+    renderToneCalibration(app, true, 7);
+    for (const index of [7,0,1,2,3,4,5,6]) {
+      assert.equal(toneIndex(), index);
+      const idx = TONE_SCENARIOS[index].options.findIndex(o => o.tone === "wellSaid");
+      toneAction(app, "tone-pick", {idx});
+      toneAction(app, "tone-next", {});
+      if (index === 7) {
+        assert.match(app.innerHTML, /語氣合適 1 \/ 1 題/);
+        assert.match(app.innerHTML, /還有 7 題未作答/);
+        toneAction(app, "tone-resume", {});
+      }
+    }
+    toneAction(app, "tone-next", {});
+    assert.match(app.innerHTML, /語氣合適 8 \/ 8 題/);
+    assert.doesNotMatch(app.innerHTML, /tone-resume/);
+  } finally {
+    if (previous === undefined) delete globalThis.window;
+    else globalThis.window = previous;
+  }
+});

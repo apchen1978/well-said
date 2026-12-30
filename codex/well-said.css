@@ -804,3 +804,107 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
   #app .listening-desk.has-cover h1 {font-size:1.28rem}
 }
 .lc-review {--cover-art:url("images/area-review-480.webp");--cover-ink:#34435b}
+
+/* Practice and review: use the lesson colour for orientation, and words as well as colour for outcomes. */
+#app .cx-lesson-page .cx-steps {margin-block:12px 16px}
+#app .cx-lesson-page .cx-progress {height:7px}
+#app .cx-lesson-page .cx-question,#app .cx-lesson-page .cx-rule-card {
+  border:1px solid var(--ws-rule);border-top:4px solid var(--cx-accent);
+  background:var(--ws-panel);box-shadow:var(--ws-shadow);padding:clamp(16px,3vw,28px)
+}
+#app .cx-lesson-page .cx-question>.cx-count {
+  font:650 .92rem/1.5 var(--ws-ui);letter-spacing:.035em;color:var(--ws-brass);margin:0 0 12px
+}
+#app .cx-lesson-page .cx-option {text-align:left;border-radius:13px;line-height:1.52;min-height:54px}
+#app .cx-lesson-page .cx-option:not(.is-right,.is-wrong) {
+  background:var(--ws-panel);border:1px solid var(--ws-edge);box-shadow:none
+}
+#app .cx-lesson-page .cx-option:not(:disabled):is(:focus-visible,:hover) {
+  background:var(--ws-wash);border-color:var(--ws-accent)
+}
+#app .cx-lesson-page .cx-option:disabled {opacity:1}
+#app .cx-lesson-page .cx-option.is-dim {color:var(--ws-muted);border-color:var(--ws-rule)}
+#app .cx-lesson-page .cx-rule {font:600 1.17rem/1.68 var(--ws-book);color:var(--ws-ink)}
+#app .cx-lesson-page .cx-example {border-radius:12px;border-left:3px solid var(--cx-accent)}
+#app .cx-lesson-page .cx-example [lang=en] {line-height:1.52;text-wrap:pretty}
+#app .cx-lesson-page .cx-example button {min-width:44px;min-height:44px}
+#app .cx-lesson-page .cx-nav {margin-top:14px}
+#app .cx-lesson-page .cx-nav .cx-primary {min-width:min(46%,240px);border-radius:12px}
+#app :is(.cx-feedback,.grammar-feedback,.business-feedback,.entry-feedback,.eve-result,.tone-insight):not(:empty) {
+  border:0;border-inline-start:4px solid var(--ws-accent);background:var(--ws-wash);
+  color:var(--ws-ink);padding:15px 16px;line-height:1.72;margin:14px 0 0;border-radius:12px;
+  overflow-wrap:anywhere;scroll-margin:12px
+}
+#app :is(.cx-feedback.is-wrong,.is-incorrect.business-feedback,.is-incorrect.entry-feedback,[data-outcome=retry] .grammar-feedback,[data-outcome=retry] .eve-result):not(:empty) {
+  border-color:var(--ws-gold);background:var(--ws-tint)
+}
+#app .cx-feedback.is-wrong b {color:var(--ws-brass)}
+#app .cx-feedback.is-right b {color:var(--ws-accent)}
+#app .cx-feedback .cx-reveal {font-size:1.1rem}
+#app .cx-feedback .cx-reveal b {font:700 1.33rem/1.5 var(--ws-book)}
+#app :is(.cx-feedback,.cx-missed) .cx-save {min-height:44px;font-size:.94rem}
+#app .cx-feedback:focus-visible {outline:2px solid var(--ws-brass);outline-offset:4px}
+#app .cx-done {background:var(--ws-panel);border:1px solid var(--ws-rule);padding:clamp(14px,3vw,26px);border-radius:20px;box-shadow:var(--ws-shadow)}
+#app .cx-finish-banner {
+  position:relative;isolation:isolate;overflow:hidden;text-align:left;display:grid;gap:5px;
+  background:var(--ws-navy);border-radius:14px;padding:20px 33% 20px 20px
+}
+#app .cx-finish-banner::before {
+  content:"";position:absolute;inset:0 0 0 64%;z-index:-1;
+  background:var(--cx-art) center/cover;mask-image:linear-gradient(90deg,transparent,#000 42%)
+}
+#app .cx-finish-banner .cx-stars {color:#748591;font-size:1.16rem;letter-spacing:.16em;margin:0}
+#app .cx-finish-banner .cx-stars .on {color:#f7ce81}
+#app .cx-finish-banner .cx-h2 {color:var(--ws-cream);font:700 clamp(1.28rem,4vw,1.85rem)/1.4 var(--ws-book);margin:0}
+#app .cx-finish-banner .cx-score {margin:0;color:#f8ead2;font-size:1rem}
+#app .cx-finish-banner .cx-score b {font:700 1.82rem/1.15 var(--ws-book);color:#ffda94}
+#app .cx-takeaway {color:var(--ws-ink);font-size:1.04rem;line-height:1.7;text-align:left;margin:16px 2px 12px}
+#app .cx-done .cx-done-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+#app .cx-done-actions .cx-btn {padding:10px;white-space:normal;min-height:46px;border-radius:12px;font-size:.98rem}
+#app .cx-done-actions .cx-btn:first-child {grid-column:1/-1;background:var(--ws-pine);color:var(--ws-cream);min-height:52px}
+#app .cx-done .cx-srs-note {text-align:left;line-height:1.65;color:var(--ws-muted)}
+#app .cx-missed {padding:14px;background:var(--ws-wash)}
+#app .cx-missed .cx-h3 {margin:0 0 10px;color:var(--ws-accent)}
+#app .cx-missed li+li {border-top:1px solid var(--ws-edge);padding-top:10px}
+#app .cx-missed li span {font-size:1rem;color:var(--ws-ink);line-height:1.55;overflow-wrap:anywhere}
+#app .cx-missed-text b {font:700 1.12rem/1.45 var(--ws-book)}
+#app :is(.practice-recap,.business-next,.sw-check,.result-overview) {
+  margin-block:18px;border:1px solid var(--ws-rule);border-top:4px solid var(--ws-gold);
+  background:var(--ws-panel);padding:var(--ws-inset);border-radius:16px;color:var(--ws-ink)
+}
+#app .practice-recap strong {font:700 1.22rem/1.5 var(--ws-book)}
+#app .practice-recap p {margin:6px 0 12px}
+#app .practice-end {display:flex;justify-content:flex-end;margin:16px 0}
+#app .practice-end button {min-height:48px;min-width:160px}
+#app :is(.grammar-quiz,.eve-q,.sw-checklist label,.business-task,.tone-summary-item) {line-height:1.65;scroll-margin-top:78px}
+#app :is(.sw-checklist label,.tone-summary-item) {display:block;padding:15px;border:1px solid var(--ws-rule);border-radius:12px;background:var(--ws-panel)}
+#app .sw-checklist label:has(:checked) {background:var(--ws-wash);border-color:var(--ws-edge)}
+#app .sw-checklist input {width:19px;height:19px;vertical-align:middle;accent-color:var(--ws-pine)}
+#app .sw-checklist {display:grid;gap:8px;list-style:none;padding:0}
+#app .sw-checklist .zh-opt {font-size:.96rem;opacity:1;color:var(--ws-muted)}
+#app .sw-checklist li {margin:0}
+#app .tone-pick-note {color:var(--ws-brass);font-weight:600}
+#app .tone-opt:disabled {opacity:1}
+#app :is(.tone-key-phrase,.business-key-list b) {font:600 1.19rem/1.55 var(--ws-book)}
+#app .tone-verdict:focus-visible {outline:2px solid var(--ws-focus);outline-offset:4px}
+#app :is(.tone-actions,.mk-item-actions,.business-next,.lesson-card,.phrase-quiz,.practice-recap) .btn {min-height:44px}
+#app :is(.grammar-quiz,.eve-q,.business-task) {border-radius:14px}
+#app .phrase-quiz[open] {background:var(--ws-wash);border-radius:10px;padding:10px}
+#app :is(#result-plan,#result-explain,#pack-test,#sw-text,#sw-record,.cx-qpanel) {scroll-margin-top:74px}
+#conversation .celebrate .take-home-line {
+  font:italic 600 clamp(1.32rem,4vw,1.68rem)/1.5 var(--ws-book);padding:20px;
+  color:var(--ws-cream);background:var(--ws-navy);border-radius:16px;border-top:3px solid var(--ws-gold)
+}
+#conversation .celebrate .actions :is(a,button) {min-height:48px;white-space:normal}
+#finish .round-guide,.call-page .call-review-tip {line-height:1.7;border-inline-start:3px solid var(--ws-gold);padding-left:12px;text-align:left}
+#finish .practice-feedback:not(:empty) {padding:14px;border:1px solid var(--ws-gold);border-radius:12px;line-height:1.65}
+@media(max-width:520px){
+  #app .cx-lesson-page .cx-question {padding:15px}
+  #app .cx-done .cx-done-actions .cx-btn {grid-column:1/-1}
+  #app .practice-end button {width:100%}
+  #app .cx-finish-banner {padding:16px 30% 16px 14px}
+}
+#app .grammar-quiz .btn.grammar-correct {background:var(--ws-wash);border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+#app .grammar-quiz .btn.grammar-wrong {background:var(--ws-tint);border-color:var(--ws-brass);box-shadow:inset 0 0 0 1px var(--ws-brass)}
+#app .grammar-quiz .btn {min-height:44px}
+#app .cx-done-actions .cx-btn:first-child {box-shadow:none}

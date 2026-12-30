@@ -131,6 +131,28 @@ function renderReference(kind) {
   window.scrollTo(0, 0);
 }
 
+// Count the answers on this screen only. Saved progress may include earlier attempts.
+function practiceRecap(scope, items, target, label) {
+  const rows = [...scope.querySelectorAll(items)];
+  const answered = rows.filter(row => row.dataset.outcome);
+  let recap = scope.querySelector(".practice-recap");
+  if (!recap) {
+    recap = document.createElement("section");
+    recap.className = "practice-recap";
+    recap.setAttribute("aria-live", "polite");
+    target.before(recap);
+  }
+  const missed = answered.filter(row => row.dataset.outcome === "retry");
+  const first = rows.find(row => !row.dataset.outcome) ?? missed[0];
+  const message = answered.length < rows.length ? "接著試試還沒作答的題目。" :
+    missed.length ? "先回看解析，想想哪個線索會讓你改選。" : "這輪全答對了。挑一句，用自己的話說一次。";
+  recap.innerHTML = `<strong>${label} · 已答 ${answered.length} / ${rows.length} 題</strong>
+    <p>答對 ${answered.length - missed.length} 題 · ${message}</p>
+    ${first ? `<button class="btn" type="button">回到第 ${rows.indexOf(first)+1} 題 →</button>` : ""}`;
+  const jump = recap.querySelector("button");
+  if (jump) jump.onclick = () => focusItem(first);
+}
+
 function renderGrammarDrill() {
   audio.stop();
   const picked = grammarDrillPick();
@@ -139,7 +161,7 @@ function renderGrammarDrill() {
     <p class="muted">先出還沒答對的題目。點選項就會顯示對錯與原因，進度保存在這個瀏覽器。</p>
     <p>已答對 <b data-grammar-total>${grammarRightTotal()}</b> / ${total} 題</p>
     ${picked.map(({ topic, qi }, index) => grammarQuizHtml(topic, qi, index + 1, topic.title)).join("")}
-    <div class="row"><button class="btn primary" data-action="grammar-drill">再來 5 題</button><button class="btn" data-action="home">回首頁</button></div></section>`;
+    <div class="row drill-actions"><button class="btn primary" data-action="grammar-drill">再來 5 題</button><button class="btn" data-action="home">回首頁</button></div></section>`;
   window.scrollTo(0, 0);
 }
 // ---- 每日備考排程 ----
@@ -1573,8 +1595,16 @@ function evePick(d) {
     else if (i === chosen) button.classList.add("is-wrong");
   });
   const result = box.querySelector(".eve-result");
+  box.dataset.outcome = chosen === q.answer ? "right" : "retry";
   result.hidden = false;
-  result.innerHTML = `<p><b>${chosen === q.answer ? "✓ 正確" : `✗ 不對，正解是 ${LETTERS[q.answer]}`}</b></p><div class="explain">${esc(q.explanation ?? "").replace(/\n/g, "<br>")}</div>`;
+  result.setAttribute("role", "status");
+  const group = box.closest("[data-daily-section], #listen-stage .lesson-card");
+  if (group) {
+    const footer = group.querySelector(".practice-end");
+    if (footer) practiceRecap(group, ".eve-q", footer, "這段練習");
+  }
+  result.innerHTML = `<p><b>${chosen === q.answer ? "✓ 正確" : `你選了 ${LETTERS[chosen]} · 正解是 ${LETTERS[q.answer]}`}</b></p><div class="explain">${esc(q.explanation ?? "").replace(/\n/g, "<br>")}</div>`;
+  result.scrollIntoView({ block: "nearest" });
 }
 
 function zhQuestionLine(q) {
@@ -1612,7 +1642,7 @@ function renderUltimate() {
       return group ? eveGroupHtml(group, group.questions.map((q) => q.id)) : "";
     }).join("");
     const tipList = part.tips.map(([en, zh]) => `<li>${esc(en)}<br><span class="zh-line" lang="zh-Hant">${esc(zh)}</span></li>`).join("");
-    return `<section data-daily-section="${index}" class="eve-section" hidden><h2>${esc(part.title)} <span class="muted">· 約 ${part.minutes} 分</span></h2>${EXAM_PREP_UI ? `<p class="notice"><b>${esc(part.direction.en)}</b><br><span lang="zh-Hant">${esc(part.direction.zh)}</span></p><div class="eve-guide"><p><b>Tips</b></p><ul>${tipList}</ul></div>` : ""}${items}</section>`;
+    return `<section data-daily-section="${index}" class="eve-section" hidden><h2>${esc(part.title)} <span class="muted">· 約 ${part.minutes} 分</span></h2>${EXAM_PREP_UI ? `<p class="notice"><b>${esc(part.direction.en)}</b><br><span lang="zh-Hant">${esc(part.direction.zh)}</span></p><div class="eve-guide"><p><b>Tips</b></p><ul>${tipList}</ul></div>` : ""}${items}<div class="practice-end"><button class="btn primary" data-action="daily-continue">${index < blocks.length - 1 ? "練下一段 →" : "回到精選目錄 ↑"}</button></div></section>`;
   }).join("");
   app.innerHTML = `<section class="card"><header class="lesson-cover lc-daily"><p class="section-kicker">DAILY PICK · 約 ${ultimateMinutes()} 分鐘</p><h1>今日精選</h1></header><p class="practice-cue">挑一段聽或讀，先自己選答案，再看中文解析。不計分，隨時可以停。</p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
     ${EXAM_PREP_UI ? `<section class="card eve-tips"><h2>考試當天的 6 個 tips <span class="muted">· 約 3 分</span></h2><ol>${tips}</ol></section>` : ""}
@@ -1694,10 +1724,24 @@ function renderLessons() {
       visited.set(index, stage.firstElementChild);
     }
     const player = stage.querySelector("audio");
+    const card = stage.firstElementChild;
+    if (!card.querySelector(".practice-end")) {
+      const footer = document.createElement("div");
+      footer.className = "practice-end";
+      footer.innerHTML = `<button class="btn primary">${next.disabled ? "回選課清單 ↑" : "練下一課 →"}</button>`;
+      footer.querySelector("button").onclick = () => {
+        if (next.disabled) { focusItem(list); return; }
+        show(index + 1);
+        focusItem(stage.firstElementChild);
+      };
+      card.append(footer);
+    }
     // A card put back on the page missed its own pause event while it was away.
     labelLessonPlay(player);
     player.onended = () => {
-      if (player.isConnected && auto.checked && !next.disabled) show(index + 1, true);
+      if (!player.isConnected) return;
+      if (auto.checked && !next.disabled) show(index + 1, true);
+      else card.querySelector(".lesson-status").textContent = "這段聽完了。試著說出一句重點，再展開逐字稿核對。";
     };
     if (autoplay) player.play().catch(() => {
       player.closest(".lesson-card").querySelector(".lesson-status").textContent = "請按播放鍵，繼續聽下一課。";
@@ -2572,13 +2616,13 @@ function renderResult(entry, showAll = false) {
   ].filter(([, band]) => band).map(([label, band]) => `<article class="score-band"><h3>${label} ${band.level}</h3><p><b>目前強項：</b>${band.strength}</p><p><b>可加強：</b>${band.gap}</p><p><b>下一步：</b>${band.next}</p></article>`).join("");
   app.innerHTML = `
     <h1>測驗結果 ${sectionBadge(entry.section)} ${readingVariantBadge(entry)} ${entry.peeked ? '<span class="tag practice">練習成績</span>' : ''}</h1>
-    <section class="card"><div class="grid">
+    <section class="card result-overview"><div class="grid">
       <div class="stat"><b>${r.answered ? `${Math.round((r.correct / r.answered) * 100)}%` : '—'}</b>已答正確率</div>
       <div class="stat"><b>${r.correct}/${r.answered}</b>已答對／已作答</div>
       <div class="stat"><b>${formatDuration(entry.secUsed)}</b>耗時</div>
       <div class="stat"><b>${r.answered}/${r.total}</b>已作答</div>
     </div>
-    ${estimate}</section>
+    ${estimate}<div class="lesson-paths"><button class="btn" data-action="practice-jump" data-target="result-plan">看練習建議 ↓</button>${groups.length ? '<button class="btn" data-action="practice-jump" data-target="result-explain">查看解析 ↓</button>' : ""}</div></section>
 
     <section class="card"><h2>目標能力正答率</h2><p class="muted">依本次已作答題目呈現的練習統計，僅供練習參考。每項少於 5 題時，結果僅供參考。</p><div class="ability-list">${abilityReport}</div></section>
 
@@ -2590,12 +2634,12 @@ function renderResult(entry, showAll = false) {
 
     ${readingFullReport(entry, qs)}
 
-    <section class="card"><h2>下一次練習建議</h2>
+    <section class="card" id="result-plan"><h2>下一次練習建議</h2>
       ${weak.length ? weak.map((w) => `<div class="skillrow"><div><b>${esc(skillLabel(w.skill))}</b>（${w.c}/${w.t}）<div class="muted">${esc(SKILLS[w.skill]?.tip ?? "")}</div></div><div><button class="btn small" data-action="practice" data-skill="${esc(w.skill)}">練習</button></div></div>`).join("")
         : `<p>${r.answered ? '已答題目前沒有錯題；可繼續練習其他題型。' : '尚未作答，沒有足夠資料建議下一次練習。'}</p>`}
     </section>
 
-    <section class="card"><div class="row" style="justify-content:space-between"><h2>${showAll ? "全部題目解析" : "錯題解析"}</h2>
+    <section class="card" id="result-explain"><div class="row" style="justify-content:space-between"><h2>${showAll ? "全部題目解析" : "錯題解析"}</h2>
       <button class="btn small" data-action="toggle-all" data-id="${entry.id}" data-all="${showAll ? 0 : 1}">${showAll ? "只看錯題" : "顯示全部"}</button></div>
       ${groups.length ? groups.map((g) => reviewGroup(g, entry)).join("") : "<p>沒有錯題。</p>"}
     </section>
@@ -2730,9 +2774,9 @@ function renderIndustryPack(packId) {
     <p class="section-kicker" style="color:var(--area-industry)">INDUSTRY PACK · ${pack.items.length} 筆</p>
     <h1 id="industry-pack-title">${esc(pack.title)}</h1>
     <p class="muted">${esc(pack.blurb)}</p>
-    <h2>搭配詞與商務郵件例句（${pack.items.length} 筆）</h2>
+    <button class="btn" data-action="practice-jump" data-target="pack-test">直接試做挖空自測 ↓</button><h2>搭配詞與商務郵件例句（${pack.items.length} 筆）</h2>
     <ul class="phrase-list">${pack.items.map((item) => `<li><b lang="en">${esc(item[0])}</b> · ${esc(item[1])}<br><span lang="en">${esc(item[2])}</span> <span class="muted">${esc(item[3])}</span></li>`).join("")}</ul>
-    <h2>自測：先猜空格，再點開看答案</h2>
+    <h2 id="pack-test">自測：先猜空格，再點開看答案</h2>
     <p class="muted">重用搭配詞挖空練習：先在心裡補上缺字，再點開核對片語與中文意思。</p>
     ${pack.items.map((item) => `<details class="phrase-quiz"><summary lang="en">${esc(clozeOf(item))}</summary><p><b lang="en">${esc(item[0])}</b> · ${esc(item[1])}</p></details>`).join("")}
     <div class="row">
@@ -2796,6 +2840,14 @@ app.addEventListener("click", async (e) => {
     window.history.replaceState(null, "", location.pathname + location.search);
   }
   switch (d.action) {
+    case "daily-continue": {
+      const menu = app.querySelector("#daily-section");
+      if (menu.selectedIndex + 1 < menu.options.length) {
+        showDailySection(menu.selectedIndex + 1);
+        focusItem(app.querySelector("[data-daily-section]:not([hidden])"));
+      } else focusItem(menu);
+      break;
+    }
     case "practice-jump": {
       const target = document.getElementById(d.target);
       const fold = target?.closest("details");
@@ -2866,6 +2918,13 @@ app.addEventListener("click", async (e) => {
       const reason = task.wrong?.[Number(d.i)];
       feedback.textContent = correct ? `答對了。${task.why}` : `再想想。${reason || task.why}`;
       feedback.className = `business-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+      if (correct) {
+        const taskBox = t.closest(".business-task");
+        taskBox.dataset.solved = "true";
+        const more = app.querySelector(".business-task:not([data-solved])");
+        feedback.append(more ? " 接著試試另一個任務。" : " 兩個任務都答對了。試著不用提示，自己回應一次。");
+      }
+      feedback.scrollIntoView({ block: "nearest" });
       if (!correct && reason) { t.classList.add("is-wrong"); t.setAttribute("aria-disabled", "true"); }
       recordProgress({ unit: businessUnitId(level), lesson: scene.id, item: Number(d.q), seen: true });
       if (correct) {
@@ -3127,13 +3186,25 @@ app.addEventListener("click", async (e) => {
       recordProgress({ unit: "tone", item: toneIndex() });
       break;
     }
-    case "tone-pick": case "tone-next": case "tone-prev": case "tone-reset": case "tone-copy":
+    case "mk-copy": case "tone-copy": {
+      const label = t.textContent;
+      t.disabled = true;
+      try {
+        await navigator.clipboard.writeText(d.phrase);
+        t.textContent = "已複製 ✓";
+      } catch {
+        t.textContent = "請選取句子手動複製";
+      }
+      setTimeout(() => { t.textContent = label; t.disabled = false; }, 2200);
+      break;
+    }
+    case "tone-pick": case "tone-next": case "tone-prev": case "tone-reset": case "tone-resume":
       toneAction(app, d.action, d, t);
-      if (d.action === "tone-pick" || d.action === "tone-next" || d.action === "tone-prev") recordProgress({ unit: "tone", item: toneIndex(), seen: d.action === "tone-pick" });
+      if (d.action === "tone-resume" || d.action === "tone-pick" || d.action === "tone-next" || d.action === "tone-prev") recordProgress({ unit: "tone", item: toneIndex(), seen: d.action === "tone-pick" });
       break;
     case "mk-open": stopTimer(); audio.stop(); renderMeetingKit(app, store, "all"); break;
     case "mk-saved": stopTimer(); audio.stop(); renderMeetingKit(app, store, "saved"); break;
-    case "mk-tab": case "mk-star": case "mk-copy": case "mk-speak": meetingAction(app, store, d.action, d, t); break;
+    case "mk-tab": case "mk-star": case "mk-speak": meetingAction(app, store, d.action, d, t); break;
     case "home-star": {
       const id = t.closest(".mk-preview").dataset.phraseId;
       const saved = toggleSavedPhrase(store, id);
@@ -3277,6 +3348,10 @@ app.addEventListener("click", async (e) => {
       });
       const feedback = box.querySelector(".grammar-feedback");
       if (feedback) feedback.textContent = `${right ? "答對了。" : `答錯了，正確答案是 ${String.fromCharCode(65 + item.answer)}。`}${item.why}`;
+      feedback?.scrollIntoView({ block: "nearest" });
+      box.dataset.outcome = right ? "right" : "retry";
+      const drill = box.closest(".grammar-drill");
+      if (drill) practiceRecap(drill, ".grammar-quiz", drill.querySelector(".drill-actions"), "這輪文法");
       const saved = grammarProgress();
       saved[item.q] = right;
       store.set(KEY_GRAMMAR, saved);

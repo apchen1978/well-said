@@ -113,7 +113,7 @@ function over() {
   const listen = (key, label) => `<button data-line="${key}" data-label="▶ ${label}">▶ ${label}</button>`;
   root.className = "is-over";
   root.innerHTML = `<p class="call-kicker">通話結束 · ${time()}</p>${face(mood[picks.at(-1)])}<h1>${title}</h1><p class="call-brief">${text}</p>
-    <p class="call-note">本次沒有錄音。下方英文是選項對應的示範句，並非你的逐字稿。</p><div class="call-log"><div><b>${first()}</b><p lang="en">${call.opening[0]}</p><p>${call.opening[1]}</p>${listen("open", "聽這句")}</div>
+    <p class="call-review-tip">${picks.every(pick => pick === "hold") ? "試著不看示範，說一次你會怎麼回應買家。" : `先看第 ${picks.findIndex(pick => pick !== "hold")+1} 輪的「可以改說」，再用自己的話回應一次。`}</p><p class="call-note">本次沒有錄音。下方英文是選項對應的示範句，並非你的逐字稿。</p><div class="call-log"><div><b>${first()}</b><p lang="en">${call.opening[0]}</p><p>${call.opening[1]}</p>${listen("open", "聽這句")}</div>
     ${call.rounds.map((round, r) => {
       const chosen = round.find(o => o[0] === picks[r]), best = round.find(o => o[0] === "hold"), held = chosen === best;
       return `<div class="is-mine"><b>策略示範句 · ${tag[picks[r]]}</b><p lang="en">${chosen[2]}</p><p>${chosen[5]}</p>

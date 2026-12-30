@@ -84,6 +84,7 @@ export default async function practiceFlow(page,base,width,snapshot=async()=>{})
   const quiz=at(".lesson-card .eve-opt").first();
   if(await quiz.count()){
     await quiz.click();
+    await at(".lesson-card .practice-recap").waitFor();
     await page.click("#listen-next");await page.click("#listen-prev");
     check(await quiz.isDisabled(),"forgot quiz answer");
   }
@@ -120,6 +121,23 @@ export default async function practiceFlow(page,base,width,snapshot=async()=>{})
       await fit(id);
     }
   }
+  await page.goto(home,{waitUntil:"domcontentloaded"});
+  await open('[data-action="grammar-ref"]');
+  await open('[data-action="grammar-drill"]');
+  const drills=at(".grammar-drill .grammar-quiz");
+  await drills.first().locator("button").first().click();
+  await drills.first().locator("button").last().click();
+  check((await at(".practice-recap").innerText()).includes("已答 1 / 5"),"changed answer must not count twice");
+  await at(".practice-recap button").click();
+  check(await drills.nth(1).evaluate(el=>el===document.activeElement),"first unanswered question");
+  await page.goto(home,{waitUntil:"domcontentloaded"});
+  await open('[data-action="sw-item"]');
+  const draft=at("#sw-text");
+  await draft.fill("Could we move it to Friday?");
+  await at(".sw-checklist input").first().check();
+  check((await at("#sw-reflect").innerText()).includes("已勾選 1"),"self-check count");
+  await at('[data-target="sw-text"]').click();
+  check(await draft.evaluate(el=>el===document.activeElement && el.value.includes("Friday")),"return to draft");
   check(!errors.length,errors.join(", "));
   return {routes:6,lessons:ids.size,max,blocks,dailyMax};
 }

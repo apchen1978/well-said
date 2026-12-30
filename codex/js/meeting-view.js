@@ -128,19 +128,15 @@ export function meetingAction(app, store, action, data, btn) {
     return;
   }
   if (action === "mk-star" && data.id) {
+    const top = window.scrollY;
     toggleSavedPhrase(store, data.id);
     renderMeetingKit(app, store);
+    const star = [...app.querySelectorAll(".mk-star")].find(el => el.dataset.id === data.id);
+    window.scrollTo(0, top);
+    (star ?? app.querySelector(".mk-tab.is-active"))?.focus({ preventScroll: !!star });
     return;
   }
-  if (action === "mk-copy" && data.phrase) {
-    navigator.clipboard?.writeText(data.phrase).catch(() => {});
-    if (btn) {
-      const prev = btn.textContent;
-      btn.textContent = "已複製 ✓";
-      setTimeout(() => { btn.textContent = prev; }, 1600);
-    }
-    return;
-  }
+
   if (action === "mk-speak" && data.phrase) {
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
