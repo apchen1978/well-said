@@ -21,7 +21,7 @@ import { dueTalks, talkCardHtml } from "./conversation-review.js";
 import { weekRecap, recapHtml, rangeLabel, saveRecapImage } from "./course-recap.js";
 import { mgReason, mgHtml, animateMg } from "./course-mg.js";
 import { backbarHtml } from "./backbar.js";
-import { depthFor, clipFor, recallHtml, demoHtml, contrastHtml, changeHtml, nextStepHtml } from "./lesson-depth.js";
+import { depthFor, clipFor, recallHtml, beforeHtml, useHtml, demoHtml, contrastHtml, changeHtml, nextStepHtml } from "./lesson-depth.js";
 import { ARTICLE_PRACTICE, SCENE_READING, WARMUP_READING, linkHtml } from "./reading-links.js";
 import { WARMUPS, INTROS, INTRO_FIELDS, loadIntro, saveIntro, fillParts, fillText, fillZh } from "./biz-warmup.js";
 
@@ -452,6 +452,7 @@ function startLesson(app, track, levels, lesson) {
   }
   lessonState = { app, track, levels, lesson, phase: "learn", i: 0, answers: [], results: [], quiz: null, zh: false, startedAt: Date.now(), timed: false };
   if (lesson.kind === "reading") lessonState.phase = "read";
+  if (depthFor(lesson.id)?.cards) lessonState.phase = "intro";
   if (lesson.practice) { lessonState.phase = "quiz"; lessonState.quiz = lesson.quiz ?? buildCardQuiz(lesson, track.id); }
   renderLesson();
 }
@@ -531,6 +532,30 @@ function renderCards() {
   const st = lessonState;
   const { lesson } = st;
   const n = lesson.items.length;
+  const depth = depthFor(lesson.id);
+  if (st.phase === "intro") {
+    st.app.innerHTML = lessonFrame(`${recallHtml(depth, depthSay)}
+      <div class="cx-nav"><button type="button" class="cx-btn" data-action="course-quiz">直接小測</button><button type="button" class="cx-btn cx-primary" data-action="course-cards">開始學 ${n} 個 →</button></div>`, { step: "先自己說", total: n * 2, done: 0 });
+    return;
+  }
+  if (st.phase === "compare") {
+    // One thing open at a time: the short talk if there is one, otherwise the comparison.
+    st.app.innerHTML = lessonFrame(`${demoHtml(depth, depthSay)}${contrastHtml({ ...depth, fold: Boolean(depth.demo) }, depthSay)}
+      <div class="cx-nav"><button type="button" class="cx-btn" data-action="course-cards-back">← 回字卡</button><button type="button" class="cx-btn cx-primary" data-action="course-quiz">開始小測 →</button></div>`, { step: "分清楚用法", total: n * 2, done: n });
+    return;
+  }
+  const use = depth?.cards?.[lesson.items[st.i]?.term];
+  if (st.phase === "learn" && use && !st.open?.has(st.i)) {
+    // Try to remember it first: the situation and the Chinese, then the English.
+    const item = lesson.items[st.i];
+    const word = item.term.replace(/[.!?]+$/, "");
+    st.app.innerHTML = lessonFrame(`<article class="cx-question depth-front"><p class="cx-count">${st.i + 1} / ${n} · 英文怎麼說？</p>
+        <h2 class="cx-prompt cx-prompt-zh">${esc(item.meaning)}</h2><p class="depth-cue">${esc(use.cue)}</p>
+        <details><summary>給我提示</summary><p>${word.includes(" ") ? `${word.split(" ").length} 個字，第一個字是 <b lang="en">${esc(word.split(" ")[0])}</b>` : `${word.length} 個字母，第一個字母是 <b lang="en">${esc(word[0])}</b>`}</p></details>
+      </article>
+      <div class="cx-nav"><button type="button" class="cx-btn" data-action="course-prev" ${st.i === 0 ? "disabled" : ""}>← 上一個</button><button type="button" class="cx-btn cx-primary" data-action="course-open-card">想好了，看英文</button></div>`, { step: `① 學習 · ${st.i + 1}/${n}`, total: n * 2, done: st.i });
+    return;
+  }
   if (st.phase === "learn") {
     const item = lesson.items[st.i];
     const inner = `<article class="cx-word-card" aria-live="polite">
@@ -542,10 +567,10 @@ function renderCards() {
         ${item.articleSense ? `<p class="cx-note"><span>在文章裡收藏的意思</span></p>` : ""}
         ${item.note ? `<p class="cx-note"><span>也可以說</span> <b lang="en">${esc(item.note)}</b></p>` : ""}
         ${item.example ? `<blockquote class="cx-example"><p lang="en">${esc(item.example)}</p>${item.exampleZh ? `<p class="cx-zh">${esc(item.exampleZh)}</p>` : ""}</blockquote>` : ""}
-        ${speakButtons(item)}</div>
+        ${speakButtons(item)}${use ? useHtml(use, depthSay) : ""}</div>
       </article>
       <div class="cx-nav"><button type="button" class="cx-btn" data-action="course-prev" ${st.i === 0 ? "disabled" : ""}>← 上一個</button>
-        ${st.i < n - 1 ? `<button type="button" class="cx-btn cx-primary" data-action="course-next">下一個 →</button>` : `<button type="button" class="cx-btn cx-primary" data-action="course-quiz">學完了，開始小測 →</button>`}</div>`;
+        ${st.i < n - 1 ? `<button type="button" class="cx-btn cx-primary" data-action="course-next">下一個 →</button>` : depth?.cards ? `<button type="button" class="cx-btn cx-primary" data-action="course-compare">分清楚用法 →</button>` : `<button type="button" class="cx-btn cx-primary" data-action="course-quiz">學完了，開始小測 →</button>`}</div>`;
     st.app.innerHTML = lessonFrame(inner, { step: `① 學習 · ${st.i + 1}/${n}`, total: n * 2, done: st.i + 1 });
     return;
   }
@@ -597,20 +622,69 @@ function renderQuestion(stepLabel, totalSteps, offset) {
   if (kind === "spell" && !answered) st.app.querySelector("#cx-spell-input")?.focus({ preventScroll: true });
   if (kind === "listen" && !answered && !st.autoplayed?.[st.i]) {
     st.autoplayed = { ...(st.autoplayed ?? {}), [st.i]: true };
-    audio.stop();
-    audio.playScript([{ speaker: "N", text: q.item.term.replace(/\.\.\.|…/g, "") }], { locale: "en-US" });
+    sayLine(q.item.term.replace(/\.\.\.|…/g, ""), null, { own: true });
   }
 }
 
 const depthSay = (text) => `<button type="button" class="cx-btn cx-ghost cx-sm depth-say" data-action="course-clip" data-text="${esc(text)}" aria-label="聽這句：${esc(text)}">▶ 聽</button>`;
 
-// The recording first; the device voice only if the file cannot be played.
-async function playClip(text) {
-  const clip = clipFor(text);
+// Plays a line and turns its button into Stop; pressing it again stops. The recording comes first and
+// the device voice only if the file cannot be played. A learner who chose their own device voice, or a
+// slower speed, keeps them for the lesson's words and examples.
+let saying = null;
+function quietButton() {
+  if (!saying) return;
+  saying.button.innerHTML = saying.label;
+  saying.button.removeAttribute("aria-pressed");
+  saying = null;
+}
+async function sayLine(text, button = null, { own = false } = {}) {
+  const again = button && saying?.button === button;
+  quietButton();
+  take?.pauseTake();
   audio.stop();
-  if (clip && await audio.playFile(clip, 1)) return;
-  if (clip && !audio.shouldFallbackFromRecording(audio.lastErrorCode())) return;
-  if (canSpeak()) audio.playScript([{ speaker: "N", text }], { locale: "en-US" });
+  if (again) return;
+  button?.parentElement?.querySelector(":scope > .depth-fail")?.remove();
+  const mine = button ? (saying = { button, label: button.innerHTML }) : null;
+  if (button) { button.innerHTML = button.matches(".cx-mini, .cx-listen-btn") ? "■" : "■ 停止"; button.setAttribute("aria-pressed", "true"); }
+  const clip = own && audio.getPref("N") ? null : clipFor(text);
+  let done = Boolean(clip) && await audio.playFile(clip, own ? audio.getRate() : 1);
+  let code = audio.lastErrorCode();
+  if (!done && (!clip || audio.shouldFallbackFromRecording(code)) && (!mine || saying === mine)) {
+    done = canSpeak() && await audio.playScript([{ speaker: "N", text }], { locale: "en-US" });
+    code = canSpeak() ? audio.lastErrorCode() : "unsupported";
+  }
+  if (!mine || saying !== mine) return;
+  quietButton();
+  if (!done && code !== "canceled" && button.isConnected) button.insertAdjacentHTML("afterend", `<span class="depth-fail" role="status">這句暫時播不出來，請檢查連線後再按一次。</span>`);
+}
+
+// Optional recording for a line said aloud. The recorder loads on the first tap and is cleared on leaving.
+let take = null;
+let takeHost = null;
+async function openTake(host) {
+  audio.stop(); quietButton();
+  take = await import("./conversation-take.js");
+  if (!host.isConnected) return;
+  takeHost = host;
+  host.innerHTML = take.takeHtml();
+  host.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-take]");
+    if (!button) return;
+    audio.stop(); quietButton();
+    take.onTakeClick(button, () => ({ url: clipFor(host.dataset.model), rate: 1 }));
+  });
+  host.querySelector("[data-take]")?.focus();
+}
+const leaveTake = () => { if (takeHost && !takeHost.isConnected) { takeHost = null; take.dropTake(); } };
+globalThis.addEventListener?.("click", () => setTimeout(leaveTake));
+globalThis.addEventListener?.("popstate", () => setTimeout(leaveTake));
+globalThis.addEventListener?.("pagehide", () => { if (takeHost) take.dropTake(); });
+
+// The text stays folded in a reading review: remember first, then check.
+function againPassageHtml(st) {
+  const docs = st.lesson.kind === "reading" ? readingGroups.find((g) => g.id === st.lesson.groupId)?.passage.docs ?? [] : [];
+  return docs.length ? `<details class="depth depth-fold"><summary>說好了，回去看原文</summary>${docs.map((doc) => `<article class="cx-doc"><p class="cx-doc-label">${esc(doc.label)}</p><div class="cx-doc-text" lang="en">${passageHtml(doc.text)}</div></article>`).join("")}</details>` : "";
 }
 
 // The next-day review of a deeper lesson: recall first, the material folded below. No score, no new place.
@@ -619,7 +693,7 @@ function renderAgain(said = false) {
   const depth = depthFor(st.lesson.id);
   const inner = said
     ? `<article class="cx-done"><h2 class="cx-h2" tabindex="-1">這一題複習完了</h2><p class="cx-takeaway">原本在學的課沒有變動，可以回首頁接著學。</p><div class="cx-done-actions"><button type="button" class="cx-btn cx-primary" data-action="course-home">回首頁</button></div></article>`
-    : `${recallHtml(depth, depthSay)}${demoHtml(depth, depthSay)}${contrastHtml(depth, depthSay)}${changeHtml(depth, depthSay)}
+    : `${recallHtml(depth, depthSay)}${againPassageHtml(st)}${demoHtml(depth, depthSay)}${contrastHtml(depth, depthSay)}${changeHtml(depth, depthSay)}
       <div class="cx-nav"><span></span><button type="button" class="cx-btn cx-primary" data-action="course-again-done">我說出來了，完成複習</button></div>`;
   st.app.innerHTML = lessonFrame(inner, { step: "再說一次", total: 1, done: said ? 1 : 0 });
   if (said) st.app.querySelector(".cx-done h2")?.focus();
@@ -704,7 +778,8 @@ function renderReading() {
     return `<button type="button" class="cx-option ${cls}" data-action="course-answer" data-index="${oi}" ${answered ? "disabled" : ""}><span class="cx-option-key">${"ABCD"[oi]}</span><span lang="en">${esc(opt)}</span></button>`;
   }).join("");
   const right = answered && picked === q.answer;
-  const inner = `<div class="cx-reader">
+  const before = depthFor(st.lesson.id)?.before ? beforeHtml(depthFor(st.lesson.id)) : "";
+  const inner = `${before}<div class="cx-reader">
       <div class="cx-passage"><div class="cx-passage-bar"><span class="cx-article-meta">${levelDots(m.level)}<b>${m.label}</b><span>${group.passage.docs.length} 份文件 · 約 ${m.words} 字 · 讀約 ${m.readMinutes} 分鐘</span></span><span class="cx-bar-actions">${zh ? `<button type="button" class="cx-btn cx-ghost cx-sm" data-action="course-zh" aria-pressed="${st.zh}">${st.zh ? "隱藏中文" : "中文對照"}</button>` : ""}<button type="button" class="cx-btn cx-ghost cx-sm cx-jump" data-action="course-jump">看題目 ↓</button></span></div>${docs}</div>
       <div class="cx-qpanel"><article class="cx-question"><p class="cx-count">第 ${st.i + 1} 題，共 ${st.quiz.length} 題</p><h2 class="cx-prompt cx-prompt-sm" lang="en">${esc(q.prompt)}</h2>
         <div class="cx-options">${options}</div>
@@ -737,7 +812,7 @@ function renderDone() {
   const next = st.lesson.practice ? null : nextLesson(st.levels, st.lesson.id);
   const missed = st.quiz ? st.quiz.map((q, i) => ({ q, i })).filter(({ q, i }) => !rightAt(q, i)) : [];
   const stars = score >= 0.9 ? 3 : score >= 0.6 ? 2 : 1;
-  const grammarNote = st.track.id === "grammar" && st.quiz?.length ? `<p class="cx-srs-note">${missed.length ? `答錯的 ${missed.length} 題明天會出現在文法的「今日複習」。` : st.lesson.practice ? "這輪都答對了，下次會隔久一點再確認。" : "全部答對，這課的題目不用排進複習。"}</p>` : "";
+  const grammarNote = st.track.id === "grammar" && st.quiz?.length ? `<p class="cx-srs-note">${missed.length ? `答錯的 ${missed.length} 題明天會出現在文法的「今日複習」。` : st.lesson.practice ? "這輪都答對了，下次會隔久一點再確認。" : depthFor(st.lesson.id)?.again ? "選擇題全部答對，不用再排進複習。" : "全部答對，這課的題目不用排進複習。"}</p>` : "";
   const srsNote = grammarNote || (SRS_TRACKS.has(st.track.id) && st.quiz ? `<p class="cx-srs-note">${missed.length ? `答錯的 ${missed.length} 個明天會再出現在「今日複習」；` : ""}答對的會隔幾天再複習一次，越熟間隔越長。</p>` : "");
   const missedRow = ({ q }) => q.item
     ? `<li><span class="cx-missed-text"><b lang="en">${esc(q.item.term)}</b><span>${esc(q.item.meaning)}</span></span>${saveButton(st.track.id, q.item.term)}</li>`
@@ -761,6 +836,7 @@ function renderDone() {
       <p class="cx-takeaway">${revisit ? `回看 ${missed.length} 題 · ${tip ?? "看完解析，試著再答一次。"}` : total ? "這輪全答對了。選一句剛學的英文，換成自己的情境說一次。" : "挑一句今天用得到的英文，試著不看提示說一遍。"}</p>
       <div class="cx-done-actions">${revisit ? retry + forward : forward + retry}
         <button type="button" class="cx-btn cx-ghost" data-action="course-go" data-hash="#learn/${st.track.id}">回${esc(st.track.title)}課程</button></div>
+      ${depthFor(st.lesson.id)?.before ? recallHtml(depthFor(st.lesson.id), depthSay, { title: "不看信，說說看", goal: false }) + contrastHtml(depthFor(st.lesson.id), depthSay) : ""}
       ${depthFor(st.lesson.id) ? changeHtml(depthFor(st.lesson.id), depthSay) + nextStepHtml(depthFor(st.lesson.id), depthSay, offersAgain(loadProgress()[st.lesson.id], Date.now() + 86400000)) : ""}
       ${goalNoteHtml()}
       ${mgHtml(st.mg)}
@@ -871,6 +947,7 @@ function readingSummaryHtml(st) {
 }
 
 // ---------- actions ----------
+const MOVES = new Set(["course-next", "course-prev", "course-quiz", "course-next-q", "course-prev-q", "course-finish", "course-retry", "course-cards", "course-open-card", "course-compare", "course-cards-back"]);
 export function courseAction(t, d, app) {
   const st = lessonState;
   switch (d.action) {
@@ -931,11 +1008,9 @@ export function courseAction(t, d, app) {
       return true;
     }
     case "course-exit": go(`#learn/${st?.track.id ?? ""}`); return true;
-    case "course-clip": playClip(d.text); return true;
-    case "course-say":
-      audio.stop();
-      audio.playScript([{ speaker: "N", text: d.text }], { locale: "en-US" });
-      return true;
+    case "course-clip": sayLine(d.text, t); return true;
+    case "course-say": sayLine(d.text, t, { own: true }); return true;
+    case "course-take": openTake(t.closest(".depth-take")); return true;
     case "course-word": {
       const seg = segment(d.term).find((x) => x.entry);
       // The article may use the word in another sense than its card: show that meaning, without the card's example.
@@ -961,7 +1036,17 @@ export function courseAction(t, d, app) {
     }
   }
   if (!st) return true;
+  // Moving on stops the line that is still playing.
+  if (MOVES.has(d.action)) { quietButton(); audio.stop(); }
   switch (d.action) {
+    case "course-cards": st.phase = "learn"; st.i = 0; renderLesson(); break;
+    case "course-open-card":
+      (st.open ??= new Set()).add(st.i);
+      renderLesson();
+      { const word = st.app.querySelector(".cx-term"); if (word) { word.tabIndex = -1; word.focus({ preventScroll: true }); } }
+      break;
+    case "course-compare": st.phase = "compare"; renderLesson(); break;
+    case "course-cards-back": st.phase = "learn"; st.i = st.lesson.items.length - 1; (st.open ??= new Set()).add(st.i); renderLesson(); break;
     case "course-next": st.i = Math.min(st.i + 1, st.lesson.items.length - 1); renderLesson(); break;
     case "course-prev": st.i = Math.max(st.i - 1, 0); renderLesson(); break;
     case "course-quiz":
@@ -1024,7 +1109,7 @@ export function courseAction(t, d, app) {
       feedback.scrollIntoView({ block: "center" });
     }
   }
-  if (["course-next", "course-prev", "course-quiz", "course-next-q", "course-prev-q", "course-finish", "course-retry"].includes(d.action)) {
+  if (MOVES.has(d.action)) {
     const readingQuestion = st.lesson.kind === "reading" && st.phase !== "done" && ["course-next-q", "course-prev-q"].includes(d.action);
     const heading = st.app.querySelector(readingQuestion ? ".cx-qpanel" : ".cx-lesson-head");
     heading?.scrollIntoView({ block: "start" });

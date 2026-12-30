@@ -13,6 +13,8 @@ import sys
 
 # The shared voice script has a committed .pyc; do not rewrite it.
 sys.dont_write_bytecode = True
+# A Windows console cannot print every character in the lessons (café).
+sys.stdout.reconfigure(encoding="utf-8")
 
 spec = importlib.util.spec_from_file_location("voice", Path(__file__).with_name("generate-conversation-audio.py"))
 voice = importlib.util.module_from_spec(spec)
@@ -20,16 +22,16 @@ spec.loader.exec_module(voice)
 
 FOLDER = voice.ROOT / "codex" / "audio" / "depth-v1"
 # Lesson id to short file prefix and accent. The speaker is the learner (M) unless named.
-LESSONS = {"coffee": ("coffee", "en-GB"), "biz.intermediate.quote": ("quote", "en-US")}
+LESSONS = {
+    "coffee": ("coffee", "en-GB"), "biz.intermediate.quote": ("quote", "en-US"),
+    "vocab.beginner.1.1": ("family", "en-US"), "vocab.intermediate.3.2": ("approval", "en-US"),
+    "phrase.beginner.1.1": ("greet", "en-US"), "phrase.intermediate.1.2": ("follow", "en-US"),
+    "grammar.beginner.1.1": ("be", "en-US"), "grammar.intermediate.1.1": ("future", "en-US"),
+    "reading.g-not-p7-12": ("workshop", "en-US"), "reading.g-biz-d07": ("fabric", "en-US"),
+}
 
 async def main():
-    source = """
-    const {DEPTH} = await import('./codex/js/lesson-depth.js');
-    const lines = d => [d.recall.en, ...(d.demo?.lines ?? []).map(([who,en]) => [who === '你' ? 'M' : 'W', en]),
-      ...d.contrast.rows.map(r => r[1]), d.contrast.more[1], d.change.en, ...(d.takeaway ? [d.takeaway] : [])];
-    console.log(JSON.stringify(Object.entries(DEPTH).map(([id,d]) => [id, lines(d).map(x => Array.isArray(x) ? x : ['M', x])])));
-    """
-    plan = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", source], cwd=voice.ROOT))
+    plan = json.loads(subprocess.check_output(["node", "scripts/lesson-depth-lines.mjs"], cwd=voice.ROOT))
     voice.CACHE.mkdir(exist_ok=True, parents=True)
     FOLDER.mkdir(exist_ok=True, parents=True)
     clips = {}
