@@ -174,6 +174,7 @@ export const cities = [
   { lesson:"lisbon", slug:"lisbon", locale:"en-US", name:"里斯本", en:"Lisbon", art:"life-lisbon", topics:["nata","azulejo","forno"], preview:"搭上黃色電車，到阿爾法瑪的老餅店試吃蛋塔，找出那隻朝家飛的燕子。", alt:"黃色電車停在里斯本的坡道上，阿澤向銀髮畫師 Teresa 問路。她捧著一塊畫了燕子的藍白彩磚。", intro:"黃色電車靠站了。旁邊的老太太手上，捧著一隻用鈷藍畫成的燕子。" },
   { lesson:"istanbul",slug:"istanbul",locale:"en-US",name:"伊斯坦堡",en:"Istanbul",art:"life-istanbul",topics:["lokum","mosaic","lanterns"],preview:"一杯認錯人的紅茶，帶你走進香料市場、彩燈工坊與旅館。",alt:"伊斯坦堡渡輪上，戴著耳機的若晴望向 Emir。兩杯紅茶映著晨光，海鷗飛過遠處的圓頂。",intro:"靠窗的位置空著。桌上的兩杯茶，卻有一杯還沒有人碰。" },
   { lesson:"nola", slug:"new-orleans", locale:"en-US", name:"紐奧良", en:"New Orleans", art:"life-nola", topics:["beignets","linocut","rainplan"], preview:"從聖查爾斯大道的電車站到法國區的版畫攤，一把黃傘把兩個陌生人帶到同一張桌子前。", alt:"紐奧良的綠色電車進站，阿元護著畫筒，在 Del 的黃傘下躲雨。", intro:"電車鈴響了。有人把傘往你這邊挪了一半。" },
+  { lesson:"cdmx", slug:"mexico-city", locale:"en-US", name:"墨西哥城", en:"Mexico City", art:"life-cdmx", topics:["fresco","dahlia","pilotorder"], preview:"早餐攤上的一朵紅花，把台灣選品人阿維帶到美術宮和手工藝市集。到了傍晚，他得替店裡談一筆小量試單。", alt:"墨西哥城美術宮的橘色圓頂前，阿維和設計師 Luz 在紫色花枝下吃早餐。", intro:"綠醬才剛上桌，Luz 就說，今天要找的其實是紅色。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1030,6 +1031,49 @@ lessons.push(
         ["Right by our table. I’ll tie it to the railing so it won’t blow away.","就在桌子旁邊。我會把傘綁在欄杆上，免得吹走。","W"],
       ],"landmark 也可以是約好辨認的物件。指示牌尚待同意，別先告訴客人已經立好。","告訴客人到雨棚下找黃傘。","Look for the yellow umbrella under the awning."),
     ],"Are you in? 是在問你是否參加。先確認共用的條件，再和搭檔決定。","主辦人要你立即決定。先請她保留桌子五分鐘，讓你和搭檔討論。","Could you hold the table for five minutes while I check with my partner?"),
+);
+
+const makers = {M:"你 · Wei", W:"Luz · 織品設計師"};
+lessons.push(
+  {...localLesson("cdmx","cafe","Alameda Central","綠的真的比較不辣嗎？","你是來選家飾的阿維。Luz 約你在阿拉梅達中央公園旁吃 chilaquiles。酥脆玉米片淋上醬汁，一旁還有一碗紅醬。",[
+    ["Is the green sauce milder than the red one?","綠醬比紅醬不辣嗎？"],
+    ["Not today. Try a drop of each before you decide.","今天可不是。各試一滴再決定吧。"],
+    ["Could I have the sauce on the side?","可以把醬另外放嗎？"],
+    ["Good call. See that red flower on my bag? Let’s see if you can spot it again today.","這樣好。看到我袋子上的紅花了嗎？看看今天還能不能找到它。"],
+  ],"milder 是比較不辣。on the side 是請店家把醬分開放，跟少放一點不一樣。","想試兩種醬，又怕玉米片泡軟。請店家把兩種醬都分開放。","Could I get both sauces on the side?"),cast:makers},
+  {...localLesson("fresco","friends","Palacio de Bellas Artes","別急著告訴我答案","美術宮裡，Luz 停在一幅描繪市集的壁畫前。你先注意到一雙手，才發現手裡有朵紅花。",[
+    ["What caught your eye first?","你第一眼注意到什麼？"],
+    ["The woman near the edge. What do you think she’s holding?","邊上那個女人。你覺得她手裡拿著什麼？"],
+    ["It looks like the flower on your bag. Is it a dahlia?","很像你袋子上的花。是大理花嗎？"],
+    ["That’s what I see, too. My grandmother used to stitch them on everything.","我看也像。以前我外婆什麼都愛繡上大理花。"],
+  ],"What caught your eye? 問的是什麼吸引了對方的目光。看不清楚時，用 It looks like… 留下討論空間。","同行的朋友在展廳裡看了很久。問問哪幅畫吸引了她。","Which painting caught your eye?"),cast:makers},
+  {...localLesson("dahlia","travel","La Ciudadela","可以拍下這朵花嗎？","走進 La Ciudadela 手工藝市集，阿維找到一只繡著紅色大理花的抱枕套。他想讓台北的合夥人看看針腳。",[
+    ["Would it be okay to take a close-up of the stitching?","可以近拍這些針腳嗎？"],
+    ["Who would the photo be for?","照片是給誰看的？"],
+    ["Just my business partner in Taipei. I won’t post it anywhere.","只給我在台北的合夥人看。我不會公開貼出來。"],
+    ["That’s fine. Let me turn it over. My grandmother always checked the back first.","那可以。我翻過來給你看。外婆總是先看背面。"],
+  ],"a close-up 是特寫。先說明照片要給誰看。對方同意私下分享，並不等於可以用來做廣告。","你想把剛拍的照片放上店裡的網站，重新問一次授權。","May we use this photo on our store’s website?"),cast:makers},
+  discussion("pilotorder","Luz’s Studio","十二件，算一張訂單嗎？","夕陽照進工作室。Luz 的夥伴 Inés 管排程，台北團隊還沒核准採購。保留刺繡細節、樣品費與出貨時間，先釐清哪件事？",
+    {...makers,W2:"Inés · 工作室夥伴"},[
+      ["I can fit twelve cushion covers into our schedule. Should I book the slot?","排程還能做十二件抱枕套。要我把時段訂下來嗎？","W2"],
+      ["Each flower is stitched by hand. No two will look exactly alike.","每朵花都是手繡的。沒有兩朵會一模一樣。","W"],
+    ],[
+      reply("pilotorder-range","先看手工差異",[
+        ["Before we commit, could you show us how much the flowers might vary?","決定之前，可以讓我們看看花樣的差異範圍嗎？","M"],
+        ["Here are two. Look at the petals along the edge.","這裡有兩件。你看邊緣的花瓣。","W"],
+        ["I can send photos of both for your team to review.","我可以寄兩件的照片讓你們團隊評估。","W2"],
+      ],"vary 指有差異。拿實例向團隊確認可接受的範圍，不要求手繡品完全一致。","請對方先以照片呈現可接受的差異範圍。","Could you show the range in photos before we decide?"),
+      reply("pilotorder-cost","問清樣品費",[
+        ["Could you quote one sample and shipping separately before we decide?","我們決定前，可以分開報一件樣品的價格和運費嗎？","M"],
+        ["Of course. The sample fee would only be credited on an order of twenty or more.","可以。訂二十件以上才能折抵樣品費。","W2"],
+        ["So a trial order of twelve wouldn’t qualify.","所以十二件的試單不符合折抵條件。","W"],
+      ],"quote 是請對方報價，還沒請她製作。折抵門檻是二十件，試算十二件時，別先扣掉樣品費。","回覆你在等團隊核准，不要先做樣品。","Please wait for our approval before making the sample."),
+      reply("pilotorder-time","先問排程期限",[
+        ["How long can you hold the slot without a commitment from us?","在我們還沒承諾下單的情況下，可以保留時段多久？","M"],
+        ["Until noon tomorrow, local time. After that, I’ll need to check again.","當地時間明天中午以前。之後就要重新查了。","W2"],
+        ["And that’s a window to decide, not a shipping date.","那是留給你們決定的時間，不是出貨日。","W"],
+      ],"hold the slot 是暫留時段。要分清保留期限、出貨時間和到貨日期。","告訴合夥人，出貨日還沒確認。","We have until noon to decide, but the ship date is still open."),
+    ],"book the slot 可能讓人開始排產。尚未核准時先釐清條件，別說 Go ahead。","請對方先提供十二件的書面報價，不要先排產。","Could you send a written quote for twelve without booking the slot?"),
 );
 
 export function cityOf(id) {

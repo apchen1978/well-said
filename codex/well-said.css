@@ -998,3 +998,100 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
 .depth-take .key-voice{width:100%;background:var(--ws-wash);border-color:var(--ws-accent)}
 .depth-take .rehearsal-row{display:flex;gap:10px;align-items:center}
 .depth-take .rehearsal-row .key-voice{flex:1;width:auto}
+
+/* Daybook — shared home navigation; a single live instance of each practice control. */
+#app > .day-off, #app .day-page[hidden], #app [data-install][hidden] {display:none!important}
+#app:has(.day-tabs) {padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+#app .day-tabs {
+  position:fixed;inset:auto 0 max(14px,env(safe-area-inset-bottom));margin:auto;
+  width:min(570px,calc(100% - 24px));max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  padding:5px 7px;gap:0;overflow:visible;box-sizing:border-box;z-index:45;
+  background:var(--ws-panel);box-shadow:0 8px 36px #102c4030,0 1px 4px #102c4012;
+  border:1px solid var(--ws-rule);border-radius:26px
+}
+#app .day-tabs a {
+  color:var(--ws-muted);font:600 .88rem/1.35 var(--ws-ui);display:flex;
+  align-items:center;justify-content:center;flex-direction:column;gap:3px;min-height:55px;
+  text-decoration:none;border-radius:19px
+}
+.day-tabs svg {width:21px;height:21px}
+.day-tabs a span {display:grid;place-items:center}
+#app .day-tabs [aria-current] {color:var(--ws-accent);background:var(--ws-wash)}
+#app .day-tabs [data-space=speak] span {
+  width:46px;height:46px;border-radius:50%;margin-top:-20px;
+  background:#f4cc86;color:#17384b;border:4px solid var(--ws-panel);box-sizing:content-box
+}
+#app .day-tabs [data-space=speak] svg {width:25px;height:25px}
+#app .day-tabs [data-space=speak][aria-current] span {background:#0c605b;color:#fff3d5}
+#app :is(.day-tabs,.day-page,.day-today) :is(a,button,summary):focus-visible {outline:3px solid var(--ws-focus);outline-offset:2px}
+#app .day-summary,#app .day-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:24px 0 12px;color:var(--ws-ink)}
+#app .day-summary strong,#app .day-heading h2 {margin:0;font:700 clamp(1.2rem,2vw,1.6rem)/1.4 var(--ws-book)}
+.day-rail,.day-links {display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.day-links {grid-template-columns:repeat(2,minmax(0,1fr))}
+#app :is(.day-rail,.day-links)>*,#app .day-heading button {
+  border-radius:13px;min-height:47px;padding:10px 8px;box-sizing:border-box;
+  background:var(--ws-panel);border:1px solid var(--ws-edge);color:var(--ws-accent);
+  font:600 1rem/1.45 var(--ws-ui);cursor:pointer;text-decoration:none;display:flex;justify-content:center;align-items:center;gap:6px
+}
+#app .day-rail {margin-bottom:18px}
+#app .day-links>* {justify-content:space-between;padding:14px;flex-wrap:wrap;text-align:left}
+#app .day-cover {
+  display:grid;grid-template-columns:1fr 1.12fr;border-radius:22px;overflow:hidden;color:#fffaf0;
+  background:#14354a;margin:8px 0 22px;isolation:isolate
+}
+#app .day-cover img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;grid-area:1/2}
+#app .day-cover>div {padding:clamp(24px,4vw,48px);align-self:center}
+#app .day-cover small {color:#ffda98;font:650 .8rem/1.5 var(--ws-ui);letter-spacing:.11em}
+#app .day-cover h1 {font:700 clamp(1.8rem,3.5vw,2.8rem)/1.3 var(--ws-book);color:inherit;margin:10px 0;text-wrap:balance}
+#app .day-cover p {font:400 1.04rem/1.72 var(--ws-ui);margin:0;color:#dfedea;max-width:32em}
+#app .day-cover :is(button,a) {
+  display:inline-flex;align-items:center;margin-top:20px;border:none;border-radius:13px;
+  min-height:49px;background:#ffda98;color:#123548;font:650 1rem/1.4 var(--ws-ui);padding:12px 18px;
+  text-decoration:none;cursor:pointer
+}
+#app .day-cover :focus-visible {outline-color:#fff}
+.day-atlas {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#app .day-atlas a {text-decoration:none;overflow:hidden;border-radius:16px;background:var(--ws-panel);color:var(--ws-ink);border:1px solid var(--ws-rule)}
+.day-atlas img {width:100%;height:auto;display:block;object-fit:cover;background:var(--ws-wash)}
+.day-atlas a div {padding:14px;display:grid;gap:3px}
+.day-atlas strong {font:700 1.17rem/1.4 var(--ws-book)}
+.day-atlas i {font:italic 1.06rem/1.3 var(--ws-book);color:var(--ws-brass)}
+.day-atlas small {color:var(--ws-muted);margin-top:4px}
+.day-stamps {display:flex;gap:10px;flex-wrap:wrap}
+.day-stamps .stamp-ink {display:block;width:clamp(82px,12vw,126px)}
+.day-note {color:var(--ws-muted);line-height:1.7;font-size:.96rem}
+.day-install {background:var(--ws-wash);border-radius:16px;padding:12px 18px;margin:16px 0;color:var(--ws-ink)}
+.day-install summary {display:flex;align-items:center;gap:14px;cursor:pointer;font-weight:650;min-height:50px}
+.day-install summary::after {content:"＋";margin-left:auto}
+.day-install[open] summary::after {content:"−"}
+.day-install small {display:block;font-size:.9rem;font-weight:400;line-height:1.6;color:var(--ws-muted)}
+.day-install img {border-radius:10px}
+.day-install button {margin-top:12px}
+#app .day-goals .voice-journal {color:var(--ws-ink);margin-bottom:18px}
+#app .day-page ~ #business-path {scroll-margin-top:12px}
+@media (hover:hover){
+  #app .day-atlas a:hover,#app :is(.day-links,.day-rail,.day-tabs)>:hover {background:var(--ws-wash);color:var(--ws-accent)}
+}
+@media(max-width:760px) {
+  #app .day-tabs {width:100%;bottom:0;border-radius:19px 19px 0 0;padding:4px 5px calc(4px + env(safe-area-inset-bottom))}
+  #app .day-tabs a {font-size:.82rem;min-height:54px}
+  #app .day-tabs [data-space=speak] span {width:39px;height:39px;margin-top:-15px}
+  #app .day-cover {grid-template-columns:1fr;border-radius:18px}
+  #app .day-cover img {grid-area:1/1;aspect-ratio:1.9;height:auto}
+  #app .day-cover>div {padding:20px}
+  #app .day-cover h1 {margin:6px 0;font-size:1.6rem}
+  #app .day-cover p {font-size:1rem}
+  #app .day-cover :is(button,a) {width:100%;justify-content:center;box-sizing:border-box;margin-top:14px}
+  .day-atlas {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .day-atlas a div {padding:11px}
+  #app .day-heading button {font-size:.92rem}
+  #app .day-links>* {padding:12px;font-size:.94rem}
+}
+@media(display-mode:standalone){
+  .portfolio-bar,.day-install {display:none}
+  body {padding-top:env(safe-area-inset-top)}
+}
+#app.home-focus .day-rail {grid-template-columns:repeat(2,minmax(0,1fr))}
+#app.home-focus .day-rail .home-extra {display:none}
+#app .day-page:not([hidden]) ~ .buyer-call-link {border:1px solid var(--ws-edge);border-radius:14px;margin-top:12px}
+#app .day-page:not([hidden]) ~ #business-path {margin-top:18px}

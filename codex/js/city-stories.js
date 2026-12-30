@@ -1,6 +1,18 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  cdmx: {
+    title:"花的背面", subtitle:"The Other Side of the Flower",
+    panorama:"images/alameda.webp", alt:"紫色藍花楹下，白色大理石的美術宮映著晨光，街角花販推著一車紅色大理花。",
+    scenes:[
+      "玉米片剛上桌，Luz 就伸手攔住你。「你確定要淋那麼多綠醬？」",
+      "美術宮裡，你們在壁畫前停下腳步。Luz 把提袋轉向你，一朵紅花從她的手臂下探出頭。",
+      "在 La Ciudadela 市集，你認出了那朵花。Luz 卻把抱枕套翻了過來，讓你看背面的第一針。",
+      "Inés 翻開工作室的排程本。台北的店想先試十二件，但你還不能替團隊下單。"
+    ],
+    ending:"收工前，Luz 把一小片試繡布塞進你的筆記本。你把布翻到背面，找到了第一針。「You knew where to look.」她笑了。這次，不用她提醒。",
+    lastLine:"You knew where to look."
+  },
   nola: {
     title:"雨停以前，別收攤",
     subtitle:"Don’t Pack Up Yet",

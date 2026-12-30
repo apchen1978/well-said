@@ -18,7 +18,7 @@ test("the guide explains all three levels and offers a safe place to start", () 
 
 test("the course leads; level-based quick study and its guide sit in the toolkit, after the daily group", () => {
   const course = app.indexOf("${courseHomeHtml()}");
-  const nav = app.indexOf("${homeNav(dueQuestions.length, focus)}");
+  const nav = app.indexOf("${tabBar()}");
   const guide = app.indexOf("${levelGuideHtml(levelGuideOpen())}");
   const entry = app.indexOf("${entryLevelCard(esc, selectedEntryLevel())}");
   const toolkit = app.indexOf('id="toolkit-fold"');
@@ -48,7 +48,7 @@ test("the Business Everyday page shows a short line for the chosen level", () =>
 
 test("the new file is cached, versions moved up, and the other files were left alone", () => {
   assert.match(sw, /"js\/level-guide\.js"/);
-  assert.match(sw, /toeic950-codex-v273/);
+  assert.match(sw, /toeic950-codex-v274/);
 });
 
 test("level guide wording keeps to the site rules", () => {

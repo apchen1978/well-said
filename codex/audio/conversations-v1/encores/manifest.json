@@ -91,6 +91,14 @@
     "audio": "f3a3c33bfa71c8f7a09afa757e74be166eb534abab53f29c352d9a85299c09c2",
     "script": "9f2f0f3440343acc12c1981fff81a3eb0dab26fc1837741dae75eb500c8f691c"
   },
+  "cdmx-0": {
+    "audio": "9706213775545da915a5a6c0f2533c57810c8a4cb9a1a42dc39ce302b773422e",
+    "script": "96fdced08a7b738ff752e09e9bd39f412a1490a1e1e5e596cb8f1d6a1aab6e3b"
+  },
+  "cdmx-1": {
+    "audio": "cbcaf1bc6662a57ec771d34484a2432efc8eb8b90f90f187cc88c5429db8bd43",
+    "script": "07afca304cb014663b32877449f3923c2407b5a33a2038ab26d364ccef9f9b95"
+  },
   "chope-0": {
     "audio": "168a6d837d31c3df8a7d38a58d49ece8864a0ab0912e41e47ce42f1ec7bccb62",
     "script": "bf87e09d609954faecc5c28007f752c34a03383eb8a257bc7eba149ce9ed7526"
@@ -122,6 +130,14 @@
   "crissy-1": {
     "audio": "eeb0dd647f15bb628915ce48ec8838509b7c1872a1ecc538c7f92e95090508f4",
     "script": "ec648854312e8ac92af6231bb412f54319975260c1f455fb590bfef5ff6e333d"
+  },
+  "dahlia-0": {
+    "audio": "0282afb6b00eefd41b7e3951a7b7a53d7585ab9822e6ae7864227166e02a9a6f",
+    "script": "fd83be785856ae611fd09352ffa849647a51a95b444bd97a15bb1fdbef5b002c"
+  },
+  "dahlia-1": {
+    "audio": "72c6a74bd09787af926f604d89fcfddd0c712b8bf06ec3719703ad85be9ba471",
+    "script": "a7739c430d63b89973b5edf8b8e693bd30f8f8f28c8ce761e47baa42e8b1526c"
   },
   "daikanyama-0": {
     "audio": "bc787e8b574c5b949a27b2db112d7d468515b8435c22b88127f1f2feacf1b4e4",
@@ -222,6 +238,14 @@
   "frankfurt-1": {
     "audio": "cd0503d42f15a8bebb5a0c5f1bcf2de6a2a30e18fb41ba00f1a64ac13d192241",
     "script": "0bab4061d196e8cb3658a713d3e69bc6a6b2a01b8c6b11dd193623debcca6195"
+  },
+  "fresco-0": {
+    "audio": "bcc748d0072677d53b58bd6172b20a9150587fe7dc7406aa54f06a663e63e269",
+    "script": "173ca9f877ea0417cc68c4341c75624c388633495783c54a529fb8f3ca762c9c"
+  },
+  "fresco-1": {
+    "audio": "6416ba051811b002ea8302dd1ff09c193630100d6a6def80922a6b05be9e5037",
+    "script": "611d63509cbfb65c9288f1ff5898e4bdbc90db81d7eb5484bc001103a4dd3261"
   },
   "ginza-budget-0": {
     "audio": "f38906713782bdd08376f18cf35539a7466adbd2b53bab66c76462ee789430ab",
@@ -506,6 +530,18 @@
   "paris-1": {
     "audio": "7c5e3f8be9ecff4e68de8a6ab3292cadaf6ea54de458537ddd7c7aaa9508b965",
     "script": "1773b49a238161aaf57b4b5deec1447b91fbfbcf6b6ee4c55e53b9b8e02fb25d"
+  },
+  "pilotorder-cost-0": {
+    "audio": "69833ec1ab141bfdce1f8db65cd5288345d9070d691c03ed476724d3708afb53",
+    "script": "7cf9f39f53f5229d5044e3698d49bcb3f04726688253cccf806c3c35d8cd7e46"
+  },
+  "pilotorder-range-0": {
+    "audio": "0b87031051efb90c50fb45598663ac1dba6cdf58dbf728ac4f26fc429058df92",
+    "script": "3cf2d1b00347c9dde2f07fc29051febb2387d40c2501421d1e0c9ee6c5787943"
+  },
+  "pilotorder-time-0": {
+    "audio": "aa2103f2acf55e4063e3ac212aba02a1936f7dfbbe279f1a9656f59600b27bf4",
+    "script": "746532f5bcc4fec768bc042b8811495f0c08ea96415a2bbb62cce6c7c660f9d0"
   },
   "rainplan-fee-0": {
     "audio": "3b3d59080bfa41cfc4b0da42cc80091da785e4987bc222402af967214aa59e5e",
