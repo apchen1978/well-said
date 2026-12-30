@@ -50,13 +50,17 @@ export default async function firstVoice(page,baseURL,width) {
   const sequence=await page.evaluate(()=>firstVoice.starts.map(([url])=>url));
   check(sequence.at(-2).includes("/taipei-first-reply.mp3"),"matching model before learner playback");
   check(await page.locator(".ct-checks input").count()===3,"three self checks");
+  // The self checks sit in a folded section; a learner opens it first.
+  check(!await page.locator(".ct-checks input").first().isVisible(),"self checks start folded");
+  await page.locator(".ct-reflect>summary").click();
   await page.locator(".ct-checks input").first().check();
   await click("clip");
   await page.waitForFunction(()=>firstVoice.starts.some(([url])=>url.startsWith("blob:")));
   await record();
   check((await data()).done.length===1,"redo inflated count");
   await click("remind");
-  await page.waitForSelector(".ct-postcard");
+  await page.waitForSelector(".ct-practice >> text=已排明天");
+  check(await page.locator(".ct-player .ct-track").count()===2,"both recorded tracks stay");
   await page.waitForSelector(".ct-download");
   check(await page.evaluate(()=>document.querySelector(".ct").scrollWidth<=document.querySelector(".ct").clientWidth+1),"overflow");
   await click("done");

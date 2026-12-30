@@ -35,7 +35,7 @@ export const GRAMMAR = [
     ],
     examples: [
       ["The manager insists that every employee attend the training.", "經理堅持每位員工都要參加訓練。（attend，不加 s）"],
-      ["It is essential that the report be submitted by Friday.", "報告務必在週五前提交。（be，不是 is）"],
+      ["It is essential that the report be submitted by Friday.", "報告務必最晚星期五提交。（be，不是 is）"],
       ["The contract requires that payment be made in full.", "合約要求全額付款。"]
     ],
     trap: "第三人稱單數不加 -s，被動用 be，不用 is／are。選項若同時有「原形」和「should ＋ 原形」，現實英文兩者都可，但通常只放一個對的；選項裡有 reduces／is 這種變化形，就是陷阱。另外 insist 如果是「堅持說某事是事實」，就不用原形：She insisted that she was at home.",
@@ -59,7 +59,7 @@ export const GRAMMAR = [
       "Make sure (that) ＋ 子句；Remember／Don't forget ＋ to 原形；Let's ＋ 原形"
     ],
     examples: [
-      ["Please complete the form and return it by Friday.", "請填好表格並在週五前交回。（Please ＋ 原形）"],
+      ["Please complete the form and return it by Friday.", "請填好表格，最晚星期五交回。（Please ＋ 原形）"],
       ["Do not use the elevator during the fire drill.", "消防演習期間請勿使用電梯。（Do not ＋ 原形）"],
       ["If you need assistance, contact the help desk.", "需要協助時，請聯絡服務台。（主句是祈使句）"]
     ],
@@ -108,7 +108,7 @@ export const GRAMMAR = [
     examples: [
       ["Ms. Tan completed the report by herself.", "譚小姐獨自完成了報告。（by ＋ 反身代名詞）"],
       ["Please send the file to me or my assistant.", "請把檔案寄給我或我的助理。（介系詞後用受格）"],
-      ["Those who wish to attend should register by Friday.", "想參加的人請在週五前報名。"]
+      ["Those who wish to attend should register by Friday.", "想參加的人請最晚星期五報名。"]
     ],
     trap: "名詞前面一定用所有格（their proposal），不是受格 them，也不是所有代名詞 theirs。by ＋ 反身代名詞是「獨自」；on one's own 則用所有格（on her own）。",
     quiz: [
@@ -247,7 +247,7 @@ export const GRAMMAR = [
       "during ＋ 事件名詞（during the meeting）；throughout（整段期間）；prior to ＝ before；as of ＋ 日期（自…起）"
     ],
     examples: [
-      ["Please submit the report by Friday.", "請在週五前交報告。（期限）"],
+      ["Please submit the report by Friday.", "請最晚星期五交報告。（期限）"],
       ["The store will remain open until 10 p.m.", "商店會營業到晚上十點。（持續）"],
       ["Refunds are issued within 14 days of purchase.", "購買後 14 天內辦理退款。"]
     ],

@@ -9,6 +9,8 @@ import { loadDaily, saveDaily, addMinutes, lessonMinutes, weekStripHtml } from "
 import { dueTalks, enrolTalk, rateTalk, daysIfGood, TALK_SIZE } from "./conversation-review.js";
 import { takeHtml, dropTake, pauseTake, onTakeClick } from "./conversation-take.js";
 import * as audio from "./audio.js";
+import { loadSrs } from "./course-srs.js";
+import { depthFor, clipFor, recallHtml, contrastHtml, changeHtml, nextStepHtml } from "./lesson-depth.js";
 
 const root = document.getElementById("conversation");
 root.addEventListener("error",event=>{
@@ -244,11 +246,40 @@ function exchangePair(pair) {
   }).join("")+listen("pair","聽這一來一往")+'<button class="listen" data-city-pair>錄這段對話</button>';
 }
 
+const depthSay = text => `<button type="button" class="listen depth-say" data-say="${text.replaceAll('"',"&quot;")}"><span aria-hidden="true">▶</span> 聽這句</button>`;
+
+async function sayLine(button) {
+  const repeat=playing?.button===button;
+  stop();
+  if(repeat)return;
+  const run=playing={button,original:button.innerHTML};
+  button.textContent="■ 停止";
+  const text=button.dataset.say, status=document.getElementById("voice-status");
+  status.textContent="";
+  let ok=false;
+  try {
+    ok=await audio.playFile(clipFor(text),lessonRate());
+    if(playing!==run)return;
+    if(!ok && audio.shouldFallbackFromRecording(audio.lastErrorCode()) && audio.supported()){
+      button.after(status);
+      status.textContent="音檔暫時無法播放，這次使用裝置語音。";
+      ok=await audio.playScript([{speaker:"M",text}],{rate:slower?0.72:0.85,locale:conversationLocale(item)});
+    }
+  } catch { /* The text stays on screen. */ }
+  if(playing!==run)return;
+  if(!ok){ button.after(status); status.textContent=audio.errorMessage()||"目前無法播放，請先看文字跟讀。"; }
+  button.innerHTML=run.original;
+  playing=null;
+}
+
 function activity() {
+  const depth=depthFor(item.id);
   if(step===0)return `
+    ${depth?recallHtml(depth,depthSay):""}
     ${item.lines.map((_,i)=>line(i)).join("")}
     ${roomStudy()}
     <div class="takeaway"><b>${item.branches?"留意這句話":"這樣說的原因"}</b><p>${item.tip}</p></div>
+    ${depth?contrastHtml(depth,depthSay):""}
     ${encore(item.id)}`;
   if(step===1){
     if(item.branches)return `<div id="reply">${replyChoices()}</div>`;
@@ -265,7 +296,7 @@ function activity() {
     ${takeHtml()}
     <label class="draft">想把自己的說法寫下來嗎？<textarea rows="2" lang="en" placeholder="選填，離開這一步就會清除"></textarea></label>
     <details id="check"><summary>說好了，對照例句</summary><p lang="en">${item.example}</p>${listen("example","聽例句")}
-      <div class="takeaway"><b>比較你的說法</b><p>${item.tip}</p><p>把例句蓋起來，改用自己的話再說一次。</p></div></details></div>`;
+      <div class="takeaway"><b>比較你的說法</b><p>${item.tip}</p><p>把例句蓋起來，改用自己的話再說一次。</p></div></details></div>${depth?changeHtml(depth,depthSay):""}`;
 }
 
 // Spaced review: one situation at a time, speak first, then check and rate yourself.
@@ -346,6 +377,8 @@ function setUpTalk() {
 }
 function answered() {
   const button=root.querySelector('[data-do="turn"]');
+  // The answer's toggle arrives late: the learner may already have moved on.
+  if(!button)return;
   if(turn===item.lines.length-1){ talkDone(button); return; }
   button.dataset.ready="1";
   button.innerHTML=(isGroup(item)?"聽聽他們怎麼說":"聽對方怎麼回")+' <span aria-hidden="true">→</span>';
@@ -483,6 +516,12 @@ function showStep() {
   focusTitle();
 }
 
+// True when this line's review really does arrive within a day (not after a rating, not already due).
+function dueTomorrow(id) {
+  const wait=(loadSrs()["talk:"+id]?.due ?? 0)-Date.now();
+  return wait>0 && wait<=86400000;
+}
+
 function finish() {
   stop();
   dropTake();
@@ -505,6 +544,7 @@ function finish() {
     <div><button data-do="mark" aria-pressed="${state.revisit.includes(item.id)}">${state.revisit.includes(item.id)?"已加入再練 · 移除":"＋ 加入再練"}</button></div>
     ${saved?weekStripHtml():""}
     ${saved?'<p class="note">這一句會排進「今日複習」，到期時在首頁提醒你。</p>':""}
+    ${depthFor(item.id)?nextStepHtml(depthFor(item.id),depthSay,dueTomorrow(item.id)):""}
     ${city && saved?storyNote(city,next,collected):""}
     <div class="actions"><button data-do="again">重練本課</button>
     ${next?lessonLink(next,"下一課 · "+next.title):'<a class="primary" href="./">回首頁</a>'}</div>
@@ -590,6 +630,7 @@ root.addEventListener("click",e=>{
     return;
   }
   if(button.dataset.reply!==undefined)return chooseReply(button.dataset.reply);
+  if(button.dataset.say!==undefined)return sayLine(button);
   if(button.dataset.play==="opening")return playOpening(button);
   if(button.dataset.play!==undefined)return play(button);
   if(button.dataset.take){
