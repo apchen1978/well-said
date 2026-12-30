@@ -1,17 +1,23 @@
 import {ranges,validScenario} from './radar-terms.js'
+import {checkedRoom,worksheetTerms} from './deal-ticket.js'
 const wanted=new URLSearchParams(location.search).get('buyer')
-export const market=Object.hasOwn(ranges,wanted)?wanted:'au'
+export const market=wanted===null||wanted==='au'?'au':Object.hasOwn(ranges,wanted)?wanted:null
 // Only the explicit opener gets a readiness signal. Detach it after the one-off transfer.
 const local=location.origin==='http://127.0.0.1:49742'
 export const radar=local?'http://127.0.0.1:49741':'https://paulstradecraft.com'
 export function checked(b){
-  if(!b)return null
+  if(!market||!b)return null
   const other=market!=='au'
   if(other?(!validScenario(b)||b.caseId!==market):b.caseId!==undefined||!['0','5','10'].includes(b.cut)||!Number.isInteger(b.share)||b.share<0||b.share>100)return null
   const copy=other?{caseId:b.caseId,mode:b.mode,value:b.value}:{cut:b.cut,share:b.share}
   for(const key of ['when','check','hold','question']){
     if(typeof b[key]!=='string'||b[key].length>360||(key!=='question'&&!b[key].trim()))return null
     copy[key]=b[key]
+  }
+  if(b.room!==undefined){
+    const room=checkedRoom(market,b.room)
+    if(!room||Object.entries(worksheetTerms(market,room[room.primary])).some(([k,v])=>copy[k]!==v))return null
+    copy.room=room
   }
   return copy
 }
@@ -37,7 +43,7 @@ export function connect(onStart,onStatus){
   }
   const timer=setTimeout(()=>{detach();onStatus('lost')},6500)
   window.addEventListener('message',receive)
-  source.postMessage({type:'mia:ready',v:1},radar)
+  source.postMessage({type:'mia:ready',v:1,deal:1},radar)
 }
 
 // Fixed synthetic AU label order. Cents, same rounding as the TradeRadar reference.
