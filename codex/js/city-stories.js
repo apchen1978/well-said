@@ -1,6 +1,31 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  nola: {
+    title:"雨停以前，別收攤",
+    subtitle:"Don’t Pack Up Yet",
+    panorama:"images/quarter-rain.webp",
+    alt:"紐奧良法國區雨後的街角，鐵花陽台下亮著暖燈，一把黃傘穿過路面的倒影。",
+    scenes:[
+      "電車還沒到，畫筒先濕了。站牌旁的女士把黃傘往你這邊挪了一點。再挪一點點，就夠了。",
+      "街角的雨棚下，Del 把剛炸好的點心推過來。「我有沒有說過，今天最好穿白的？」",
+      "Del 剝開一張剛印好的街景，騎樓下還空著。她說這張畫得等到收攤才能印完。",
+      "開市倒數半小時，雨又大了。兩個攤位只剩一張桌子。Del 說：「先別收攤，還記得早上那把傘嗎？」"
+    ],
+    soundscape:{
+      labels:["傘上的雨","咖啡館的杯盤","滾筒與紙","雨棚下的市集"],
+      image:"images/yellow-umbrella.webp",
+      alt:"Del 的雙色版畫裡，兩個背影在鐵花陽台下共撐一把黃傘。"
+    },
+    ending:"傍晚，Del 把最後一張版畫夾上晾畫繩。早上那塊留白裡，多了兩個撐傘的人。你湊近一看，連背心上的糖粉都在。她把畫遞給你，說了這麼一句。",
+    lastLine:"There’s always room for one more.",
+    curtainCall:{
+      prompt:"市集散了。Del 和朋友們坐下吃飯，看到你在門口張望。換你用早上借傘的說法，問能不能一起坐。",
+      answer:"Mind if I squeeze in?",
+      reply:"Pull up a chair. There’s always room for one more.",
+      translation:"拉張椅子來吧。多一個人，總擠得下。"
+    }
+  },
   istanbul: {
     title:"渡輪上的第二杯茶",
     subtitle:"The Second Glass of Tea",

@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+42);
+  assert.equal(recordingScripts.length, lessons.length+45);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,8 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      rainplan:["W2","W","M"], "rainplan-space":["M","W2","W","M"],
+      "rainplan-fee":["M","W","W2","M"], "rainplan-sign":["M","W2","W","M"],
       istanbul:["M","M2","M","M2","M"], lokum:["M","M2","M","M2","M"],
       mosaic:["M","W2","M","W2","M"], lanterns:["M2","W2","M"],
       "lanterns-color":["M","W2","M2","M"], "lanterns-six":["M","M2","W2","M"], "lanterns-time":["M","W2","M2","M"],

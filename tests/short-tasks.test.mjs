@@ -7,7 +7,7 @@ import {markRead,lastRead,remindVoice,voiceDay} from "../codex/js/voice-day.js";
 
 test("every city short exchange has a contextual task and remains offline",()=>{
   assert.deepEqual(Object.keys(shortTasks).sort(),cities.flatMap(cityLessons).map(l=>l.id).sort());
-  assert.equal(new Set(Object.values(shortTasks)).size,88);
+  assert.equal(new Set(Object.values(shortTasks)).size,92);
   assert.ok(Object.values(shortTasks).every(s=>s.length<45&&!/[<>]/.test(s)));
   assert.match(shortTasks.hk,/中環/);
   assert.match(shortTasks.mockroom,/幾間/);
