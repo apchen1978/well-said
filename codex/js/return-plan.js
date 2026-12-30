@@ -120,7 +120,9 @@ export function returnPlan({progress, srs, conversation, daily, previousVoice, r
     if (lesson) next = {label:"練會話", title:lesson.title, href:"conversation.html#"+lesson.id};
   }
   // Lessons without a review queue come back as "say it again" for a week, from the day after.
+  // Two at a time, oldest first, so a busy day never fills the home page with them.
   const again = Object.entries(DEPTH).filter(([id,d]) => d.again && offersAgain(progress[id], now))
+    .sort(([a],[b]) => Date.parse(progress[a].first)-Date.parse(progress[b].first)).slice(0,2)
     .map(([id,d]) => ({title:d.again, hash:"#learn/"+id.split(".")[0]+"/again."+id}));
   const show = Boolean(summary || review.length || waiting || conversation.current || reviewed || again.length);
   const idle = reviewed ? "已複習 "+reviewed+" 項，這輪完成了" : "目前沒有到期項目";

@@ -1,9 +1,10 @@
-// lesson-depth.js: deeper teaching for hand-picked lessons (one everyday, one workplace).
+// lesson-depth.js: deeper teaching for hand-picked lessons. The eight core lessons are in lesson-depth-core.js.
 // Display only: nothing here is scored, stored or added to a review queue.
 // Recordings: scripts/generate-lesson-depth-audio.py (lesson-depth-audio.js maps a line to its file).
 // A lesson without an entry renders exactly as before.
 
 import { CLIPS } from "./lesson-depth-audio.js";
+import { CORE_DEPTH } from "./lesson-depth-core.js";
 
 export const DEPTH = {
   // City conversation "coffee".
@@ -84,13 +85,25 @@ export const DEPTH = {
     },
     takeaway: "I’ll check with finance and get back to you.",
     next: "下一步：到談判室第 4 場，換到另一筆交易，練習談 90 天付款與起算條件。",
-    promise: "明天首頁會出現「再說一次」，點開先答最上面那一題。",
+    promise: "從明天起，這堂課會排入「再說一次」，首頁會依序顯示，讓你每天練一點。",
     link: ["negotiation.html?ep=4", "去練 90 天付款談判 →"],
   },
+  ...CORE_DEPTH,
 };
 
 export const depthFor = (id) => DEPTH[id] ?? null;
 export const clipFor = (text) => CLIPS[text] ?? null;
+// Every line with a listen button, as [speaker, line]. Lines marked "avoid" are never spoken.
+export const spokenLines = (d) => [
+  d.recall.en,
+  ...Object.values(d.cards ?? {}).map((c) => c.en),
+  ...(d.demo?.lines ?? []).map(([who, en]) => [who, en]),
+  ...d.contrast.rows.filter((r) => r[3] !== "avoid").map((r) => r[1]),
+  ...(d.contrast.extra?.rows ?? []).map((r) => r[1]),
+  ...(d.contrast.more ? [d.contrast.more[1]] : []),
+  d.change.en,
+  ...(d.takeaway ? [d.takeaway] : []),
+].map((x) => (Array.isArray(x) ? x : ["你", x]));
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -99,14 +112,28 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const block = (depth, title, body) => depth.fold
   ? `<details class="depth depth-fold"><summary>${esc(title)}</summary>${body}</details>`
   : `<section class="depth"><h3>${esc(title)}</h3>${body}</section>`;
-export function recallHtml(depth, say) {
+export function recallHtml(depth, say, { title = "先自己說", goal = true } = {}) {
   const r = depth.recall;
-  return `<section class="depth depth-recall" aria-label="先自己說">
-    <p class="depth-goal">${esc(depth.goal)}</p>
-    <h3>先自己說</h3><p>${esc(r.ask)}</p>
+  return `<section class="depth depth-recall" aria-label="${esc(title)}">
+    ${goal ? `<p class="depth-goal">${esc(depth.goal)}</p>` : ""}
+    <h3>${esc(title)}</h3><p>${esc(r.ask)}</p>
     <details><summary>卡住了，給我提示</summary><p>${esc(r.hint)}</p></details>
     <details><summary>說好了，看自然說法</summary><p class="depth-en" lang="en">${esc(r.en)}</p><p>${esc(r.zh)}</p><p>${esc(r.why)}</p>${say(r.en)}</details>
   </section>`;
+}
+
+// Before reading: what to look for. Never says where the answers are.
+export function beforeHtml(depth) {
+  const b = depth.before;
+  return `<section class="depth depth-before" aria-label="閱讀前的小任務">
+    <p class="depth-goal">${esc(depth.goal)}</p><p><b>你的任務</b>　${esc(b.task)}</p>
+    <details><summary>不知道從哪裡看起</summary><ol class="depth-steps">${b.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></details>
+  </section>`;
+}
+
+// One word card after the learner has tried to remember it: how it is really used.
+export function useHtml(use, say) {
+  return `<div class="depth-use"><p>${esc(use.tip)}</p><p class="depth-en" lang="en">${esc(use.en)}</p><p>${esc(use.zh)}</p>${say(use.en)}</div>`;
 }
 
 export function demoHtml(depth, say) {
@@ -118,17 +145,21 @@ export function demoHtml(depth, say) {
 
 export function contrastHtml(depth, say) {
   const c = depth.contrast;
-  const [when, en, zh] = c.more;
+  const [when, en, zh] = c.more ?? [];
+  const rows = (list) => `<ul class="depth-rows">${list.map(([tag, line, note, avoid]) => `<li${avoid ? ` class="is-avoid"` : ""}><b>${avoid ? "✗ " : ""}${esc(tag)}</b><p class="depth-en" lang="en">${esc(line)}</p><p>${esc(note)}</p>${avoid ? "" : say(line)}</li>`).join("")}</ul>`;
   return (depth.core ? `<p class="depth depth-warn">${esc(depth.core)}</p>` : "") + block(depth, c.title,
-    `<ul class="depth-rows">${c.rows.map(([tag, line, note]) => `<li><b>${esc(tag)}</b><p class="depth-en" lang="en">${esc(line)}</p><p>${esc(note)}</p>${say(line)}</li>`).join("")}</ul>
-    <p class="depth-warn">${esc(c.mistake)}</p>
-    <details><summary>進階：${esc(when)}</summary><p class="depth-en" lang="en">${esc(en)}</p><p>${esc(zh)}</p>${say(en)}</details>`);
+    `${rows(c.rows)}
+    ${c.mistake ? `<p class="depth-warn">${esc(c.mistake)}</p>` : ""}
+    ${c.extra ? `<details class="depth-extra"><summary>${esc(c.extra.title)}</summary>${rows(c.extra.rows)}</details>` : ""}
+    ${c.more ? `<details><summary>進階：${esc(when)}</summary><p class="depth-en" lang="en">${esc(en)}</p><p>${esc(zh)}</p>${say(en)}</details>` : ""}`);
 }
 
 export function changeHtml(depth, say) {
   const c = depth.change;
   return `<section class="depth depth-change"><h3>換你改說</h3><p>${esc(c.ask)}</p>
     <details><summary>卡住了，給我提示</summary><p>${esc(c.hint)}</p></details>
+    ${c.write ? `<label class="depth-write"><span>想寫下來也可以（不會儲存，也不會送出）</span><textarea rows="3" lang="en" maxlength="400" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea></label>` : ""}
+    ${c.record ? `<div class="depth-take" data-model="${esc(c.en)}"><button type="button" class="cx-btn cx-ghost" data-action="course-take">想錄下來聽自己說（選做）</button></div>` : ""}
     <details><summary>說好了，對照一種說法</summary><p class="depth-en" lang="en">${esc(c.en)}</p><p>${esc(c.zh)}</p>${say(c.en)}
       <p>自己檢查（不用逐字相同）：</p><ul>${c.checks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
   </section>`;
@@ -136,5 +167,6 @@ export function changeHtml(depth, say) {
 
 export function nextStepHtml(depth, say, tomorrow = false) {
   return `<section class="depth depth-next">${depth.takeaway ? `<h3>帶走這一句</h3><p class="depth-en" lang="en">${esc(depth.takeaway)}</p>${say(depth.takeaway)}` : ""}
+    ${depth.memo ? `<p class="depth-warn"><b>記住這一點</b>　${esc(depth.memo)}</p>` : ""}
     <p>${esc(depth.next)}${tomorrow ? esc(depth.promise) : ""}</p>${depth.link ? `<a class="depth-link" href="${esc(depth.link[0])}">${esc(depth.link[1])}</a>` : ""}</section>`;
 }

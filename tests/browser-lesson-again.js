@@ -23,7 +23,7 @@ export default async function lessonAgain(page, base, snapshot = async () => {})
   }
 
   await visit("2027-03-01T20:00:00");
-  const promise = page.locator(".depth-next", { hasText: "明天首頁會出現" });
+  const promise = page.locator(".depth-next", { hasText: "從明天起" });
   await finishQuote();
   check(await promise.count() === 1, "first finish: tomorrow not mentioned");
   const first = (await stored())["biz.intermediate.quote"].first;

@@ -2,17 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { DEPTH } from "../codex/js/lesson-depth.js";
+import { depthLines } from "../scripts/lesson-depth-lines.mjs";
 import { CLIPS } from "../codex/js/lesson-depth-audio.js";
 import { isAllowedPath } from "../codex/serve.mjs";
 import { returnPlan, planHtml, offersAgain } from "../codex/js/return-plan.js";
 import { loadDaily } from "../codex/js/course-goal.js";
 import { markDone } from "../codex/js/course.js";
 
-const lines = (d) => [d.recall.en, ...(d.demo?.lines ?? []).map(([, en]) => en), ...d.contrast.rows.map((r) => r[1]), d.contrast.more[1], d.change.en, ...(d.takeaway ? [d.takeaway] : [])];
 const at = (file) => new URL(`../codex/${file}`, import.meta.url);
 
 test("every added English line has a recording that the desktop server will serve", () => {
-  const all = new Set(Object.values(DEPTH).flatMap(lines));
+  const all = new Set(Object.values(depthLines()).flat().map(([, text]) => text));
   assert.deepEqual(Object.keys(CLIPS).sort(), [...all].sort());
   for (const file of Object.values(CLIPS)) {
     assert.ok(existsSync(at(file)) && readFileSync(at(file)).length > 1000, file);
@@ -23,7 +23,7 @@ test("every added English line has a recording that the desktop server will serv
 
 test("the added blocks are part of the offline shell", () => {
   const worker = readFileSync(at("sw.js"), "utf8");
-  for (const file of ["js/lesson-depth.js", "js/lesson-depth-audio.js"]) assert.ok(worker.includes(`"${file}"`), file);
+  for (const file of ["js/lesson-depth.js", "js/lesson-depth-core.js", "js/lesson-depth-audio.js"]) assert.ok(worker.includes(`"${file}"`), file);
 });
 
 test("a payment request can be sent for review without reading as approved", () => {
