@@ -269,7 +269,6 @@ body :is(.nt,.ct,#call,.desk) :is(a,button,summary):focus-visible {
 #app :is(#nav-meeting,#nav-tone)::before {content:none}
 #app #nav-business>.entry-art {grid-row:1 / span 5;max-height:300px}
 #app #nav-tone>.area-art {grid-row:1 / span 3;max-height:165px;min-height:145px}
-#app #nav-tone>.tone-preview {grid-column:1/-1;box-shadow:none;background:var(--bg);padding:18px;margin-top:7px}
 #app #nav-tone>.btn {grid-column:1/-1}
 #app :is(#nav-ult,#nav-business,#nav-sw,#nav-meeting,#nav-tone,#nav-industry)>h2 {
   font:600 clamp(1.36rem,2.3vw,1.75rem)/1.36 var(--book);letter-spacing:-.015em;color:var(--ink);text-wrap:pretty;
@@ -527,4 +526,194 @@ body:has(#app) .portfolio-share[hidden] {display:inline-flex!important;visibilit
   #app .listening-desk.has-cover > :is(label,select,.listen-nav) {grid-column:1/-1}
   #app .listening-desk.has-cover .section-kicker {align-self:end}
   #app .listening-desk.has-cover h1 {align-self:start}
+}
+
+/* Below the postcard: lesson previews, the studio and the library. */
+#app .learning-paths>:is(button,a) {border:1px solid var(--ws-edge);border-top:3px solid var(--route,var(--ws-pine))}
+#app .learning-paths>:nth-child(2) {--route:#5476a2}
+#app .learning-paths>:nth-child(3) {--route:#bc8240}
+#app .learning-paths .path-index {font-size:.79rem;letter-spacing:.06em}
+#app .learning-paths strong {font-size:1.1rem}
+#app .home-speaking .call-practice-link {display:grid;align-content:center;justify-content:start;gap:3px;background:var(--ws-tint);color:var(--ws-brass);padding-inline:18px}
+#app .home-speaking .call-practice-link small {color:var(--ink);font-size:.94rem;font-weight:450}
+#app .home-speaking .call-practice-link b::after {content:"　↗"}
+#app .work-focus {margin:6px 0 18px;color:var(--muted);line-height:1.6}
+#app .volume .chapter-goal {font:500 .94rem/1.5 var(--ws-ui);color:var(--sea);margin:5px 15px 0}
+#app .home-header .learning-paths small {line-height:1.5}
+@media(max-width:760px){
+  #app .volume .chapter-goal {margin-inline:12px;font-size:.9rem}
+  #app .home-speaking .call-practice-link {padding:14px}
+}
+#app .volume {display:flex;flex-direction:column;overflow:hidden}
+#app .volume q {quotes:"“" "”";display:block;margin:6px 15px 12px;font:italic 1.16rem/1.33 var(--book);color:var(--ink);text-wrap:pretty}
+#app .volume small {margin-top:auto;border-top:1px solid var(--line);padding-top:7px}
+#app .negotiation-feature {
+  display:grid;grid-template-columns:1.04fr 1fr;grid-template-rows:1fr auto;gap:0;
+  margin:32px 0 0;padding:0;overflow:hidden;border-radius:20px 20px 0 0;
+  background:#122f43;text-decoration:none;align-items:stretch
+}
+#app .negotiation-feature .feature-art {grid-area:1/2/3/3;width:100%;height:100%;min-height:290px;object-fit:cover}
+#app .negotiation-feature-copy {grid-template-columns:minmax(0,1fr);padding:clamp(20px,3vw,34px) clamp(20px,3vw,34px) 0;gap:6px;align-content:start}
+#app .negotiation-feature-copy strong {font-size:clamp(1.5rem,2.6vw,2rem);color:#fff9ec}
+#app .negotiation-feature-caption {font:1rem/1.55 var(--ws-ui)}
+#app .negotiation-feature-caption i {display:block;color:#fffaf0;font:italic 1.32rem/1.35 var(--ws-book);margin:6px 0}
+#app .studio-invite {margin:12px 0 0;display:flex;gap:22px;align-items:center;justify-content:space-between;min-height:46px;padding:8px 17px;background:#ffda99;color:#15354b;font-size:1rem;font-weight:700;border-radius:10px;width:fit-content}
+#app .negotiation-feature:hover .studio-invite {background:#ffedc8}
+#app .studio-cast {display:flex;align-items:center;gap:12px;padding:15px clamp(20px,3vw,34px) 23px;color:#e9eff1}
+#app .studio-cast .studio-faces {margin:0}
+#app .studio-cast small {font-size:.91rem}
+#app .buyer-call-link {display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 32px;border-radius:0 0 18px 18px;justify-content:flex-start;border-top:0;padding:15px 22px}
+#app .buyer-call-link small {font-size:.94rem;font-weight:500}
+#app .buyer-call-link span {margin-left:auto}
+#app .library-intro {display:grid;grid-template-columns:1fr 46%;align-items:center;overflow:hidden;margin:calc(-1 * var(--ws-inset)) calc(-1 * var(--ws-inset)) 20px;background:var(--ws-tint);border-radius:var(--ws-radius) var(--ws-radius) 0 0}
+#app .library-intro>div {padding:var(--ws-inset)}
+#app .library-intro .cx-eyebrow {letter-spacing:.14em;color:var(--ws-brass);margin:0 0 6px}
+#app .library-intro p:last-child {font:1rem/1.6 var(--ws-ui);margin:8px 0 0}
+#app .library-intro img {display:block;width:100%;height:100%;min-height:180px;max-height:240px;object-fit:cover;object-position:60% 60%}
+#app #nav-course .cx-track-card {position:relative}
+#app #nav-course .cx-track-card:after {content:"→";position:absolute;right:14px;top:12px;color:var(--cx-accent);font-size:1.15rem}
+#app .track-goal {font:500 .95rem/1.45 var(--ws-ui);color:var(--ink)}
+#app #nav-course .cx-track-card:hover {border-color:var(--cx-accent)}
+#app .study-time button {display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;color:var(--ink);border-radius:14px}
+#app .study-time button:first-child {background:var(--ws-wash)}
+#app .study-time button:nth-child(2) {background:var(--ws-tint)}
+#app .study-time button:last-child {background:color-mix(in srgb,#668bc1 13%,var(--card))}
+#app .study-time b {font-size:1.45rem;color:var(--ink)}
+#app .study-time button:hover {border-color:var(--brand)}
+#app #daily-expression {background:var(--ws-panel);border-left:0;border-top:3px solid var(--ws-gold);border-radius:15px;padding:var(--ws-inset)}
+#app #daily-expression .home-preview-tag {color:var(--ws-brass);letter-spacing:.06em}
+#app #daily-expression .home-preview-en {font:italic 500 clamp(1.38rem,2.6vw,1.85rem)/1.4 var(--book);margin-block:12px}
+#app .home-preview-actions .btn {flex:0 1 auto}
+#app .work-choices>a:first-child:not(:hover,:focus-visible) {color:var(--ink);background:var(--ws-panel)}
+#app .work-choices>a:first-child:not(:hover,:focus-visible) b {color:inherit}
+#app .work-choices>:is(a,button) {border-inline-start:3px solid var(--ws-gold)}
+#app .work-choices>:is(a,button) small {font-size:1.07rem;line-height:1.35}
+#app .work-choices a:first-child:hover {color:var(--brand)}
+#app .work-lessons {display:grid;gap:18px;margin:20px 0 24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#app .work-lessons>#nav-tone {grid-column:1/-1}
+#app .work-lessons>:is(#nav-business,#nav-sw,#nav-meeting) {
+  display:flex;flex-direction:column;align-items:stretch;gap:9px;
+  padding:0 20px 20px;overflow:hidden;margin:0;min-width:0
+}
+#app .work-lessons>:is(#nav-business,#nav-sw,#nav-meeting)>img {
+  width:calc(100% + 40px);max-width:none;align-self:center;height:auto;min-height:0;
+  max-height:none;aspect-ratio:1.83;object-fit:cover;object-position:center 44%;
+  border:none;border-radius:0;margin:0 0 10px
+}
+#app .work-lessons>:is(#nav-business,#nav-sw,#nav-meeting)>.muted {flex:1;font-size:1rem;line-height:1.65}
+#app .work-lessons .muted em {display:block;font:italic 1.29rem/1.33 var(--ws-book);color:var(--ink);margin-bottom:10px}
+#app .work-lessons .business-levels {width:100%;gap:3px}
+#app .work-lessons .business-levels .btn {padding-inline:1px;min-height:46px}
+#app .work-lessons #nav-meeting .row {display:grid;gap:8px;margin:0}
+#app .work-lessons #nav-meeting .row .btn {margin:0}
+#app .work-lessons .section-kicker {font-size:.8rem;letter-spacing:.065em}
+#app .work-lessons #nav-tone {margin:0}
+#app #nav-tone .tone-sampler {grid-column:1/-1;border-radius:12px;background:var(--ws-wash);margin:6px 0}
+#app .tone-sampler summary {cursor:pointer;min-height:48px;padding:13px 16px;color:var(--brand);font-weight:650}
+#app #nav-tone .tone-sampler[open] .tone-preview {display:block;margin:0;padding:14px;background:var(--ws-panel);border:1px solid var(--ws-edge)}
+#app #nav-tone .home-tone-btn {min-height:50px;font-size:1rem;line-height:1.6}
+#app :is(#toolkit-fold,#voicecard,#toeic)>summary {min-height:86px;padding-block:16px}
+
+#app #nav-practice img {float:right;width:clamp(80px,22%,145px);border-radius:10px;height:auto;margin:0 0 12px 16px}
+#app #nav-practice {display:flow-root;background:var(--ws-wash)}
+#app #nav-reference .row {gap:9px}
+#app #toeic {border-left:4px solid #52779a}
+#app #offline-card {background:var(--ws-wash)}
+#app #offline-card .offline-invite {font-size:1.05rem;line-height:1.55;color:var(--ink)}
+#app #offline-card progress {accent-color:var(--ws-pine)}
+#app #voicecard {border-left:4px solid #987456}
+#app .home-collab-note {line-height:1.75}
+#app :is(.work-lessons,.study-time,.library-intro,.life-shelf,.tone-sampler,.work-choices) :focus-visible {outline:3px solid var(--ws-focus);outline-offset:3px}
+@media(max-width:940px){
+  #app .work-lessons {grid-template-columns:minmax(0,1fr)}
+  #app .work-lessons>:is(#nav-business,#nav-sw,#nav-meeting)>img {max-height:235px}
+}
+@media(max-width:760px){
+  #app .negotiation-feature {grid-template-columns:1fr;margin-top:24px}
+  #app .negotiation-feature .feature-art {grid-area:1/1;min-height:0;aspect-ratio:1.95;height:auto;object-position:50% 38%}
+  #app .studio-invite {width:100%}
+  #app .studio-cast {padding-block:12px 18px}
+  #app .buyer-call-link {display:grid;grid-template-columns:1fr auto}
+  #app .buyer-call-link small {grid-area:2/1}
+  #app .buyer-call-link span {grid-area:1/2/3/3}
+  #app .library-intro {grid-template-columns:1fr}
+  #app .library-intro img {grid-row:1;height:auto;min-height:0;aspect-ratio:2.35;object-position:65% 64%}
+  #app .library-intro>div {padding:16px 18px}
+  #app #nav-course .cx-track-card {display:grid;grid-template-columns:42px 1fr;gap:2px 12px;padding:12px 13px}
+  #app #nav-course .cx-track-icon {grid-area:1/1/4/2}
+  #app #nav-course .cx-track-text {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;padding-right:22px}
+  #app #nav-course .cx-track-text small {font-size:.92rem}
+  #app #nav-course :is(.cx-track-meta,.track-goal){grid-column:2;text-align:left;max-width:none}
+  #app .volume q {font-size:1.07rem;margin:5px 12px 10px}
+  #app .study-time b {font-size:1.2rem}
+  #app .study-time button {padding:12px 5px;font-size:.91rem}
+  #app .home-preview-actions .btn {flex:1 0 40%;padding-inline:5px}
+  #app .work-lessons {gap:16px}
+  #app .work-lessons>:is(#nav-business,#nav-sw,#nav-meeting)>img {aspect-ratio:2.36}
+  #app .work-choices>:is(a,button) {min-height:110px;padding:12px 10px}
+  #app .work-choices>:is(a,button) small {font-size:1rem}
+  #app #nav-ult {grid-template-columns:1fr;padding:16px}
+  #app #nav-ult .area-art {grid-area:1/1;width:100%;height:auto;aspect-ratio:2.3;min-height:0;max-height:none}
+  #app #nav-ult :is(.section-kicker,h2) {grid-column:1;grid-row:auto}
+  #app #nav-practice .btn {width:100%}
+}
+
+/* Practice shelf and tools */
+#app .work-lessons>:is(#nav-business,#nav-sw,#nav-meeting)>.section-kicker {align-self:stretch;justify-content:flex-start;align-content:start}
+#app #nav-course .cx-track-card {text-decoration:none}
+#app .work-choices>a:first-child:not(:hover,:focus-visible) small {color:var(--sea)}
+#app .work-choices a:first-child:is(:hover,:focus-visible) {color:var(--brand);background:var(--ws-wash)}
+#app .work-choices>:is(a,button)::after {content:none}
+#app .work-choices>:is(a,button) {padding-right:14px;justify-content:flex-start}
+#app .work-skill {display:flex;gap:4px;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:6px;font:550 .91rem/1.4 var(--ws-ui);color:var(--ws-brass)}
+#app .work-skill::after {content:"→"}
+#app .work-lessons #nav-business>.business-enter {margin:0}
+#app .work-lessons .business-levels .btn {white-space:normal;overflow-wrap:anywhere}
+#app .work-lessons .business-levels .btn span {display:block}
+@media(min-width:941px) and (max-width:1010px){
+  #app .work-lessons #nav-business .business-levels .btn span {font-size:.83rem}
+}
+#app #nav-tone .tone-sampler summary:focus-visible {outline-offset:1px}
+#app .learning-paths .path-index {color:var(--ws-brass)}
+#app :is(#toolkit-fold,#toeic,#voicecard)>summary::before {
+  content:"";width:60px;height:60px;background:var(--art) center / cover;flex:none;border-radius:12px
+}
+#app #toolkit-fold {--art:url("images/area-industry-480.webp")}
+#app #toeic {--art:url("images/area-review-480.webp")}
+#app #voicecard {--art:url("images/area-speak-480.webp")}
+#app :is(#toolkit-fold,#toeic,#voicecard)>summary {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 16px;align-items:center;padding:12px 0
+}
+#app :is(#toolkit-fold,#toeic,#voicecard)>summary::before {grid-row:1/3}
+#app :is(#toolkit-fold,#toeic,#voicecard)>summary h2 {grid-area:1/2;align-self:end}
+#app :is(#toolkit-fold,#toeic,#voicecard)>summary .fold-hint {grid-area:2/2;align-self:start}
+#app :is(#toolkit-fold,#toeic,#voicecard)>summary::after {grid-area:1/3/3/4;align-self:center;position:static;transform:none;white-space:nowrap}
+#app .home-collab {margin-bottom:0}
+@media(min-width:941px){
+  #app .work-lessons>:is(#nav-business,#nav-sw,#nav-meeting)>.section-kicker {min-height:49px;align-items:start;flex-direction:column}
+  #app .practice-pair {display:grid;grid-template-columns:1.18fr 1fr;gap:20px;align-items:stretch}
+  #app .practice-pair #daily-expression {margin:0;display:flex;flex-direction:column;justify-content:center}
+  #app .practice-pair #daily-expression .home-preview-actions {margin-top:auto}
+  #app .practice-pair #nav-ult {grid-template-columns:1fr;margin:0;align-content:start}
+  #app .practice-pair #nav-ult>* {grid-column:1}
+  #app .practice-pair #nav-ult img {grid-row:1;max-height:145px;min-height:120px;object-position:center 55%}
+  #app .work-lessons .business-levels .btn span {font-size:.89rem}
+}
+@media(max-width:760px){
+  #app .work-lessons #nav-sw>img {object-position:50% 22%}
+  #app .home-header .learning-paths strong {font-size:1rem}
+  #app .home-header .learning-paths .path-index {font-size:.72rem}
+  #app .volume {min-width:0}
+  #app :is(#toolkit-fold,#toeic,#voicecard)>summary {gap:4px 10px;padding:0}
+  #app :is(#toolkit-fold,#toeic,#voicecard)>summary::before {width:50px;height:58px}
+  #app :is(#toolkit-fold,#toeic,#voicecard)>summary h2 {font-size:1.11rem}
+  #app .cx-today .cx-today-idle {padding:12px 14px}
+}
+@media(max-width:350px){
+  #app .home-header .learning-paths .path-index {font-size:.66rem;letter-spacing:0}
+  #app .home-header .learning-paths strong {font-size:.92rem}
+  #app .volume q {margin-inline:9px;font-size:1rem}
+  #app .life-volumes {gap:10px}
+  #app :is(#toolkit-fold,#toeic,#voicecard)>summary::before {display:none}
+  #app :is(#toolkit-fold,#toeic,#voicecard)>summary {grid-template-columns:0 minmax(0,1fr) auto}
 }
