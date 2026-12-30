@@ -1,3 +1,4 @@
+import {progress as dealProgress} from './deal-progress.js'
 import {orderDesk} from './order-coach.js'
 import {fundingDesk} from './mia-funding.js'
 import {table,reply,worksheet,adjust} from './buyer-table.js'
@@ -74,6 +75,8 @@ function drawStatus(){
   $('mode').disabled=waiting
 }
 function render(){
+  if(!$('studioRoute'))document.querySelector('.mast').insertAdjacentHTML('beforebegin','<div id="studioRoute"></div>')
+  $('studioRoute').innerHTML=context()?dealProgress(3,zh):''
   document.documentElement.lang=t('zh-Hant','en')
   txt('lang',t('EN','中文'))
   txt('mode',mode?modes()[mode]+'　⌄':t('用自己的 AI　⌄','Use my AI　⌄'))

@@ -246,3 +246,17 @@ body:not([data-market=au]) .mast p{max-width:68%}
 #privateMoney{scroll-margin-top:96px}
 @media(max-width:600px){.fundCard,.moneyCoach{padding:16px}.moneyCoach blockquote{font-size:18px}.fundCard h3{font-size:22px}}
 .counterName{display:flex;align-items:center;gap:12px;color:#185451;font-weight:650;font-size:15px;margin-top:14px}.counterName img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 28%}
+
+.dj-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0;color:#52696b;font:500 13px/1.36 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif;letter-spacing:0;text-align:left;font-variant-numeric:tabular-nums}
+.dj-rail [role=listitem]{display:flex;align-items:baseline;justify-content:center;gap:6px;border-top:2px solid #d3ddda;padding:7px 0 0;white-space:nowrap}
+.dj-rail [role=listitem] b{font:600 11px/1.3 "Segoe UI",system-ui;letter-spacing:.08em;color:inherit}
+.dj-rail [aria-current=step]{font-weight:700;border-color:#ba843e;color:#0d564f}
+.dj-rail [aria-current=step] b{color:#906022}
+@media(max-width:600px){.dj-rail{gap:4px;font-size:12px}.dj-rail [role=listitem]{flex-direction:column;align-items:center;gap:1px;padding-top:4px}#eb-preview>.dj-rail{padding:0 10px}}
+@media(max-width:353px){.dj-rail{font-size:11px;gap:2px}}
+@media print{.dj-rail{display:none!important}}
+#studioRoute{margin:0 auto 12px}
+#studioRoute:empty{display:none}
+#studioRoute .dj-rail [role=listitem]{border-color:#44606c;color:#cad8dc}
+#studioRoute .dj-rail [aria-current=step]{border-color:#e4bd80;color:#ffe5b8}
+#studioRoute .dj-rail [aria-current=step] b{color:#e4bd80}
