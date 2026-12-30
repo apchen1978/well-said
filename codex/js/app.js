@@ -1,7 +1,7 @@
 import {mountCover, takeFirstCover} from "./city-cover.js";
 import {homeChapters} from "./conversation-progress.js";
 import {callCardHtml} from "./daily-call.js";
-import {coverReviewHtml} from "./conversation-review.js";
+import { refreshPlan, todayHtml } from "./course-view.js";
 import { HOME_LISTENING_MINUTES } from "./listening-times.js";
 import * as audio from "./audio.js";
 import { VOCABULARY } from "./vocabulary.js";
@@ -1130,6 +1130,40 @@ function activityOverview() {
     <p class="activity-note">最近 7 天 · 只記在這台裝置，累了就停。</p></div></section>`;
 }
 
+// Replace only the return panel on date changes, never the active city recording.
+let planTimer;
+function updateReturnPlan() {
+  clearTimeout(planTimer);
+  const slot = app.querySelector("#return-slot");
+  if (!slot) return;
+  const progress = progressNow();
+  const pos = currentPosition(progress);
+  const unit = pos && getUnit(pos.unit);
+  const lesson = unit?.lessons.find(l => l.id === pos.lesson);
+  const recent = unit && {at:progress.last?.at, label:"接著練", title:[unit.area,lesson?.title || unit.label].filter(Boolean).join(" · ")};
+  const areas = activityData()[addDays(toISO(), -1)];
+  const routes = {meeting:["會議急救包","mk-open"],speak:["商務說與寫","sw-open"],tone:["語氣光譜","tone-open"],industry:["行業字彙包","industry-open"],daily:["今日精選","ultimate"]};
+  const route = Array.isArray(areas) && areas.filter(id => Object.hasOwn(routes,id)).at(-1);
+  const opened = route && {title:routes[route][0],action:routes[route][1],label:"再練一次"};
+  const refreshAt = refreshPlan(slot, recent, opened);
+  planTimer = setTimeout(refreshReturnDay, Math.max(1000, refreshAt - Date.now() + 100));
+}
+function refreshReturnDay() {
+  if (!app.querySelector("#return-slot")) return;
+  updateReturnPlan();
+  const shelf = app.querySelector("#nav-course .cx-today");
+  if (shelf) {
+    const template = document.createElement("template");
+    template.innerHTML = todayHtml();
+    const current = template.content.querySelector(".cx-today");
+    if (current && current.innerHTML !== shelf.innerHTML) shelf.replaceWith(current);
+  }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshReturnDay(); });
+window.addEventListener("storage", e => {
+  if (!e.key || e.key.startsWith("wellsaid.") || e.key === PROGRESS_KEY) refreshReturnDay();
+});
+
 const homeObservers=[];
 function renderHome(keepGroups = false) {
   homeObservers.splice(0).forEach(observer=>observer.disconnect());
@@ -1265,7 +1299,8 @@ function renderHome(keepGroups = false) {
       if (item) journal.append(item);
     }
   }
-  document.getElementById("cover-lesson")?.insertAdjacentHTML("afterend", coverReviewHtml());
+  app.querySelector("#return-slot")?.addEventListener("reading-ready", refreshReturnDay);
+  updateReturnPlan();
   for (const id of expanded) {
     const group = document.getElementById(id);
     if (group?.tagName === "DETAILS") group.open = true;

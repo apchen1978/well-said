@@ -13,6 +13,10 @@ import { segment, keyWords, articleMetrics } from "./course-glossary.js";
 import { READING_SUMMARY } from "./reading-summaries.js";
 import { PLACEMENT_TRACKS, buildPlacement, placementResult, loadPlacement, savePlacement } from "./course-placement.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, goalHtml, goalNoteHtml, nextGoal, minutesOn, streak } from "./course-goal.js";
+import { courseReturn, returnPlan, planHtml } from "./return-plan.js";
+import { progress as conversations } from "./conversation-progress.js";
+import { voiceDay, lastRead } from "./voice-day.js";
+import { lessons as talks } from "./conversations.js";
 import { dueTalks, talkCardHtml } from "./conversation-review.js";
 import { weekRecap, recapHtml, rangeLabel, saveRecapImage } from "./course-recap.js";
 import { mgReason, mgHtml, animateMg } from "./course-mg.js";
@@ -139,18 +143,39 @@ export function courseHomeHtml() {
   </section>`;
 }
 
+// Only a returning reader needs the larger reading index to name their next article.
+export function refreshPlan(root, recent, opened, now = Date.now()) {
+  const progress = loadProgress();
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate()-1);
+  const readId = lastRead(yesterday);
+  const plan = returnPlan({
+    progress, srs:loadSrs(), conversation:conversations(), daily:loadDaily(),
+    previousVoice:voiceDay(yesterday), read:talks.find(l=>l.id===readId),
+    recent, opened, groups:readingGroups, now
+  });
+  const html = planHtml(plan);
+  if (root.innerHTML !== html) root.innerHTML = html;
+  if (progress.last?.track === "reading" && progress[progress.last.lesson]?.done && !readingGroups && !readingLoad) {
+    loadReading().then(() => {
+      if (root.isConnected) root.dispatchEvent(new Event("reading-ready"));
+    }).catch(() => { readingLoad = null; });
+  }
+  return plan.refreshAt;
+}
+
 // Home "today" row: where you left off, and what is due for review across tracks.
 export function todayHtml(progress = loadProgress(), srs = loadSrs()) {
-  const last = progress.last && trackById(progress.last.track) ? progress.last : null;
+  const last = courseReturn(progress, readingGroups);
   const resume = last
-    ? `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/${esc(last.track)}/${esc(last.lesson)}"><span class="cx-eyebrow">繼續上次</span><b>${esc(last.title ?? "")}</b><small>${esc(trackById(last.track).title)}${last.level ? ` · ${esc(last.level)}` : ""}</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`
+    ? `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="${esc(last.hash)}"><span class="cx-eyebrow">${last.label}</span><b>${esc(last.title ?? "")}</b><small>${esc(trackById(last.track).title)}${last.level ? ` · ${esc(last.level)}` : ""}</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`
     : `<button type="button" class="cx-today-card cx-today-go" data-action="course-go" data-hash="#learn/vocab/placement"><span class="cx-eyebrow">選做 · 約 2 分鐘</span><b>單字程度測驗</b><small>12 題，找出該從哪一級開始；也可以直接進課程</small><span class="cx-today-arrow" aria-hidden="true">→</span></button>`;
   const due = [...REVIEW_TRACKS].map((id) => [id, dueKeys(srs, id).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   const total = due.reduce((sum, [, n]) => sum + n, 0);
   const talks = dueTalks(srs).length;
   const review = total
     ? `<button type="button" class="cx-today-card cx-today-review" data-action="course-go" data-hash="#learn/${due[0][0]}/review"><span class="cx-eyebrow">到期複習</span><b>${total} 個到期</b><small>${due.map(([id, n]) => `${esc(trackById(id).title)} ${n}`).join(" · ")}</small><span class="cx-today-arrow" aria-hidden="true">↻</span></button>`
-    : talks ? "" : `<div class="cx-today-card cx-today-idle"><span class="cx-eyebrow">到期複習</span><b>今天沒有到期的字</b><small>學完新課，單字、片語和會話都會自動排進複習</small></div>`;
+    : talks ? "" : `<div class="cx-today-card cx-today-idle"><span class="cx-eyebrow">到期複習</span><b>${last ? "目前沒有到期項目" : "今天沒有到期的字"}</b><small>單字、片語、文法錯題和會話會自動排進複習</small></div>`;
   return `<div class="cx-today">${resume}${talks ? talkCardHtml(talks) : ""}${review}</div>${goalHtml()}`;
 }
 
@@ -214,7 +239,7 @@ function crumbs(parts) {
 // ---------- hub ----------
 function renderHub(app) {
   const progress = loadProgress();
-  const last = progress.last;
+  const last = courseReturn(progress, readingGroups);
   const rows = TRACKS.map((track) => {
     const levels = track.id === "reading" && !readingGroups ? null : levelsFor(track.id);
     const stats = levels ? trackStats(levels, progress) : null;
@@ -226,7 +251,7 @@ function renderHub(app) {
       <div class="cx-hub-foot"><span class="cx-muted">${stats ? `${stats.units} 個單元 · ${stats.total} 課${stats.done ? ` · 已完成 ${stats.done}` : ""}` : "依篇數分級，依文件類型分單元"}</span><button type="button" class="cx-btn cx-primary" data-action="course-open" data-track="${track.id}">進入${esc(track.title)}</button></div>
     </article>`;
   }).join("");
-  const resume = last && trackById(last.track) ? `<button type="button" class="cx-resume" data-action="course-go" data-hash="#learn/${esc(last.track)}/${esc(last.lesson)}"><span class="cx-eyebrow">繼續上次</span><b>${esc(last.title ?? "")}</b><span class="cx-muted">${esc(trackById(last.track).title)} · ${esc(last.level ?? "")}</span><span class="cx-resume-go" aria-hidden="true">→</span></button>` : "";
+  const resume = last && trackById(last.track) ? `<button type="button" class="cx-resume" data-action="course-go" data-hash="${esc(last.hash)}"><span class="cx-eyebrow">${last.label}</span><b>${esc(last.title ?? "")}</b><span class="cx-muted">${esc(trackById(last.track).title)} · ${esc(last.level ?? "")}</span><span class="cx-resume-go" aria-hidden="true">→</span></button>` : "";
   app.innerHTML = `<section class="cx-page">${crumbs([["課程地圖", null]])}
     <header class="cx-hero"><p class="cx-eyebrow">WELL SAID CURRICULUM</p><h1 class="cx-h1">課程地圖</h1>
       <p class="cx-lead">挑一科，選程度，從第一堂還沒完成的課開始。先看例句，再做小測驗，完成後會打勾。</p></header>
