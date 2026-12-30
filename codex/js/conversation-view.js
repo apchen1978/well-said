@@ -501,7 +501,7 @@ function finish() {
     ${collected ? `<div class="stamp-award">${stamp(city)}${guideButton("passport",city.name+"已集章 · 看護照")}</div>` : city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
     <b>${saved?"已完成 "+state.done.length+" / "+lessons.length+" 課":"這次的進度無法儲存"}</b>
     <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
-    <p lang="en">${item.example}</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
+    <p class="take-home-line" lang="en">${item.example}</p><p class="note">先跟著說一次，再把這句換成自己的說法。</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
     <div><button data-do="mark" aria-pressed="${state.revisit.includes(item.id)}">${state.revisit.includes(item.id)?"已加入再練 · 移除":"＋ 加入再練"}</button></div>
     ${saved?weekStripHtml():""}
     ${saved?'<p class="note">這一句會排進「今日複習」，到期時在首頁提醒你。</p>':""}

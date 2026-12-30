@@ -557,7 +557,7 @@ function renderQuestion(stepLabel, totalSteps, offset) {
     body = `${head}<div class="cx-options">${options}</div>`;
   }
   const reveal = q.item ? `<p class="cx-reveal"><b lang="en">${esc(q.item.term)}</b> <span>${esc(q.item.meaning)}</span></p>` : "";
-  const feedback = answered ? `<div class="cx-feedback ${right ? "is-right" : "is-wrong"}" role="status"><b>${right ? "答對了" : "再看一次"}</b>${q.item && kind !== "meaning" ? reveal : ""}${q.whyWrong && !right && q.whyWrong[r.picked] ? `<p>${esc(q.whyWrong[r.picked])}</p>` : ""}${q.why ? `<p>${esc(q.why)}</p>` : ""}${q.rule && st.lesson.practice ? `<p class="cx-rule-hint"><b>${esc(q.topic)}</b> ${esc(q.rule)}</p>` : ""}${q.item ? `<div class="cx-feedback-actions">${saveButton(st.track.id, q.item.term)}</div>` : ""}</div>` : "";
+  const feedback = answered ? `<div class="cx-feedback ${right ? "is-right" : "is-wrong"}" role="status"><b>${right ? "答對了" : "再看一次"}</b>${q.item ? reveal : !right ? `<p class="cx-reveal">正解 · ${esc(q.options[q.answer])}</p>` : ""}${q.whyWrong && !right && q.whyWrong[r.picked] ? `<p>${esc(q.whyWrong[r.picked])}</p>` : ""}${q.why ? `<p>${esc(q.why)}</p>` : ""}${q.rule && st.lesson.practice ? `<p class="cx-rule-hint"><b>${esc(q.topic)}</b> ${esc(q.rule)}</p>` : ""}${q.item ? `<div class="cx-feedback-actions">${saveButton(st.track.id, q.item.term)}</div>` : ""}</div>` : "";
   const inner = `<article class="cx-question">
       <p class="cx-count">${esc(KIND_LABEL[kind])} · ${st.i + 1} / ${st.quiz.length}</p>
       ${body}${feedback}
@@ -688,10 +688,25 @@ function renderDone() {
   const missedRow = ({ q }) => q.item
     ? `<li><span class="cx-missed-text"><b lang="en">${esc(q.item.term)}</b><span>${esc(q.item.meaning)}</span></span>${saveButton(st.track.id, q.item.term)}</li>`
     : `<li><span class="cx-missed-text"><b lang="en">${esc(q.prompt)}</b><span>${esc(q.options[q.answer])}</span></span></li>`;
+  const revisit = missed.length > 0;
+  const retry = `<button type="button" class="cx-btn${revisit ? " cx-primary" : ""}" data-action="course-retry">${revisit ? "重練這一輪" : "再練一次"}</button>`;
+  const forward = next ? `<button type="button" class="cx-btn${revisit ? "" : " cx-primary"}" data-action="course-go" data-hash="#learn/${st.track.id}/${next.id}">下一課 · ${esc(next.title)} →</button>` : "";
+  const tip = {
+    vocab: "先看中文，試著說出英文，再核對拼字。",
+    phrase: "先看中文，試著把整個片語說出來。",
+    reading: "回文章找出支持答案的那一句，再讀一次。",
+    grammar: "先看原題，想想哪個字決定了答案。",
+    biz: "把正確的回應說一遍，想想對方會怎麼聽。"
+  }[st.track.id];
   const inner = `<article class="cx-done">
+      <div class="cx-finish-banner">
       <div class="cx-stars" aria-label="${stars} 顆星">${[1, 2, 3].map((s) => `<span class="${s <= stars ? "on" : ""}">★</span>`).join("")}</div>
-      <h2 class="cx-h2">${score >= 0.9 ? "很穩，這一課完成了" : score >= 0.6 ? "完成了，再複習幾個就更穩" : "完成了，建議把錯的再看一次"}</h2>
+      <h2 class="cx-h2">${st.lesson.practice ? "這輪複習完成了" : "這一課完成了"}</h2>
       ${total ? `<p class="cx-score"><b>${right}</b> / ${total} 題答對</p>` : ""}
+      </div>
+      <p class="cx-takeaway">${revisit ? `回看 ${missed.length} 題 · ${tip ?? "看完解析，試著再答一次。"}` : total ? "這輪全答對了。選一句剛學的英文，換成自己的情境說一次。" : "挑一句今天用得到的英文，試著不看提示說一遍。"}</p>
+      <div class="cx-done-actions">${revisit ? retry + forward : forward + retry}
+        <button type="button" class="cx-btn cx-ghost" data-action="course-go" data-hash="#learn/${st.track.id}">回${esc(st.track.title)}課程</button></div>
       ${goalNoteHtml()}
       ${mgHtml(st.mg)}
       ${srsNote}
@@ -699,9 +714,7 @@ function renderDone() {
       ${st.lesson.kind === "reading" ? readingSummaryHtml(st) + linkHtml(ARTICLE_PRACTICE[st.lesson.groupId], "讀完就練：") : ""}
       ${st.lesson.kind === "scenario" ? linkHtml(SCENE_READING[/^biz\.(?:beginner|intermediate)\.(\w+)$/.exec(st.lesson.id)?.[1]], "延伸閱讀：") : ""}
       ${st.lesson.kind === "grammar" ? `<div class="cx-done-card"><h3 class="cx-h3">這一課的重點小卡</h3>${ruleCardHtml(st.lesson)}<p class="cx-muted">收在「文法重點小卡」裡，隨時可以翻。</p></div>` : ""}
-      <div class="cx-done-actions">${next ? `<button type="button" class="cx-btn cx-primary" data-action="course-go" data-hash="#learn/${st.track.id}/${next.id}">下一課：${esc(next.title)} →</button>` : ""}
-        <button type="button" class="cx-btn" data-action="course-retry">再練一次</button>
-        <button type="button" class="cx-btn cx-ghost" data-action="course-go" data-hash="#learn/${st.track.id}">回${esc(st.track.title)}課程</button></div>
+
     </article>`;
   st.app.innerHTML = lessonFrame(inner, { step: "③ 完成", total: 1, done: 1 });
   animateMg(st.app);
@@ -941,8 +954,18 @@ export function courseAction(t, d, app) {
     case "course-finish": st.phase = "done"; renderLesson(); break;
     case "course-retry": startLesson(st.app, st.track, st.levels, st.lesson); break;
   }
+  if (["course-answer", "course-spell-check", "course-spell-skip"].includes(d.action)) {
+    const feedback = st.app.querySelector(".cx-feedback");
+    if (feedback) {
+      feedback.tabIndex = -1;
+      feedback.focus({ preventScroll: true });
+      feedback.scrollIntoView({ block: "center" });
+    }
+  }
   if (["course-next", "course-prev", "course-quiz", "course-next-q", "course-prev-q", "course-finish", "course-retry"].includes(d.action)) {
-    st.app.querySelector(".cx-lesson-head")?.scrollIntoView({ block: "start" });
+    const readingQuestion = st.lesson.kind === "reading" && st.phase !== "done" && ["course-next-q", "course-prev-q"].includes(d.action);
+    const heading = st.app.querySelector(readingQuestion ? ".cx-qpanel" : ".cx-lesson-head");
+    heading?.scrollIntoView({ block: "start" });
   }
   return true;
 }

@@ -52,7 +52,12 @@ function modelBlock(item) {
       <div class="eve-script"><b>Model</b><p lang="en">${lines(item.model)}</p></div>
       <div class="zh-passage" lang="zh-Hant"><p class="zh-label">中文翻譯</p><div class="passage zh-doc">${lines(item.modelZh)}</div></div>
       <h3>常用句型 Useful phrases</h3><ul>${phrases}</ul></details>
-    <section class="card sw-check"><h3>自評清單 Self-check</h3><ul class="sw-checklist">${check}</ul></section>`;
+    <section class="card sw-check"><p class="section-kicker">SELF-CHECK · 自我檢查</p><h3>自評清單 Self-check</h3>
+      <p class="muted">對照自己的${item.incoming ? "草稿" : "回答"}，勾選已做到的項目。這是自評，不計分。</p>
+      <ul class="sw-checklist">${check}</ul>
+      <p class="practice-cue" role="status" id="sw-reflect">先挑一項，找出你用來回應它的那句英文。</p>
+      <div class="lesson-paths"><button type="button" class="btn" data-action="practice-jump" data-target="${item.incoming ? "sw-text" : "sw-record"}">${item.incoming ? "回到草稿修改" : "回到錄音練習"} ↑</button><button type="button" class="btn" data-action="sw-open">換一道題 →</button></div>
+      ${item.incoming ? "" : '<p class="local-note">換題後，本次錄音會清除。</p>'}</section>`;
 }
 
 export function swItemHtml(id, drafts) {
@@ -68,7 +73,7 @@ export function swItemHtml(id, drafts) {
         <textarea id="sw-text" class="sw-text" rows="12" data-id="${esc(item.id)}" placeholder="Write here… 在這裡寫（只存在這台裝置）"></textarea>
         <div class="row"><button type="button" class="btn" data-action="sw-timer" data-minutes="${item.minutes}">開始 ${item.minutes} 分鐘計時</button><span class="timer" id="sw-clock">--:--</span></div></section>`
     : `<section class="card">${item.image ? `<img class="question-image" src="${esc(item.image)}" alt="練習照片">` : ""}${item.table ? `<div class="passage"><b>${esc(item.table.caption)}</b><table><thead><tr>${item.table.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${item.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}<div class="passage">${lines(item.prompt)}</div><div class="zh-passage" lang="zh-Hant"><p class="zh-label">中文翻譯</p><div class="passage zh-doc">${lines(item.promptZh)}</div></div></section>
-      <section class="card"><h3>Record 錄音練習</h3><p class="muted">按下開始：先倒數準備 ${item.prepSec} 秒，然後自動錄音 ${item.speakSec} 秒。錄音只留在這個畫面，不上傳。</p>
+      <section class="card" id="sw-record"><h3>Record 錄音練習</h3><p class="muted">按下開始：先倒數準備 ${item.prepSec} 秒，然後自動錄音 ${item.speakSec} 秒。錄音只留在這個畫面，不上傳。</p>
         <div class="row"><button type="button" class="btn primary" data-action="sw-speak" data-prep="${item.prepSec}" data-speak="${item.speakSec}">開始（準備 ${item.prepSec} 秒 → 錄音 ${item.speakSec} 秒）</button><button type="button" class="btn" data-action="sw-stop">停止</button><span class="timer" id="sw-clock">--:--</span></div>
         <p class="muted" id="sw-status" role="status"></p><div id="sw-playback"></div></section>`;
   return `${header}${body}${modelBlock(item)}`;
@@ -85,6 +90,13 @@ export function renderSwItem(app, store, key, id) {
   const drafts = store.get(key, {});
   app.innerHTML = swItemHtml(id, drafts);
   window.scrollTo(0, 0);
+  const checks = app.querySelector(".sw-checklist");
+  checks?.addEventListener("change", () => {
+    const total = checks.querySelectorAll("input").length;
+    const n = checks.querySelectorAll("input:checked").length;
+    app.querySelector("#sw-reflect").textContent = `已勾選 ${n} / ${total} 項 · ` +
+      (n === total ? "再挑一句，試著說得更簡短。" : "找一項還沒勾選的重點，試著補一句。");
+  });
   const area = document.getElementById("sw-text");
   if (area) {
     area.value = drafts[id] ?? "";

@@ -21,7 +21,7 @@ export default async function miniTape(page, baseURL, width, capture = async () 
   page.on("pageerror",e=>errors.push(e.message));
   await page.goto(baseURL+"/codex/");
   await page.click('[data-action="toggle-calls"]');
-  await page.getByRole("link",{name:/Mini Tape · 接機司機/}).click();
+  await page.getByRole("link",{name:/接機司機來電 · Mini Tape/}).click();
   await page.waitForURL("**/call.html?practice=ride");
   await page.getByRole("heading",{name:"接機司機"}).waitFor();
   check(await page.locator("body.call-page:not(.voice-studio)").count()===1,"incoming ring lost authentic phone scope");
