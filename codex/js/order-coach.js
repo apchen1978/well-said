@@ -1,3 +1,4 @@
+import {validOhio,ohioCoach} from './ohio-coach.js'
 import {plan} from './deal-ticket.js'
 
 // Only scenario switches make the trip. No transcript, API key or private notes.
@@ -94,6 +95,9 @@ export function orderDesk(radar,t,name){
           revision=r.revision;clear()
           status(t('試算已變更，請重新帶回。','Return the updated figures.'));return
         }
+        if(ticket.id==='tools-us'&&validOhio(r)&&r.revision===revision){
+          last=r;spoken=false;paint();return
+        }
         if(r.type!=='result'||![0,1,2].includes(r.stage)||typeof r.hold!=='boolean'||
            !Number.isFinite(r.gap)||r.gap<0||r.gap>1500000||!Number.isFinite(r.after)||Math.abs(r.after)>2000000)return
         revision=r.revision;last=r;spoken=false;paint()
@@ -108,6 +112,20 @@ export function orderDesk(radar,t,name){
     const box=el('privateMoney')
     if(!box||!last)return
     status('')
+    function learn(rule){
+      const field=el('hold'),next=(field.value.trim()+'\n'+rule).trim()
+      if(!field.value.includes(rule)){
+        if(next.length>field.maxLength){el('learnNote').textContent=t('請先精簡草稿，原文已保留。','Shorten your draft first.');return}
+        field.value=next;field.dispatchEvent(new Event('input'))
+      }
+      field.focus()
+    }
+    if(last.type==='ohio')return ohioCoach(box,last,t,learn,()=>{
+      if(!port||win.closed){status(t('請重開試算。','Reopen the worksheet.'));return}
+      port.postMessage({type:'extend',revision,v:1})
+      win.focus()
+      status(t('請切回《一碼之後》試算新匯率。','Return to After the Rate Decision to test a new rate.'))
+    },spoken,()=>{spoken=true})
     const {gap,after,hold,stage}=last
     const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'})
     const c=lines(ticket,t)
@@ -141,14 +159,7 @@ export function orderDesk(radar,t,name){
     }
     if(spoken)speak()
     el('pitch').onclick=()=>{speak();(el('reprice')||el('learn')).focus()}
-    el('learn').onclick=()=>{
-      const field=el('hold'),next=(field.value.trim()+'\n'+c.rule).trim()
-      if(!field.value.includes(c.rule)){
-        if(next.length>field.maxLength){el('learnNote').textContent=t('請先精簡草稿，原文已保留。','Shorten your draft first.');return}
-        field.value=next;field.dispatchEvent(new Event('input'))
-      }
-      field.focus()
-    }
+    el('learn').onclick=()=>learn(c.rule)
     box.scrollIntoView({block:'start'})
   }
   function mount(room,trial){
