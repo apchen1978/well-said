@@ -26,10 +26,11 @@
     <h1 id="sceneTitle">The <em>10%</em> Discount</h1>
     <p id="lead">買家要求降價一成。先問清楚比價條件，再談折扣。</p>
     <details class="studio-help"><summary>怎麼練習？免設定即可開始</summary>
+      <p>按「聽買家」聽英文，再寫下回覆。按「慢速」放慢重聽，或到英文教練按「聽示範」跟讀。使用合成配音或裝置英文語音，不會開啟麥克風。</p>
     <ol class="howto" aria-label="怎麼玩"><li>選一位買家</li><li>英文回覆，卡住按 Time Out</li><li>看教練回饋</li></ol>
     <p class="howto-note">文字練習使用預寫回應和規則提示。選「用自己的 AI」可切換模式。口說練習用固定配音，依你的自選策略復盤。</p></details>
     <div class="scenes" id="scenes" role="group" aria-label="選擇情境"><button type="button" aria-pressed="true">01 · 降價一成</button><button type="button" aria-pressed="false">02 · 延誤與色差</button><button type="button" aria-pressed="false">03 · 索樣與驗貨</button><button type="button" aria-pressed="false">04 · 付款條件</button></div></div>
-    <div class="progress"><small>文字談判</small><div class="split"><b id="stage"></b><span id="round"></span></div><div id="ticks"></div></div>
+    <div class="progress"><small>聽買家 · 寫回覆</small><div class="split"><b id="stage"></b><span id="round"></span></div><div id="ticks"></div></div>
   </div>
   <div class="nt-entries" role="group" aria-label="選擇練習方式">
     <button type="button" id="to-text"><b id="text-name"></b><small>文字 · 5 輪</small></button>
@@ -89,7 +90,7 @@
     <aside>
       <div class="split bar"><h2>Dual Coaching</h2><span>雙重教練</span></div>
       <div class="coaches" aria-live="polite">
-        <div><h3><i>Aa</i> English Coach</h3><p id="english"></p><blockquote id="phrase" lang="en"></blockquote></div>
+        <div><h3><i>Aa</i> English Coach</h3><p id="english"></p><blockquote id="phrase" lang="en"></blockquote><div class="line-controls" id="coach-voice"></div></div>
         <div><h3><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m8 16 3-6 5-2-3 6z"/></svg></i> Commercial Coach</h3><p id="commitment" hidden></p><p id="business"></p><div class="strategy" id="strategy"></div></div>
       </div>
       <div class="review"><label for="which">查看回饋</label><select id="which"></select></div>

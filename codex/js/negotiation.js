@@ -1,3 +1,4 @@
+import { buyerRole, stopVoice, voiceControls } from "./studio-voice.js";
 import { tapeEntry, openNegotiationTape, sceneBuyer } from "./negotiation-tape.js";
 import {aiGuide} from "./ai-guide.js";
 import {respond,verdictLine,reviewPlan,reviewText} from "./negotiation-judge.js";
@@ -54,7 +55,9 @@ $("fromShip").onclick=()=>{room().site=false;showFunding()};
 $("fromSite").onclick=()=>{room().site=true;showFunding()};
 $("advance").onclick=()=>{room().advance=!room().advance;showFunding()};
 $("late").onclick=()=>{room().late=!room().late;showFunding()};
-$("nt-open").onclick=()=>openNegotiationTape(sceneBuyer(scene+1));
+$("nt-open").onclick=()=>{stopVoice();openNegotiationTape(sceneBuyer(scene+1))};
+window.addEventListener("pagehide",stopVoice);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopVoice()});
 $("to-text").onclick=()=>{
   const target=turn()===5?$("recap").querySelector("select"):$("reply");
   target.focus({preventScroll:true});
@@ -78,23 +81,31 @@ document.querySelectorAll("#scenes button").forEach((b,n)=>b.onclick=()=>{
 });
 let shown=null;
 function showCoach(){
+  stopVoice();
   const r=room().turns[room().review];
   const cues=r?r.feedback:sc().opening;
   const note=r?r.note:"";
   say("commitment",note);
   $("commitment").hidden=!note;
   ["english","phrase","business","strategy"].forEach((id,i)=>say(id,cues[i]));
+  $("coach-voice").replaceChildren();
+  voiceControls($("coach-voice"),cues[1],"coach",!!r?.mode);
   $("which").replaceChildren(new Option("開場提示","-1"),...room().turns.map((r,i)=>new Option("第 "+(i+1)+" 輪 · "+options[r.mode],i)));
   $("which").value=room().review;
 }
-function bubble(me,text,zh,source){
+function bubble(me,text,zh,source,privateLine=false){
   const row=node("div",me?"message mine":"message","");
   const name=node("b","",me?"You　·　你":agent()[0].split(" ")[0]+"　·　"+source);
   row.append(name,node("p","",text));
+  const controls=node("div","line-controls","");
+  if(!me){
+    voiceControls(controls,text,buyerRole(scene,index),privateLine);
+    row.append(controls);
+  }
   if(zh){
     const translation=node("small","translation",zh);
     translation.hidden=true;
-    const button=addButton(row,"看中文",()=>{translation.hidden=!translation.hidden;button.textContent=translation.hidden?"看中文":"收起中文";button.setAttribute("aria-expanded",String(!translation.hidden))});
+    const button=addButton(controls,"看中文",()=>{translation.hidden=!translation.hidden;button.textContent=translation.hidden?"看中文":"收起中文";button.setAttribute("aria-expanded",String(!translation.hidden))});
     button.setAttribute("aria-expanded","false");
     row.append(translation);
   }
@@ -185,6 +196,7 @@ function starter(){
   return d;
 }
 function draw(){
+  stopVoice();
   const i=turn(), done=i===5, a=agent();
   drawScene();
   if(!done)showReaction(i-1);
@@ -203,7 +215,7 @@ function draw(){
   if(!room().turns.length&&!done)$("log").append(starter());
   for(const [k,r] of room().turns.entries()){
     bubble(true,r.input);
-    bubble(false,...r.next,options[r.mode]+MOOD_TAG[r.face]);
+    bubble(false,...r.next,options[r.mode]+MOOD_TAG[r.face],!!r.mode);
   }
   const reminder=reviewText(reviewPlan(room().turns).flags);
   $("deal-check").hidden=done||!reminder;
@@ -286,6 +298,7 @@ $("save").onclick=()=>{
 function abort(){call?.abort();call=null;if($("key"))$("key").value=""}
 function close(){abort();$("modal").close();$("content").replaceChildren()}
 function dialog(name){
+  stopVoice();
   abort();say("dialogTitle",name);say("msg","");
   $("content").replaceChildren();
   if(!$("modal").open)$("modal").showModal();
