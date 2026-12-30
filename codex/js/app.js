@@ -35,7 +35,7 @@ import { ZH } from "./eve-zh.js";
 import { SW_WRITING } from "./speak-write.js";
 import { renderSpeakWrite, renderSwItem, swAction, stopAll as stopSpeakWrite } from "./sw-view.js";
 import { renderToneCalibration, toneAction, toneIndex } from "./tone-view.js";
-import { loadSavedPhraseIds, toggleSavedPhrase, meetingAction, renderMeetingKit } from "./meeting-view.js";
+import { loadSavedPhraseIds, toggleSavedPhrase, meetingAction, renderMeetingKit, playMeetingPhrase } from "./meeting-view.js";
 import { ALL_MEETING_PHRASES } from "./meeting-kit.js";
 import { TONE_SCENARIOS, TONE_LABELS } from "./tone-calibration.js";
 import { portfolioHtml } from "./portfolio-view.js";
@@ -3258,8 +3258,8 @@ app.addEventListener("click", async (e) => {
       if (!phrase) break;
       audio.stop();
       if (status) status.textContent = "播放中…";
-      audio.playScript([{ speaker: "N", text: phrase.en }], { locale: "en-US" }).then((ok) => {
-        if (status) status.textContent = ok ? "已播放。可跟著複誦一次。" : "目前無法播放語音，請確認裝置聲音或稍後重試。";
+      playMeetingPhrase(phrase).then((ok) => {
+        if (status) status.textContent = ok ? "已播放。可跟著複誦一次。" : "英文配音暫時無法播放，請確認網路後重試。";
       });
       break;
     }
@@ -3459,7 +3459,7 @@ app.addEventListener("click", async (e) => {
     case "flash-flip": flashRevealed = true; flashRender(); break;
     case "flash-speak": {
       const item = flashQueue[0];
-      if (item) audio.playScript([{ speaker: 'N', text: item.word }], { locale: 'en-US' }).then(ok => { const status = document.getElementById('flash-audio-status'); if (status && !ok) status.textContent = '發音無法播放，請再試一次。'; });
+      if (item) audio.playFlashPronunciation(item.word).then(ok => { const status = document.getElementById('flash-audio-status'); if (status) status.textContent = ok ? '' : audio.errorMessage(); });
       break;
     }
     case "flash-rate": {

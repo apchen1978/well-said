@@ -1,7 +1,17 @@
 // Interactive view for the 5-Minute Meeting Survival Kit + My Phrasebook (localStorage).
-// Supports Web Speech API pronunciation, 1-click copy, and personal star bookmarking.
+// Supports fixed English recordings, 1-click copy, and personal star bookmarking.
 
 import { ALL_MEETING_PHRASES, MEETING_GROUPS, PHRASEBOOK_KEY } from "./meeting-kit.js";
+import { MEETING_AUDIO } from "./meeting-audio.js";
+import * as audio from "./audio.js";
+
+// Use a fixed English recording on every device. A missing file must not
+// silently fall back to a phone's non-English TTS engine.
+export function playMeetingPhrase(phrase, rate = audio.getRate()) {
+  const clip = MEETING_AUDIO[phrase?.id];
+  if (!clip || clip.text !== phrase.en) return Promise.resolve(false);
+  return audio.playFile(clip.url, rate);
+}
 
 const esc = (s) =>
   String(s ?? "")
@@ -83,7 +93,7 @@ export function renderMeetingKit(app, store, tab) {
               <p class="mk-en">${esc(p.en)}</p>
               <p class="mk-zh muted">${esc(p.zh)}</p>
               <div class="row mk-item-actions">
-                <button type="button" class="btn small" data-action="mk-speak" data-phrase="${esc(p.en)}">🔊 朗讀</button>
+                <button type="button" class="btn small" data-action="mk-speak" data-id="${esc(p.id)}">🔊 朗讀</button>
                 <button type="button" class="btn small" data-action="mk-copy" data-phrase="${esc(p.en)}">複製句型</button>
               </div>
             </li>`;
@@ -137,19 +147,12 @@ export function meetingAction(app, store, action, data, btn) {
     return;
   }
 
-  if (action === "mk-speak" && data.phrase) {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(data.phrase);
-      u.lang = "en-US";
-      u.rate = 0.94;
-      window.speechSynthesis.speak(u);
-      if (btn) {
-        const prev = btn.textContent;
-        btn.textContent = "🔊 播放中…";
-        u.onend = () => { btn.textContent = prev; };
-        u.onerror = () => { btn.textContent = prev; };
-      }
-    }
+  if (action === "mk-speak" && data.id) {
+    const phrase = ALL_MEETING_PHRASES.find(p => p.id === data.id);
+    if (!phrase) return;
+    if (btn) btn.textContent = "🔊 播放中…";
+    playMeetingPhrase(phrase).then(ok => {
+      if (btn) btn.textContent = ok ? "🔊 朗讀" : "無法播放，點此重試";
+    });
   }
 }

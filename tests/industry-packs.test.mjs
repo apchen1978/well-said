@@ -73,6 +73,6 @@ test("industry packs are wired into home, activity ring, styles, and service wor
   assert.match(css, /#nav-industry,\s*\[data-target="nav-industry"\]/);
 
   assert.match(html, /styles\.css\?v=270/);
-  assert.match(html, /js\/app\.js\?v=270/);
+  assert.match(html, /js\/app\.js\?v=273/);
   assert.match(sw, /"js\/industry-packs\.js"/);
 });
