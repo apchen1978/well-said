@@ -51,7 +51,7 @@ export function renderMeetingKit(app, store, tab) {
     .join("");
 
   let list = ALL_MEETING_PHRASES;
-  let subtitle = "開英文 Teams / Zoom 前 3 分鐘速覽：點一下即可聽發音、複製句型，或按星號收進你的專屬句庫。";
+  let subtitle = "選一個開會情境，按「朗讀」跟說一次。常用的句子按星號收藏。";
   if (activeTab === "saved") {
     list = ALL_MEETING_PHRASES.filter((p) => saved.has(p.id));
     subtitle = "這裡只保留你按星號收藏的愛用句型（儲存在本機裝置，離線也能隨時打開查）。";
@@ -100,9 +100,9 @@ export function renderMeetingKit(app, store, tab) {
     </div>
 
     <section class="card mk-stage">
-      <p class="section-kicker">MEETING SURVIVAL KIT · 5 分鐘會議急救包</p>
-      <h1>跨國會議即時句庫</h1>
-      <p class="muted mk-lead">${esc(subtitle)}</p>
+      <header class="lesson-cover lc-meeting"><p class="section-kicker">03 · MEETING KIT</p>
+      <h1>跨國會議即時句庫</h1></header>
+      <p class="practice-cue mk-lead">${esc(subtitle)}</p>
 
       <div class="mk-tabs" role="tablist" aria-label="會議情境分類">
         ${tabsHtml}

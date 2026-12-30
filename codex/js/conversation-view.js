@@ -4,7 +4,7 @@ import { encores, encoreRecording } from "./city-encores.js";
 import {mountPitchClock} from "./pitch-clock.js";
 import {cityRecord, cityName, guideButton, openGuide, stamp} from "./city-guide.js";
 import { chapters, lessons, cities, cityHash, cityImage, cityOf, cityLessons, conversationRole, conversationLocale, conversationRecording } from "./conversations.js";
-import { completeConversation, progress, remember, nextLesson, inChapter, chapterOf } from "./conversation-progress.js";
+import { completeConversation, progress, remember, nextLesson, chapterGoals, inChapter, chapterOf } from "./conversation-progress.js";
 import { loadDaily, saveDaily, addMinutes, lessonMinutes, weekStripHtml } from "./course-goal.js";
 import { dueTalks, enrolTalk, rateTalk, daysIfGood, TALK_SIZE } from "./conversation-review.js";
 import { takeHtml, dropTake, pauseTake, onTakeClick } from "./conversation-take.js";
@@ -121,7 +121,7 @@ function index(chapter, review) {
   const state = progress();
   const due = dueTalks().length;
   root.innerHTML = `<div class="shelf-title"><h1>生活會話</h1><span>已完成 ${state.done.length} / ${lessons.length} 課</span></div>
-    <p>每課約 3 分鐘。挑一個今天會用到的情境，照自己的速度練。</p>
+    <p class="practice-cue">${chapter && chapterGoals[chapter.id] ? "這裡練" + chapterGoals[chapter.id] + "。" : "挑一段今天用得上的對話。"}先聽一遍，再試著接下一句。每課約 3 分鐘。</p>
     ${due?`<p><a class="primary" href="#recall">今日複習 · ${Math.min(due,TALK_SIZE)} 句 <span aria-hidden="true">→</span></a></p>`:""}
     ${cityNav()}
     <nav class="chapter-nav" aria-label="會話主題">${[["all","全部"],...chapters.map(c=>[c.id,c.title]),["review","再練 · "+state.revisit.length]].map(([id,title])=>

@@ -111,6 +111,15 @@ export default async function practiceFlow(page,base,width,snapshot=async()=>{})
   await page.click("#daily-prev");
   check(await at("#daily-section").evaluate(e=>e.selectedIndex)===blocks-2,"daily back");
   if(width===390)check(Math.max(max,dailyMax)<=844*8,"long page "+max+" / "+dailyMax);
+  for(const [action,targets] of [["sw-open",["sw-speaking","sw-writing"]],["phrases-ref",["phrase-test","phrase-pairs"]]]){
+    await page.goto(home,{waitUntil:"domcontentloaded"});
+    await open('[data-action="'+action+'"]');
+    for(const id of targets){
+      await at('[data-action="practice-jump"][data-target="'+id+'"]').press("Enter");
+      await page.waitForFunction(id=>document.activeElement?.id===id && document.activeElement.getBoundingClientRect().top<innerHeight,id);
+      await fit(id);
+    }
+  }
   check(!errors.length,errors.join(", "));
   return {routes:6,lessons:ids.size,max,blocks,dailyMax};
 }

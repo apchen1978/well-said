@@ -1,5 +1,5 @@
 // 商務說與寫的畫面與互動（計時、錄音、草稿）。資料在 speak-write.js。錄音只存在記憶體，離開頁面就消失。
-import { SW_WRITING, SW_SPEAKING, SW_NOTE_EN, SW_NOTE_ZH } from "./speak-write.js";
+import { SW_WRITING, SW_SPEAKING } from "./speak-write.js";
 
 const esc = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const lines = (list) => list.map((line) => (line === "" ? "<br>" : `<span>${esc(line)}</span><br>`)).join("");
@@ -37,9 +37,12 @@ export function swListHtml(drafts) {
   });
   const speaking = withTradeHead(SW_SPEAKING, (item) => `<li><button type="button" class="btn sw-item-btn" data-action="sw-item" data-id="${esc(item.id)}"><b>${esc(item.title)}</b><span class="zh-opt" lang="zh-Hant">${esc(item.titleZh)} · 準備 ${item.prepSec} 秒、說 ${item.speakSec} 秒</span></button></li>`);
   return `<div class="page-head-row"><button type="button" class="btn small" data-action="home">← 回首頁</button></div>
-    <section class="card sw-header-card"><p class="section-kicker">02 · BUSINESS SPEAK &amp; WRITE</p><h1>商務說與寫</h1><p>${esc(SW_NOTE_EN)}</p><p class="zh-line" lang="zh-Hant">${esc(SW_NOTE_ZH)}</p></section>
-    <section class="card"><h2>Writing 寫作 <span class="muted">· email 與意見短文</span></h2><ul class="sw-list">${writing}</ul></section>
-    <section class="card"><h2>Speaking 口說 <span class="muted">· 計時與錄音</span></h2><ul class="sw-list">${speaking}</ul></section>`;
+    <section class="card sw-header-card"><header class="lesson-cover lc-studio"><p class="section-kicker">02 · SPEAK &amp; WRITE</p><h1>商務說與寫</h1></header>
+      <p class="practice-cue">選一道題，先試著回答，再對照範例自評。</p>
+      <div class="lesson-paths"><button class="btn" data-action="practice-jump" data-target="sw-writing">寫回信或短文 ↓</button><button class="btn" data-action="practice-jump" data-target="sw-speaking">練口說錄音 ↓</button></div>
+      <p class="muted local-note">草稿存在這台裝置，錄音只留在本頁。兩者都不上傳。</p></section>
+    <section class="card" id="sw-writing"><h2>Writing 寫作 <span class="muted">· email 與意見短文</span></h2><ul class="sw-list">${writing}</ul></section>
+    <section class="card" id="sw-speaking"><h2>Speaking 口說 <span class="muted">· 計時與錄音</span></h2><ul class="sw-list">${speaking}</ul></section>`;
 }
 
 function modelBlock(item) {
@@ -57,7 +60,7 @@ export function swItemHtml(id, drafts) {
   if (!item) return swListHtml(drafts);
   const tasks = item.tasks ? `<h3>Your points 要回應的重點</h3><ol>${item.tasks.map((en, i) => `<li>${esc(en)}<span class="zh-opt" lang="zh-Hant">${esc(item.tasksZh[i])}</span></li>`).join("")}</ol>` : "";
   const header = `<div class="page-head-row"><button type="button" class="btn small" data-action="sw-open">← 回列表</button><button type="button" class="btn small" data-action="home">回首頁</button></div>
-    <section class="card"><p class="section-kicker">${esc(item.kind === "email" ? "WRITING · EMAIL" : item.kind === "essay" ? "WRITING · OPINION" : "SPEAKING")}</p><h1>${esc(item.title)}</h1><p class="zh-line" lang="zh-Hant">${esc(item.titleZh)}</p></section>`;
+    <section class="card sw-task"><p class="section-kicker">${esc(item.kind === "email" ? "WRITING · EMAIL" : item.kind === "essay" ? "WRITING · OPINION" : "SPEAKING")}</p><h1>${esc(item.title)}</h1><p class="zh-line" lang="zh-Hant">${esc(item.titleZh)}</p><p class="practice-cue">${item.incoming ? "讀完題目，按下方要點寫一版，再對照範例。" : "先想好第一句。按開始後會先倒數，再錄下回答。"}</p></section>`;
   const body = item.incoming
     ? `<section class="card"><div class="passage">${lines(item.incoming)}</div><div class="zh-passage" lang="zh-Hant"><p class="zh-label">中文翻譯</p><div class="passage zh-doc">${lines(item.incomingZh)}</div></div>${tasks}
       ${item.id==="tw-price-negotiation"?'<a class="btn primary" href="./negotiation.html">換你上場：和買家談 10% 折扣 ↗</a>':""}</section>

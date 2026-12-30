@@ -39,7 +39,7 @@ import { loadSavedPhraseIds, toggleSavedPhrase, meetingAction, renderMeetingKit 
 import { ALL_MEETING_PHRASES } from "./meeting-kit.js";
 import { TONE_SCENARIOS, TONE_LABELS } from "./tone-calibration.js";
 import { portfolioHtml } from "./portfolio-view.js";
-import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
+import { ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
 import { ENTRY_LEVEL_KEY, entryLevelCard, entryContentHtml, entryWordQuestion, WORD_BATCH } from "./entry-levels.js";
 import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
 import { courseHomeHtml, renderCourseRoute, courseAction, isCourseHash } from "./course-view.js";
@@ -808,7 +808,7 @@ function renderPartGuide() {
   audio.stop();
   const seen = partGuideSeen();
   const done = PART_GUIDE.filter((p) => seen[p.part]).length;
-  app.innerHTML = `<section class="card part-guide"><p class="section-kicker">BEFORE THE TEST · 7 PARTS</p><h1>7 個 Part 考前速查</h1>
+  app.innerHTML = `<section class="card part-guide"><header class="lesson-cover lc-review"><p class="section-kicker">BEFORE THE TEST · 7 PARTS</p><h1>7 個 Part 考前速查</h1></header>
     <p class="muted">考前 30 分鐘看下面的「一頁總覽」；有 1 小時再往下看每個 Part 的 3 個經典題型。${guideText(PART_GUIDE_NOTE)} 已看 <b data-guide-done>${done}</b> / ${PART_GUIDE.length}。</p>
     <div class="pg-jump" role="navigation" aria-label="跳到 Part">${PART_GUIDE.map((p) => `<button type="button" class="btn small" data-action="guide-jump" data-target="pg-${p.part}">Part ${p.part}</button>`).join("")}</div>
     <article class="preexam-block"><p class="section-kicker">30 MIN</p><h2>一頁總覽</h2><ol class="pg-overview">${PART_GUIDE.map((p) => `<li><b>Part ${p.part} ${esc(p.name)}</b> <span class="muted">${esc(p.section)}・${esc(p.count)}</span><br>${esc(p.glance)}</li>`).join("")}</ol></article>
@@ -823,7 +823,7 @@ function renderPreExam() {
   const total = PREEXAM_BLOCKS.reduce((sum, block) => sum + block.items.length, 0);
   const done = PREEXAM_BLOCKS.reduce((sum, block) => sum + block.items.filter((item) => ticks[item.id]).length, 0);
   const days = examDaysLeft();
-  app.innerHTML = `<section class="card preexam-page"><p class="section-kicker">BEFORE THE TEST${days !== null && days >= 0 ? ` · ${days === 0 ? "今天考試" : `還有 ${days} 天`}` : ""}</p><h1>考前黃金 30–60 分鐘</h1>
+  app.innerHTML = `<section class="card preexam-page"><header class="lesson-cover lc-review"><p class="section-kicker">BEFORE THE TEST${days !== null && days >= 0 ? ` · ${days === 0 ? "今天考試" : `還有 ${days} 天`}` : ""}</p><h1>考前黃金 30–60 分鐘</h1></header>
     <p class="preexam-principle">${esc(PREEXAM_PRINCIPLE)}</p>
     <p class="muted">整理自公開的備考建議與考生經驗，僅供練習參考；實際規定以你的考試通知為準。已勾選 <b data-preexam-done>${done}</b> / ${total} 項。</p>
     ${PREEXAM_BLOCKS.map((block) => `<article class="preexam-block"><p class="section-kicker">${esc(block.when)}</p><h2>${esc(block.title)}</h2><p class="muted">${esc(block.intro)}</p>
@@ -843,16 +843,17 @@ function renderPreExam() {
 
 function phrasesSection() {
   return `<section class="card phrases-card" id="nav-phrases" aria-labelledby="phrases-title">
-      <p class="vocabulary-eyebrow">PHRASES &amp; PARAPHRASE</p>
-      <h2 id="phrases-title">片語・搭配詞・同義改寫</h2>
+      <header class="lesson-cover lc-phrases"><p class="vocabulary-eyebrow">PHRASES</p>
+      <h2 id="phrases-title">片語與同義改寫</h2></header>
       <p class="muted">從 ${COLLOCATIONS.length} 組搭配詞、${PARAPHRASES.length} 組同義改寫和常用信件用語，學會用不同方式表達同一件事。</p>
+      <div class="lesson-paths"><button class="btn" data-action="practice-jump" data-target="phrase-test">試做挖空自測 ↓</button><button class="btn" data-action="practice-jump" data-target="phrase-pairs">看同義改寫 ↓</button></div>
       <details class="grammar-list"><summary>搭配詞 ${COLLOCATIONS.length} 組（含挖空自測）</summary>
         <p class="muted">把「動詞＋名詞」或「形容詞＋介系詞」當成一個單位記，不要拆開背。</p>
         <ul class="phrase-list">${COLLOCATIONS.map((item) => `<li><b lang="en">${esc(item[0])}</b> · ${esc(item[1])}<br><span lang="en">${esc(item[2])}</span> <span class="muted">${esc(item[3])}</span></li>`).join("")}</ul>
-        <h3>自測：先猜空格，再點開看答案</h3>
+        <h3 id="phrase-test">自測：先猜空格，再點開看答案</h3>
         ${COLLOCATIONS.map((item) => `<details class="phrase-quiz"><summary lang="en">${esc(clozeOf(item))}</summary><p><b lang="en">${esc(item[0])}</b> · ${esc(item[1])}</p></details>`).join("")}
       </details>
-      <details class="grammar-list"><summary>同義改寫 ${PARAPHRASES.length} 組</summary>
+      <details class="grammar-list"><summary id="phrase-pairs">同義改寫 ${PARAPHRASES.length} 組</summary>
         <p class="muted">原文寫左邊那個字，選項可能換成右邊的說法。看到陌生的選項時，先想它是不是原文的改寫。</p>
         <table class="phrase-table"><thead><tr><th>原文常見</th><th>選項可能換成</th><th>意思</th></tr></thead><tbody>${PARAPHRASES.map(([a, b, c]) => `<tr><td lang="en">${esc(a)}</td><td lang="en">${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}</tbody></table>
       </details>
@@ -868,9 +869,9 @@ function grammarSection() {
   const progress = grammarProgress();
   const right = grammarRightTotal(progress);
   return `<section class="card grammar-card home-extra" id="nav-grammar" aria-labelledby="grammar-title">
-      <p class="vocabulary-eyebrow">GRAMMAR</p>
-      <h2 id="grammar-title">實用文法</h2>
-      <p class="muted">用中英例句學會時態、詞性和句子結構。共 ${GRAMMAR.length} 個主題，每個主題都有說明和小練習。</p>
+      <header class="lesson-cover lc-grammar"><p class="vocabulary-eyebrow">GRAMMAR</p>
+      <h2 id="grammar-title">實用文法</h2></header>
+      <p class="muted">先做 5 題找出不熟的地方，或展開下方 ${GRAMMAR.length} 個主題，從中英例句看懂用法。</p>
       <p>已答對 <b data-grammar-total>${right}</b> / ${quizCount} 題</p>
       <progress aria-label="文法練習進度" data-grammar-bar value="${right}" max="${quizCount}"></progress>
       <div class="vocab-actions"><button type="button" class="btn primary" data-action="grammar-drill">練 5 題文法</button></div>
@@ -1613,7 +1614,7 @@ function renderUltimate() {
     const tipList = part.tips.map(([en, zh]) => `<li>${esc(en)}<br><span class="zh-line" lang="zh-Hant">${esc(zh)}</span></li>`).join("");
     return `<section data-daily-section="${index}" class="eve-section" hidden><h2>${esc(part.title)} <span class="muted">· 約 ${part.minutes} 分</span></h2>${EXAM_PREP_UI ? `<p class="notice"><b>${esc(part.direction.en)}</b><br><span lang="zh-Hant">${esc(part.direction.zh)}</span></p><div class="eve-guide"><p><b>Tips</b></p><ul>${tipList}</ul></div>` : ""}${items}</section>`;
   }).join("");
-  app.innerHTML = `<section class="card"><p class="section-kicker">DAILY PICK · 今日精選</p><h1>今日精選（約 ${ultimateMinutes()} 分鐘）</h1><p>${esc(ULT_INTRO_EN)}</p><p class="zh-line" lang="zh-Hant">${esc(ULT_INTRO_ZH)}</p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
+  app.innerHTML = `<section class="card"><header class="lesson-cover lc-daily"><p class="section-kicker">DAILY PICK · 約 ${ultimateMinutes()} 分鐘</p><h1>今日精選</h1></header><p class="practice-cue">挑一段聽或讀，先自己選答案，再看中文解析。不計分，隨時可以停。</p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
     ${EXAM_PREP_UI ? `<section class="card eve-tips"><h2>考試當天的 6 個 tips <span class="muted">· 約 3 分</span></h2><ol>${tips}</ol></section>` : ""}
     <nav class="card listening-desk" aria-label="今日精選分段">
       <label for="daily-section">一次練一段 · 約 2–5 分鐘</label>
@@ -1666,7 +1667,7 @@ function renderLessons() {
   app.innerHTML = `<section class="card listening-desk has-cover">
     <img class="listen-cover" src="images/listening-rail-400.webp" srcset="images/listening-rail-400.webp 400w, images/listening-rail.webp 800w" sizes="(max-width: 760px) 126px, 200px" width="800" height="1000" decoding="async" alt="列車窗邊的耳機和手機，螢幕上有聲音波形與鐵橋水彩畫。">
     <p class="section-kicker">LISTENING　/　聽力小課程</p>
-    <h1>今天想聽哪一段？</h1>
+    <h1>先聽一遍，再核對逐字稿</h1>
     <label for="listen-choice">選一課 · 共 ${LESSONS.length} 課，使用合成語音</label>
     <select id="listen-choice">${LESSONS.map((l,i)=>`<option value="${i}">${i===pick?"今日推薦 · ":""}${i+1}. ${esc(l.title)}（${esc(l.accent)}）</option>`).join("")}</select>
     <div class="listen-nav"><button class="btn" id="listen-prev">← 上一課</button>
@@ -2023,7 +2024,7 @@ function partTipBlock(group) {
 }
 
 function renderTips() {
-  app.innerHTML = `<section class="card tips-page"><p class="section-kicker">BEFORE THE TEST</p><h1>考前技巧</h1><p class="muted">以下只整理可以對上公開說明的做法。它不會改測驗時間，也不能保證分數。</p>
+  app.innerHTML = `<section class="card tips-page"><header class="lesson-cover lc-review"><p class="section-kicker">BEFORE THE TEST</p><h1>考前技巧</h1></header><p class="muted">先挑一種常錯的題型，選一個做法帶進下一次練習。這些建議不會改變測驗時間，也不保證分數。</p>
     ${TIP_SECTIONS.map((section) => `<article><h2>${guideText(section.title)}</h2><p>${esc(section.short)}</p>
       ${section.tips.map((tip) => `<h3>${guideText(tip.title)}</h3><p>${esc(tip.body)}</p><p class="muted">為什麼：${guideText(tip.why)}</p>`).join("")}
       <p class="tips-sources">${section.personal ? "個人整理，僅供練習參考。" : `參考：${section.sources.map((source) => `<a href="${esc(source.href)}" target="_blank" rel="noopener">${guideText(source.name)}</a>`).join(" · ")}`}</p>
@@ -2697,9 +2698,9 @@ function renderIndustryPacks() {
   const total = INDUSTRY_PACKS.reduce((sum, pack) => sum + pack.items.length, 0);
   app.innerHTML = `<section class="card industry-view" aria-labelledby="industry-list-title">
     <div class="row"><button type="button" class="btn small" data-action="home">← 回首頁</button></div>
-    <p class="section-kicker" style="color:var(--area-industry)">INDUSTRY PACKS · 行業字彙包</p>
-    <h1 id="industry-list-title">行業字彙包（共 ${total} 筆）</h1>
-    <p class="muted">四個主題各 30 筆商務搭配詞與真實郵件例句。點進任一包即可閱讀中英對照，並用挖空自測練手感。</p>
+    <header class="lesson-cover lc-industry"><p class="section-kicker">INDUSTRY PACKS</p>
+    <h1 id="industry-list-title">行業字彙包（共 ${total} 筆）</h1></header>
+    <p class="muted">選一個行業，從郵件例句學搭配詞，再試著填空。每包 30 筆。</p>
     <div class="industry-packs-grid">
       ${INDUSTRY_PACKS.map((pack) => `<article class="industry-pack-card">
         <div>
@@ -2795,6 +2796,13 @@ app.addEventListener("click", async (e) => {
     window.history.replaceState(null, "", location.pathname + location.search);
   }
   switch (d.action) {
+    case "practice-jump": {
+      const target = document.getElementById(d.target);
+      const fold = target?.closest("details");
+      if (fold) fold.open = true;
+      focusItem(target);
+      break;
+    }
     case "short-lesson": {
       const card = document.getElementById("daily-expression");
       card.querySelector(".short-instructions").hidden = false;

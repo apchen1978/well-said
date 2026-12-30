@@ -229,7 +229,7 @@ function renderHub(app) {
   const resume = last && trackById(last.track) ? `<button type="button" class="cx-resume" data-action="course-go" data-hash="#learn/${esc(last.track)}/${esc(last.lesson)}"><span class="cx-eyebrow">繼續上次</span><b>${esc(last.title ?? "")}</b><span class="cx-muted">${esc(trackById(last.track).title)} · ${esc(last.level ?? "")}</span><span class="cx-resume-go" aria-hidden="true">→</span></button>` : "";
   app.innerHTML = `<section class="cx-page">${crumbs([["課程地圖", null]])}
     <header class="cx-hero"><p class="cx-eyebrow">WELL SAID CURRICULUM</p><h1 class="cx-h1">課程地圖</h1>
-      <p class="cx-lead">五條路線各自分級，從入門到進階。每一課都是「先學、再練、立刻知道對錯」，學完的課會打勾。</p></header>
+      <p class="cx-lead">挑一科，選程度，從第一堂還沒完成的課開始。先看例句，再做小測驗，完成後會打勾。</p></header>
     ${resume}
     <div class="cx-hub-list">${rows}</div>
     <p class="cx-footnote">內容皆為原創練習；進度只存在這台裝置的瀏覽器。</p>

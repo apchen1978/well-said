@@ -10,7 +10,7 @@ const {safeText,MOOD_TAG}=one;
 const SCENES=[
   {...one,img:"",opening:["先認同買家的考量，用 Could we…? 把對話帶回比較基準。","Could we check what’s included in both quotes?","買家要求降一成，沒有說兩份報價的差距就是一成。先確認規格、數量與運費。","先比條件，再談價格"],
     firstDraft:"I think our quality is better than them, so we cannot give you 10% discount.",
-    intro:{kicker:"SALES NEGOTIATION　 /　 01",title:"The <em>10%</em> Discount",lead:"海外買家要你降價一成。你會怎麼接這句話？",brief:"窗簾樣品已獲好評。先確認比價基準，再談交換條件。",limit:"折扣與交期須另行核准",scene:"Curtain samples. Buyer requests 10% off. Neither discounts nor shipping dates are approved."},
+    intro:{kicker:"SALES NEGOTIATION　 /　 01",title:"The <em>10%</em> Discount",lead:"買家要求降價一成。先問清楚比價條件，再談折扣。",brief:"窗簾樣品已獲好評。先確認比價基準，再談交換條件。",limit:"折扣與交期須另行核准",scene:"Curtain samples. Buyer requests 10% off. Neither discounts nor shipping dates are approved."},
     intentWords:/報價|運費|規格|比較|帳期|付款|數量|訂量|交期|出貨|到貨|主管|降價|折扣|核准/},
   {...two,img:"-2"},
   {...three,img:"-3"},
