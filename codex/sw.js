@@ -1,12 +1,12 @@
 // 有網路時，程式殼與題庫走網路優先，題庫更新會生效。
 // 安裝只預先快取程式殼與資料。圖片與音檔在第一次成功載入後改為 cache-first，
 // 已看過的圖、已聽過的音檔可離線再使用。手機音檔的 Range 要求會從完整快取切出 206。
-const CACHE = "toeic950-codex-v274";
+const CACHE = "toeic950-codex-v275";
 // 音檔放在獨立快取：網站更新（版本號變動）不會清掉已下載的離線音檔。
 const MEDIA_CACHE = "toeic950-audio-offline";
 const SHELL = [
   "ai-guide.css", "js/ai-guide.js",
-  "js/deal-progress.js","js/review-brief.js","js/market-fx.js","js/ohio-coach.js","js/order-coach.js","js/mia-funding.js","js/alternatives.js","alternatives.css","js/deal-ticket.js","js/london.js","london.css",
+  "deal-guide.css","js/coach-evidence.js","js/deal-guide.js","js/deal-progress.js","js/review-brief.js","js/market-fx.js","js/ohio-coach.js","js/order-coach.js","js/mia-funding.js","js/alternatives.js","alternatives.css","js/deal-ticket.js","js/london.js","london.css",
   "js/radar-terms.js","js/radar-briefs.js","js/buyers.js","js/buyer-table.js","mia.html", "mia.css", "js/mia.js", "js/mia-bridge.js", "js/mia-engine.js",
   "negotiation.html", "negotiation.css", "js/negotiation.js", "js/studio-voice.js", "js/studio-clips.js", "js/negotiation-tape.js", "js/tape-coaches.js", "negotiation-tape.css", "js/negotiation-judge.js", "js/negotiation-rules.js", "js/negotiation-ep2.js", "js/negotiation-ep3.js", "js/negotiation-ep4.js", "js/negotiation-voices.js",
   "./",

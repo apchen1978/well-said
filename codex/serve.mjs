@@ -26,7 +26,7 @@ const TYPES = {
 
 // Photos are JPEG. webp is accepted so a later conversion is not blocked by the allowlist.
 const ALLOWED = [
-  /^\/ai-guide\.css$/,
+  /^\/(?:ai|deal)-guide\.css$/,
   /^\/(?:negotiation|negotiation-tape|conversation|call|mia)\.(?:html|css)$/,
   /^\/buyer-call\.html$/,
   /^\/(?:city|city-tape|buttons|course|well-said|london|alternatives)\.css$/,
