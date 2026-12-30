@@ -91,8 +91,8 @@ export function renderToneCalibration(app, reset = false, startIndex = 0) {
 
     <section class="card tone-stage">
       <div class="bar tone-progress" aria-label="進度"><i style="width:${pct}%"></i></div>
-      <p class="section-kicker">TONE CALIBRATION · 語氣光譜</p>
-      <h1>${esc(item.titleZh)}</h1>
+      <header class="lesson-cover lc-tone"><p class="section-kicker">04 · TONE CALIBRATION</p>
+      <h1>${esc(item.titleZh)}</h1></header>
       <p class="tone-subtitle">${esc(item.titleEn)}</p>
 
       <div class="tone-brief">
@@ -104,6 +104,7 @@ export function renderToneCalibration(app, reset = false, startIndex = 0) {
         <div class="tone-spectrum-band" aria-hidden="true"></div>
         <div class="tone-spectrum-labels"><span>太直白</span><span>剛好</span><span>過度客套</span></div>
       </div>
+      <p class="practice-cue">${answered ? "對照三句的語氣，再讀一次最合適的說法。" : "哪一句既清楚又得體？選一句，看看對方可能怎麼理解。"}</p>
       <div class="opts tone-opts" role="group" aria-label="語氣選項">
         ${optionsHtml}
       </div>

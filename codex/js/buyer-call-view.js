@@ -36,7 +36,7 @@ function list() {
   id = null; call = null;
   root.className = "is-list";
   root.innerHTML = `<p class="call-kicker">買家來電 · 模擬練習</p><h1>今天要接誰的電話？</h1>
-    <p class="call-brief">一般來電不錄音。先用英文回答，再選最接近的意思，買家會依選項回應。</p>
+    <p class="call-brief">先聽買家的要求，用英文說出你的回應，再選最接近的意思。一般來電不錄音，買家依選項追問。</p>
     <div class="buyer-list">${Object.entries(BUYER_CALLS).map(([key, c]) => `<a href="#${key}"><img src="images/call-${key}.webp" width="360" height="360" alt=""><span><b lang="en">${c.name}</b><small>${c.role}</small><em>${c.topic}</em></span><i>${key in done ? `守住 ${done[key]} / 3` : "接聽"}</i></a>`).join("")}</div>
     <div class="call-asks"><a href="negotiation.html">談判室文字版</a><a href="./">回首頁</a></div>
     <p class="call-note">人物、公司與報價都是虛構的練習情境，肖像與語音為合成。</p>`;

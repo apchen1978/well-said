@@ -61,7 +61,7 @@ function businessSample(scene, esc) {
 }
 
 export function businessPageHtml(level, sceneId, progress, esc) {
-  const home = `<header class="business-page-header"><button type="button" class="btn" data-action="home">← 回首頁</button><p class="section-kicker">BUSINESS EVERYDAY · 商務日常</p><h1>商務日常 <i lang="en">Business Everyday</i></h1><p class="muted">先讀情境與關鍵句，再完成兩個小任務。寫作練習可依參考範例自行檢查。</p>${selector(level)}</header>`;
+  const home = `<header class="business-page-header"><button type="button" class="btn" data-action="home">← 回首頁</button><div class="lesson-cover lc-business"><p class="section-kicker">01 · BUSINESS EVERYDAY</p><h1>商務日常</h1></div><p class="practice-cue">${level === "advanced" ? "選一個工作任務，練習把話說得清楚又得體。" : "選個情境，先跟讀一句，再用兩個小任務練習怎麼回應。"}</p>${selector(level)}</header>`;
   if (level === "advanced") return `${home}<section class="card business-advanced"><h2>進階 Advanced</h2><p>接著練現有的商務說寫、會議與語氣。</p><div class="business-advanced-links"><button type="button" class="btn primary" data-action="sw-open">商務說與寫 · Trade English</button><button type="button" class="btn" data-action="mk-open">會議急救包</button><button type="button" class="btn" data-action="tone-open">語氣光譜</button><button type="button" class="btn" data-action="industry-open">行業字彙包</button></div></section>`;
   const scenes = BUSINESS_SCENARIOS.filter((item) => item.level === level);
   const active = scenes.find((item) => item.id === sceneId) ?? scenes[0];

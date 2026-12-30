@@ -71,7 +71,7 @@ export function homeConversation(selected, state=progress(), {directLesson=false
     ${requested && !directLesson?`<a class="cover-index" href="conversation.html#${lesson.id}">${current?"繼續練習":record.earned?"再練一次":"直接開始"} · ${lesson.title} →</a>`:""}`;
 }
 
-const chapterGoals = {
+export const chapterGoals = {
   cafe:"點餐、挑選和詢價", travel:"問路、搭車和約地點",
   friends:"聊近況和回應邀約", work:"寒暄和協調時間"
 };
