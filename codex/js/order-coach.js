@@ -1,3 +1,4 @@
+import {marketCoach,validMarket} from './market-fx.js'
 import {validOhio,ohioCoach} from './ohio-coach.js'
 import {plan} from './deal-ticket.js'
 
@@ -95,7 +96,7 @@ export function orderDesk(radar,t,name){
           revision=r.revision;clear()
           status(t('試算已變更，請重新帶回。','Return the updated figures.'));return
         }
-        if(ticket.id==='tools-us'&&validOhio(r)&&r.revision===revision){
+        if(validMarket(r,ticket.id,revision)||(ticket.id==='tools-us'&&validOhio(r)&&r.revision===revision)){
           last=r;spoken=false;paint();return
         }
         if(r.type!=='result'||![0,1,2].includes(r.stage)||typeof r.hold!=='boolean'||
@@ -120,7 +121,7 @@ export function orderDesk(radar,t,name){
       }
       field.focus()
     }
-    if(last.type==='ohio')return ohioCoach(box,last,t,learn,()=>{
+    if(['market','ohio'].includes(last.type))return (last.type==='ohio'?ohioCoach:marketCoach)(box,last,t,learn,()=>{
       if(!port||win.closed){status(t('請重開試算。','Reopen the worksheet.'));return}
       port.postMessage({type:'extend',revision,v:1})
       win.focus()

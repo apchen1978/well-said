@@ -1,3 +1,4 @@
+import {marketCoach,validMarket} from './market-fx.js'
 // A private exercise after the five turns. Never append financial data to buyer prompts.
 export function proposal(room,trial){
   if(room?.id!=='au')return null
@@ -43,6 +44,9 @@ export function fundingDesk(radar,t){
           el('privateMoney')?.replaceChildren()
           note(t('數字有變，請從試算頁重新帶回。','Figures changed. Return the updated terms.'))
         }
+        if(validMarket(d,'au',revision)){
+          last=d;asked=answer=null;paint();return
+        }
         if(!validCoach(d)||d.revision<revision)return
         if(!asked||d.pct!==asked.counter||![asked.revision+1,revision].includes(d.revision))asked=null
         revision=d.revision;last=d;answer=null
@@ -58,6 +62,19 @@ export function fundingDesk(radar,t){
     const box=el('privateMoney')
     if(!last||!box)return
     note('')
+    if(last.type==='market')return marketCoach(box,last,t,rule=>{
+      const field=el('hold')
+      if(!field.value.includes(rule)){
+        const next=(field.value.trim()+'\n'+rule).trim()
+        if(next.length>field.maxLength){el('learnNote').textContent=t('請先精簡手冊草稿。','Shorten your draft first.');return}
+        field.value=next;field.dispatchEvent(new Event('input'))
+      }
+      field.focus()
+    },()=>{
+      if(!channel||win.closed){note(t('請重新開啟試算。','Reopen the worksheet.'));return}
+      channel.postMessage({type:'extend',v:1,revision})
+      win.focus()
+    },answer,()=>{answer=true})
     const {pct,min,gap}=last
     const money=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2})
     const target=gap&&min!==null?Math.ceil(min/5)*5:null
