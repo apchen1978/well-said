@@ -1,0 +1,114 @@
+*{box-sizing:border-box}
+:root{font:16px/1.55 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#152e3c;background:#eeeee8;--pine:#12534d;--navy:#0b2438;--line:#d7ded9;--gold:#efc787;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,blockquote{margin:0}
+header{background:var(--navy);color:#fff}
+nav,main{width:min(1150px,93%);margin:auto}
+nav,.bar,.mast,.actions,.switch,.switch button,.speaker{display:flex;align-items:center;gap:12px}
+nav{height:66px}
+nav strong{font:italic bold 28px Georgia}
+nav span,small{display:block;font-size:12px;letter-spacing:.09em;font-weight:650;color:#845624}
+nav span{margin-left:14px;color:var(--gold)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{padding:8px 14px;min-height:44px;border:1px solid #c6d4ce;border-radius:8px;background:#fffefa;cursor:pointer;font-size:14px;color:var(--pine);font-weight:650}
+button:hover{border-color:#bc8642}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #cf8f36;outline-offset:2px}
+nav button{margin-left:auto;background:#16364b;color:white;border-color:#65808b}
+.mast,.bar{justify-content:space-between}
+.mast{margin:26px 0 20px}
+.mast>div:first-child{min-width:0}
+h1,h2,blockquote{font:500 32px/1.32 Georgia,"Noto Serif TC","PMingLiU",serif;overflow-wrap:anywhere}
+h1{margin:5px 0}
+h2{font-size:24px}
+p{overflow-wrap:anywhere}
+.mast p,.coaches p,.history p{font-size:15px;color:#455d63}
+.switch{gap:6px}
+.switch button{text-align:left;min-width:146px;padding:9px 14px;gap:12px}
+.switch button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+.switch button[aria-pressed=true] small,.private small{color:var(--gold)}
+.portrait{display:block;width:46px;aspect-ratio:1;flex:none;border-radius:50%;background:url(images/negotiation-buyers.webp) 0 0 /300% 200%;box-shadow:0 0 0 1px #f3d4a581}
+.portrait.open{background-image:url(images/negotiation-buyers-open.webp)}
+.portrait.skeptical{background-image:url(images/negotiation-buyers-skeptical.webp)}
+.p1{background-position:50% 0}.p2{background-position:100% 0}.p3{background-position:0 100%}.p4{background-position:50% 100%}.p5{background-position:100% 100%}
+.large{width:clamp(104px,12vw,168px);border-radius:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(340px,1fr);gap:22px;align-items:start}
+.talk,.coaches,.private,.empty{background:#fffefa;border:1px solid var(--line);border-radius:17px;padding:22px 27px}
+.talk,.private{box-shadow:0 9px 24px #152d3610}
+.bar{margin-bottom:18px}
+.speaker{gap:24px;align-items:start;border-block:1px solid var(--line);padding:24px 0}
+.speaker>div{min-width:0}
+.speaker b{font-size:18px;color:#0d4946}
+.speaker small{margin-bottom:12px}
+blockquote{font-size:clamp(21px,2vw,28px);color:#102d42}
+.speaker p{font-size:15px;color:#506562;margin-top:12px}
+.write{margin:15px 0 10px;font-weight:650}
+textarea,input{width:100%;border-radius:8px;border:1px solid #a9bdb6;background:white;padding:12px;resize:vertical;min-height:44px}
+.actions{gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions .primary{margin-left:auto}
+.primary,.review{background:var(--pine);border-color:var(--pine);color:white}
+.pause,.gold{background:#ffe3b5;border:1px solid #d8b274;color:#593612}
+.private,#math{color:white;background:repeating-radial-gradient(circle at 108% -55%,transparent 0 32px,#a3bfc20f 33px 34px),linear-gradient(130deg,#091f34,#104942);border:0}
+.private h2{margin:8px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border-block:1px solid #ccd9d651;padding:12px 0}
+.stats b{font:600 clamp(18px,1.6vw,24px)/1.4 Georgia;overflow-wrap:anywhere}
+.stats small{letter-spacing:0;color:#c9dcd9}
+.private p,#math p{font-size:14px;margin-top:12px}
+.gold,.review,.option{display:block;width:100%;margin-top:14px}
+.private .fine,.fine,footer small{font-size:13px;color:#c4dcdb;letter-spacing:0}
+.coaches{margin-top:14px;padding-block:16px}
+h3{font-size:16px;color:var(--pine);margin:11px 0 4px}
+footer{text-align:center;padding:25px 0 32px;color:#45605b;font:italic 17px/1.6 Georgia,"Microsoft JhengHei",serif}
+footer small,.fine{color:#526561;font-family:system-ui}
+.history{margin-top:10px}
+summary{cursor:pointer;color:var(--pine);min-height:44px;padding-block:10px}
+.history p{margin-top:10px}
+dialog{color:inherit;background:#fffdf7;border-radius:16px;border:0;padding:25px;width:min(600px,95vw);max-height:94dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#071c2dc9}
+dialog .bar{border-bottom:1px solid var(--line);padding-bottom:12px}
+dialog .bar button{flex:none}
+dialog p,dialog textarea,dialog label{display:block;margin-block:12px}
+dialog p{font-size:15px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px;margin:14px 0}
+.fields label{font-size:14px;margin:0}
+.fields input{margin-top:4px;font-size:16px;padding:8px}
+input[aria-invalid=true]{border-color:#ba512e}
+.light{background:#e8eeea;color:#183349;padding:10px;border-radius:8px}
+.light small{color:#435e58}
+#math{padding:14px;border-radius:10px;margin-top:12px}
+table{border-collapse:collapse;width:100%;text-align:left}
+td,th{border-bottom:1px solid var(--line);padding:6px;font-size:14px}
+td strong{color:var(--pine)}
+#notice,#status{font-size:14px;color:#87421e;margin-top:8px}
+.empty{margin-top:52px}
+a{color:var(--pine);display:inline-block;margin-top:16px}
+@media(max-width:860px){
+.layout{display:block}
+.mast{flex-wrap:wrap;margin:15px 0}
+.switch{width:100%}
+.switch button{min-width:0;flex:1}
+.private{margin-top:14px}
+.speaker{gap:14px;padding:14px 0}
+.talk,.coaches,.private,dialog{padding:15px}
+.large{width:84px}
+.talk .bar{margin-bottom:10px}
+nav{height:56px}
+nav strong{font-size:22px}
+nav span{font-size:10px;letter-spacing:.02em;margin-left:0}
+h1{font-size:25px}
+.actions button{padding:7px 9px;font-size:13px}
+.speaker p{font-size:14px}
+}
+@media(max-width:540px){
+.speaker{display:block}
+.speaker .portrait{float:left;margin-right:14px;width:68px;border-radius:10px}
+.speaker blockquote{clear:both;padding-top:14px}
+.speaker small{letter-spacing:0}
+.fields{grid-template-columns:1fr 1fr}
+h2{font-size:21px}
+.switch button{padding:7px 10px}
+.bar small{letter-spacing:.03em}
+.stats b{font-size:18px}
+}
+@media(max-width:370px){nav span{display:none}.actions .primary{width:100%}.switch button{gap:5px}.switch .portrait{width:36px}}
+.actions .gold{width:auto;margin:0}
+@media(max-width:540px){.actions .primary{flex:auto}.talk .actions{gap:5px}.talk .actions button{padding:7px 8px}.actions .gold{margin:0}.bar h2{min-width:0}.bar{gap:7px}}
