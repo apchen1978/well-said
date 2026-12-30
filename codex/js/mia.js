@@ -1,3 +1,5 @@
+import {caseNote,mobileGuide,metricLabel} from './deal-guide.js'
+import {coachEvidence} from './coach-evidence.js'
 import {progress as dealProgress} from './deal-progress.js'
 import {orderDesk} from './order-coach.js'
 import {fundingDesk} from './mia-funding.js'
@@ -143,6 +145,14 @@ function drawTalk(){
     $('review').onclick=recap
   }
 }
+const updateHint=mobileGuide(()=>{
+  if(!context()||status==='waiting')return null
+  const done=turns.length===5
+  const typed=!!$('draft').value.trim()
+  return {anchor:$('studioFile'),key:market+'-'+turns.length,target:done?$('review'):$(typed?'send':'suggest'),
+    text:done?t('復盤與資金試算','Review & funding'):
+      typed?t('查看回覆選項','Review your reply'):t('到回覆區試填一句','Find a sample reply')}
+})
 function coach(){
   const last=turns.at(-1),r=rule()
   const business=last?t(...last.commercial):expanded()?t(...caseC(context(),lab,t).c.owner):london&&context()?t('先問今天能不能簽傘樣。若設計師不在，按 Time Out 試試分開簽。','Ask whether the umbrella can be approved today. If design is away, test a split approval in Time Out.'):openingTip()
@@ -168,9 +178,21 @@ function coach(){
     $('ledger').innerHTML+='<button id="inspect">'+t('試試方案 C →','Explore plan C →')+'</button>'
     $('playbook').querySelector('details p:last-child').textContent=caption(data,t)
     const main=summary(market,data[data.primary],t)
+    const route=data.A?data.primary:t('本案','Current')
+    caseNote($('studioFile'),{id:market,stage:3,zh,identity:name+' · '+route,
+      headline:used?'C · '+notesFor(t,data,used).day:(brief?t('新分頁 · 請保留原雷達頁','New tab · Keep Radar open'):main.label+' · '+main.value),
+      action:turns.length===5?{label:t('查看復盤','Review the conversation'),find:()=>$('review'),open:true}:
+        {label:t('暫停，試方案 C','Time Out · Explore C'),find:()=>$('timeout'),open:true},
+      proof:coachEvidence(market,zh),rows:[
+        [t('模擬買家','Buyer'),team()?.firm||'Wattle Dispatch'],
+        ...plans.map(k=>{const x=summary(market,data[k],t);return [data.A?k+(k===data.primary?t(' · 主案',' · Lead'):''):route,x.label+' · '+metricLabel(market,x.value,t)+' · '+x.note]}),
+        [t('方案 C','Plan C'),used?notesFor(t,data,used).note:t('按「暫停想一想」試另一種談法。','Use Time Out to test another offer.')],
+        [t('下一步','Next'),t('五回合後開復盤，帶 C 到資金試算。保留原分頁才能回存。','After five rounds, take C from the review to funding. Keep the original tab for saving.')]
+      ]})
     $('planStrip').hidden=false
     $('planStrip').textContent=(brief?t('私人主案','Private lead'):t('示範主案','Demo lead'))+(data.A?' '+data.primary:'')+' · '+main.label+' · '+main.value+t('　試方案 C →','　Try C →')
   }
+  updateHint()
   if($('inspect'))$('inspect').onclick=()=>{timeout();if(!london&&$('showCost'))$('showCost').click()}
 }
 function show(kicker,title,body){
