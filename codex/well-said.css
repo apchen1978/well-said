@@ -948,3 +948,23 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
   #app .return-plan {--label:4rem}
   #app .return-plan > * {gap:5px;padding:9px}
 }
+
+/* Deeper lesson blocks (js/lesson-depth.js): the course lesson and the conversation page share them. */
+.depth{background:var(--ws-panel);color:var(--ws-ink);border:1px solid var(--ws-rule);border-radius:18px;padding:16px 18px;margin:14px 0;text-align:left;overflow-wrap:anywhere}
+.depth h3{margin:0 0 6px;font-size:1.02rem;color:var(--ws-ink)}
+.depth p,.conversations .depth p{margin:4px 0;color:var(--ws-muted);line-height:1.65}
+.depth .depth-goal,.conversations .depth .depth-goal{color:var(--ws-ink);font-weight:700;margin-bottom:12px}
+.depth .depth-en,.conversations .depth p.depth-en{font:500 1.14rem/1.5 Georgia,serif;color:var(--ws-ink)}
+.depth summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-weight:700;color:var(--ws-accent)}
+.depth :is(summary,a,button):focus-visible{outline:3px solid var(--ws-focus);outline-offset:2px}
+.depth ol,.depth ul{margin:6px 0;padding:0;list-style:none}
+.depth-talk li,.depth-rows li{border-top:1px solid var(--ws-rule);padding:10px 0}
+.depth li b{font-size:.86rem;color:var(--ws-brass)}
+.depth details li{list-style:disc;margin-left:20px;color:var(--ws-muted)}
+.depth .depth-warn,.conversations .depth .depth-warn{background:var(--ws-wash);color:var(--ws-ink);border-radius:12px;padding:10px 12px}
+.depth .depth-say{min-height:44px;margin-top:4px}
+.cx-page .depth li{position:relative;padding-right:68px}
+.cx-page .depth li .depth-say{position:absolute;right:0;top:10px;margin:0}
+.depth-fold>summary{color:var(--ws-ink)}
+.depth-jump{margin:0 0 14px}
+.depth-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ws-accent)}

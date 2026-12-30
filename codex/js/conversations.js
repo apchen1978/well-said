@@ -131,7 +131,7 @@ export const lessons = [
     ["Got it. I’ll send the slides first, then finish the report.", "了解。我先寄簡報，再完成報告。"],
   ], "先交代正在做的事，再用 Which should I prioritize? 讓對方決定順序。最後把順序說回去，避免各自理解不同。", "主管要你先做報價單，之後再回覆郵件。請確認順序。", "I’ll prepare the quote first, then reply to the emails."),
   lesson("clarify", "把模糊的期限問清楚", "同事提到週五前需要資料，兩人卻在不同時區。", [
-    ["Can you get this to me by Friday?", "週五前可以把這份資料給我嗎？"],
+    ["Can you get this to me by Friday?", "最晚星期五可以把這份資料給我嗎？"],
     ["Just to clarify, what time on Friday do you need it?", "想確認一下，週五幾點需要呢？"],
     ["By noon, London time.", "倫敦時間中午以前。"],
     ["Thanks. I’ll check with the team and get back to you today.", "謝謝。我跟團隊確認後今天回覆你。"],
@@ -342,7 +342,7 @@ lessons.push(
     ["If you can come down five percent, I think we can move forward.", "如果你們能降百分之五，我想我們就能往下談。", "M2"],
     ["Just to be clear, I’ve only approved the color so far.", "先說清楚，目前我只確認了顏色。", "W"],
     ["When you say move forward, do you mean the sample room or all eighty rooms?", "你說往下談，是指先做一間樣品房，還是全部八十間？", "M"],
-    ["Just the sample room for now. Can you have the curtains up by Friday?", "目前先做樣品房。週五前能把窗簾裝好嗎？", "M2"],
+    ["Just the sample room for now. Can you have the curtains up by Friday?", "目前先做樣品房。窗簾最晚星期五能裝好嗎？", "M2"],
     ["I need to see how much light gets through before I sign off.", "我得先看看會透進多少光，才能核准。", "W"],
     ["I’ll send a separate quote for that room today. Let me check with our installer about Friday.", "今天我會把那一間的報價單獨寄給你。週五能不能裝好，我先問一下安裝師傅。", "M"],
     ["And the five percent?", "那降百分之五呢？", "M2"],
@@ -967,7 +967,7 @@ lessons.push(
   ],"Would you mind if I…? 先徵求同意。對方限定只錄玻璃，就別把談話一起錄進去。公開使用前還要另問。","你想在展覽裡使用這段聲音，請對方聽完後再決定。","Could you listen to this and let me know if I can use it in the exhibition?"),cast:{M:claire.M,W2:claire.W2} },
   discussion("lanterns","Hotel Lobby","開幕前，能先亮幾盞燈？","你替旅館開幕展做聲音設計，也幫兩人整理英文回覆。採購希望週五收到 24 盞燈。只有 6 盞已通過工坊檢查，色差與送貨時間仍待確認。",
     claire,[
-      ["The hotel wants all twenty-four lamps here by Friday. What should we tell them?","旅館希望週五前二十四盞都送到。我們該怎麼回？","M2"],
+      ["The hotel wants all twenty-four lamps here by Friday. What should we tell them?","旅館希望二十四盞燈最晚星期五全部送到。我們該怎麼回？","M2"],
       ["Only six have passed inspection. And look at these two shades of blue.","只有六盞通過檢查。再看看這兩種藍。","W2"],
     ],[
       reply("lanterns-color","先確認兩種藍",[

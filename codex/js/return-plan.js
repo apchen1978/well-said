@@ -4,6 +4,7 @@ import { dueKeys, REVIEW_SIZE } from "./course-srs.js";
 import { lessons, cityOf, cityLessons } from "./conversations.js";
 import { nextLesson } from "./conversation-progress.js";
 import { dueTalks, TALK_SIZE } from "./conversation-review.js";
+import { DEPTH } from "./lesson-depth.js";
 
 const esc = value => String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const tracks = new Map(TRACKS.map(t => [t.id,t.title]));
@@ -27,6 +28,15 @@ export function courseReturn(progress, groups) {
   const next = [...list.slice(index+1), ...list.slice(0,index+1)].find(l => !progress[l.id]?.done);
   return next ? {track, label:"下一課", title:next.title, level:next.level.label, hash:"#learn/"+track+"/"+next.id}
     : {track, label:"回到課程", title:title+"課程地圖", hash:"#learn/"+track};
+}
+
+// Would home offer to say this lesson again at `now`? The lesson's last screen asks about tomorrow.
+// Redoing a lesson never restarts its week; a review or a later-day redo ends it.
+export function offersAgain(record, now) {
+  if (!record?.done || record.reviewed) return false;
+  const first = Date.parse(record.first), weekAgo = new Date(now);
+  weekAgo.setDate(weekAgo.getDate()-7);
+  return Boolean(first) && dayKey(first) < dayKey(now) && dayKey(first) >= dayKey(weekAgo) && dayKey(record.at) === dayKey(first);
 }
 
 export function returnPlan({progress, srs, conversation, daily, previousVoice, read, recent, opened, groups, now = Date.now()}) {
@@ -109,14 +119,17 @@ export function returnPlan({progress, srs, conversation, daily, previousVoice, r
     const lesson = place ? cityLessons(place).find(l=>!conversation.done.includes(l.id)) : nextTalk;
     if (lesson) next = {label:"練會話", title:lesson.title, href:"conversation.html#"+lesson.id};
   }
-  const show = Boolean(summary || review.length || waiting || conversation.current || reviewed);
+  // Lessons without a review queue come back as "say it again" for a week, from the day after.
+  const again = Object.entries(DEPTH).filter(([id,d]) => d.again && offersAgain(progress[id], now))
+    .map(([id,d]) => ({title:d.again, hash:"#learn/"+id.split(".")[0]+"/again."+id}));
+  const show = Boolean(summary || review.length || waiting || conversation.current || reviewed || again.length);
   const idle = reviewed ? "已複習 "+reviewed+" 項，這輪完成了" : "目前沒有到期項目";
-  return {past,summary,review,waiting,next,show,idle,refreshAt:due?.due ?? +tomorrow};
+  return {past,summary,review,waiting,next,again,show,idle,refreshAt:due?.due ?? +tomorrow};
 }
 
 export function planHtml(plan) {
   if (!plan.show) return "";
-  const {past,summary,review,waiting,next} = plan;
+  const {past,summary,review,waiting,next,again=[]} = plan;
   const link = (item, label, text) => {
     const attrs = item.action ? 'type="button" data-action="'+esc(item.action)+'"' : item.href ? 'href="'+esc(item.href)+'"' : item.hash ? 'type="button" data-action="course-go" data-hash="'+esc(item.hash)+'"' : 'type="button" data-action="resume-go"';
     const tag = item.href ? "a" : "button";
@@ -126,5 +139,6 @@ export function planHtml(plan) {
   return '<section class="return-plan" aria-label="今天的學習安排">'+
     '<div class="return-note"><span>'+esc(summary?past:"今天")+'</span><b>'+esc(summary || "從這裡開始")+'</b></div>'+
     reviews+(waiting || !review.length ? '<p><span>今日複習</span>'+esc(waiting || plan.idle)+'</p>' : "")+
+    again.map(a => link(a, "再說一次", a.title)).join("")+
     (next ? link(next,next.label,next.title) : "")+'</section>';
 }

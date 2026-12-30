@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Well Said">
-  <link rel="stylesheet" href="styles.css?v=265">
+  <link rel="stylesheet" href="styles.css?v=268">
   <link rel="stylesheet" href="conversation.css">
   <link rel="stylesheet" href="buttons.css">
   <link rel="stylesheet" href="city.css">
@@ -134,7 +134,7 @@
     }
     preloadModules("city-cover audio city-tape short-tasks voice-day course-goal conversations conversation-progress city-guide voice-meter city-encores city-cuts mini-tape city-stamps");
     function preloadCourses() {
-      preloadModules("daily-call course-view listening-times vocabulary grammar vocab-picks preexam listening-lessons srs scoring mock-section skills timer quick-form official-listening graphic pace reading-rotation choice-legacy tips abilities part-guide question-types not-questions plan drill phrases industry-packs offline eve-study eve-zh speak-write sw-view tone-view meeting-view meeting-kit tone-calibration portfolio-view ultimate entry-levels business-scenarios backbar business-view level-guide motion resume course course-srs grammar-why course-glossary reading-summaries course-placement return-plan conversation-review course-recap course-mg reading-links biz-warmup choice-order-v3 choice-order-v4 portfolio entry-vocab entry-phrases entry-grammar");
+      preloadModules("daily-call course-view listening-times vocabulary grammar vocab-picks preexam listening-lessons srs scoring mock-section skills timer quick-form official-listening graphic pace reading-rotation choice-legacy tips abilities part-guide question-types not-questions plan drill phrases industry-packs offline eve-study eve-zh speak-write sw-view tone-view meeting-view meeting-kit tone-calibration portfolio-view ultimate entry-levels business-scenarios backbar business-view level-guide motion resume course course-srs grammar-why course-glossary reading-summaries course-placement return-plan conversation-review course-recap course-mg lesson-depth reading-links biz-warmup choice-order-v3 choice-order-v4 portfolio entry-vocab entry-phrases entry-grammar lesson-depth-audio");
     }
   </script>
   <!-- /preloads -->
@@ -144,7 +144,7 @@
     // Let the browser dispatch the opening audio before the course requests.
     if (!location.hash) await new Promise(resolve=>setTimeout(resolve,0));
     preloadCourses();
-    const src="js/app.js?v=265";
+    const src="js/app.js?v=268";
     await import("./" + src);
   </script>
   <script type="module" src="js/site-share.js"></script>

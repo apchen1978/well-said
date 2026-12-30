@@ -241,9 +241,14 @@ export function loadProgress(storage = globalThis.localStorage) {
 export function saveProgress(progress, storage = globalThis.localStorage) {
   try { storage?.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch { /* private mode: progress is optional */ }
 }
-export function markDone(progress, lessonId, score) {
+export function markDone(progress, lessonId, score, comesBack = false) {
   const before = progress[lessonId];
-  progress[lessonId] = { done: true, score: Math.max(score, before?.score ?? 0), at: new Date().toISOString() };
+  // `first` and `reviewed` are optional: only lessons that come back to "say it again" have them.
+  // A record from before `first` existed keeps its old completion date, so a redo starts no new week.
+  const at = new Date().toISOString();
+  const { reviewed } = before ?? {};
+  const first = before?.first ?? (comesBack ? (Number.isFinite(Date.parse(before?.at)) ? before.at : at) : undefined);
+  progress[lessonId] = { done: true, score: Math.max(score, before?.score ?? 0), at, ...(first && { first }), ...(reviewed && { reviewed }) };
   return progress;
 }
 export function levelStats(level, progress) {
