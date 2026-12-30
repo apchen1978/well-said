@@ -6,7 +6,7 @@ const CACHE = "toeic950-codex-v265";
 const MEDIA_CACHE = "toeic950-audio-offline";
 const SHELL = [
   "ai-guide.css", "js/ai-guide.js",
-  "js/alternatives.js","alternatives.css","js/deal-ticket.js","js/london.js","london.css",
+  "js/mia-funding.js","js/alternatives.js","alternatives.css","js/deal-ticket.js","js/london.js","london.css",
   "js/radar-terms.js","js/radar-briefs.js","js/buyers.js","js/buyer-table.js","mia.html", "mia.css", "js/mia.js", "js/mia-bridge.js", "js/mia-engine.js",
   "negotiation.html", "negotiation.css", "js/negotiation.js", "js/studio-voice.js", "js/studio-clips.js", "js/negotiation-tape.js", "js/tape-coaches.js", "negotiation-tape.css", "js/negotiation-judge.js", "js/negotiation-rules.js", "js/negotiation-ep2.js", "js/negotiation-ep3.js", "js/negotiation-ep4.js", "js/negotiation-voices.js",
   "./",
