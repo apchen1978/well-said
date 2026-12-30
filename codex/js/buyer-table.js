@@ -29,6 +29,11 @@ const voices={
     lesson:['“On display” 是陳列。“On order” 才是已訂購。問清楚第三色是哪一種。','Distinguish “on display” from “on order” when discussing the third colour.'],
     revise:'Would the third colour be a display sample only, with no stock commitment yet?'
   },
+  'tools-us':{
+    follow:['Could we agree on a review date if the exchange rate moves?','匯率變動時，可以約定哪一天重談嗎？'],
+    lesson:['把有效期接在 “subject to review” 後面，說清楚誰覆核。','Follow “subject to review” with a named reviewer and date.'],
+    revise:'Could we agree a validity window after the broker checks the duty basis?'
+  },
   uk:{
     follow:['If I move the umbrella review to this afternoon, what is the latest the bag proof can wait?','要是今天下午先審傘，包樣最遲可以等到哪一天？'],
     lesson:['“Ready to ship” 說的是備妥，別把它寫成 “delivered by”。','“Ready to ship” is a production milestone. Avoid turning it into “delivered by”.'],
@@ -43,6 +48,7 @@ const reminders={
   us:[/運|freight|postage/i,/freight|postage|shipping/i,/工資|labou?r/i,/labou?r|repair/i],
   sg:[/尺寸|dimensions|fit/i,/fit|dimensions|size/i,/進口|import/i,/import/i],
   jp:[/配色|colour/i,/mix|colour|color/i,/餘|庫存|stock/i,/extra|surplus|excess/i],
+  'tools-us':[/import|進口/i,/import|broker/i,/匯率|valid/i,/fx|currency|valid/i],
   uk:[/簽|approv/i,/approv|proof|first/i,/到貨|arrival/i,/arrival|delivery|transit/i]
 }
 export function table(id,t){
@@ -100,7 +106,7 @@ export function worksheet(c,t){
 }
 export function adjust(c,t,sim,r){
   const $=id=>document.getElementById(id)
-  const alt={ae:[1,2],de:[2,3],us:[1,10],sg:[1,100],jp:[1,150],uk:[2,50]}[c.id]
+  const alt={ae:[1,2],de:[2,3],us:[1,10],sg:[1,100],jp:[1,150],uk:[2,50],'tools-us':[1,50]}[c.id]
   function set(mode,value){
     Object.assign(sim,{mode,value})
     const a=c.amount(mode,value)

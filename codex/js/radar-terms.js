@@ -2,7 +2,8 @@
 export const products={
   ae:['阿聯壁紙','UAE · Wallpaper'],de:['德國窗簾','Germany · Curtains'],
   us:['美國行李箱','US · Luggage'],sg:['新加坡背包','Singapore · Backpack'],
-  jp:['日本水碗','Japan · Pet bowl'],uk:['英國雨傘','UK · Umbrella'],au:['澳洲保溫瓶','Australia · Bottle']
+  jp:['日本水碗','Japan · Pet bowl'],uk:['英國雨傘','UK · Umbrella'],au:['澳洲保溫瓶','Australia · Bottle'],
+  'tools-us':['美國 MIT 五金工具','US · Taiwan-made tools']
 }
 export const ranges={
   ae:{min:0,max:8,step:1,start:6},
@@ -10,7 +11,8 @@ export const ranges={
   us:{min:0,max:25,step:1,start:10},
   sg:{min:50,max:600,step:50,start:100},
   jp:{min:50,max:200,step:25,start:150},
-  uk:{min:35,max:75,step:1,start:50}
+  uk:{min:35,max:75,step:1,start:50},
+  'tools-us':{min:0,max:100,step:25,start:50}
 }
 export function validScenario({caseId,mode,value}){
   if(typeof caseId!=='string'||!Object.hasOwn(ranges,caseId))return false
@@ -68,6 +70,16 @@ export function evaluate(id,m,v,t){
         math:mix.map(n=>Math.max(v,n)).join(' + ')+' = '+(300+extra),
         rows:mix.map((n,i)=>[t('第 '+(i+1)+' 色','Colour '+(i+1))+' · '+n,need[i]?t('缺 ','Short ')+need[i]:t('達標','Meets minimum')]),
         lesson:extra?t('每色分開算，多出的顏色不能抵另一色。詢單仍是 300 件。先談改配色，或另請主管核准誰留庫存。','Surplus in one colour cannot offset another. The request stays at 300. Negotiate a different mix or get approval for carrying stock.'):t('數量吻合，仍須確認買方接受這組配色、工廠允許混色，並另談補貨底量。','The numbers work. Confirm the mix with both sides and negotiate replenishment minimums separately.')}
+    }
+    case 'tools-us':{
+      // Same fixed socket-set example as Radar. Round only at the end.
+      const fx=[32,30.5,29.5][m],cost=470.4/fx,duty=26.5*0.24*v/100
+      const left=28-cost-1.5-3.8-duty,rate=Number((left/28*100).toFixed(2))
+      return {label:t('試算貢獻率','Scenario contribution'),metric:rate.toFixed(2)+'%',
+        delta:rate<15?t('低於示範底線 15%','Below 15% sample floor'):t('達到示範底線，待核准','Within sample floor. Approval pending.'),
+        math:'US$28 − NT$470.40 ÷ '+fx+' − US$1.50 − US$3.80 − US$'+duty.toFixed(2),
+        rows:[[t('匯率','USD/TWD'),String(fx)],[t('每組分攤','Duty per set'),dollars(duty.toFixed(2))],[t('500 組試算貢獻','500 sets'),dollars((left*500).toFixed(2))]],
+        lesson:t('24% 僅為壓力假設。先核產地、進口人、適用稅率和報價期限。','24% is a stress assumption. Check origin, importer, applicable rate and quote validity.')}
     }
     case 'uk':{
       const umbrella=45+(m===0?7:0), bag=30+(m===2?7:0), finish=Math.max(umbrella,bag)+2

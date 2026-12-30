@@ -127,7 +127,7 @@ test("levels are kept apart and starting over keeps what was done", () => {
 
 test("the new file is cached and versioned, and the wording keeps to the site rules", () => {
   assert.match(sw, /"js\/resume\.js"/);
-  assert.match(sw, /toeic950-codex-v257/);
+  assert.match(sw, /toeic950-codex-v258/);
   assert.match(html, /styles\.css\?v=257/);
   assert.match(html, /js\/app\.js\?v=257/);
   const text = [resumeSource, resumeCardHtml(recordAction(emptyProgress(), { unit: "tone", item: 0, seen: true })), bannerText({ unit: "tone", lesson: "_", item: 2 })].join(" ");
