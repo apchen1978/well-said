@@ -32,7 +32,7 @@ export default async function pathways(page,base,snapshot=async()=>{}){
     for(const level of [0,1,2]){
       await choose("level",level);
       assert.ok(await page.getAttribute(".pw-try","href"));
-      assert.equal(await page.locator(".pw-list a").count(),3);
+      assert.equal(await page.locator(".pw-list a").count(),7);
       await fit(id+" "+level);
     }
   }
@@ -41,7 +41,8 @@ export default async function pathways(page,base,snapshot=async()=>{}){
   await choose("level",1);
   await click(".pw-more summary");
   await choose("extra","culture");
-  assert.equal(await page.locator(".pw-list a").count(),6);
+  assert.equal(await page.locator(".pw-list a").count(),7);
+  assert.ok(await page.locator(".wk-extra a").count()>0);
   await click("[data-to-settings]");
   await choose("preset",0);
   await choose("size","xl");

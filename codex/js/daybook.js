@@ -116,8 +116,14 @@ export function mountDaybook(app, badge) {
   let active="today";
   const routeEntry=document.createElement("div");
   routeEntry.className="pw-entry";
-  routeEntry.innerHTML=routeLink();
-  app.querySelector(".voice-journal").before(routeEntry);
+  function syncRoute(){
+    routeEntry.innerHTML=routeLink();
+    const picked=!!routeEntry.querySelector(".pw-shortcut");
+    const copy=app.querySelector(".cover-copy");
+    copy.classList.toggle("wk-active",picked);
+    copy.querySelector(picked?".opening-line":".voice-journal").before(routeEntry);
+  }
+  syncRoute();
   const settings='<a class="pw-settings-link" href="#paths">學習路線與偏好　→</a>';
   function leavePaths(dest){
     const target=dest==="exam"?"today":dest||history.state?.pathFrom||"today";
@@ -211,7 +217,10 @@ export function mountDaybook(app, badge) {
   nav.refreshSummary=()=>{
     refreshSummary();
     if(dayKey()!==lastDay && active==="me")select("me");
-    else if(active==="today")refreshLetters();
+    else if(active==="today"){
+      if(dayKey()!==lastDay)syncRoute();
+      refreshLetters();
+    }
   };
 
   function select(id,restore=false) {
@@ -238,7 +247,7 @@ export function mountDaybook(app, badge) {
       page.querySelector("h1").focus({preventScroll:true});
     }else if(id==="today"){
       page.replaceChildren();
-      routeEntry.innerHTML=routeLink();
+      syncRoute();
       refreshSummary();
       refreshLetters();
       if(done>=3 && !strip.querySelector(".day-install"))strip.insertAdjacentHTML("beforeend",installInfo());

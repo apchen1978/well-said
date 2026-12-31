@@ -1,3 +1,4 @@
+import {warmup,postcard,recordStop} from "./pathways.js";
 import {practiceRate,translation} from "./learning-prefs.js";
 import {newAwards} from "./journey.js";
 import {streetStudy,chooseFrame,framePhoto,praguePostcard,frameCue,ending,letterAction,pauseLetter} from "./prague.js";
@@ -576,6 +577,7 @@ function showStep() {
     <div class="lesson-head"><div><b>${city ? city.name+" · 第 "+(cityLessons(city).indexOf(item)+1)+" 站 ／ 共 "+cityLessons(city).length+" 站" : chapter.title+"　/　"+number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${(city && step===0) || item.branches ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
+    ${warmup(item.id)}
     <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
     <div id="voice-status" role="status"></div>
     ${voiceTools(step===0,step===1 && isGroup(item) && !item.speakFirst)}
@@ -629,15 +631,17 @@ function finish() {
   const destination=cityOf(next?.id);
   const prefix=city && destination===city ? "第 "+(cityLessons(city).indexOf(next)+1)+" 站" :
     destination && city ? "下一城 · "+destination.name : "下一課";
-  const onward=next ? lessonLink(next,prefix+" · "+next.title) : '<a class="primary" href="./">回首頁</a>';
-  const preview=city && saved && destination===city && !collected;
+  if(saved)recordStop(item.id);
+  const card=saved?postcard(item.id,true):"";
+  const onward=card?"":next ? lessonLink(next,prefix+" · "+next.title) : '<a class="primary" href="./">回首頁</a>';
+  const preview=!card && city && saved && destination===city && !collected;
   const controls=`<div class="actions"><button data-do="again">重練本課</button>${onward}</div>`;
-  root.innerHTML=`${cityBack(city)}<section class="celebrate">
-    ${collected ? `<div class="stamp-award">${stamp(city)}${guideButton("passport",city.name+"已集章 · 看護照")}</div>` : preview ? "" : city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
-    <b>${!saved?"這次的進度無法儲存":city?city.name+" · 已完成 "+record.count+" / "+record.total+" 站":"已完成 "+state.done.length+" / "+lessons.length+" 課"}</b>
+  root.innerHTML=`${cityBack(city)}<section class="celebrate">${card}
+    ${collected ? `<div class="stamp-award">${stamp(city)}${guideButton("passport",city.name+"已集章 · 看護照")}</div>` : preview || card ? "" : city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
+    <b ${card&&!city?"hidden":""}>${!saved?"這次的進度無法儲存":city?city.name+" · 已完成 "+record.count+" / "+record.total+" 站":"已完成 "+state.done.length+" / "+lessons.length+" 課"}</b>
     ${awards.length?`<a class="j-earned" href="./#me">新徽章　·　${awards.map(a=>a.title).join("、")}　看手帳 →</a>`:""}
-    <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
-    <p class="take-home-line" lang="en">${item.example}</p><p class="note">先跟著說一次，再把這句換成自己的說法。</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
+    <h1>${next||card?"今天帶走這一句":"四個主題都練過了"}</h1>
+    ${card?"":`<p class="take-home-line" lang="en">${item.example}</p>`}<p class="note">先跟著說一次，再把這句換成自己的說法。</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
     ${preview?`<section class="next-print" aria-label="下一站預告">
       ${illustration(next,city)}
       <div><small>UP NEXT　·　${city.name} 第 ${cityLessons(city).indexOf(next)+1} 站</small>

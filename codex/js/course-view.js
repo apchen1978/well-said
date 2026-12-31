@@ -1,3 +1,4 @@
+import {warmup,postcard,recordStop} from "./pathways.js";
 import {practiceRate,preferences} from "./learning-prefs.js";
 // course-view.js: renders the structured curriculum (#learn routes) and runs its lessons.
 // Hub (#learn) → track (#learn/vocab) → lesson (#learn/vocab/<lessonId>).
@@ -526,6 +527,7 @@ function lessonFrame(inner, { step = "", total = 0, done = 0 } = {}) {
     <header class="cx-lesson-head"><div><p class="cx-eyebrow">${lesson.practice ? `${esc(lesson.level.label)} · ${esc(lesson.unit.title)}` : `${esc(lesson.level.label)} · UNIT ${esc(lesson.unit.no)} · ${esc(lesson.unit.title)}`}</p><h1 class="cx-h1 cx-h1-sm">${esc(lesson.title)}</h1></div>
       <button type="button" class="cx-icon-btn" data-action="course-exit" aria-label="離開這一課">✕</button></header>
     <div class="cx-steps"><span class="cx-step-label">${esc(step)}</span><span class="cx-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span></div>
+    ${inner.includes('class="cx-done"')?"":warmup(lesson.id)}
     ${inner}
   </section>`;
 }
@@ -825,6 +827,7 @@ function renderDone() {
   // Count the real time once per run of the lesson (the done screen can redraw).
   if (!st.timed) {
     st.timed = true;
+    if(!st.lesson.practice)recordStop(st.lesson.id);
     const estimate = st.lesson.minutes ?? Math.max(2, Math.ceil((st.quiz?.length ?? 6) / 2));
     const daily = loadDaily();
     const before = minutesOn(daily, Date.now());
@@ -841,7 +844,8 @@ function renderDone() {
     : `<li><span class="cx-missed-text"><b lang="en">${esc(q.prompt)}</b><span>${esc(q.options[q.answer])}</span></span></li>`;
   const revisit = missed.length > 0;
   const retry = `<button type="button" class="cx-btn${revisit ? " cx-primary" : ""}" data-action="course-retry">${revisit ? "重練這一輪" : "再練一次"}</button>`;
-  const forward = next ? `<button type="button" class="cx-btn${revisit ? "" : " cx-primary"}" data-action="course-go" data-hash="#learn/${st.track.id}/${next.id}">下一課 · ${esc(next.title)} →</button>` : "";
+  const card=postcard(st.lesson.id);
+  const forward = !card && next ? `<button type="button" class="cx-btn${revisit ? "" : " cx-primary"}" data-action="course-go" data-hash="#learn/${st.track.id}/${next.id}">下一課 · ${esc(next.title)} →</button>` : "";
   const tip = {
     vocab: "先看中文，試著說出英文，再核對拼字。",
     phrase: "先看中文，試著把整個片語說出來。",
@@ -849,7 +853,7 @@ function renderDone() {
     grammar: "先看原題，想想哪個字決定了答案。",
     biz: "把正確的回應說一遍，想想對方會怎麼聽。"
   }[st.track.id];
-  const inner = `<article class="cx-done">
+  const inner = `<article class="cx-done">${card}
       <div class="cx-finish-banner">
       <div class="cx-stars" aria-label="${stars} 顆星">${[1, 2, 3].map((s) => `<span class="${s <= stars ? "on" : ""}">★</span>`).join("")}</div>
       <h2 class="cx-h2">${st.lesson.practice ? "這輪複習完成了" : "這一課完成了"}</h2>

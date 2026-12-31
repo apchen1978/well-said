@@ -139,7 +139,7 @@ export function planHtml(plan) {
   const link = (item, label, text) => {
     const attrs = item.action ? 'type="button" data-action="'+esc(item.action)+'"' : item.href ? 'href="'+esc(item.href)+'"' : item.hash ? 'type="button" data-action="course-go" data-hash="'+esc(item.hash)+'"' : 'type="button" data-action="resume-go"';
     const tag = item.href ? "a" : "button";
-    return '<'+tag+' '+attrs+'><span>'+esc(label)+'</span><b>'+esc(text)+'</b><i aria-hidden="true">→</i></'+tag+'>';
+    return '<'+tag+' '+attrs+(item===next?' data-other-next':'')+'><span>'+esc(label)+'</span><b>'+esc(text)+'</b><i aria-hidden="true">→</i></'+tag+'>';
   };
   const reviews = review.map(r => link(r, "今日複習", r.label + (r.hint ? " · "+r.hint : ""))).join("");
   return '<section class="return-plan"'+(cue?' data-voice-due':'')+' aria-label="今天的學習安排">'+
