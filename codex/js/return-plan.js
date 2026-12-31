@@ -2,7 +2,7 @@ import { TRACKS, trackLevels, allLessons } from "./course.js";
 import { dayKey, minutesOn, shownMinutes } from "./course-goal.js";
 import { dueKeys, REVIEW_SIZE } from "./course-srs.js";
 import { lessons, cityOf, cityLessons } from "./conversations.js";
-import { nextLesson } from "./conversation-progress.js";
+import { nextLesson, recentCityVoice, dueVoiceLines } from "./conversation-progress.js";
 import { dueTalks, TALK_SIZE } from "./conversation-review.js";
 import { DEPTH } from "./lesson-depth.js";
 
@@ -39,7 +39,7 @@ export function offersAgain(record, now) {
   return Boolean(first) && dayKey(first) < dayKey(now) && dayKey(first) >= dayKey(weekAgo) && dayKey(record.at) === dayKey(first);
 }
 
-export function returnPlan({progress, srs, conversation, daily, previousVoice, read, recent, opened, groups, now = Date.now()}) {
+export function returnPlan({progress, srs, conversation, daily, previousVoice, voice, read, recent, opened, groups, now = Date.now()}) {
   const yesterday = new Date(now), tomorrow = new Date(now);
   yesterday.setDate(yesterday.getDate()-1);
   tomorrow.setHours(24,0,0,0);
@@ -56,11 +56,14 @@ export function returnPlan({progress, srs, conversation, daily, previousVoice, r
   const priorTalk = conversation.done.map(id => [id,srs["talk:"+id]?.last]).filter(([,at]) => at && dayKey(at) === prior)
     .sort((a,b) => b[1]-a[1])[0];
   const before = minutesOn(daily,yesterday);
+  const voiceLesson=recentCityVoice(previousVoice.done);
+  const resumeCity=cityOf(conversation.current);
+  const spokenDue=voice ? dueVoiceLines(voice)[0] : null;
   const recap = [];
   if (prev) recap.push(courseTitle(prev[0]));
   if (priorTalk) recap.push(talk(priorTalk[0])?.title);
   if (read && !priorTalk) recap.push("跟讀「"+read.title+"」");
-  if (previousVoice.done.length) recap.push("錄了 "+previousVoice.done.length+" 段");
+  if (previousVoice.done.length) recap.push((voiceLesson && !priorTalk && voiceLesson!==read ? voiceLesson.title+" · ":"")+"錄了 "+previousVoice.done.length+" 段");
   const openedYesterday = recent && dayKey(recent.at) === prior ? recent : opened;
   if (!recap.length && before > 0) recap.push("學習 "+shownMinutes(before)+" 分鐘");
   if (!recap.length) {
@@ -79,7 +82,7 @@ export function returnPlan({progress, srs, conversation, daily, previousVoice, r
   const resumeTool = recent && !unfinished && recent.at > Math.max(latestCourse,latestTalk);
   let next = resumeTool ? recent : course;
   if (nextTalk && (conversation.current || (lastTalk && (!next || (!unfinished && !resumeTool && latestTalk > latestCourse))))) {
-    next = {label:conversation.current?"接著說":"下一課", title:nextTalk.title, href:"conversation.html#"+nextTalk.id};
+    next = {label:conversation.current?"接著說":"下一課", title:(resumeCity?resumeCity.name+" · ":"")+nextTalk.title, href:"conversation.html#"+nextTalk.id};
   }
 
   const review = [];
@@ -112,8 +115,8 @@ export function returnPlan({progress, srs, conversation, daily, previousVoice, r
     (resumeTool && recent.title) || (latestTalk > latestCourse && lastTalk?.title) ||
     (last?.lesson && courseTitle(last.lesson)) || lastTalk?.title || recent?.title;
   if (!next && opened?.action) next = opened;
-  if (!next && (read || priorTalk || previousVoice.done.length)) {
-    const from = read || talk(priorTalk?.[0]);
+  if (!next && (read || priorTalk || voiceLesson)) {
+    const from = read || talk(priorTalk?.[0]) || voiceLesson;
     const place = cityOf(from?.id);
     const lesson = place ? cityLessons(place).find(l=>!conversation.done.includes(l.id)) : nextTalk;
     if (lesson) next = {label:"練會話", title:lesson.title, href:"conversation.html#"+lesson.id};
@@ -123,23 +126,25 @@ export function returnPlan({progress, srs, conversation, daily, previousVoice, r
   const again = Object.entries(DEPTH).filter(([id,d]) => d.again && offersAgain(progress[id], now))
     .sort(([a],[b]) => Date.parse(progress[a].first)-Date.parse(progress[b].first)).slice(0,2)
     .map(([id,d]) => ({title:d.again, hash:"#learn/"+id.split(".")[0]+"/again."+id}));
-  const show = Boolean(summary || review.length || waiting || conversation.current || reviewed || again.length);
+  if(spokenDue && !conversation.current && next?.href?.startsWith("conversation.html#"))next=null;
+  const show = Boolean(spokenDue || summary || review.length || waiting || conversation.current || reviewed || again.length);
   const idle = reviewed ? "已複習 "+reviewed+" 項，這輪完成了" : "目前沒有到期項目";
-  return {past,summary,review,waiting,next,again,show,idle,refreshAt:due?.due ?? +tomorrow};
+  return {past,summary,review,waiting,next,again,show,idle,spokenDue,refreshAt:due?.due ?? +tomorrow};
 }
 
 export function planHtml(plan) {
   if (!plan.show) return "";
   const {past,summary,review,waiting,next,again=[]} = plan;
+  const cue=plan.spokenDue;
   const link = (item, label, text) => {
     const attrs = item.action ? 'type="button" data-action="'+esc(item.action)+'"' : item.href ? 'href="'+esc(item.href)+'"' : item.hash ? 'type="button" data-action="course-go" data-hash="'+esc(item.hash)+'"' : 'type="button" data-action="resume-go"';
     const tag = item.href ? "a" : "button";
     return '<'+tag+' '+attrs+'><span>'+esc(label)+'</span><b>'+esc(text)+'</b><i aria-hidden="true">→</i></'+tag+'>';
   };
   const reviews = review.map(r => link(r, "今日複習", r.label + (r.hint ? " · "+r.hint : ""))).join("");
-  return '<section class="return-plan" aria-label="今天的學習安排">'+
-    '<div class="return-note"><span>'+esc(summary?past:"今天")+'</span><b>'+esc(summary || "從這裡開始")+'</b></div>'+
-    reviews+(waiting || !review.length ? '<p><span>今日複習</span>'+esc(waiting || plan.idle)+'</p>' : "")+
+  return '<section class="return-plan"'+(cue?' data-voice-due':'')+' aria-label="今天的學習安排">'+
+    '<div class="return-note"><span>'+esc(summary?past:cue?"今天先練":"今天")+'</span><b>'+esc(summary || (cue?cue.title:"從這裡開始"))+'</b></div>'+
+    reviews+(waiting || (!review.length && !plan.spokenDue && !next?.href) ? '<p><span>今日複習</span>'+esc(waiting || plan.idle)+'</p>' : "")+
     again.map(a => link(a, "再說一次", a.title)).join("")+
     (next ? link(next,next.label,next.title) : "")+'</section>';
 }

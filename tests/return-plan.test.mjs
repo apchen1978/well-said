@@ -72,3 +72,19 @@ test("opening a tool never awards a lesson, and the most recent saved position s
   assert.equal(position.past,"昨天開啟");
   assert.match(planHtml(position),/data-action="resume-go"/);
 });
+
+test("a requested speaking review never points to an unrelated course or an empty queue",()=>{
+  const previousVoice={done:["city:taipei:1"]};
+  const voice={day:"2027-01-01",again:{taipei:"2027-01-01"}};
+  const due=plan({previousVoice,voice});
+  const html=planHtml(due);
+  assert.equal(due.spokenDue.id,"taipei");
+  assert.match(html,/蛋餅/);
+  assert.doesNotMatch(html,/沒有到期|coffee|點一杯/);
+  assert.equal(plan({previousVoice}).next.href,"conversation.html#taipei");
+  assert.equal(plan({previousVoice:{done:["city:lastframe-together:2"]}}).next.href,"conversation.html#prague");
+  assert.ok(!plan({previousVoice:{done:["driver:1"]}}).next);
+  const current=plan({previousVoice,voice,conversation:{current:"stonebird",done:[]}});
+  assert.equal(current.next.href,"conversation.html#stonebird");
+  assert.match(current.next.title,/布拉格/);
+});

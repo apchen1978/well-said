@@ -1,10 +1,10 @@
 import {primeRecording} from "./audio.js";
 import {openCityTape,shortExchange} from "./city-tape.js";
-import {shortTasks} from "./short-tasks.js";
+import {shortTasks,speakingSkills} from "./short-tasks.js";
 import {voiceDay,todayText,clearReminder,lastRead} from "./voice-day.js";
 import {dayKey, loadDaily, minutesOn, shownMinutes} from "./course-goal.js";
 import {lessons, cities, cityLessons, cityOf, cityImage, cityHash} from "./conversations.js";
-import {homeConversation, progress} from "./conversation-progress.js";
+import {homeConversation, progress, dueVoiceLines, nextLesson} from "./conversation-progress.js";
 import {cityName, guideButton, openGuide, stamp} from "./city-guide.js";
 
 // Mount as soon as the speaking modules arrive. The main app adopts this node.
@@ -25,14 +25,16 @@ const dailyKey="wellsaid.daily-line.v1";
 const cityLessonsOnly=cities.flatMap(cityLessons);
 export function dailyLine(state,voice,now=new Date()){
   const day=dayKey(now);
-  const due=cityLessonsOnly.filter(l=>voice.again[l.id]<=day)
-    .sort((a,b)=>voice.again[a.id].localeCompare(voice.again[b.id]));
+  const due=dueVoiceLines(voice);
   let saved;
   try {saved=JSON.parse(localStorage.getItem(dailyKey));}catch{}
   let lesson=saved?.day===day && cityLessonsOnly.find(l=>l.id===saved.id);
+  if(due.length && !due.includes(lesson))lesson=null;
   if(!lesson){
     const last=cityLessonsOnly.findIndex(l=>l.id===saved?.id);
-    lesson=due[0] || (last<0 && cityLessonsOnly.find(l=>l.id===state.current)) ||
+    const resume=cityOf(state.current) && cityLessonsOnly.find(l=>l.id===state.current);
+    const onward=cityOf(state.last) && state.done && nextLesson(state);
+    lesson=due[0] || resume || (cityOf(onward?.id) && onward) ||
       (last<0 ? cityLessonsOnly.find(l=>l.id==="taipei")
         : cityLessonsOnly[(last+1)%cityLessonsOnly.length]);
     try {localStorage.setItem(dailyKey,JSON.stringify({day,id:lesson.id}));}catch{}
@@ -46,7 +48,7 @@ let paused=false; // Respect manual pauses across home redraws, without writing 
 
 export function mountCover(cover) {
   if(!cover)return;
-  const state=progress();
+  let state=progress();
   const deck=cover.querySelector(".city-postcard");
   const art=deck.querySelector(".postcard-art");
   const caption=deck.querySelector(".postcard-caption");
@@ -98,7 +100,8 @@ export function mountCover(cover) {
   journal.append(readNote);
   function refresh(){
     const voice=voiceDay();
-    const {lesson,due}=dailyLine(progress(),voice);
+    state=progress();
+    const {lesson,due}=dailyLine(state,voice);
     if(activeDay!==voice.day){activeDay=voice.day;preview=null;}
     const destination=cityOf(lesson.id);
     if(dailyCity!==destination){
@@ -110,19 +113,23 @@ export function mountCover(cover) {
     const recorded=voice.done.includes("city:"+(selected.branches?.[0].id ?? selected.id)+":"+shortExchange(selected).index);
     const reviewing=due.includes(selected);
     const done=recorded || readId===selected.id;
-    const phase=reviewing?"到期複習":recorded?"已錄音 ✓":done?"已跟讀 ✓":selected===lesson?"今日口說":"自由練習";
+    const phase=reviewing?"今日複習":recorded?"已錄音 ✓":done?"已跟讀 ✓":selected===lesson?"今日口說":"自由練習";
     showLine(selected,phase,reviewing?"複習上次那句":done?"再練一次":"聽對方，練一句");
+    cover.dataset.practice=reviewing?"due":done?"done":"ready";
     const readLesson=cityLessonsOnly.find(l=>l.id===readId);
     readNote.hidden=!readLesson;
     if(readLesson)readNote.textContent="最近跟讀 · "+readLesson.title+"（自己確認）";
     const minutes=minutesOn(loadDaily(),Date.now());
     const summary=[todayText(voice),readLesson?"已跟讀"+cityOf(readId).name:"",minutes?"課程 "+shownMinutes(minutes)+" 分鐘":""].filter(Boolean).join(" · ");
     journal.querySelector("summary").innerHTML=`<span>${summary || "我的學習紀錄"}</span><small>${summary?"看紀錄":"目標與進度"}</small>`;
-    const others=due.filter(l=>l!==selected && l!==lesson);
+    const others=due.filter(l=>l!==selected);
     const back=selected!==lesson?`<div><button data-today>← 回到今日口說 · ${cityOf(lesson.id).name}</button></div>`:"";
+    const gain=done && !reviewing ? speakingResult(selected,recorded) : "";
+    if(gain)slot.querySelector(".cover-start").insertAdjacentHTML("beforebegin",gain);
     updates.innerHTML=back+others.map(l=>`<div><button data-quick="${l.id}">↻ 複習 · ${l.title}</button>
       <button data-dismiss="${l.id}" aria-label="移除${l.title}提醒">移除</button></div>`).join("");
   }
+  listen(cover,"practice-refresh",()=>{if(dayKey()!==activeDay)refresh();});
   listen(window,"storage",e=>{if(!e.key||e.key.startsWith("wellsaid."))refresh();});
   listen(document,"visibilitychange",()=>{if(!document.hidden)refresh();});
   listen(window,"focus",()=>{if(dayKey()!==activeDay)refresh();});
@@ -140,6 +147,20 @@ export function mountCover(cover) {
     }
   }
 
+  function speakingResult(l,recorded){
+    const city=cityOf(l.id);
+    const pattern=l.id==="taipei"?"It’s called _____.":shortExchange(l).lines[1].en;
+    const skill=speakingSkills[l.id];
+    const next=cityLessons(city).find(other=>other!==l && !state.done.includes(other.id));
+    const tomorrow=voiceDay().again[l.id]>dayKey();
+    const preview=next && !state.current && !state.last && cityLessons(city).indexOf(next)>cityLessons(city).indexOf(l);
+    return `<section class="daily-gain" role="status">
+      <small>今日收穫　·　${recorded?"已錄下回答":"已跟讀"}　·　${city.name}</small>
+      <strong>${skill}</strong><p lang="en">${pattern}</p>
+      <span>${tomorrow?"已排進明天的複習。":l.id==="taipei"?"換一道你喜歡的小吃，再說一次。":"參考說法 · 試著不看提示再回一次。"}</span>
+      ${preview?`<a href="conversation.html#${next.id}">接著試試　${next.title} →</a>`:""}
+    </section>`;
+  }
   function showLine(lesson,phase,practiceLabel){
     const city=cityOf(lesson.id);
     const hadFocus=slot.contains(document.activeElement);
@@ -147,6 +168,7 @@ export function mountCover(cover) {
       const {en,zh}=shortExchange(lesson).lines[0];
       return [en,zh];
     }});
+    if(phase==="今日複習")slot.querySelector(".lesson-label small").textContent="先回想，再開口";
     if(!navigator.connection?.saveData && !cover.dataset.firstCue){
       cover.dataset.firstCue="1";
       primeRecording(shortExchange(lesson).lines[0].url);
@@ -222,7 +244,7 @@ export function mountCover(cover) {
       return;
     }
     if(button.dataset.dismiss){
-      if(clearReminder(button.dataset.dismiss))refresh();
+      if(clearReminder(button.dataset.dismiss)){refresh();cover.dispatchEvent(new Event("practice-changed",{bubbles:true}));}
       return;
     }
     if(button.dataset.quick){
@@ -232,7 +254,7 @@ export function mountCover(cover) {
       pending++;
       playback(false);
       const dialog=openCityTape(lesson,{quick:true,artwork:`<img src="images/${image}.webp" alt="">`});
-      dialog.addEventListener("close",()=>{refresh(); if(button.classList.contains("quick-voice"))slot.querySelector(".quick-voice")?.focus({preventScroll:true});},{once:true});
+      dialog.addEventListener("close",()=>{refresh(); cover.dispatchEvent(new Event("practice-changed",{bubbles:true})); if(button.classList.contains("quick-voice"))slot.querySelector(".quick-voice")?.focus({preventScroll:true});},{once:true});
       return;
     }
     if(button.dataset.guide){

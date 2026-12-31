@@ -602,18 +602,27 @@ function finish() {
   const prefix=city && destination===city ? "第 "+(cityLessons(city).indexOf(next)+1)+" 站" :
     destination && city ? "下一城 · "+destination.name : "下一課";
   const onward=next ? lessonLink(next,prefix+" · "+next.title) : '<a class="primary" href="./">回首頁</a>';
+  const preview=city && saved && destination===city && !collected;
   const controls=`<div class="actions"><button data-do="again">重練本課</button>${onward}</div>`;
   root.innerHTML=`${cityBack(city)}<section class="celebrate">
-    ${collected ? `<div class="stamp-award">${stamp(city)}${guideButton("passport",city.name+"已集章 · 看護照")}</div>` : city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
+    ${collected ? `<div class="stamp-award">${stamp(city)}${guideButton("passport",city.name+"已集章 · 看護照")}</div>` : preview ? "" : city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
     <b>${!saved?"這次的進度無法儲存":city?city.name+" · 已完成 "+record.count+" / "+record.total+" 站":"已完成 "+state.done.length+" / "+lessons.length+" 課"}</b>
     <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
     <p class="take-home-line" lang="en">${item.example}</p><p class="note">先跟著說一次，再把這句換成自己的說法。</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
-    ${city && !collected?controls:""}
+    ${preview?`<section class="next-print" aria-label="下一站預告">
+      ${illustration(next,city)}
+      <div><small>UP NEXT　·　${city.name} 第 ${cityLessons(city).indexOf(next)+1} 站</small>
+        <h2>${next.title}</h2>
+        <p>${stories[city.lesson]?.scenes[cityLessons(city).indexOf(next)] || next.setting}</p>
+        <div class="actions"><a href="./#explore" aria-label="留到下次，回探索頁">留到下次</a>${lessonLink(next,"繼續練習")}</div>
+      </div></section>
+      ${photoClue(stories[city.lesson],cityLessons(city).indexOf(next))}
+      <button data-do="again">重練本課</button>`:city && !collected?controls:""}
     <div><button data-do="mark" aria-pressed="${state.revisit.includes(item.id)}">${state.revisit.includes(item.id)?"已加入再練 · 移除":"＋ 加入再練"}</button></div>
     ${saved?weekStripHtml():""}
     ${saved?'<p class="note">這一句會排進「今日複習」，到期時在首頁提醒你。</p>':""}
     ${depthFor(item.id)?nextStepHtml(depthFor(item.id),depthSay,dueTomorrow(item.id)):""}
-    ${city && saved?storyNote(city,next,collected):""}
+    ${city && saved && !preview?storyNote(city,next,collected):""}
     ${!city || collected?controls:""}
     </section>`;
   focusTitle();

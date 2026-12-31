@@ -30,7 +30,10 @@ export default async function cityFlow(page,base,snap=async()=>{}){
   await click("[data-do=finish]");
   await page.waitForSelector(".celebrate");
   await snap("finish");
-  assert.equal(await page.getAttribute(".celebrate .actions a","href"),"#prague");
+  assert.equal(await page.getAttribute(".celebrate .actions a.primary","href"),"#prague");
+  await click('.next-print a[href="./#explore"]');
+  await page.waitForSelector(".day-cover");
+  assert.equal(await page.getAttribute(".day-cover a","href"),"conversation.html#prague");
 
   // Complete the second stop first. The tape must return to stop one, not three.
   for(const finishCity of [false,true]){

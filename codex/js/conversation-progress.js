@@ -1,6 +1,22 @@
 import { cityRecord, guideButton } from "./city-guide.js";
 import { chapters, lessons, cities, cityOf, cityHash, cityLessons, conversationRole } from "./conversations.js";
 
+// A voice ID can identify a branch. Resolve only known city lessons and
+// keep call / negotiation recordings out of the city recommendation.
+export function recentCityVoice(done){
+  for(const id of [...done].reverse()){
+    const match=/^city:([a-z0-9-]+):/.exec(id);
+    if(!match)continue;
+    const lesson=lessons.find(l=>l.id===match[1] || l.branches?.some(b=>b.id===match[1]));
+    if(lesson && cityOf(lesson.id))return lesson;
+  }
+}
+
+export function dueVoiceLines(voice){
+  return cities.flatMap(cityLessons).filter(l=>voice.again[l.id]<=voice.day)
+    .sort((a,b)=>voice.again[a.id].localeCompare(voice.again[b.id]));
+}
+
 export const KEY = "wellsaid.conversations.v1";
 export function inChapter(index) {
   const start = lessons.findIndex(item => item.id === chapters[index].first);

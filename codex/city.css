@@ -760,3 +760,21 @@ html:has(.city-forward) {scroll-padding-bottom:calc(84px + env(safe-area-inset-b
   .conversations .city-scene+.lesson-head {margin-bottom:12px}
   .conversations .city-scene+.lesson-head p {margin-block:6px 0}
 }
+
+/* One short practice and a glimpse of the next stop. */
+.conversations .next-print {text-align:left;background:#15374b;border-radius:18px;overflow:hidden;margin:18px 0 12px;color:#fffaf1}
+.next-print>img {display:block;width:100%;height:clamp(106px,17vh,170px);object-fit:cover;object-position:center 31%}
+.next-print>div {padding:18px 20px}
+.next-print small {font:650 .86rem/1.5 system-ui;color:#f6d497;letter-spacing:.08em}
+.conversations .next-print h2 {font:700 1.35rem/1.4 var(--book);margin:5px 0;color:inherit}
+.conversations .next-print p {font-size:1rem;color:#e2eeef;margin:6px 0;line-height:1.68}
+.conversations .next-print .actions {margin:14px 0 0;flex-flow:row wrap;gap:6px}
+.conversations .next-print a {display:inline-flex;align-items:center;min-height:44px;color:#f9f0d8}
+.conversations .next-print .primary {background:#ffda99;color:#183648;padding:10px 15px}
+.conversations .next-print a:focus-visible {outline:3px solid #ffda99;outline-offset:3px}
+
+.conversations .celebrate:has(.next-print) .take-home-line {margin:12px 0;padding:16px}
+.conversations .celebrate:has(.next-print) .lesson-voice {margin:6px auto}
+.conversations .celebrate:has(.next-print) h1 {margin-block:8px}
+.conversations .next-print {text-align:left}
+.conversations .next-print img {object-position:center 34%}

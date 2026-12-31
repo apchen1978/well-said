@@ -1,12 +1,12 @@
 // Home keeps its long-form browse path. Other tabs reuse its live course and
 // practice controls, so there is only one recorder, progress state and settings UI.
 import { cities, cityHash, cityOf, cityLessons } from "./conversations.js";
-import { progress, nextLesson } from "./conversation-progress.js";
+import { progress, nextLesson, recentCityVoice, dueVoiceLines } from "./conversation-progress.js";
 import { cityName, cityRecord, openGuide, stamp } from "./city-guide.js";
 import { loadDaily, minutesOn, shownMinutes, weekDays } from "./course-goal.js";
 import { loadProgress } from "./course.js";
 import { savedKeys } from "./course-srs.js";
-import { todayText } from "./voice-day.js";
+import { todayText, voiceDay, lastRead } from "./voice-day.js";
 
 const tabs = [
   ["today","今日","Today","M4 6h16v15H4zM4 10h16M8 3v5m8-5v5M8 15l3 3 5-5"],
@@ -23,6 +23,7 @@ export function spaceId() {
   return tabs.find(([id])=>location.hash==="#"+id)?.[0] || "today";
 }
 const offsets = new Map();
+let expanded=false;
 let installPrompt, installed=false;
 const standalone = () => window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone;
 window.addEventListener("beforeinstallprompt", e=>{
@@ -51,15 +52,27 @@ function passportButton(){
   return '<button data-passport>我的城市護照　→</button>';
 }
 function explore(state) {
-  const resume=cityOf(state.current || state.last) && nextLesson(state);
+  const today=voiceDay();
+  const yesterday=new Date();
+  yesterday.setDate(yesterday.getDate()-1);
+  const readId=lastRead() || lastRead(yesterday);
+  const readCity=cityOf(readId);
+  const read=readCity && cityLessons(readCity).find(l=>l.id===readId);
+  const recent=recentCityVoice(today.done) || read || recentCityVoice(voiceDay(yesterday).done);
+  const resume=dueVoiceLines(today)[0] || (cityOf(state.current) && nextLesson(state)) ||
+    (cityOf(state.last) && nextLesson(state)) || (recent && !state.done.includes(recent.id) && recent);
   const place=cityOf(resume?.id);
+  const stop=place && cityLessons(place).indexOf(resume)+1;
+  const resuming=state.current===resume?.id;
+  const action=resuming?"繼續上次":resume===recent?"練完整會話":
+    cityOf(state.last)===place?"接著練第 "+stop+" 站":"出發去"+place?.name;
   const city=cities.find(c=>c.lesson==="prague");
   const head=place ? cover(
     "CITY TOURS　 /　 "+cityName(place).toUpperCase()+"　·　"+cityRecord(place,state).count+" / 4 課",
     place.name+" · "+resume.title,
-    state.current ? "第 "+(cityLessons(place).indexOf(resume)+1)+" 站　·　"+["聽對話","換你接話","換個情境"][state.step]+"，從上次的步驟繼續。" : resume.setting,
+    resuming ? "第 "+stop+" 站　·　"+["聽對話","換你接話","換個情境"][state.step]+"，從上次的步驟繼續。" : resume.setting,
     resume.id===place.lesson?place.art:"city-"+resume.id,
-    '<a href="conversation.html#'+resume.id+'">'+(state.current?"繼續上次":cityOf(state.last)===place?"接著練第 "+(cityLessons(place).indexOf(resume)+1)+" 站":"出發去"+place.name)+'　→</a>'
+    '<a href="conversation.html#'+resume.id+'">'+action+'　→</a>'
   ) : cover("CITY STORIES　 /　 27　·　PRAGUE","布拉格 · 那張沒有拍下的照片","二十八年後，兩個老同學在電車站重逢。最後一格底片，你想留給誰？","life-prague",
     '<a href="conversation.html'+cityHash(city)+'">走進布拉格　→</a>');
   return head+'<div class="day-heading"><h2>'+cities.length+' 座城市</h2>'+passportButton()+'</div><div class="day-atlas">'+cities.map(c=>{
@@ -69,12 +82,14 @@ function explore(state) {
 }
 function me(state) {
   const days=weekDays(loadDaily()).filter(d=>d.minutes>0).length;
+  const voice=voiceDay();
+  const spoken=[voice.done.length?"錄了 "+voice.done.length+" 段":"",lastRead()?"完成跟讀":""].filter(Boolean).join("、");
   const earned=cities.filter(c=>cityRecord(c,state).earned);
   const saved=(id,label)=>{
     const n=savedKeys(id).length;
     return '<a href="#learn/'+id+(n?'/saved':'')+'">'+label+'<small>'+(n?n+" 項":"去選課")+' →</small></a>';
   };
-  return cover("MY WELL SAID","我的學習手帳",days||earned.length?"近七天練了 "+days+" 天，已收集 "+earned.length+" 枚城市章。":"挑一座想去的城市。練完四段對話，收下第一枚城市章。","home-library",passportButton())+
+  return cover("MY WELL SAID","我的學習手帳",spoken?"今天已開口 · "+spoken+"。完整課程另外累計。":days||earned.length?"近七天練了 "+days+" 天，已收集 "+earned.length+" 枚城市章。":"挑一座想去的城市。練完四段對話，收下第一枚城市章。","home-library",passportButton())+
     (earned.length?'<div class="day-stamps">'+earned.slice(-5).map(c=>'<a href="conversation.html'+cityHash(c)+'" aria-label="'+c.name+'">'+stamp(c)+'</a>').join("")+'</div>':"")+
     '<div class="day-goals"></div><div class="day-heading"><h2>我的收藏</h2></div><div class="day-links">'+
     saved("vocab","單字本")+saved("phrase","片語本")+
@@ -83,7 +98,7 @@ function me(state) {
 }
 
 const included = {
-  explore:".life-shelf",
+  explore:".life-shelf,#nav-course,#daily-path,.practice-pair,#toolkit-fold",
   speak:".home-speaking,.buyer-call-link",
   work:"#business-path,.work-lessons,.buyer-call-link",
   me:"#offline-card,#voicecard,.home-collab,.home-collab-note,#toeic"
@@ -103,6 +118,28 @@ export function mountDaybook(app, badge) {
   strip.className="day-today";
   app.querySelector(".learning-paths").before(strip);
   let callsOpen=false, journalOpen=false;
+  // Keep the original nodes and handlers. Only Today has a compact view.
+  const more=document.createElement("button");
+  more.type="button";
+  more.className="today-more";
+  const extras=".life-shelf,.negotiation-feature,.buyer-call-link,#daily-path,.practice-pair,#business-path,.work-lessons,#offline-card,#voicecard";
+  const panels=[...app.children].filter(el=>el.matches(extras));
+  panels.forEach((el,i)=>{
+    el.classList.add("today-extra");
+    if(!el.id)el.id="day-extra-"+i;
+  });
+  more.setAttribute("aria-controls",panels.map(el=>el.id).join(" "));
+  app.querySelector(".home-header").after(more);
+  if(location.hash==="#business")expanded=true;
+  function setExpanded(value){
+    expanded=value;
+    more.setAttribute("aria-expanded",String(value));
+    more.textContent=value?"收起更多練習　−":"更多練習　·　城市、商務與聽讀　＋";
+    panels.forEach(el=>el.classList.toggle("today-folded",active==="today"&&!value));
+  }
+  more.onclick=()=>setExpanded(!expanded);
+  nav.expandToday=()=>setExpanded(true);
+  for(const a of app.querySelectorAll('a[href="#business"]'))a.addEventListener("click",nav.expandToday);
   strip.innerHTML='<div class="day-summary"><strong></strong><small></small></div><div class="day-rail"><a href="#learn" data-action="course-hub">分級課程</a><button class="home-extra" data-action="lessons">聽力小課</button><button data-action="home-jump" data-target="toeic">TOEIC'+badge+'</button></div>';
   strip.querySelector(".day-summary").after(timeMenu);
   function refreshSummary(){
@@ -118,6 +155,7 @@ export function mountDaybook(app, badge) {
     const state=progress();
     const done=state.done.length+Object.values(loadProgress()).filter(r=>r?.done).length;
     active=id;
+    setExpanded(expanded || location.hash==="#business");
     for(const el of app.children){
       el.classList.toggle("day-off",id!=="today" && el!==nav && el!==page && !el.matches(included[id]));
     }
@@ -160,7 +198,12 @@ export function mountDaybook(app, badge) {
     const speak=e.target.closest("[data-say-today]");
     if(speak){
       app.querySelector("#cover-lesson .quick-voice")?.click();
-      document.querySelector("dialog.ct-quick")?.addEventListener("close",()=>speak.focus({preventScroll:true}),{once:true});
+      document.querySelector("dialog.ct-quick")?.addEventListener("close",e=>{
+        if(e.target.returnValue!=="finished")return speak.focus({preventScroll:true});
+        nav.querySelector('[data-space="today"]').click();
+        window.scrollTo(0,0);
+        app.querySelector(".quick-voice")?.focus({preventScroll:true});
+      },{once:true});
     }
   };
   function install(e){

@@ -1,4 +1,4 @@
-import {shortTasks} from "./short-tasks.js";
+import {shortTasks,speakingSkills} from "./short-tasks.js";
 import {liveMeter} from "./voice-meter.js";
 import {markRead,markVoice,remindVoice,voiceDay,todayText,voiceActions as words} from "./voice-day.js";
 import { cities, cityHash, cityOf, cityLessons, conversationRole, conversationRecording } from "./conversations.js";
@@ -208,6 +208,15 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
         ${button("hear","▶ 聽示範","ct-link",cursor)}</details></div>`}`;
   }
 
+  dialog.addEventListener("change",event=>{
+    if(event.target.name!=="ct-confidence")return;
+    q(".ct-hint").textContent={
+      hint:"先聽示範，抓住開頭兩個字，再按「重錄」。",
+      solo:"按「重錄」，不看例句試著接話。想隔天再試，按「明天再練」。",
+      stretch:"重錄時加一個細節，或打開「繼續練習」進完整課程。"
+    }[event.target.value];
+  },options);
+
   function album() {
     if(quick) {
       const track=(key,label,index)=>`<button type="button" class="ct-track" data-ct="${key}" data-index="${index}" aria-label="只聽${label}">
@@ -218,11 +227,22 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
           ${button("all","▶　聽完整對話","ct-play-pair")}
         </div>
         <div class="ct-practice">${button("compare","示範與我對照")}${button("edit","重錄","",1)}${reminder()}</div>
+        <div class="ct-skill"><b>今天的練習</b> ${speakingSkills[lesson.id]}
+          <p lang="en">${lesson.id==="taipei"?"It’s called _____.":lines[1].en}</p>
+          <small>${lesson.id==="taipei"?"把蛋餅換成你喜歡的食物，再說一次。":"這是參考說法。試著不看提示再回一次。"}</small>
+        </div>
         <details class="ct-reflect"><summary>回聽筆記與自我檢查</summary>
+        <p>先聽自己的錄音，再對照參考說法。</p>
         <p lang="en">${lines[0].en}</p>
         <p>參考回答</p><p lang="en">${lines[1].en}</p>
         <fieldset class="ct-checks"><legend>聽完，自己勾一勾</legend>
           ${["聽得清楚","停頓自然","像在聊天"].map((label,i)=>`<label><input type="checkbox" data-check="${i}" ${selfChecks.has(String(i))?"checked":""}>${label}</label>`).join("")}
+        </fieldset>
+        <fieldset class="ct-next-choice"><legend>再說一次，你會怎麼練？</legend>
+          <label><input type="radio" name="ct-confidence" value="hint">看一下提示</label>
+          <label><input type="radio" name="ct-confidence" value="solo">自己說</label>
+          <label><input type="radio" name="ct-confidence" value="stretch">多說一句</label>
+          <p class="ct-hint" role="status"></p>
         </fieldset>
         </details>`;
       return;
@@ -273,6 +293,9 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     if (lines[cursor].role!=="M") return (playing!==null?pause:"")+button("next",next);
     const saved=tape.takes.has(cursor);
     if(quick && !canRecordTape())return "<p>無法使用麥克風，直接跟讀也可以。</p>"+reminder()+button("read","跟讀完成，回首頁")+button("lesson","練完整課程");
+    if(quick && !saved && tape.micUnavailable)return (playing!==null?pause:"")+
+      '<p>這次可以不錄音。按「聽示範」，跟著說一次。</p>'+
+      main("read","跟讀完成，回首頁")+button("record","重試麥克風","ct-link")+reminder();
     if(quick && !saved)return (playing!==null?pause:"")+button("record","●　"+words.record,"ct-record")+
       '<p>也可以直接跟讀。錄音只留在這次練習，不上傳、不評分。</p>'+reminder()+button("read","跟讀完成，回首頁","ct-link");
     return `${playing!==null?pause:""}${saved?button("clip","▶ "+words.play,"ct-main-button",cursor):""}
@@ -358,6 +381,8 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     markTime(0);
     const status=q(".ct-status");
     status.textContent=tape.message;
+    if(quick && tape.micUnavailable && !tape.busy && !tape.takes.size)
+      group.querySelector("[data-ct=read]")?.scrollIntoView({block:"nearest"});
     if (tape.phase==="recording") group.querySelector("[data-ct=finish]")?.scrollIntoView({block:"nearest"});
     else if (status.textContent && !(screen==="album" && (tape.wavUrl || tape.phase==="mixing"))) status.scrollIntoView({block:"nearest"});
   }
@@ -519,9 +544,12 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
           tape.message="已跟讀。這台裝置無法更新紀錄或提醒，請按關閉返回。";
           paint();return;
         }
+        dialog.returnValue="finished";
         return reset(true);
       }
-      case "done":return reset(true);
+      case "done":
+        dialog.returnValue="finished";
+        return reset(true);
       case "exit": return ask(true);
       case "restart": return ask(false);
       case "stay": return stay();

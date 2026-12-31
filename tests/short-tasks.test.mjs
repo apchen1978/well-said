@@ -1,13 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {shortTasks} from "../codex/js/short-tasks.js";
+import {shortTasks,speakingSkills} from "../codex/js/short-tasks.js";
 import {cities,cityLessons} from "../codex/js/conversations.js";
 import {markRead,lastRead,remindVoice,voiceDay} from "../codex/js/voice-day.js";
 
 test("every city short exchange has a contextual task and remains offline",()=>{
   assert.deepEqual(Object.keys(shortTasks).sort(),cities.flatMap(cityLessons).map(l=>l.id).sort());
   assert.equal(new Set(Object.values(shortTasks)).size,108);
+  assert.deepEqual(Object.keys(speakingSkills).sort(),Object.keys(shortTasks).sort());
+  assert.ok(Object.values(speakingSkills).every(s=>s.length>3 && s.length<30 && !/[<>]/.test(s)));
   assert.ok(Object.values(shortTasks).every(s=>s.length<45&&!/[<>]/.test(s)));
   assert.match(shortTasks.hk,/中環/);
   assert.match(shortTasks.mockroom,/幾間/);

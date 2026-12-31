@@ -122,6 +122,7 @@ export class MiniTape {
   }
   async record(index) {
     if (this.busy || !canRecordTape()) return;
+    this.micUnavailable=false;
     const epoch = ++this.epoch;
     this.phase = "asking"; this.target = index; this.message = ""; this.update();
     this.deadline = setTimeout(() => this.cancel("等候權限逾時，請重試或直接繼續。"), 20000);
@@ -129,7 +130,9 @@ export class MiniTape {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
     } catch (error) {
-      if (epoch === this.epoch) this.cancel(error?.name === "NotAllowedError"
+      if(epoch!==this.epoch)return;
+      this.micUnavailable=true;
+      this.cancel(error?.name === "NotAllowedError"
         ? "沒有麥克風權限。可在瀏覽器設定允許，或不用錄音繼續。"
         : "無法使用麥克風，可以不錄音繼續。");
       return;
