@@ -725,3 +725,38 @@ body:has(.city-guide[open]) {overflow:hidden}
   .pr-slide {aspect-ratio:2.84;margin-inline:-8px}
   .pr-end .reel-cue {min-height:10em}
 }
+
+/* One route through a city. Keep the four illustrated stops available below. */
+.conversations .city-start {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 20px;margin:0 0 16px;border-radius:15px;
+  background:#173a4c;color:#fffaf0;text-decoration:none;
+}
+.city-start small {display:block;color:#ffda99;font-size:.88rem;letter-spacing:.05em}
+.city-start strong {display:block;font-size:1.12rem;line-height:1.5;margin-top:2px}
+.city-start>span:last-child {font-size:1.55rem;color:#ffda99}
+.city-start:hover {background:#11535a}
+.city-start:focus-visible {outline:3px solid var(--russet);outline-offset:3px}
+.conversations .city-forward {
+  position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:1px solid var(--rule);
+  padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+}
+html:has(.city-forward) {scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(max-width:600px){
+  .conversations .city-forward {gap:6px}
+  .conversations .city-forward .primary {padding:12px;white-space:nowrap}
+  .conversations .town-keepsake img {width:min(100%,260px);aspect-ratio:1.9;object-fit:cover;object-position:center 26%}
+}
+@media(max-height:450px){.conversations .city-forward {position:static}}
+.conversations #city-dialogue {scroll-margin-top:16px;margin:20px 0 10px;color:var(--secondary)}
+.conversations .city-forward [data-do=dialogue] {color:var(--sea);font-weight:650;min-height:44px}
+@media(max-height:680px) and (max-width:600px){
+  .conversations .film-opening img,.conversations .tour-panorama {max-height:22vh;object-fit:cover}
+  .conversations .city-start {padding-block:11px}
+}
+@media(max-width:600px){
+  .conversations .city-scene {margin-bottom:12px}
+  .conversations .city-scene img {max-height:24svh}
+  .conversations .city-scene+.lesson-head {margin-bottom:12px}
+  .conversations .city-scene+.lesson-head p {margin-block:6px 0}
+}

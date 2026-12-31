@@ -596,3 +596,16 @@ test("Prague keeps the previous 26 stamps and three endings share one lesson",as
   assert.match(passport(state),/27 \/ 27 枚/);
   assert.equal(nextLesson(state),undefined);
 });
+
+test("resume the active step or first missed stop, then skip completed cities",()=>{
+  for(const [i,city] of cities.entries()){
+    const group=cityLessons(city);
+    const following=cities[(i+1)%cities.length];
+    const later=cityLessons(cities[(i+2)%cities.length]);
+    const state={done:[group[2].id],last:group[2].id};
+    assert.equal(nextLesson(state),group[0]);
+    assert.equal(nextLesson({...state,current:group[3].id}),group[3]);
+    state.done.push(...group.map(l=>l.id),...cityLessons(following).map(l=>l.id),later[0].id);
+    assert.equal(nextLesson(state),later[1]);
+  }
+});
