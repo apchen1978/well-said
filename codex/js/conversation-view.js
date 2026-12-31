@@ -1,3 +1,4 @@
+import {practiceRate,translation} from "./learning-prefs.js";
 import {newAwards} from "./journey.js";
 import {streetStudy,chooseFrame,framePhoto,praguePostcard,frameCue,ending,letterAction,pauseLetter} from "./prague.js";
 import { cityTapeButton, openCityTape } from "./city-tape.js";
@@ -177,7 +178,7 @@ function line(i,hidden=false,script=item) {
   const who=item.cast?.[role] ?? (role==="M"?"你":"對方");
   const example=`<p lang="en">${en}</p>`;
   return `<div class="exchange ${role==="M"?"mine":""}"><div class="line"><b>${who}</b>${hidden?"":listen(i,"聽這句")}</div>
-    ${hidden ? `<p>${zh}</p><details><summary>看英文說法</summary>${example}${listen(i,"聽這句")}</details>` : example+'<p>'+zh+'</p>'}</div>`;
+    ${hidden ? `<p>${zh}</p><details><summary>看英文說法</summary>${example}${listen(i,"聽這句")}</details>` : example+translation(zh)}</div>`;
 }
 // Only the lesson ID goes into progress. A learner can try either reply without leaving this step.
 function roomStudy(branch) {
@@ -301,7 +302,7 @@ async function sayLine(button) {
     if(!ok && audio.shouldFallbackFromRecording(audio.lastErrorCode()) && audio.supported()){
       button.after(status);
       status.textContent="音檔暫時無法播放，這次使用裝置語音。";
-      ok=await audio.playScript([{speaker:"M",text}],{rate:slower?0.72:0.85,locale:conversationLocale(item)});
+      ok=await audio.playScript([{speaker:"M",text}],{rate:0.85*lessonRate(),locale:conversationLocale(item)});
     }
   } catch { /* The text stays on screen. */ }
   if(playing!==run)return;
@@ -464,7 +465,7 @@ function stop() {
 }
 // Fixed takes are already paced for learners. The optional slow mode never
 // writes to the user's exam or device-voice preferences.
-const lessonRate=()=>slower?0.86:1;
+const lessonRate=()=>practiceRate(slower);
 function voiceTools(includeDialogue=false, includeOpening=false){
   const accent=conversationLocale(item)==="en-GB"?"英式":"美式";
   const city=includeDialogue ? cityOf(item.id) : null;
@@ -475,7 +476,7 @@ function voiceTools(includeDialogue=false, includeOpening=false){
     </button>`:""}<div class="tools lesson-voice">
     ${includeDialogue?listen("all",label?"只聽對話":item.branches?"聽客戶開場":"聽完整對話"):includeOpening?listen("opening","聽兩人開場"):""}
     <span class="accent-name">${accent}英語</span>
-    <label><input type="checkbox" id="slow" ${slower?"checked":""}> 慢速</label>
+    <label><input type="checkbox" id="slow" ${slower?"checked":""}> ${practiceRate()===.75?"原速":"慢速"}</label>
   </div>`;
 }
 
@@ -549,7 +550,7 @@ async function play(button, key=button.dataset.play) {
       if(["istanbul","venice","marrakech"].includes(cityOf(item.id)?.lesson)){
         for(const line of fallbackLines)line.speaker=line.speaker==="M2"?"M":"W";
       }
-      const rate=slower?0.72:0.85;
+      const rate=0.85*lessonRate();
       ok=await audio.playScript(fallbackLines,{rate,locale});
     }
   } catch { /* Keep the transcript available when the browser blocks audio. */ }
@@ -646,6 +647,7 @@ function finish() {
       </div></section>
       ${photoClue(stories[city.lesson],cityLessons(city).indexOf(next))}
       <button data-do="again">重練本課</button>`:city && !collected?controls:""}
+    ${new URLSearchParams(location.search).get("via")==="paths"?'<p><a class="directory" href="./#paths">回我的學習路線，看看下一堂 →</a></p>':""}
     <div><button data-do="mark" aria-pressed="${state.revisit.includes(item.id)}">${state.revisit.includes(item.id)?"已加入再練 · 移除":"＋ 加入再練"}</button></div>
     ${saved?weekStripHtml():""}
     ${saved?'<p class="note">這一句會排進「今日複習」，到期時在首頁提醒你。</p>':""}

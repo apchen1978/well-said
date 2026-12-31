@@ -45,8 +45,8 @@ test("the week strip marks met and partial days, ending with today", () => {
   assert.match(goalHtml(daily, at(2026, 12, 16)), /今天 0 \/ 10 分鐘[\s\S]*連續 2 天 · 今天學一課就接上/);
 });
 
-test("goal cycles 5 → 10 → 15 → 20 → 5 and storage survives bad data", () => {
-  assert.deepEqual([5, 10, 15, 20].map(nextGoal), [10, 15, 20, 5]);
+test("goal cycles 3 → 5 → 10 → 15 → 20 → 3 and storage survives bad data", () => {
+  assert.deepEqual([3, 5, 10, 15, 20].map(nextGoal), [5, 10, 15, 20, 3]);
   const s = memory();
   assert.deepEqual(loadDaily(s), { goal: DEFAULT_GOAL, days: {} });
   s.setItem(DAILY_KEY, "{bad json");

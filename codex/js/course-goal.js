@@ -1,7 +1,7 @@
 // Daily goal and streak for the course. Minutes are real time spent in finished lessons and reviews,
 // capped per lesson so a tab left open does not count. Stored only in this browser.
 export const DAILY_KEY = "wellsaid.course.daily.v1";
-export const GOAL_CHOICES = [5, 10, 15, 20];
+export const GOAL_CHOICES = [3, 5, 10, 15, 20];
 export const DEFAULT_GOAL = 10;
 const KEEP_DAYS = 60;
 const WEEKDAY = ["日", "一", "二", "三", "四", "五", "六"];

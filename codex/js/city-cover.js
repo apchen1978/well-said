@@ -1,3 +1,4 @@
+import {listenLabel,translation,preferences} from "./learning-prefs.js";
 import {primeRecording} from "./audio.js";
 import {openCityTape,shortExchange} from "./city-tape.js";
 import {shortTasks,speakingSkills} from "./short-tasks.js";
@@ -114,7 +115,7 @@ export function mountCover(cover) {
     const reviewing=due.includes(selected);
     const done=recorded || readId===selected.id;
     const phase=reviewing?"今日複習":recorded?"已錄音 ✓":done?"已跟讀 ✓":selected===lesson?"今日口說":"自由練習";
-    showLine(selected,phase,reviewing?"複習上次那句":done?"再練一次":"聽對方，練一句");
+    showLine(selected,phase,reviewing?"複習上次那句":done?"再練一次":listenLabel());
     cover.dataset.practice=reviewing?"due":done?"done":"ready";
     const readLesson=cityLessonsOnly.find(l=>l.id===readId);
     readNote.hidden=!readLesson;
@@ -129,6 +130,7 @@ export function mountCover(cover) {
     updates.innerHTML=back+others.map(l=>`<div><button data-quick="${l.id}">↻ 複習 · ${l.title}</button>
       <button data-dismiss="${l.id}" aria-label="移除${l.title}提醒">移除</button></div>`).join("");
   }
+  listen(cover,"pw-refresh",refresh);
   listen(cover,"practice-refresh",()=>{if(dayKey()!==activeDay)refresh();});
   listen(window,"storage",e=>{if(!e.key||e.key.startsWith("wellsaid."))refresh();});
   listen(document,"visibilitychange",()=>{if(!document.hidden)refresh();});
@@ -168,6 +170,13 @@ export function mountCover(cover) {
       const {en,zh}=shortExchange(lesson).lines[0];
       return [en,zh];
     }});
+    const zh=slot.querySelector(".cover-quote p:last-child");
+    if(zh){
+      const task=slot.querySelector(".daily-task");
+      const english=preferences().translation==="english";
+      zh.outerHTML=translation((english?task.innerHTML+"<br>":"")+zh.innerHTML);
+      if(english)task.hidden=true;
+    }
     if(phase==="今日複習")slot.querySelector(".lesson-label small").textContent="先回想，再開口";
     if(!navigator.connection?.saveData && !cover.dataset.firstCue){
       cover.dataset.firstCue="1";

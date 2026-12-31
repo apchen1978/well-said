@@ -1,3 +1,4 @@
+import {practiceRate,preferences} from "./learning-prefs.js";
 // course-view.js: renders the structured curriculum (#learn routes) and runs its lessons.
 // Hub (#learn) → track (#learn/vocab) → lesson (#learn/vocab/<lessonId>).
 import * as audio from "./audio.js";
@@ -669,10 +670,10 @@ async function sayLine(text, button = null, { own = false } = {}) {
   const mine = button ? (saying = { button, label: button.innerHTML }) : null;
   if (button) { button.innerHTML = button.matches(".cx-mini, .cx-listen-btn") ? "■" : "■ 停止"; button.setAttribute("aria-pressed", "true"); }
   const clip = own && audio.getPref("N") ? null : clipFor(text);
-  let done = Boolean(clip) && await audio.playFile(clip, own ? audio.getRate() : 1);
+  let done = Boolean(clip) && await audio.playFile(clip, own ? audio.getRate() : practiceRate());
   let code = audio.lastErrorCode();
   if (!done && (!clip || audio.shouldFallbackFromRecording(code)) && (!mine || saying === mine)) {
-    done = canSpeak() && await audio.playScript([{ speaker: "N", text }], { locale: "en-US" });
+    done = canSpeak() && await audio.playScript([{ speaker: "N", text }], { locale: "en-US", rate:own?audio.getRate():practiceRate() });
     code = canSpeak() ? audio.lastErrorCode() : "unsupported";
   }
   if (!mine || saying !== mine) return;
@@ -855,6 +856,7 @@ function renderDone() {
       ${total ? `<p class="cx-score"><b>${right}</b> / ${total} 題答對</p>` : ""}
       </div>
       <p class="cx-takeaway">${revisit ? `回看 ${missed.length} 題 · ${tip ?? "看完解析，試著再答一次。"}` : total ? "這輪全答對了。選一句剛學的英文，換成自己的情境說一次。" : "挑一句今天用得到的英文，試著不看提示說一遍。"}</p>
+      ${preferences().routes.length?'<a class="cx-link" href="#paths">回我的學習路線 →</a>':""}
       <div class="cx-done-actions">${revisit ? retry + forward : forward + retry}
         <button type="button" class="cx-btn cx-ghost" data-action="course-go" data-hash="#learn/${st.track.id}">回${esc(st.track.title)}課程</button></div>
       ${depthFor(st.lesson.id)?.before ? recallHtml(depthFor(st.lesson.id), depthSay, { title: "不看信，說說看", goal: false }) + contrastHtml(depthFor(st.lesson.id), depthSay) : ""}
