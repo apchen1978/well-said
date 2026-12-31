@@ -6,8 +6,8 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const root=$('#desk'),panel=$('#panel')
 let zh=new URLSearchParams(location.search).get('lang')!=='en'
 const t=(a,b)=>zh?a:b
-const local=location.origin==='http://127.0.0.1:48772'
-const radar=local?'http://127.0.0.1:48771':'https://paulstradecraft.com'
+const local=location.origin==='http://127.0.0.1:48822'
+const radar=local?'http://127.0.0.1:48821':'https://paulstradecraft.com'
 const home=()=>radar+'/prototype/trade-radar/find/?lang='+t('zh','en')
 let source=window.opener,port,x,terms,active=0,mode=0,closed=false,delivered=false,request
 const desks=[0,1].map(()=>({draft:'',history:[],undo:null}))
@@ -209,6 +209,7 @@ panel.addEventListener('click',e=>{
 function reviewIfOpen(){if(panel.open&&$('#return'))review();else render()}
 root.addEventListener('input',e=>{if(e.target.id==='draft'){side().draft=e.target.value;English()}})
 root.addEventListener('click',e=>{
+ if(!x)return
  const btn=e.target.closest('button')
  if(!btn)return
  if(btn.dataset.role!==undefined){active=+btn.dataset.role;render();$('[data-role="'+active+'"]').focus({preventScroll:true});return}
@@ -231,7 +232,10 @@ root.addEventListener('click',e=>{
 })
 $('#lang').onclick=()=>{zh=!zh;render()}
 render()
-if(source){
+if(source&&new URLSearchParams(location.search).get('round')==='2'){
+ $('#lang').hidden=true
+ import('./back-to-table.js').then(({returnRound})=>returnRound(source,radar,root,t))
+}else if(source){
  const startUp=e=>{
   if(e.source!==source||e.origin!==radar||e.data?.type!=='triangle:start'||e.data.v!==1||e.ports.length!==1)return
   const packet=readTicket(e.data.ticket)

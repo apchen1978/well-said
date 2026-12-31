@@ -112,3 +112,7 @@ h2{font-size:21px}
 @media(max-width:370px){nav span{display:none}.actions .primary{width:100%}.switch button{gap:5px}.switch .portrait{width:36px}}
 .actions .gold{width:auto;margin:0}
 @media(max-width:540px){.actions .primary{flex:auto}.talk .actions{gap:5px}.talk .actions button{padding:7px 8px}.actions .gold{margin:0}.bar h2{min-width:0}.bar{gap:7px}}
+
+.counter-reply:not(:empty){background:#edf4ee;border-left:3px solid #97632a;margin-top:16px;padding:14px;color:#173f45;overflow-wrap:anywhere}
+#proposed{margin-top:6px}
+#back:disabled{opacity:.8}
