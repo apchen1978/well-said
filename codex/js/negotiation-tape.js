@@ -1,3 +1,4 @@
+import {chooseVoice,keepButton} from "./diary-keep.js";
 import {liveMeter} from "./voice-meter.js";
 import {voiceActions as words,markVoice,todayText} from "./voice-day.js";
 import { BUYER_CALLS, remember } from "./buyer-call.js";
@@ -86,7 +87,7 @@ export function openNegotiationTape(id) {
       <h2>${id==="rahul"?"遲交五天，買家要求退兩成":buyer.topic}</h2><p>${buyer.brief}</p>
       <div class="nt-modes" role="group" aria-label="練習難度">${modes.map(([name,en,help],i)=>
         `<button data-nt="mode-${i}" aria-pressed="${mode===i}"><b>${name} <i lang="en">${en}</i></b><span>${help}</span></button>`).join("")}</div>
-      <p class="nt-help">每輪先錄音，再選最接近的意思。買家與雙教練依選項回應，不辨識語音。虛構情境與合成配音，錄音只留在本頁。</p>
+      <p class="nt-help">每輪先錄音，再選最接近的意思。買家與雙教練依選項回應，不辨識語音。虛構情境與合成配音，未收藏的錄音只留在本頁。</p>
       ${canRecordTape()&&canMixTape()?btn("start","接聽 "+first+" 的來電　→","nt-primary"):"<p>這個瀏覽器無法錄製完整對話。可關閉後繼續文字或一般來電練習。</p>"}`;
   }
 
@@ -177,7 +178,7 @@ export function openNegotiationTape(id) {
       ${btn("close",'關閉 <span aria-hidden="true">×</span>')}</div>
       <div class="nt-body"><div class="nt-grid">${rail()}
         <div class="nt-main">${page==="setup"?setup():page==="review"?review():page==="compare"?compare():live()}</div>
-        ${page==="review"||page==="compare"?`<div class="nt-files">${playButton("whole","回播原談判")}${fullLink()}</div>`:""}
+        ${page==="review"||page==="compare"?`<div class="nt-files">${playButton("whole","回播原談判")}${fullLink()}${keepButton}</div>`:""}
       </div></div>
       <div class="nt-player"><span role="status"></span>${btn("stop","■ 停止")}</div>`;
     q(".nt-identity img").onerror=e=>{e.target.hidden=true;};
@@ -360,13 +361,20 @@ export function openNegotiationTape(id) {
     release();
     if(!original.takes.size)return close();
     confirmExit=true;
-    dialog.innerHTML=`<div class="nt-main nt-confirm"><h2>要離開這次談判嗎？</h2><p>關閉後會清除這次的錄音和自評。需要保留的片段，請先下載。</p>
+    dialog.innerHTML=`<div class="nt-main nt-confirm"><h2>要離開這次談判嗎？</h2><p>關閉後會清除未收藏的錄音和本次自評。需要保留的片段，請先收藏或下載。</p>
       ${btn("stay","繼續練習","nt-primary")}${btn("exit","清除錄音並離開","nt-text")}</div>`;
     q("button").focus();
   }
   function stay(){confirmExit=false;render();}
   dialog.addEventListener("cancel",e=>{e.preventDefault();confirmExit?stay():askClose();});
   dialog.addEventListener("click",e=>{
+    if(e.target.closest("[data-keep-voice]") && !busy()){
+      stop();
+      const item=(take,version)=>({kind:"business",take,version,slot:id+":"+round,
+        title:first+" · "+agenda[id][round],prompt:prompt().en,model:"",art:"call-"+id,
+        label:"第 "+(round+1)+" 輪 · "+(version==="A"?"原答 A":"重練 B")});
+      return chooseVoice([item(original.takes.get(round),"A"),item(retry()?.take,"B")]);
+    }
     const b=e.target.closest("[data-nt]");
     if(!b||b.disabled||closed)return;
     const key=b.dataset.nt;

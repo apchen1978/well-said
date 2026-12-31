@@ -165,11 +165,11 @@ export class MiniTape {
         if (quality === "usable" || (quality === "unverified" && !this.takes.has(index))) {
           const previous = this.takes.get(index);
           if (previous) URL.revokeObjectURL(previous.url);
-          this.takes.set(index, { blob, url: URL.createObjectURL(blob) });
+          this.takes.set(index, { blob, recordedAt:Date.now(), url: URL.createObjectURL(blob) });
           this.invalidate();
           this.message = quality === "usable"
-            ? (this.onSaved?.(index) || "錄音檔已儲存，請回聽確認。")
-            : "錄音檔已儲存，無法檢查音訊；請回聽確認。";
+            ? (this.onSaved?.(index) || "已錄好，請回聽確認。")
+            : "已錄好，無法檢查音訊；請回聽確認。";
         } else this.message = "這次錄音太短、沒有有效聲音或無法解碼，之前的錄音仍保留。";
         this.phase = "idle"; this.target = null; this.update();
       };

@@ -564,7 +564,7 @@ function showStep() {
     ${activity()}
     <div class="actions${city && step===0?" city-forward":""}">${step?'<button data-do="back">← 上一步</button>':city?'<button type="button" data-do="dialogue">對話原文</button>':isGroup(item)?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",item.branches && step===0?"選一句回應":steps[step+1])}</div>
-    <p class="note">${saved?"進度保留在這台裝置。錄音只留在當下這個畫面，換頁就清除，不會上傳。":"目前無法保存進度，可以繼續練習。"}</p>`;
+    <p class="note">${saved?"進度保留在這台裝置。未收藏的錄音離開練習即清除，不會上傳。":"目前無法保存進度，可以繼續練習。"}</p>`;
   if(step===1){
     if(item.branches)prepareReply();
     else setUpTalk();
