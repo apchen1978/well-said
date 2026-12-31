@@ -51,9 +51,9 @@ function passportButton(){
   return '<button data-passport>我的城市護照　→</button>';
 }
 function explore(state) {
-  const city=cities.find(c=>c.lesson==="marrakech");
-  const head=cover("CITY STORIES　 /　 26　·　MARRAKECH","馬拉喀什 · 家的顏色","雅雯想找回外婆家的窗簾顏色。以晴的相機裡，卻一直拍著媽媽。","life-marrakech",
-    '<a href="conversation.html'+cityHash(city)+'">走進馬拉喀什　→</a>');
+  const city=cities.find(c=>c.lesson==="prague");
+  const head=cover("CITY STORIES　 /　 27　·　PRAGUE","布拉格 · 那張沒有拍下的照片","二十八年後，兩個老同學在電車站重逢。最後一格底片，你想留給誰？","life-prague",
+    '<a href="conversation.html'+cityHash(city)+'">走進布拉格　→</a>');
   return head+'<div class="day-heading"><h2>'+cities.length+' 座城市</h2>'+passportButton()+'</div><div class="day-atlas">'+cities.map(c=>{
     const r=cityRecord(c,state);
     return '<a href="conversation.html'+cityHash(c)+'"><img src="images/'+c.art+'-480.webp" loading="lazy" width="480" height="320" alt=""><div><strong>'+c.name+'</strong><i lang="en">'+cityName(c)+'</i><small>'+(r.earned?"已集章":r.count+" / 4 課")+'</small></div></a>';

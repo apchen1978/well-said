@@ -121,7 +121,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
       if(saved && first)onComplete?.(lesson.id);
       const record=cityRecord(city,state);
       if(saved && storyNote){
-        afterword=storyNote(city,record.next,record.earned);
+        afterword=storyNote(city,record.next,record.earned,path?.id);
         if(record.next && !record.earned)nextLesson=record.next;
       }
       credit=saved ? (first?"本課已完成":"這課已完成，重練不重複計算")+
