@@ -6,8 +6,8 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const root=$('#desk'),panel=$('#panel')
 let zh=new URLSearchParams(location.search).get('lang')!=='en'
 const t=(a,b)=>zh?a:b
-const local=location.origin==='http://127.0.0.1:48822'
-const radar=local?'http://127.0.0.1:48821':'https://paulstradecraft.com'
+const local=location.origin==='http://127.0.0.1:48942'
+const radar=local?'http://127.0.0.1:48941':'https://paulstradecraft.com'
 const home=()=>radar+'/prototype/trade-radar/find/?lang='+t('zh','en')
 let source=window.opener,port,x,terms,active=0,mode=0,closed=false,delivered=false,request
 const desks=[0,1].map(()=>({draft:'',history:[],undo:null}))
@@ -232,7 +232,10 @@ root.addEventListener('click',e=>{
 })
 $('#lang').onclick=()=>{zh=!zh;render()}
 render()
-if(source&&new URLSearchParams(location.search).get('round')==='2'){
+if(source&&new URLSearchParams(location.search).get('round')==='3'){
+ $('#lang').hidden=true
+ import('./counter-room.js').then(({beginRound})=>beginRound(source,radar,root,t))
+}else if(source&&new URLSearchParams(location.search).get('round')==='2'){
  $('#lang').hidden=true
  import('./back-to-table.js').then(({returnRound})=>returnRound(source,radar,root,t))
 }else if(source){

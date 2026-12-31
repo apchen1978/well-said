@@ -116,3 +116,12 @@ h2{font-size:21px}
 .counter-reply:not(:empty){background:#edf4ee;border-left:3px solid #97632a;margin-top:16px;padding:14px;color:#173f45;overflow-wrap:anywhere}
 #proposed{margin-top:6px}
 #back:disabled{opacity:.8}
+
+#said,#answer64,#prompt64{margin-top:10px}
+#history p{font-size:14px;padding:9px;border-bottom:1px solid #d6dad2;overflow-wrap:anywhere}
+#history{max-height:240px;overflow:auto}
+#msg64,#status64{color:#8d481e;margin:9px 0}
+#basis64{margin:10px 0 0}
+[data-term]{width:100%;min-height:44px;background:white;border:1px solid #b9cec5;border-radius:8px;padding:6px;color:#153948;font-size:16px}
+#desk:has(#said) .private p{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #fafaf526;padding-top:6px;margin-top:6px}
+#desk:has(#said) .private p b{color:#ffdda7}
