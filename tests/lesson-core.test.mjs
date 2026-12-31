@@ -13,15 +13,15 @@ const lessonOf = (id) => { const t = id.split(".")[0]; return findLesson(trackLe
 const say = (text) => `<button data-text="${text}"></button>`;
 const entries = Object.entries(CORE_DEPTH);
 
-test("eight real lessons: a beginner and an intermediate one in each core course", () => {
-  assert.equal(entries.length, 8);
+test("real lessons: at least a beginner and an intermediate one in each core course", () => {
+  assert.equal(entries.length, 13);
   const levels = {};
   for (const [id] of entries) {
     const lesson = lessonOf(id);
     assert.ok(lesson, id);
     (levels[id.split(".")[0]] ??= []).push(lesson.kind === "reading" ? lesson.metrics.label : lesson.level.label);
   }
-  assert.deepEqual(levels, { vocab: ["初級", "中級"], phrase: ["初級", "中級"], grammar: ["初級", "中級"], reading: ["入門", "標準"] });
+  assert.deepEqual(levels, { vocab: ["初級", "中級", "中級"], phrase: ["初級", "中級", "初級"], grammar: ["初級", "中級", "中級", "中級"], reading: ["入門", "標準", "進階"] });
 });
 
 test("every lesson asks first, explains, changes a condition and leaves one line", () => {
@@ -134,4 +134,12 @@ test("the careful wording stays: will is not a promise by itself, need takes a n
   assert.deepEqual(approval.contrast.extra.rows.map((r) => r[1]), ["We need approval.", "We need to confirm the price."]);
   assert.deepEqual(be.contrast.extra.rows.map((r) => r[1]), ["I’m here.", "She works in Taipei."]);
   assert.deepEqual(CORE_DEPTH["vocab.beginner.1.1"].contrast.extra.rows.map((r) => r[0]), ["姊姊", "妹妹", "哥哥", "弟弟"]);
+});
+
+test("a sample that was seen, or a photo of one, is never taught as approved", () => {
+  const d = CORE_DEPTH["reading.g-trade-r07"];
+  assert.match(d.change.en, /final decision after we check the actual sample/);
+  assert.doesNotMatch(spokenLines(d).map(([, text]) => text).join(" "), /\bapproved?\b/);
+  assert.doesNotMatch(CORE_DEPTH["grammar.intermediate.1.2"].change.en, /\bwill (?:arrive|deliver|ship)\b/);
+  assert.match(CORE_DEPTH["grammar.intermediate.2.1"].memo, /don’t have to 是不用做，不是不可以做/);
 });

@@ -982,6 +982,7 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
 .depth .is-avoid .depth-en{text-decoration:line-through;text-decoration-thickness:1px;color:var(--ws-muted)}
 .cx-page .depth li.is-avoid{padding-right:0}
 .depth .depth-extra li{list-style:none;margin-left:0}
+.cx-page .depth ul:not(.depth-rows)>li{padding-right:0}
 .cx-page .depth .depth-steps li{list-style:decimal;margin-left:22px;padding:3px 0}
 .depth-write{display:block;margin:10px 0}
 .depth-write span{display:block;margin-bottom:6px;color:var(--ws-muted);font-size:.95rem}

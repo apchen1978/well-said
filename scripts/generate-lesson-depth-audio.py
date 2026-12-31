@@ -28,6 +28,9 @@ LESSONS = {
     "phrase.beginner.1.1": ("greet", "en-US"), "phrase.intermediate.1.2": ("follow", "en-US"),
     "grammar.beginner.1.1": ("be", "en-US"), "grammar.intermediate.1.1": ("future", "en-US"),
     "reading.g-not-p7-12": ("workshop", "en-US"), "reading.g-biz-d07": ("fabric", "en-US"),
+    "vocab.intermediate.4.3": ("shop", "en-US"), "phrase.beginner.2.1": ("host", "en-US"),
+    "grammar.intermediate.1.2": ("perfect", "en-US"), "grammar.intermediate.2.1": ("modals", "en-US"),
+    "reading.g-trade-r07": ("sample", "en-US"),
 }
 
 async def main():
