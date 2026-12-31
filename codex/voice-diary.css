@@ -171,3 +171,34 @@ body .vd-consent .vd-cue {background:var(--wash);color:var(--ink);font:500 1rem/
 .vd-right .vd-track b {font-size:1.24rem}
 .vd-page .vd-grid time {font-size:.79rem}
 @media(prefers-reduced-motion:no-preference){.vd-page :is(a,button){transition:background-color .15s,border-color .15s}}
+
+.vd-memory {display:grid;grid-template-columns:100px minmax(0,1fr);gap:24px;align-items:center;padding:22px 28px;background:#14364b;color:#fffaee;border-radius:19px;margin:12px 0 20px}
+.vd-memory .vd-day {border:1px solid #f7d496;border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);outline:1px dashed #f7d496;outline-offset:-6px}
+.vd-day b {font:italic bold 2.8rem/1 var(--book);color:#ffda98}
+.vd-memory small {color:#ffda98}
+.vd-memory h2 {color:#fff6e6;margin:6px 0}
+.vd-memory p {color:#d5e7e8;margin:4px 0 10px}
+.vd-memory button {background:transparent;color:#e0efed;border:none}
+.vd-memory .vd-main {display:inline-block;background:#ffda98;color:#14364b;width:auto;margin-right:12px}
+.vd-memory :focus-visible {outline-color:#ffda98}
+.vd-soon,.vd-homeward {display:flex;gap:5px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vd-soon {border-block:1px solid var(--rule);padding:12px 2px;margin:0 0 20px;color:var(--muted);font-size:.94rem}
+.vd-soon span {font-weight:650;color:var(--label)}
+.vd-homeward {grid-column:1/-1;border-top:1px dashed var(--rule);padding-top:9px}
+.vd-homeward a {border:0;padding:10px 2px}
+@media(max-width:720px){
+  .vd-memory {display:block;padding:17px;margin-bottom:14px}
+  .vd-memory .vd-day {float:right;width:63px;margin:0 0 8px 8px}
+  .vd-day b {font-size:1.65rem}
+  .vd-day small {font-size:.63rem}
+  .vd-memory h2 {font-size:1.24rem}
+  .vd-memory .vd-main {padding:10px 12px;margin-right:5px}
+  .vd-memory button {padding:9px 6px}
+  .vd-homeward {order:6}
+}
+
+.vd-days {display:flex;max-width:440px;gap:2px;margin:12px 0 16px;padding:0;list-style:none;clear:both}
+.vd-days li {flex:1;padding-top:6px;text-align:center;font-size:.85rem;border-top:2px solid #6f929e;color:#d0e2e4}
+.vd-days [aria-current] {border-color:#ffd696;color:#ffd696;font-weight:700}
+.vd-right .vd-redo.vd-ready {background:var(--pine);color:var(--paper)}
+.vd-memory .vd-day b {font-family:Georgia,serif}

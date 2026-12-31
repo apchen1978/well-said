@@ -1,3 +1,4 @@
+import {noteMonth} from "./journey-months.js";
 // Finished conversations come back on the same spaced schedule as words and phrases:
 // tomorrow first, then 3, 7, 14 and 30 days. The learner judges how the line came out.
 import { lessons } from "./conversations.js";
@@ -17,6 +18,7 @@ export function dueTalks(srs = loadSrs(), done = progress().done, now = Date.now
 // Finishing a lesson schedules it once. Repeating the lesson does not skip a review.
 export function enrolTalk(id, now = Date.now()) {
   const srs = loadSrs();
+  noteMonth(id,now,srs[talkKey(id)]?.last);
   if (srs[talkKey(id)]) return;
   recordAnswer(srs, talkKey(id), true, now);
   saveSrs(srs);
@@ -24,6 +26,7 @@ export function enrolTalk(id, now = Date.now()) {
 
 export function rateTalk(id, good, now = Date.now()) {
   const srs = loadSrs();
+  noteMonth(id,now,srs[talkKey(id)]?.last);
   recordAnswer(srs, talkKey(id), good, now);
   saveSrs(srs);
 }
