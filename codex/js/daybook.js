@@ -51,9 +51,9 @@ function passportButton(){
   return '<button data-passport>我的城市護照　→</button>';
 }
 function explore(state) {
-  const city=cities.find(c=>c.lesson==="cdmx");
-  const head=cover("CITY STORIES　 /　 MEXICO CITY","墨西哥城 · 花的背面","從早餐攤找到一朵紅花，跟著 Luz 走到刺繡工作室。","life-cdmx",
-    '<a href="conversation.html'+cityHash(city)+'">走進墨西哥城　→</a>');
+  const city=cities.find(c=>c.lesson==="venice");
+  const head=cover("CITY STORIES　 /　 25　·　VENICE","威尼斯 · 在城市醒來以前","映秋想錄下一分鐘的寂靜。修船師傅 Matteo 卻說，她晚了十分鐘。","life-venice",
+    '<a href="conversation.html'+cityHash(city)+'">走進威尼斯　→</a>');
   return head+'<div class="day-heading"><h2>'+cities.length+' 座城市</h2>'+passportButton()+'</div><div class="day-atlas">'+cities.map(c=>{
     const r=cityRecord(c,state);
     return '<a href="conversation.html'+cityHash(c)+'"><img src="images/'+c.art+'-480.webp" loading="lazy" width="480" height="320" alt=""><div><strong>'+c.name+'</strong><i lang="en">'+cityName(c)+'</i><small>'+(r.earned?"已集章":r.count+" / 4 課")+'</small></div></a>';

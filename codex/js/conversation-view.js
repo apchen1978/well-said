@@ -1,4 +1,5 @@
 import { cityTapeButton, openCityTape } from "./city-tape.js";
+import {venicePostcard, downloadVenice} from "./venice-card.js";
 import { stories } from "./city-stories.js";
 import { encores, encoreRecording } from "./city-encores.js";
 import {mountPitchClock} from "./pitch-clock.js";
@@ -71,14 +72,14 @@ function photoClue(story,index,earned=false) {
   </details>`;
 }
 
-function storyNote(city,next,earned) {
+function storyNote(city,next,earned,album=false) {
   const story=stories[city.lesson];
   const index=cityLessons(city).indexOf(next);
   if(!story || (!earned && index<0))return "";
   const encore=earned && story.curtainCall;
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
-    ${earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
+    ${earned && city.lesson==="venice" ? (album ? '<p>已解鎖威尼斯尾聲與紀念明信片。請先保存錄音，再到城市護照打開威尼斯。</p>' : venicePostcard(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
       <figcaption lang="en">${story.lastLine}</figcaption></figure>`:""}
     ${encore?`<div class="curtain-call">
       <strong>散場後，再接一句</strong><p>${encore.prompt}</p>
@@ -98,13 +99,14 @@ function cityPage(city) {
   const phrase=group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
     ${story?.subtitle?`<figure class="film-opening" data-tour="${city.lesson}"><img src="${story.panorama}" alt="${story.alt}">
-      <figcaption lang="en">${story.subtitle}</figcaption></figure>`
+      <figcaption lang="en">${city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
       :story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
     <div class="town-intro">
       <div><i lang="en">${cityName(city)}</i><h1>${city.name}${story?.subtitle?"":"街頭會話"}</h1>
         <span>${record.earned?"已集章 · ":""}已完成 ${record.count} / ${record.total} 課</span></div>
       ${stamp(city)}
     </div>
+    ${city.lesson==="venice" && !record.earned?'<p class="venice-invite">四幕英語故事 · 可選電影音景或純對話。完成四課，聽尾聲、收藏第 25 城明信片。</p>':""}
     ${storyNote(city,record.next,record.earned)}
     ${record.earned?`<div class="city-keepsake"><b>${city.name} · 收藏這一句</b><p lang="en">${phrase[0]}</p><p>${phrase[1]}</p></div>`:""}
     <div class="town-places">${group.map((l,i)=>`<a href="#${l.id}"${record.next===l ? ' data-up-next' : ""}${l.wide || l.cast || (l.id===city.lesson && l.id!=="taipei") ? ' class="wide-scene"' : ""}>
@@ -418,6 +420,7 @@ function stop() {
   pauseTake();
   if(!playing)return;
   audio.stop();
+  playing.reset?.();
   playing.button.innerHTML=playing.original;
   playing=null;
 }
@@ -436,6 +439,33 @@ function voiceTools(includeDialogue=false, includeOpening=false){
     <span class="accent-name">${accent}英語</span>
     <label><input type="checkbox" id="slow" ${slower?"checked":""}> 慢速</label>
   </div>`;
+}
+
+async function playDawn(button) {
+  const repeat=playing?.button===button;
+  stop();
+  if(repeat)return;
+  const card=button.closest(".venice-end");
+  const status=card.querySelector(".reel-status"), cue=card.querySelector(".reel-cue");
+  const original=cue.textContent;
+  const reset=()=>{cue.textContent=original;button.setAttribute("aria-pressed","false")};
+  const run=playing={button,original:button.innerHTML,reset};
+  button.setAttribute("aria-pressed","true");
+  button.textContent="■　停止尾聲";
+  status.textContent="";
+  let ok=false;
+  try{
+    ok=await audio.playFile("audio/conversations-v1/venice-dawn.mp3",1,t=>{
+      if(playing!==run)return;
+      const text=t<2.6?original:t<5.9?"Matteo　·　昨天的玩笑":t<8.4?"工坊　·　木槌的回音":t<13.4?"Evelyn　·　寂靜":t<16.5?"Evelyn　·　故事":"大運河　·　水聲";
+      if(cue.textContent!==text)cue.textContent=text;
+    });
+  }catch{ /* The transcript remains available offline. */ }
+  if(playing!==run)return;
+  playing=null;
+  reset();
+  button.textContent="▶　再聽一次";
+  if(!ok)status.textContent="尾聲暫時無法播放。請檢查連線後重試，或展開下方台詞。";
 }
 
 async function play(button, key=button.dataset.play) {
@@ -465,7 +495,7 @@ async function play(button, key=button.dataset.play) {
       const lines=script.lines.map(([text],i)=>({speaker:conversationRole(script,i),text,gap:800}));
       const fallbackLines=pair ? pair.lines.map(([text,,speaker])=>({text,speaker,gap:650})) : key==="all"?lines:key==="example"?[{speaker:"M",text:script.example}]:[lines[Number(key)]];
       // M identifies the learner in a tape, not the gender of the character.
-      if(cityOf(item.id)?.lesson==="istanbul"){
+      if(["istanbul","venice"].includes(cityOf(item.id)?.lesson)){
         for(const line of fallbackLines)line.speaker=line.speaker==="M2"?"M":"W";
       }
       const rate=slower?0.72:0.85;
@@ -600,12 +630,18 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.hasAttribute("data-dawn"))return playDawn(button);
+  if(button.hasAttribute("data-card")){
+    const card=button.closest(".venice-end");
+    button.disabled=true;
+    return downloadVenice(card).catch(()=>{card.querySelector(".reel-status").textContent="無法製作明信片，請確認圖片已載入後再試。"}).finally(()=>{button.disabled=false});
+  }
   if(button.matches("[data-city-tape],[data-city-pair]")){
     stop();
     rehearsal?.pause();
     const branch=root.querySelector("[data-script]")?.dataset.script;
     const selected=root.querySelector("[data-encore]")?.dataset.encore;
-    return openCityTape(item, {branch, selected, slow:slower, onComplete:enrolTalk,storyNote,
+    return openCityTape(item, {branch, selected, slow:slower, onComplete:enrolTalk,storyNote:(town,next,earned)=>storyNote(town,next,earned,true),
       artwork:illustration(item,cityOf(item.id))});
   }
   if(button.dataset.guide){
