@@ -853,6 +853,13 @@ function renderDone() {
     grammar: "先看原題，想想哪個字決定了答案。",
     biz: "把正確的回應說一遍，想想對方會怎麼聽。"
   }[st.track.id];
+  // The lesson's last teaching steps (say it without the text, change it, the line to keep) come
+  // before "next lesson", so the learner meets them before the way out.
+  const depth = depthFor(st.lesson.id);
+  const depthBlocks = depth
+    ? (depth.before ? recallHtml(depth, depthSay, { title: "不看信，說說看", goal: false }) + contrastHtml(depth, depthSay) : "")
+      + changeHtml(depth, depthSay) + nextStepHtml(depth, depthSay, offersAgain(loadProgress()[st.lesson.id], Date.now() + 86400000))
+    : "";
   const inner = `<article class="cx-done">${card}
       <div class="cx-finish-banner">
       <div class="cx-stars" aria-label="${stars} 顆星">${[1, 2, 3].map((s) => `<span class="${s <= stars ? "on" : ""}">★</span>`).join("")}</div>
@@ -860,11 +867,10 @@ function renderDone() {
       ${total ? `<p class="cx-score"><b>${right}</b> / ${total} 題答對</p>` : ""}
       </div>
       <p class="cx-takeaway">${revisit ? `回看 ${missed.length} 題 · ${tip ?? "看完解析，試著再答一次。"}` : total ? "這輪全答對了。選一句剛學的英文，換成自己的情境說一次。" : "挑一句今天用得到的英文，試著不看提示說一遍。"}</p>
+      ${depthBlocks}
       ${preferences().routes.length?'<a class="cx-link" href="#paths">回我的學習路線 →</a>':""}
       <div class="cx-done-actions">${revisit ? retry + forward : forward + retry}
         <button type="button" class="cx-btn cx-ghost" data-action="course-go" data-hash="#learn/${st.track.id}">回${esc(st.track.title)}課程</button></div>
-      ${depthFor(st.lesson.id)?.before ? recallHtml(depthFor(st.lesson.id), depthSay, { title: "不看信，說說看", goal: false }) + contrastHtml(depthFor(st.lesson.id), depthSay) : ""}
-      ${depthFor(st.lesson.id) ? changeHtml(depthFor(st.lesson.id), depthSay) + nextStepHtml(depthFor(st.lesson.id), depthSay, offersAgain(loadProgress()[st.lesson.id], Date.now() + 86400000)) : ""}
       ${goalNoteHtml()}
       ${mgHtml(st.mg)}
       ${srsNote}
