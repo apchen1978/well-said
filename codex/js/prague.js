@@ -1,3 +1,4 @@
+import {chooseVoice,keepButton} from "./diary-keep.js";
 import {MiniTape,canRecordTape,canMixTape} from "./mini-tape.js";
 
 export function streetStudy(){
@@ -73,7 +74,7 @@ export function praguePostcard(){
       <small>MINI TAPE　/　給年輕的自己</small>
       <h2>如果能給當年的自己留一句話…</h2>
       <p lang="en">If I could talk to my younger self, I’d say…</p>
-      <p>選錄 20 秒。只留在這一頁，不上傳、不評分。離開前記得下載。</p>
+      <p>選錄 20 秒。不上傳、不評分。離開前請先收藏或下載。</p>
       ${canRecordTape()?'<div class="pr-actions"><button data-letter="record">●　錄下這句話</button><button hidden data-letter="cancel">取消</button></div><div class="pr-review"></div><p role="status"></p>':'這個瀏覽器無法錄音，仍可對自己說一次。'}
     </section>`;
 }
@@ -98,7 +99,11 @@ const tape=new MiniTape(()=>{
   }
   const suffix=take.blob.type.includes("mp4")?"m4a":take.blob.type.includes("ogg")?"ogg":"webm";
   review.innerHTML=`<audio controls src="${take.url}" aria-label="回聽給自己的留言"></audio>
-    <a download="Prague-27.${tape.wavUrl?'wav':suffix}" href="${tape.wavUrl||take.url}">下載留言${tape.wavUrl?' WAV':''}</a>`;
+    <a download="Prague-27.${tape.wavUrl?'wav':suffix}" href="${tape.wavUrl||take.url}">下載留言${tape.wavUrl?' WAV':''}</a>${keepButton}`;
+  review.querySelector("[data-keep-voice]").onclick=()=>{
+    pauseLetter();
+    chooseVoice([{kind:"city",slot:"prague:letter",label:"給年輕的自己",title:"布拉格 · 給年輕的自己",model:"",prompt:"If I could talk to my younger self, I’d say…",art:"frame-together",version:"",take}]);
+  };
 });
 export function pauseLetter(clear=false){
   document.querySelector(".pr-letter audio")?.pause();

@@ -1,3 +1,4 @@
+import {chooseVoice,keepButton} from "./diary-keep.js";
 import {liveMeter} from "./voice-meter.js";
 import {voiceActions as words,markVoice,todayText} from "./voice-day.js";
 import { CALLS, callFor, markAnswered, phoneIcon } from "./daily-call.js";
@@ -103,7 +104,8 @@ function paintTape() {
     const disabled = tape.busy || !allRecorded() || !canMixTape() ? " disabled" : "";
     const html = `<button class="tape-primary" data-tape="all"${disabled}>${tapePlaying ? "■ 停止回播 · Stop" : "▶ 播放完整對話 · Play all"}</button>
       ${tape.wavUrl && !tape.busy ? `<a class="tape-download" href="${tape.wavUrl}" download="well-said-${lesson.id}-mini-tape.wav">↓ 下載 WAV · Download</a>` : `<button data-tape="prepare"${disabled}>↓ 準備 WAV · Prepare</button>`}`;
-    if (actions.innerHTML !== html) actions.innerHTML = html;
+    const controls=html+(count() && !tape.busy?keepButton:"");
+    if (actions.innerHTML !== controls) actions.innerHTML = controls;
   }
   if (key && !focus.isConnected) {
     const candidates = [...root.querySelectorAll("[data-tape]")];
@@ -129,7 +131,7 @@ function ringing() {
     <p class="call-brief">${brief}</p>
     <div class="call-keys"><a class="call-key is-off" href="./"><span>${phoneIcon}</span>晚點再接</a>
     <button class="call-key is-on" data-do="answer"><span>${phoneIcon}</span>接聽 · Answer</button></div>
-    <p class="call-note">${fixed ? "五輪固定對話，不分析你的回答。錄音只留在本頁，離開就清除。" : "接起來沒有字幕，用聽的就好。"}聽不懂可以請對方再說一次。你也可以錄下自己的回答，通話後組成一段 Mini Tape。</p>
+    <p class="call-note">${fixed ? "五輪固定對話，不分析你的回答。未收藏的錄音離開就清除。" : "接起來沒有字幕，用聽的就好。"}聽不懂可以請對方再說一次。你也可以錄下自己的回答，通話後組成一段 Mini Tape。</p>
     ${fixed ? '<a class="tape-practice-link" href="call.html">回到每日來電</a>' : '<a class="tape-practice-link" href="call.html?practice=ride">隨時練習接機司機來電 · Mini Tape</a>'}`;
   title(from + "來電");
 }
@@ -163,7 +165,7 @@ async function hear(rate) {
   const last = at + 2 >= lesson.lines.length;
   turn.innerHTML = `${ok ? "" : `<p class="call-fallback">語音沒有播出來，先看文字：<b lang="en">${lesson.lines[at][0]}</b></p>`}
     <section class="tape-panel tape-inline"><div class="tape-heading"><b>YOUR TAKE · 回覆 ${roundNumber(at / 2 + 1)}</b><span id="tape-info"></span></div>
-      <div class="tape-controls" data-tape-controls="${at + 1}"></div><p class="tape-note">自願錄音，每句最多 20 秒。離開即清除，不上傳。</p><p id="tape-status" role="status"></p></section>
+      <div class="tape-controls" data-tape-controls="${at + 1}"></div><p class="tape-note">自願錄音，每句最多 20 秒。未收藏的片段離開即清除，不上傳。</p><p id="tape-status" role="status"></p></section>
     <button class="call-say" data-do="said">${last ? "我說完了，結束通話 · Finish" : "我說完了 · Next"}</button>
     <div class="call-asks">${Object.entries(asks).map(([key, [zh, en]]) => `<button data-ask="${key}">${zh}<small lang="en">${en}</small></button>`).join("")}</div>
     <details><summary>不知道怎麼回？</summary><p>${lesson.lines[at + 1][1]}</p></details>`;
@@ -188,7 +190,7 @@ function hangUp(finished) {
       <p class="tape-note tape-legend">▶ 回聽 · ＋ 補錄。先補錄空白的回合。錄齊後，挑一句試著換個說法。</p>
       <div id="tape-actions" class="tape-controls"></div><p id="tape-status" role="status"></p>
       ${canMixTape() ? "" : '<p class="tape-note">此瀏覽器不支援合成 WAV，仍可逐句回聽。</p>'}
-      <p class="tape-note tape-save">離開前請先下載。 Save before leaving.</p></section>
+      <p class="tape-note tape-save">離開前請先收藏或下載。 Save before leaving.</p></section>
     <section class="recap-transcript"><div class="transcript-heading"><span class="studio-eyebrow">01 / LISTEN & REFINE</span><h2>逐輪回聽</h2>
       <p>${helped ? "聽不懂就問，你做得很對。" : "做得好。"} ${count()?todayText():""} 這是預先錄製的情境，不評分、不分析你的回答。你可以重錄單句或展開示範。</p></div>
       <div class="call-log">${lesson.lines.map(([en, zh], i) => {
@@ -214,6 +216,12 @@ async function playTake(url, isAll = false) {
 root.addEventListener("click", async event => {
   const button = event.target.closest("button");
   if (!button || button.disabled) return;
+  if(button.hasAttribute("data-keep-voice") && !tape.busy){
+    stopPlayback();
+    return chooseVoice(replyIndices.map((i,n)=>({kind:"call",slot:lesson.id+":"+i,title:sceneName,
+      label:"第 "+(n+1)+" 輪 · "+lesson.lines[i][0],prompt:lesson.lines[i-1]?.[0]||"",
+      model:lesson.lines[i][0],art:"home-studio",take:tape.takes.get(i),version:""})));
+  }
   if (button.dataset.tape) {
     const index = Number(button.dataset.index);
     switch (button.dataset.tape) {

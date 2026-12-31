@@ -86,11 +86,11 @@ function me(model) {
     const n=savedKeys(id).length;
     return '<a href="#learn/'+id+(n?'/saved':'')+'">'+label+'<small>'+(n?n+" 項":"去選課")+' →</small></a>';
   };
-  return journeyHtml(model)+
+  return '<a class="vd-door" href="voice-diary.html"><span><small>MY VOICE DIARY</small><strong>我的聲音日記</strong></span><span>回聽與比較　→</span></a>'+journeyHtml(model)+
     '<div class="day-goals"></div><div class="day-heading"><h2>我的收藏</h2></div><div class="day-links">'+
     saved("vocab","單字本")+saved("phrase","片語本")+
     '<button data-action="mk-saved">會議常用句庫　→</button><a href="conversation.html#review">再練會話　→</a></div>'+
-    '<p class="day-note">進度與收藏保存在這個瀏覽器。錄音離開練習頁就會清除，想留存請先下載。</p>'+installInfo();
+    '<p class="day-note">進度與收藏保存在這個瀏覽器。未收藏的錄音離開練習頁就會清除。收藏只存在這個瀏覽器，請另存備份。</p>'+installInfo();
 }
 
 const included = {

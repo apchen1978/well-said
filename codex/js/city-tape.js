@@ -1,3 +1,4 @@
+import {chooseVoice,keepButton} from "./diary-keep.js";
 import {shortTasks,speakingSkills} from "./short-tasks.js";
 import {liveMeter} from "./voice-meter.js";
 import {markRead,markVoice,remindVoice,voiceDay,todayText,voiceActions as words} from "./voice-day.js";
@@ -270,7 +271,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     if (screen==="setup") {
       if (!canRecordTape() || !canMixTape())
         return "<p>這個瀏覽器無法錄製完整對話。請使用支援錄音與音訊解碼的瀏覽器，或關閉後繼續跟讀。</p>";
-      return `${main("start","開始對話　→")}<p>固定腳本，按下錄音才會開啟麥克風。聲音只留在這次練習，不上傳、不評分。</p>`;
+      return `${main("start","開始對話　→")}<p>固定腳本，按下錄音才會開啟麥克風。錄音不上傳、不評分。未收藏的錄音離頁即清除。</p>`;
     }
     if (tape.phase==="asking") return "等待麥克風權限…"+button("cancel","取消");
     if (tape.phase==="finishing") return "正在檢查錄音…"+button("cancel","取消");
@@ -279,7 +280,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     if (tape.phase==="mixing") return "正在合成對話…"+button("cancel","取消合成");
     if (screen==="album") {
       const wav=tape.wavUrl;
-      if(quick)return `<p>錄音只留在這裡，離開前請先下載。</p>
+      if(quick)return `${keepButton}<p>收藏只留本人原音，下載含完整對話。</p>
         ${wav?`<a class="ct-download" href="${wav}" download="Well-Said-${lesson.id}.wav">↓ 儲存 WAV</a>`:""}
         ${button("done","完成，回首頁")}
         <details class="ct-onward"><summary>繼續練習</summary>
@@ -287,7 +288,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
         </details>`;
       return `${playing!==null?pause:ready()?main("all","▶　播放整段對話"):"補齊你的聲音，就能播放整段對話並下載。"}
         ${wav?`<a class="ct-download" href="${wav}" download="Well-Said-${base().id}${extra>=0?"-plus"+(extra+1):""}.wav">↓　下載 WAV</a>`:ready()?button("mix","準備下載 WAV"):""}
-        ${finale?button("finale","看"+city.name+"尾聲　→","ct-link"):""}${button("restart","換個情境")}${ready()?button("done","完成，回課程　✓"):""}${station()}<p>${todayText()}　離開前請先下載，錄音不會保留。</p>`;
+        ${finale?button("finale","看"+city.name+"尾聲　→","ct-link"):""}${recorded()?keepButton:""}${button("restart","換個情境")}${ready()?button("done","完成，回課程　✓"):""}${station()}<p>${todayText()}　離開前請收藏或下載，未收藏的片段不會保留。</p>`;
     }
     const next=editing?"回到我的錄音":cursor===lines.length-1?"看我的錄音":"下一句　→";
     if (lines[cursor].role!=="M") return (playing!==null?pause:"")+button("next",next);
@@ -297,7 +298,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
       '<p>這次可以不錄音。按「聽示範」，跟著說一次。</p>'+
       main("read","跟讀完成，回首頁")+button("record","重試麥克風","ct-link")+reminder();
     if(quick && !saved)return (playing!==null?pause:"")+button("record","●　"+words.record,"ct-record")+
-      '<p>也可以直接跟讀。錄音只留在這次練習，不上傳、不評分。</p>'+reminder()+button("read","跟讀完成，回首頁","ct-link");
+      '<p>也可以直接跟讀。錄音不上傳、不評分，收藏由你決定。</p>'+reminder()+button("read","跟讀完成，回首頁","ct-link");
     return `${playing!==null?pause:""}${saved?button("clip","▶ "+words.play,"ct-main-button",cursor):""}
       ${button("record",saved?words.redo:"●　"+words.record,saved?"":"ct-record")}
       ${quick?reminder():""}${button("next",quick?"聽完整對話與下載 →":saved?next:editing?"返回":"先跳過，稍後補錄",saved?"":"ct-link")}`;
@@ -483,7 +484,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     tape.cancel();
     if (!tape.takes.size) return reset(exit);
     confirming=true;
-    dialog.innerHTML=`<div class="ct-body"><h2>要結束這次練習嗎？</h2><p>已錄 ${recorded()} 句。離開後會清除聲音，想收藏請先下載。</p>
+    dialog.innerHTML=`<div class="ct-body"><h2>要結束這次練習嗎？</h2><p>已錄 ${recorded()} 句。離開後會清除未收藏的聲音，想保留請先收藏或下載。</p>
       <div class="ct-controls">${button("stay","保留錄音，繼續練習","ct-main-button")}
       ${button(exit?"leave":"discard",exit?(quick?"完成，回首頁":"完成，回課程"):"清除並重新選擇")}</div></div>`;
     q("button").focus();
@@ -507,6 +508,16 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     if(id!==undefined) e.target.checked ? selfChecks.add(id) : selfChecks.delete(id);
   });
   dialog.addEventListener("click",e=>{
+    if(e.target.closest("[data-keep-voice]") && !tape.busy){
+      stop();paint();
+      return chooseVoice(mine.map((i,n)=>({
+        take:tape.takes.get(i),kind:"city",title:city.name+" · "+lesson.title,
+        slot:base().id+":"+(quick?short.index:i)+(lines[i].part===undefined?"":":"+extra),
+        model:lines[i].en,prompt:lines[i-1]?.role!=="M"?lines[i-1]?.en||"":"",
+        art:lesson.id===city.lesson?city.art+"-480":"city-"+lesson.id,
+        version:"",label:"我的第 "+(n+1)+" 句 · "+lines[i].en
+      })));
+    }
     const b=e.target.closest("[data-ct]");
     if (!b || b.disabled || closed) return;
     const key=b.dataset.ct;
@@ -533,7 +544,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
       case "lesson": {
         // Capture the selected route before reset clears the album state.
         const target=key==="finale"?cityHash(city):"#"+(key==="station"?nextLesson.id:lesson.id);
-        if(!tape.takes.size || confirm("離開後會清除這次錄音。想保留請先下載。確定要前往"+(key==="finale"?"尾聲":"課程")+"嗎？")){
+        if(!tape.takes.size || confirm("離開後會清除未收藏的錄音。想保留請先收藏或下載。確定要前往"+(key==="finale"?"尾聲":"課程")+"嗎？")){
           reset(true);
           location.assign("conversation.html"+target);
         }
