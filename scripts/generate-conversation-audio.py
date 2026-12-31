@@ -68,8 +68,8 @@ RELAXED = {
 }
 
 def voice_role(name, role):
-    # The practice slot stays M for Claire and Evelyn, both voiced by Aria.
-    if role == "M" and name.split("-")[0] in {"istanbul", "lokum", "mosaic", "lanterns", "venice", "cicchetti", "squero", "soundrights"}:
+    # The learner slot stays M for Claire, Evelyn and Vivian, all voiced by Aria.
+    if role == "M" and name.split("-")[0] in {"istanbul", "lokum", "mosaic", "lanterns", "venice", "cicchetti", "squero", "soundrights", "marrakech", "madder", "woollight", "rugorder"}:
         return "W"
     return role
 

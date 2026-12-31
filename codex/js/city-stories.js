@@ -1,6 +1,24 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  marrakech: {
+    title:"家的顏色",subtitle:"The Color of Home",
+    panorama:"images/atlas-dawn.webp",alt:"晨光灑在馬拉喀什赭紅色的屋頂上，庫圖比亞清真寺的宣禮塔從薄霧裡升起。右邊窗裡透出一抹紅。",
+    scenes:[
+      "雅雯四十六歲，替旅館找織毯。以晴二十三歲，剛從設計學院畢業，帶了一台底片相機。早餐時，她們為了一張地圖僵持了十秒。",
+      "她們循著肉桂香拐進一條巷子。以晴跟著媽媽的目光望過去。不是那盞黃銅燈，是燈後面被風吹起的布。",
+      "Youssef 說他做了大半輩子織毯，從沒見過有人拿回憶當色票。他請她們坐下，把燈關了。",
+      "傍晚，以晴拿出一只信封。雅雯還沒來得及問，Youssef 已把兩塊深淺不同的毛樣放到桌上。"
+    ],
+    soundscape:{
+      labels:["庭院的水聲","香料巷的腳步","織機與快門","露台的風"],
+      image:"images/curtain-light.webp",
+      alt:"清晨，母女靠在一起，看著一張紅窗簾旁的舊照片。"
+    },
+    ending:"隔天清晨，茶壺底下換成一只信封。以晴抽出外婆家的舊照片。窗簾邊那個小女孩，是還沒當媽媽的雅雯。她把昨晚帶回來的色樣放到照片旁。",
+    lastLine:"Some colors belong to places. Others belong to people.",
+    translation:"有些顏色屬於一座城市，有些顏色，屬於某個人。"
+  },
   venice: {
     title:"在城市醒來以前", subtitle:"Before the City Wakes",
     panorama:"images/salute-dawn.webp", alt:"一艘黑色貢多拉繫在岸邊。晨光掠過大運河，安康聖母教堂的圓頂在霧裡漸漸清楚。",

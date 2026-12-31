@@ -1,5 +1,9 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  marrakech: "女兒想隨意走走。告訴她，你花了三週安排行程。",
+  madder: "女兒把窗簾記成紅色。告訴她，那個顏色其實差一點。",
+  woollight: "同一張毯換了光線。告訴織毯師，剛才在燈下看起來更暖。",
+  rugorder: "房間採光各不相同。下單前先問能否談妥可接受的色差範圍。",
   venice: "Matteo 以為你在錄水聲。告訴他，你想錄的是寂靜。",
   cicchetti: "Matteo 邀你嚐魚醬。開個玩笑，要他等你吃完再講做法。",
   squero: "你聽出船身兩處的差別了。請 Matteo 再敲一次。",

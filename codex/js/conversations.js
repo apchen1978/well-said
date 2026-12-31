@@ -176,6 +176,7 @@ export const cities = [
   { lesson:"nola", slug:"new-orleans", locale:"en-US", name:"紐奧良", en:"New Orleans", art:"life-nola", topics:["beignets","linocut","rainplan"], preview:"從聖查爾斯大道的電車站到法國區的版畫攤，一把黃傘把兩個陌生人帶到同一張桌子前。", alt:"紐奧良的綠色電車進站，阿元護著畫筒，在 Del 的黃傘下躲雨。", intro:"電車鈴響了。有人把傘往你這邊挪了一半。" },
   { lesson:"cdmx", slug:"mexico-city", locale:"en-US", name:"墨西哥城", en:"Mexico City", art:"life-cdmx", topics:["fresco","dahlia","pilotorder"], preview:"早餐攤上的一朵紅花，把台灣選品人阿維帶到美術宮和手工藝市集。到了傍晚，他得替店裡談一筆小量試單。", alt:"墨西哥城美術宮的橘色圓頂前，阿維和設計師 Luz 在紫色花枝下吃早餐。", intro:"綠醬才剛上桌，Luz 就說，今天要找的其實是紅色。" },
   { lesson:"venice", slug:"venice", locale:"en-US", name:"威尼斯", en:"Venice", art:"life-venice", topics:["cicchetti","squero","soundrights"], preview:"跟著林映秋的錄音機，聽一座城市從清晨醒來。", alt:"晨霧裡，戴著耳機的林映秋轉過頭，Matteo 看著她手裡的錄音機。遠處是大運河與安康聖母教堂。", intro:"清晨五點四十七分。你按下錄音鍵，想收下威尼斯最安靜的一分鐘。" },
+  { lesson:"marrakech", slug:"marrakech", locale:"en-US", name:"馬拉喀什", en:"Marrakech", art:"life-marrakech", topics:["madder","woollight","rugorder"], preview:"母女把地圖留在茶壺底下，走進巷子裡找一種只在記憶裡見過的紅。", alt:"馬拉喀什的橙樹庭院裡，穿米白亞麻的雅雯與短髮的以晴在薄荷茶旁相視而笑。", intro:"母女來替旅館選織毯。早餐還沒吃完，女兒已經把行程表收了起來。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1119,6 +1120,51 @@ lessons.push(
         ["I’d like a say in the edit, and I’d like the workshop credited.","我希望能參與剪輯決定，也希望工坊能被署名。","M2"],
       ],"看過剪輯和有權核准剪輯是兩件事。a say in the edit 表示希望對剪輯有發言權。","請對方把費用、署名和最終核准方式寫進提案。","Please include the fee, the credit and the approval process in your proposal."),
     ],"試聽、剪輯與公開使用要分開談。先說自己能做的下一步，再講清楚還不能答應什麼。","請對方寄來使用計畫。你會和 Matteo 討論，但現在不核准使用。","Please send us the plan. We’ll review it together, but we haven’t approved any use yet."),
+);
+
+// Vivian takes the learner slot, Zoe the second female voice.
+const familyTrip={M:"你 · Vivian 雅雯",W2:"Zoe · 以晴"};
+const rugStudio={...familyTrip,M2:"Youssef · 織毯師"};
+lessons.push(
+  {...localLesson("marrakech","cafe","08:10 · The Riad","地圖壓在茶壺下","你是台灣室內設計師陳雅雯。你花了三週安排這趟替旅館選品的旅行，女兒以晴卻在傳統庭院旅館的早餐桌上，把地圖拿來墊茶壺。",[
+    ["Is that my map under the teapot?","茶壺底下那張是我的地圖嗎？","M"],
+    ["Can we get lost today?","今天可不可以讓我們迷路一下？","W2"],
+    ["I spent three weeks planning this trip.","我花了三個星期規劃這趟旅行耶。","M"],
+    ["Exactly.","所以才要啊。","W2"],
+  ],"get lost 在這裡是故意不照地圖走。Exactly 字面是「沒錯」，以晴卻用它把媽媽的理由反過來說。","你願意隨意逛逛，但得在三點前趕回來見織毯師。","Let’s wander for a bit, as long as we’re back by three."),cast:familyTrip},
+  {...localLesson("madder","travel","11:35 · The Souks","不太像紅色","穿過香料攤和黃銅燈，陽光從棚頂的縫隙落在一匹布上。以晴放下相機，你的手還捏著布邊。",[
+    ["Do you remember the curtains in Grandma’s living room?","還記得外婆客廳的窗簾嗎？","M"],
+    ["The red ones?","紅色那一對？","W2"],
+    ["They weren’t quite red.","不完全是紅色。","M"],
+    ["You used to hide behind them. I could always see your feet.","你以前都躲在後面。我每次都看得到你的腳。","W2"],
+  ],"not quite 表示很接近，卻還差一點。想起同一個房間，雅雯先想到顏色，以晴卻想到小時候跟媽媽捉迷藏。","你想買一小塊試色。先問布料一公尺多少錢，再問能否只買半公尺。","How much is this per meter? Could I buy just half a meter?"),cast:familyTrip},
+  {...localLesson("woollight","friends","15:20 · The Workshop","同一張毯，三種光","Youssef 拉開工坊的窗簾。你重新看那張大菱紋織毯，以晴舉起底片相機，鏡頭卻對著你。",[
+    ["Is that the same rug we saw a minute ago?","這是剛才看到的那一張毯子嗎？","M"],
+    ["Same rug. Different light.","同一張毯，不同的光。","M2"],
+    ["It looked warmer under the lamp.","剛才在燈下看起來更暖。","M"],
+    ["Maybe that’s how you remember it, Mom.","媽，也許你記得的就是那個樣子。","W2"],
+  ],"looked warmer 描述當時看起來的色調。說出光源，再比較顏色，對方才知道你是在哪種環境下看到的。","旅館房間用暖光。請對方讓你在相近的燈光下看同一張毯。","Could I see this rug under warm lighting, like in the hotel rooms?"),cast:rugStudio},
+  discussion("rugorder","18:40 · The Rooftop","三十張，要多像才算一樣？","旅館考慮採購三十張手工織毯。你能談條件，還不能替旅館下單。屋頂露台上，Youssef 把兩份毛線色樣放在你面前。",
+    rugStudio,[
+      ["We can match the design, but I can’t promise every rug will be exactly the same shade.","花樣可以照做，但我不能保證每張毯子顏色完全相同。","M2"],
+      ["Mom, the hotel rooms don’t all get the same light, either.","媽，旅館每個房間的採光也不一樣。","W2"],
+    ],[
+      reply("rugorder-range","先確認色差範圍",[
+        ["Could we agree on an acceptable range of shades before placing an order?","下單前，我們能先談妥可接受的色差範圍嗎？","M"],
+        ["I can send two swatches showing the lightest and darkest shades.","我可以寄兩塊色樣，分別代表最淺和最深的顏色。","M2"],
+        ["Let’s ask the hotel to check both in the same room.","我們請旅館在同一間房裡比較這兩塊吧。","W2"],
+      ],"agree on a range 是談容許範圍。色樣先交給旅館在約定光源下確認，不能把寄樣當作核准。","請對方等旅館書面認可兩塊色樣，先不要開工。","Please wait for the hotel’s written approval of both swatches before starting production."),
+      reply("rugorder-trial","先問三張的試做費",[
+        ["Could you quote a trial run of three, including delivery?","可以先報三張試做的價格，含運費嗎？","M"],
+        ["Would those three count toward the thirty?","那三張會算在三十張裡面嗎？","W2"],
+        ["Only if the hotel accepts them. I’ll list the trial cost separately.","要旅館接受那三張才算。我會把試做費用另外列出來。","M2"],
+      ],"quote a trial run 是請對方估價。三張是否算入總數和試做費能否折抵，是兩個不同的問題。","追問試做費能不能抵貨款，不要先答應試做。","Would the trial fee be credited toward a later order?"),
+      reply("rugorder-batch","分批交貨怎麼控色",[
+        ["If we split the shipment, could all the wool come from one dye lot?","如果分批出貨，羊毛可以來自同一染批嗎？","M"],
+        ["I’ll have to check how much wool we have. I can’t confirm the dates yet.","我要先查羊毛夠不夠，現在還無法確認日期。","M2"],
+        ["And if we need a second dye lot, let’s see a new swatch first.","如果得用到第二個染批，就先看看新的色樣吧。","W2"],
+      ],"a dye lot 指同一批染色的材料。分批出貨不等於一定要分批染色；同一染批也不保證手工成品完全相同。","請對方確認庫存後，分別列出兩批預計出貨日。","Once you’ve checked the stock, could you give us an estimated ship date for each batch?"),
+    ],"match the design 是花樣一致，same shade 才是色調相同。先釐清再請旅館核准。","請 Youssef 寄來討論過的條件。說明你還在等旅館確認。","Please send me the terms we discussed. I still need the hotel’s approval."),
 );
 
 export function cityOf(id) {

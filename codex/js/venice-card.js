@@ -22,7 +22,8 @@ export function venicePostcard(story) {
   </section>`;
 }
 
-export async function downloadVenice(card) {
+export async function downloadPostcard(card) {
+  const riad=card.classList.contains("marrakech-end");
   const still=card.querySelector("img");
   await still.decode();
   const canvas=document.createElement("canvas");
@@ -34,14 +35,14 @@ export async function downloadVenice(card) {
   c.drawImage(still,40,40,960,640);
   c.fillStyle="#653456";
   c.font="bold 23px Georgia,serif";
-  c.fillText("V E N E Z I A    /    2 5",56,737);
+  c.fillText(riad?"M A R R A K E C H    /    2 6":"V E N E Z I A    /    2 5",56,737);
   c.fillStyle="#1a3449";
   c.font="italic 44px Georgia,serif";
-  c.fillText("I came here to record the silence.",55,805);
-  c.fillText("I’m leaving with a story.",55,861);
+  c.fillText(riad?"Some colors belong to places.":"I came here to record the silence.",55,805);
+  c.fillText(riad?"Others belong to people.":"I’m leaving with a story.",55,861);
   c.fillStyle="#78522e";
   c.font="22px Georgia,serif";
-  c.fillText("05:37     ·     Before the City Wakes",56,919);
+  c.fillText(riad?"06:25     ·     The Color of Home":"05:37     ·     Before the City Wakes",56,919);
   c.textAlign="right";
   c.font="bold italic 31px Georgia,serif";
   c.fillText("Well Said",978,920);
@@ -51,13 +52,13 @@ export async function downloadVenice(card) {
     c.beginPath(); c.arc(0,0,r,0,Math.PI*2); c.stroke();
   }
   c.fillStyle="#683456"; c.textAlign="center";
-  c.font="bold 21px Georgia,serif"; c.fillText("VENICE",0,-22);
-  c.font="italic bold 54px Georgia,serif"; c.fillText("25",0,33);
+  c.font=riad?"bold 15px Georgia,serif":"bold 21px Georgia,serif"; c.fillText(riad?"MARRAKECH":"VENICE",0,-22);
+  c.font="italic bold 54px Georgia,serif"; c.fillText(riad?"26":"25",0,33);
   const png=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
   if(!png)throw Error("postcard unavailable");
   if(!card.isConnected)return;
   const link=document.createElement("a");
-  link.download="Well-Said-Venice-25.png";
+  link.download=riad?"Well-Said-Marrakech-26.png":"Well-Said-Venice-25.png";
   link.href=URL.createObjectURL(png);
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
