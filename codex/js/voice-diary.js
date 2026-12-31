@@ -1,6 +1,9 @@
+import {reunionPlan,dayNumber,monthOf,reunionMessage,intervals} from "./reunion.js";
+import {citySource} from "./journey-months.js";
+import {cityOf} from "./conversations.js";
 import {MiniTape,canRecordTape} from "./mini-tape.js";
 import {escape as esc,privacy} from "./diary-keep.js";
-import {library,readClip,saveClip,erase,star,samePrompt,errorText} from "./diary-store.js";
+import {library,readClip,saveClip,erase,markReunion,star,samePrompt,errorText} from "./diary-store.js";
 import {archive} from "./diary-backup.js";
 
 const q=s=>document.querySelector(s);
@@ -14,10 +17,69 @@ const picture=card=>/^[a-z0-9-]+$/.test(card.art)?'<img alt="" loading="lazy" sr
 const button=(act,text,style="")=>`<button type="button" class="${style}" data-action="${act}">${text}</button>`;
 let cards=[],current,earlier,filter="all",token=0,loader=0,active=null,recording=null;
 const player=new Audio();
-const allowed=c=>filter==="all" || (filter==="star"?c.starred:c.kind===filter);
+const originMonth=location.hash.match(/^#month-(\d{4}-\d\d)-([a-z]+)$/);
+const fromMonth=c=>originMonth && monthOf(c.time)===originMonth[1] && cityOf(citySource(c)?.id)?.lesson===originMonth[2];
+const allowed=c=>filter==="all" || (filter==="month"?fromMonth(c):filter==="star"?c.starred:c.kind===filter);
 const versions=()=>cards.filter(c=>samePrompt(c,current));
 const cue=c=>`<div class="vd-cue"><small>${c.model?"參考句 · 非逐字稿":"練習提示"}</small><p lang="en">${esc(c.model||c.prompt)}</p></div>`;
 const versionName=c=>date(c.time,true)+(c.version?" · "+esc(c.version):"");
+const reunion=q("#vd-reunion");
+let plan,heard=null,calendarDay;
+function renderReunion(){
+  calendarDay=dayNumber(Date.now());
+  plan=reunionPlan(cards);
+  const pick=plan.pick;
+  reunion.hidden=!cards.length;
+  if(reunion.hidden){reunion.replaceChildren();return}
+  if(!pick){
+    const n=plan.next;
+    const next=plan.quiet && cards.some(c=>c.reunionDay===calendarDay && c.reviewedAtDay!==calendarDay)?"下一次打開日記時，再看看有哪些聲音來信。":n?(n.remaining===1?"明天":n.remaining+" 天後")+" · 第 "+n.days+" 天回顧":"新題目收藏後，第 7、30、90 天可以回顧。";
+    reunion.innerHTML=`<div class="vd-soon"><span>${plan.quiet?"今天的回顧到這裡":"下一次回顧"}</span> ${next}</div>`;
+    return;
+  }
+  reunion.innerHTML=`<div class="vd-memory">
+    <div class="vd-day"><b>${pick.days}</b><small>DAYS</small></div>
+    <div><small>VOICE LETTER　/　${date(pick.first.time)}</small>
+      <h2>聽聽 ${pick.age} 天前的自己</h2>
+      <p>${esc(pick.first.title)} · ${reunionMessage(pick.days)}</p>
+      <ol class="vd-days" aria-label="回顧日程">${intervals.map(day=>`<li ${pick.days===day?'aria-current="step"':""}>第 ${day} 天</li>`).join("")}</ol>
+      <div>${button("recall","▶　回聽當時的我","vd-main")}${button("later","今天先跳過")}</div>
+    </div>
+  </div>`;
+}
+
+async function acknowledge(pick,complete){
+  if(!pick)return;
+  const day=dayNumber(Date.now());
+  await markReunion(pick.first.id,day,complete);
+  pick.first.reunionDay=day;
+  if(complete)pick.first.reviewedAtDay=day;
+  if(!cards.includes(pick.first))return;
+  renderReunion();
+  if(complete){
+    heard=pick.first.id;
+    status.textContent="回聽完了。想試試今天的版本嗎？確認收藏後，兩次的聲音就能連著聽。";
+    if(current?.id===heard){
+      const redo=deck.querySelector("[data-action=record]");
+      redo.textContent="●　錄下今天的版本";
+      redo.classList.add("vd-ready");
+    }
+  }else status.textContent="今天先休息，收藏的錄音都還在。";
+}
+
+function linkedCard(){
+  if(location.hash==="#revisit")return plan.pick?.first;
+  return cards.find(fromMonth);
+}
+
+function placeLink(card){
+  const lesson=citySource(card);
+  if(!lesson)return "";
+  const c=cityOf(lesson.id);
+  return `<div class="vd-homeward"><a href="conversation.html#${lesson.id}">回到${c.name}練習 →</a>
+    <a href="./?postcard=${monthOf(card.time)}&city=${c.lesson}#me">看${+monthOf(card.time).slice(5)}月明信片 →</a></div>`;
+}
+
 function wave(c){
   const high=Math.max(...c.peaks,.001);
   return `<svg aria-hidden="true" viewBox="0 0 224 44" preserveAspectRatio="none">${c.peaks.map((peak,i)=>{
@@ -50,7 +112,7 @@ function paint(){
   const list=versions(),pair=!!earlier;
   const choices=(label,selected,options)=>`<label>${label}<select data-version="${label}">${options.map(c=>`<option value="${c.id}" ${selected.id===c.id?"selected":""}>${versionName(c)}</option>`).join("")}</select></label>`;
   deck.innerHTML=`<div class="vd-deck"><div class="vd-left">
-    ${tape(current)}${cue(current)}
+    ${tape(current)}${plan.pick?.first===current && current.model?`<details><summary>回想後看參考句</summary>${cue(current)}</details>`:cue(current)}
     ${current.model&&current.prompt?`<details><summary>對方怎麼問？</summary><p lang="en">${esc(current.prompt)}</p></details>`:""}
     <div class="vd-tools">${button("star",current.starred?"★ 已加星":"☆ 加星")}${button("download","下載 WAV")}${button("delete","刪除")}</div>
     </div>
@@ -64,13 +126,13 @@ function paint(){
     ${list.length>1?`<details class="vd-versions"><summary>切換錄音版本 · ${list.length} 段</summary>
       ${choices("選中版本",current,list)}
       ${pair?choices("較早版本",earlier,list.slice(list.indexOf(current)+1)):""}</details>`:""}
-    ${button("record","●　再錄同一句","vd-redo")}
+    ${button("record",heard===current.id?"●　錄下今天的版本":"●　再錄同一句","vd-redo")}
     ${pair?`<details class="vd-think"><summary>這次有什麼不同？</summary>
       ${["更敢開口","停頓更自然","不用看提示","還想再試一次"].map(t=>'<label><input type="checkbox">'+t+'</label>').join("")}
       <p>只供自己回想，離開不保存。說得快慢不代表進步。</p></details>`:""}
-    </div></div>`;
+    </div></div>${placeLink(current)}`;
   shelf.innerHTML=`<div class="vd-intro"><h2>卡帶音庫</h2><small>最新錄音在前</small></div>
-    <nav aria-label="篩選錄音">${Object.entries({all:"全部",...kind,star:"★ 星號"}).map(([k,t])=>`<button data-filter="${k}" aria-pressed="${k===filter}">${t}</button>`).join("")}</nav>
+    <nav aria-label="篩選錄音">${Object.entries({all:"全部",...(cards.some(fromMonth)?{month:"這張明信片"}:{}),...kind,star:"★ 星號"}).map(([k,t])=>`<button data-filter="${k}" aria-pressed="${k===filter}">${t}</button>`).join("")}</nav>
     <div class="vd-grid">${cards.filter(allowed).map(c=>`<button data-select="${c.id}" aria-pressed="${current.id===c.id}">
       <span class="vd-mini ${c.kind}">${picture(c)}<i>◉　◉</i></span>
       <span><small>${c.starred?"★ ":""}${kind[c.kind]} · ${date(c.time)}</small><b>${esc(c.title)}</b>
@@ -87,12 +149,14 @@ async function refresh(id){
     const data=await library();
     if(load!==loader)return;
     cards=data;
+    renderReunion();
     q("#vd-count").textContent=cards.length+" 段　·　"+bytes(cards.reduce((n,c)=>n+c.bytes,0));
-    const chosen=cards.find(c=>c.id===id&&allowed(c))||cards.find(allowed);
+    if(!id && cards.some(fromMonth))filter="month";
+    const chosen=cards.find(c=>c.id===id&&allowed(c))||(!id&&linkedCard())||cards.find(allowed);
     if(!chosen)filter="all";
     select(chosen||cards[0]);
   }catch{
-    stop();deck.innerHTML=button("reload","重新載入");shelf.innerHTML="";
+    reunion.hidden=true;stop();deck.innerHTML=button("reload","重新載入");shelf.innerHTML="";
     status.textContent=errorText();
   }
 }
@@ -121,7 +185,7 @@ player.ontimeupdate=()=>{
   bar.querySelector("input").value=player.currentTime;
   bar.querySelector("span").textContent=seconds(player.currentTime);
 };
-async function play(card,then){
+async function play(card,then,memory){
   const repeat=active?.id===card.id&&!then;
   stop();
   if(repeat)return;
@@ -145,7 +209,12 @@ async function play(card,then){
     bar.querySelector("input").value=0;
     q(".vd-feedback").textContent="正在播放 "+el.querySelector("b").textContent+" · "+date(card.time,true);
     player.onerror=fail;
-    player.onended=()=>{if(run!==token)return; if(then)play(then);else stop()};
+    player.onended=()=>{
+      if(run!==token)return;
+      if(then)return play(then);
+      stop();
+      if(memory)acknowledge(memory,true).catch(()=>{status.textContent="已播放，這次無法記住回顧進度。"});
+    };
     player.src=url;
     await player.play();
   }catch{fail()}
@@ -173,7 +242,10 @@ function download(blob,name){
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 function startPractice(){
-  open("再錄同一句",`${cue(current)}
+  const retry=heard===current.id || plan.pick?.first===current;
+  const guide=retry && current.model?
+    `<p lang="en">${esc(current.prompt)}</p><details><summary>需要提示時，再看參考句</summary>${cue(current)}</details>`:cue(current);
+  open(retry?"錄下今天的版本":"再錄同一句",`${guide}
     <p>先前的版本會保留。試錄只留在這一頁，確認收藏後才會加入日記。</p>
     <div id="vd-take"></div>`);
   const box=q("#vd-take");
@@ -202,7 +274,20 @@ async function act(name,b){
   status.textContent="";
   const clip=current;
   switch(name){
-    case "play":return play(clip.id===b.dataset.id?clip:earlier);
+    case "later":return acknowledge(plan.pick,false);
+    case "recall":{
+      const pick=plan.pick;
+      if(!pick)return;
+      filter="all";
+      select(pick.first);
+      deck.scrollIntoView({block:"start"});
+      deck.querySelector(".vd-track").focus({preventScroll:true});
+      return play(pick.first,null,pick);
+    }
+    case "play":{
+      const card=clip.id===b.dataset.id?clip:earlier;
+      return play(card,null,plan.pick?.first.id===card.id?plan.pick:null);
+    }
     case "pair":return play(earlier,clip);
     case "latest":current=versions()[0];earlier=clip;paint();q('[data-action="pair"]').focus();return;
     case "stop":return;
@@ -240,6 +325,7 @@ async function act(name,b){
       modal.querySelector("audio")?.pause();
       const source=recording.source;
       const saved=await saveClip({...source,version:"重練"},recording.takes.get(0));
+      if(plan.pick && samePrompt(plan.pick.first,source))await acknowledge(plan.pick,true).catch(()=>{});
       close();filter="all";
       await refresh(saved.id);
       if(current?.id===saved.id && source.time<=saved.time && cards.some(c=>c.id===source.id)){earlier=source;paint()}
@@ -313,7 +399,10 @@ function suspend(){
   modal.querySelector("audio")?.pause();
   if(recording?.busy)recording.cancel("已停止收音，請重新試錄。");
 }
-document.addEventListener("visibilitychange",()=>{if(document.hidden)suspend()});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)suspend();
+  else if(!modal.open && !working && calendarDay!==dayNumber(Date.now()))refresh();
+});
 window.addEventListener("pagehide",()=>{suspend();if(recording)close()});
 window.addEventListener("pageshow",e=>{if(e.persisted)refresh(current?.id)});
 refresh();

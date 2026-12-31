@@ -1,10 +1,14 @@
+import {library} from "./diary-store.js";
+import {travelMonths} from "./journey-months.js";
+import {reunionPlan,monthOf} from "./reunion.js";
+import {mountPostcards} from "./journey-postcards.js";
 // Home keeps its long-form browse path. Other tabs reuse its live course and
 // practice controls, so there is only one recorder, progress state and settings UI.
 import { cities, cityHash, cityOf, cityLessons } from "./conversations.js";
 import { progress, nextLesson, recentCityVoice, dueVoiceLines } from "./conversation-progress.js";
 import { journeyModel, journeyHtml, bindJourney } from "./journey.js";
 import { cityName, cityRecord, openGuide } from "./city-guide.js";
-import { loadDaily, minutesOn, shownMinutes } from "./course-goal.js";
+import { loadDaily, minutesOn, shownMinutes, dayKey } from "./course-goal.js";
 import { loadProgress } from "./course.js";
 import { savedKeys, loadSrs } from "./course-srs.js";
 import { todayText, voiceDay, lastRead } from "./voice-day.js";
@@ -143,7 +147,49 @@ export function mountDaybook(app, badge) {
     strip.querySelector("strong").textContent=new Date().toLocaleDateString("zh-TW",{month:"short",day:"numeric",weekday:"short"});
     strip.querySelector("small").textContent=minutes?"已學 "+shownMinutes(minutes)+" 分鐘":"今日目標 "+daily.goal+" 分鐘";
   }
-  nav.refreshSummary=refreshSummary;
+  const letter=document.createElement("div");
+  letter.className="return-letter";
+  strip.prepend(letter);
+  let lastDay="",ticket=0;
+  async function refreshLetters(model){
+    const run=++ticket;
+    lastDay=dayKey();
+    let cards=[];
+    try{cards=await library(true)}catch{ /* The diary is optional, even in private browsing. */ }
+    if(run!==ticket || !nav.isConnected)return;
+    const {pick,next,quiet}=reunionPlan(cards);
+    letter.innerHTML=pick?`<a href="voice-diary.html#revisit"><b>第 ${pick.days} 天　·　聲音來信</b><span>回聽自己的聲音　→</span></a>`:"";
+    const now=new Date();
+    if(!pick && !quiet && active==="today" && now.getDate()<=7){
+      const prev=monthOf(new Date(now.getFullYear(),now.getMonth()-1,1));
+      let opened;
+      try{opened=localStorage.getItem("wellsaid.journey.opened-month.v1")}catch{}
+      if(opened!==prev){
+        const history=journeyModel(progress(),loadDaily(),voiceDay(),lastRead(),now,loadSrs());
+        if(travelMonths(history,cards).some(p=>p.key===prev)){
+          letter.innerHTML=`<a class="mail-arrived" href="./?postcard=${prev}#me"><b>${Number(prev.slice(5))} 月明信片到了</b><span>讀給自己的信　→</span></a>`;
+        }
+      }
+    }
+    if(active!=="me" || !model)return;
+    const door=page.querySelector(".vd-door");
+    if(pick){
+      door.href="voice-diary.html#revisit";
+      door.querySelector("span:last-child").textContent="第 "+pick.days+" 天 · 回顧 →";
+    }else if(next && !quiet)door.querySelector("span:last-child").textContent=(next.remaining===1?"明天":next.remaining+" 天後")+" · 聲音回顧 →";
+    const mail=page.querySelector(".mail");
+    mountPostcards(mail,model,cards);
+    const jump=page.querySelector("[data-to-mail]");
+    jump.onclick=()=>{
+      mail.querySelector("h2").focus({preventScroll:true});
+      mail.scrollIntoView({block:"start"});
+    };
+  }
+  nav.refreshSummary=()=>{
+    refreshSummary();
+    if(dayKey()!==lastDay && active==="me")select("me");
+    else if(active==="today")refreshLetters();
+  };
 
   function select(id,restore=false) {
     releaseJourney?.();
@@ -167,6 +213,7 @@ export function mountDaybook(app, badge) {
     if(id==="today"){
       page.replaceChildren();
       refreshSummary();
+      refreshLetters();
       if(done>=3 && !strip.querySelector(".day-install"))strip.insertAdjacentHTML("beforeend",installInfo());
     } else if(id==="explore")page.innerHTML=explore(state);
     else if(id==="speak"){
@@ -179,6 +226,7 @@ export function mountDaybook(app, badge) {
       const model=journeyModel(state,loadDaily(),voiceDay(),lastRead(),new Date(),loadSrs());
       page.innerHTML=me(model);
       releaseJourney=bindJourney(page,model);
+      refreshLetters(model);
       if(journal){journal.open=false;page.querySelector(".day-goals").append(journal)}
     }
     if(restore)window.scrollTo({top:offsets.get(id)||0,behavior:"instant"});

@@ -119,7 +119,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     usable.add(i);
     if(!quick && !credit && coreRecorded(lines,usable)){
       const {state,saved,first}=completeConversation(lesson.id);
-      if(saved && first)onComplete?.(lesson.id);
+      if(saved)onComplete?.(lesson.id);
       const record=cityRecord(city,state);
       if(saved && storyNote){
         afterword=storyNote(city,record.next,record.earned,path?.id);

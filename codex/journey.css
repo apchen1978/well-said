@@ -192,3 +192,50 @@ body:has(.j-dialog[open]) {overflow:hidden}
   .j-mast {margin:3px 0 7px}
   .j-week ol {gap:5px}
 }
+
+/* A paper print on a sea-green mount. Only the canvas is exported. */
+#app .journey .mail {margin-top:20px;scroll-margin:16px}
+#app .journey .mail:empty,.return-letter:empty {display:none}
+#app .journey .mail h2 {margin-bottom:13px}
+.mail-select,.mail-grid {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mail-select {margin:10px 0 20px}
+.mail-select label {color:var(--ws-muted);font-size:.93rem;min-width:0}
+#app .journey .mail select {display:block;font:600 1rem/1.5 var(--ws-ui);min-height:46px;color:var(--ws-ink);background:var(--ws-paper);padding:8px;width:100%;border:1px solid var(--ws-edge);border-radius:11px;margin-top:4px}
+.mail-grid {align-items:center;gap:clamp(18px,4vw,44px);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.mail-front {background:repeating-linear-gradient(45deg,#ffffff04 0 2px,transparent 2px 5px),#15484c;padding:clamp(14px,3vw,34px);border-radius:14px;aspect-ratio:4/5;display:grid;align-items:center;justify-items:center}
+.mail-front canvas {width:100%;height:auto;max-width:470px;box-shadow:0 8px 22px #061e2ca6;transform:rotate(-1.8deg)}
+#app .journey .mail-front p {color:white}
+#app .journey .mail-copy h3 {font:700 clamp(1.35rem,3vw,1.86rem)/1.3 var(--ws-book);margin:8px 0 15px;color:var(--ws-ink)}
+#app .journey .mail-copy p {margin:9px 0;line-height:1.78}
+#app .journey .mail-copy ul {list-style:none;margin:0 0 12px;padding:0}
+#app .journey .mail-copy li {border-top:1px solid var(--ws-rule)}
+#app .journey .mail-copy li a,#app .journey .mail-go {display:flex;align-items:center;color:var(--ws-accent);padding:9px 0;font-weight:600}
+#app .journey .mail-copy :is(.mail-audio,[data-print]) {display:block;width:100%;padding:13px 10px;text-align:center;background:var(--ws-wash);font-weight:650;color:var(--ws-accent);margin:10px 0}
+#app .journey .mail-copy [data-print] {background:var(--ws-accent);color:var(--ws-on-accent)}
+#app .journey .mail-copy [disabled] {opacity:.58;cursor:wait}
+#app .journey .mail-copy .mail-route {font-size:.94rem;color:var(--ws-brass)}
+#app .journey .mail-copy .mail-disclaimer {font-size:.91rem}
+#app .journey .mail summary {cursor:pointer;color:var(--ws-accent);padding:12px 0;min-height:44px}
+#app .journey .mail details {margin-top:16px;border-top:1px dashed var(--ws-edge)}
+#app .journey .mail select:focus-visible {outline:3px solid var(--ws-focus)}
+#app .return-letter a {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:15px 18px;min-height:52px;border-radius:13px;background:#15374b;text-decoration:none;color:#ffe2aa;margin:15px 0;font-size:.97rem}
+#app .return-letter a span {color:#e2f3f0}
+@media(max-width:720px){
+  .mail-grid {grid-template-columns:minmax(0,1fr)}
+  .mail-front {max-width:450px;width:100%;margin:auto}
+  .mail-select {gap:10px}
+  #app .journey .mail select {font-size:.95rem;padding:7px}
+  #app .return-letter a {padding:12px;font-size:.91rem}
+}
+
+#app .journey .j-date [data-to-mail] {color:var(--ws-brass);font-size:.92rem;min-height:44px;margin:-9px 0;font-weight:650}
+#app .journey [data-flip] {display:block;width:100%;min-height:48px;background:var(--ws-tint);color:var(--ws-brass);font-size:1rem;margin-top:10px;font-weight:650}
+#app .journey .mail h2:focus {outline:none}
+#app .journey .mail h2:focus-visible {text-decoration:underline;text-decoration-color:var(--ws-brass);text-underline-offset:6px}
+@media(max-height:680px) and (max-width:600px){
+  #app .journey .j-date {display:flex;margin:0 0 7px}
+  #app .journey .j-date [data-to-mail] {margin-block:-5px}
+}
+
+#app .return-letter .mail-arrived {border:1px solid var(--ws-rule);background:var(--ws-tint);color:var(--ws-brass)}
+#app .return-letter .mail-arrived span {color:var(--ws-accent)}

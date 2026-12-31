@@ -294,13 +294,14 @@ export function journeyHtml(model){
     </div>
     <div class="j-ledger">
       <div class="j-book">
-        <div class="j-row j-date"><span>${date.getFullYear()} . ${pad(date.getMonth()+1)} . ${pad(date.getDate())}</span><span>WELL SAID　/　旅行手帳</span></div>
+        <div class="j-row j-date"><span>${date.getFullYear()} . ${pad(date.getMonth()+1)} . ${pad(date.getDate())}</span><button data-to-mail type="button">每月明信片　↓</button></div>
         ${ticket(model)}
         <div class="j-stats">${[[model.cityDone,model.total,"城市會話"],[model.earned.length,cities.length,"城市章"],[n,skills.length,"能力徽章"]].map(([v,t,k])=>`<div><strong>${v}</strong> / ${t}<span>${k}</span></div>`).join("")}</div>
         ${weekStrip(model)}
       </div>
       ${atlas(model)}
     </div>
+    <section class="j-panel mail" id="journey-mail"></section>
     ${medals(model)}
     ${entries(model)}
   </div>`;

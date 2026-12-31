@@ -24,12 +24,13 @@ export function errorText(error){
   return "這個瀏覽器目前無法讀寫日記。請檢查網站儲存權限或退出私密模式，再重試。";
 }
 
-function openDB(){
+function openDB(existingOnly=false){
   return new Promise((resolve,reject)=>{
     const req=indexedDB.open(DB,1);
     let expired=false;
     const timer=setTimeout(()=>{expired=true;reject(Error("Storage timeout"))},10000);
     req.onupgradeneeded=()=>{
+      if(existingOnly){req.transaction.abort();return}
       req.result.createObjectStore("cards",{keyPath:"id"});
       req.result.createObjectStore("audio");
     };
@@ -38,8 +39,8 @@ function openDB(){
     req.onblocked=()=>{expired=true;clearTimeout(timer);reject(Error("Storage blocked"))};
   });
 }
-async function transaction(names,mode,run){
-  const db=await openDB();
+async function transaction(names,mode,run,existingOnly=false){
+  const db=await openDB(existingOnly);
   try{
     return await new Promise((resolve,reject)=>{
       const tx=db.transaction(names,mode);
@@ -51,8 +52,9 @@ async function transaction(names,mode,run){
   }finally{db.close()}
 }
 const both=["cards","audio"];
-export async function library(){
-  const rows=await transaction(["cards"],"readonly",tx=>tx.objectStore("cards").getAll());
+export async function library(existingOnly=false){
+  if(existingOnly && indexedDB.databases && !(await indexedDB.databases()).some(db=>db.name===DB))return [];
+  const rows=await transaction(["cards"],"readonly",tx=>tx.objectStore("cards").getAll(),existingOnly);
   return rows.filter(validEntry).sort((a,b)=>b.time-a.time);
 }
 export async function readClip(id){
@@ -63,6 +65,19 @@ export async function readClip(id){
 export function erase(ids){
   return transaction(both,"readwrite",tx=>{
     for(const id of ids)for(const name of both)tx.objectStore(name).delete(id);
+  });
+}
+// Mark the original card only. Deleting it also removes its review history.
+export function markReunion(id,day,heard){
+  return transaction(["cards"],"readwrite",tx=>{
+    const cards=tx.objectStore("cards"),req=cards.get(id);
+    req.onsuccess=()=>{
+      if(!req.result)return;
+      const card=req.result;
+      card.reunionDay=day;
+      if(heard)card.reviewedAtDay=day;
+      cards.put(card);
+    };
   });
 }
 export function star(id){
