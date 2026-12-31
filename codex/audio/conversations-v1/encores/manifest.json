@@ -107,6 +107,14 @@
     "audio": "8667fcc47bc6ba909730b365e8c2f0d5897c85f3ebaaeb132223795ea14b2ab4",
     "script": "096f26c997cab8cdb31f894f799ff687afc7edba5a07456a7a0eb05b2850a6b4"
   },
+  "cicchetti-0": {
+    "audio": "8357eeedd292001c47872b954d77623d4db275f2651bcf6d8eb8e70c1d636f99",
+    "script": "bc40d2dc38f53fb97bedd87ee95551f13e371e6cacc5cacb601e0f439e94fb46"
+  },
+  "cicchetti-1": {
+    "audio": "485e59c30cd42af1aad1cab31722d0ab22e11d319f55892063392208262c6fd3",
+    "script": "f1d549a76430c26d3c5d2568dc4256658beeca277fe18916446e2808675b6901"
+  },
   "coffee-0": {
     "audio": "fcc44584f4af741d59b50a6edb59aa6b1c13ecc7533d177188592a1068c97d6a",
     "script": "b2e4f4441de0f12997c587f3bd107141068fd9243fa67cdccf1eb3b514c97a1d"
@@ -707,6 +715,26 @@
     "audio": "645dc4714e933992cd35e3402df496dce8230d97869060bd44addc72b5cd6aaa",
     "script": "ddc797d13711cbbfdf4315388cde4841b196a01c8459e4111c4cd51526fde4c8"
   },
+  "soundrights-consent-0": {
+    "audio": "050e21a396f3f010d111c0a645cb989800c4d5c2d15610786d02d8f5057a8e45",
+    "script": "fe4b5bc1c12f9ee98a43bb5ee79713fe13227a7529265002135681b5a3ad2982"
+  },
+  "soundrights-scope-0": {
+    "audio": "de0374429aa7711f43ed0b9b74cb9d43c670ea11900788b057bb8b80322ef17a",
+    "script": "7269aa606ec2d3c67facfd46c026e26d7bdbc11a393d182d022094e9605489f0"
+  },
+  "soundrights-terms-0": {
+    "audio": "1def61b0924ee0c6f770127f984fd292a3b7d5d1a71e45104d6e8745fc8ca658",
+    "script": "cfbed061761a0439ccd1c0251efb9e0c5dfcee6aa9fce446d82b434b6d8d15a9"
+  },
+  "squero-0": {
+    "audio": "0ca1fe7d016a58d0f106f3b883fb3907147763f31d8ed32d2f08fc3270a6aac9",
+    "script": "f737077e87673f767ac0e23e054775f15130dd0473df8149bfd5e6a56fbb8fdf"
+  },
+  "squero-1": {
+    "audio": "b5ef6ece1380095f1fc90567489f41ec80d2cbe64669aa951e0ffc264d42dcb2",
+    "script": "59630b9ee9276cd6140ee74a26aae2408b517a3615870f8999acf1971ad9e8ad"
+  },
   "studio-color-0": {
     "audio": "6706d6218aaa56282eba751bb9b8b08291c2dfd448320a7642fa7b781dacd0b6",
     "script": "1c7da478c411fa77cb1d26383c0e45ea9e243083c393d3c62d81e6eaf8558ff8"
@@ -774,6 +802,14 @@
   "tsukiji-1": {
     "audio": "cbad78c4204dd6f349ea3cdac10713cb83f7d6c4c766a5e09a005a8e28e418f5",
     "script": "9e8575fa093351a0332bb79523e2f875dd31baee26d27ec38d9f9e20f7bd459d"
+  },
+  "venice-0": {
+    "audio": "f1cdb13dbecaddd7f650edbdc080e2255a3fff0dee2d0b14fe59b438e3e80e10",
+    "script": "8895d05ab69179f44fa672ccccfed839580484507b435e31eca6f5d77c12da74"
+  },
+  "venice-1": {
+    "audio": "38b229c81bcee4a566b1f08199a25582c483b2abca8d2c1a9fee3a16b91a2f0e",
+    "script": "87207de777d73887b59c0dfbf5563a87bba54c58db0f68f8cafa5902b55171d4"
   },
   "vila-restock-0": {
     "audio": "4e8c19d7475044fbec7064e110f9fafe6d745d460f18fa1097c52db9972d4c8a",

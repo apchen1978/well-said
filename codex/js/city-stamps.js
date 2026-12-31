@@ -62,6 +62,10 @@ function lettering(name, frame) {
 
 const marks = {
   // An umbrella beneath the ironwork of a French Quarter gallery.
+  venice: ["arch",
+    line("M27 94Q80 44 133 94M28 98Q80 57 132 98M39 84v6m13-14v6m14-11v5m14-7v5m14-3v5m14 0v6m13 2v6M65 66v-9l15-8 15 8v9M74 65v-7h12v7",3)
+    +ink("M42 96q8 11 32 10h19q16-1 21-12l3-11 4 3-4 12q-6 16-28 17H71Q51 114 42 96ZM61 104l7-10h17l9 10Z")
+    +line("M114 89h8m-9 4h8M37 118h20m10 3h23m7-2h22",2.6)],
   cdmx: ["rosette",
     line("M39 116h82M43 110h74M48 108V85h64v23M44 84h72L80 72ZM58 77q1-21 22-21t22 21M71 72q1-15 9-16 9 1 9 16M80 55v-6",3)
     +line("M56 88v20m8-20v20m32-20v20m8-20v20",3)

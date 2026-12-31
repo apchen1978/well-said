@@ -601,3 +601,41 @@ body:has(.city-guide[open]) {overflow:hidden}
   .city-postcard:has([href$="#city-new-orleans"]) .postcard-menu .guide-open {font-size:.89rem;padding-inline:9px}
   .city-postcard:has([href$="#city-new-orleans"]) .postcard-menu svg {display:none}
 }
+/* Film 25: brass light, lagoon blue and the burgundy of Evelyn’s coat. */
+.film-opening[data-tour=venice] {background:#1a3044;box-shadow:0 12px 32px -18px #18293e80}
+.film-opening[data-tour=venice] figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;padding:15px 20px;color:#ffedce;border-color:#c59766;font-size:clamp(1.28rem,3.5vw,1.78rem)}
+.film-opening[data-tour=venice] small,.venice-end .reel-label,.venice-end .reel-label span {font:650 .78rem/1.5 var(--ws-ui);letter-spacing:.13em;color:#ffda9f}
+.venice-invite {font-size:.98rem;line-height:1.65;color:var(--sea);margin:14px 0}
+.conversations:has(.film-opening[data-tour=venice]) .town-places .wide-scene img {aspect-ratio:3/2;object-fit:cover}
+.conversations:has(.city-scene:is([data-place=venice],[data-place=cicchetti],[data-place=squero],[data-place=soundrights])) button.sound-scene {background:#56334c;color:#ffdda0}
+.story-note .venice-end {margin:18px auto 4px;max-width:730px;border-radius:17px;overflow:hidden;background:#152e42;color:#fff7ed;box-shadow:0 14px 30px -20px #16283eaa}
+.venice-end .reel-label {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid #eed59488}
+.venice-end .lagoon-still {width:100%;height:auto;display:block}
+.venice-end .reel-copy {padding:clamp(16px,4vw,28px);color:#e6eef3}
+.conversations .story-note .venice-end p {color:inherit;margin:7px 0 0;line-height:1.65}
+.conversations .story-note .venice-end .reel-copy>p[lang=en] {font:italic 500 clamp(1.46rem,4.3vw,2rem)/1.34 var(--book);color:#ffe3b0;text-wrap:balance;margin:0 0 10px}
+.venice-end .reel-cue {font:600 .95rem/1.6 var(--ws-ui);color:#bcdad8;margin:16px 0 10px}
+.venice-end .reel-actions {display:flex;gap:10px;flex-wrap:wrap}
+.conversations .venice-end button {flex:1 1 168px;min-height:48px;border:1px solid #94aebb;border-radius:12px;padding:10px;background:transparent;color:#fff6e7;font:650 1rem/1.4 var(--ws-ui)}
+.conversations .venice-end [data-dawn] {background:#ffda99;color:#193143;border-color:#ffda99}
+.conversations .venice-end [aria-pressed=true] {background:#763553;color:white}
+.venice-end details {margin:12px 0 0;border-top:1px solid #86a6b660;background:none;color:inherit}
+.venice-end summary {color:#d8e9ec;cursor:pointer;min-height:44px;padding:13px 0 4px}
+.venice-end :focus-visible {outline:3px solid #ffd47a;outline-offset:3px}
+@media(max-width:540px){
+  .film-opening[data-tour=venice] figcaption {display:grid;padding:12px 16px}
+  .film-opening[data-tour=venice] img {aspect-ratio:2.13;object-fit:cover;object-position:60% 50%}
+}
+.conversations .venice-end .reel-label b {color:#ffda9f;font:inherit}
+.conversations .venice-end .reel-actions button {text-align:center;justify-content:center}
+.conversations .venice-end .reel-copy>p[lang=en] {text-wrap:pretty}
+.conversations .city-scene:is([data-place=venice],[data-place=cicchetti],[data-place=squero],[data-place=soundrights])+.lesson-head p {text-wrap:pretty;max-width:62ch}
+@media(max-width:370px) {
+  .venice-end .reel-label,.venice-end .reel-label span {font-size:.72rem;letter-spacing:.08em}
+}
+.city-postcard:has(.postcard-link[href$="#city-venice"]) .postcard-menu {left:auto;right:calc(var(--gutter) + 7px)}
+.city-postcard:has([href$="#city-venice"]) .postcard-art img {object-position:center 12%}
+@media(max-width:520px){
+  .city-postcard:has([href$="#city-venice"]) .guide-cities {font-size:.85rem;padding-inline:9px}
+  .city-postcard:has([href$="#city-venice"]) .guide-cities svg {display:none}
+}

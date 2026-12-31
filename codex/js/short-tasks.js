@@ -1,5 +1,9 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  venice: "Matteo 以為你在錄水聲。告訴他，你想錄的是寂靜。",
+  cicchetti: "Matteo 邀你嚐魚醬。開個玩笑，要他等你吃完再講做法。",
+  squero: "你聽出船身兩處的差別了。請 Matteo 再敲一次。",
+  soundrights: "旅館想把木槌聲放進廣告。先問投放地點和時間，還不用答應。",
   cdmx: "兩種醬都想試。請店家把醬另外放。",
   fresco: "Luz 問畫裡的人拿著什麼。猜猜看，是不是她袋子上的大理花？",
   dahlia: "你想拍下刺繡，向 Luz 說清楚照片會給誰看。",

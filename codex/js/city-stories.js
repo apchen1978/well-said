@@ -1,6 +1,24 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  venice: {
+    title:"在城市醒來以前", subtitle:"Before the City Wakes",
+    panorama:"images/salute-dawn.webp", alt:"一艘黑色貢多拉繫在岸邊。晨光掠過大運河，安康聖母教堂的圓頂在霧裡漸漸清楚。",
+    scenes:[
+      "清晨 5:47。五十二歲的林映秋把耳機戴好。她只想錄一分鐘的寂靜。才按下紅鍵，身後就傳來腳步聲。",
+      "8:15。Matteo 說可以把那句玩笑留作私人回憶。他問映秋吃過早餐沒。錄音機收進了包裡，這次換她用耳朵記住。",
+      "14:30。四十三歲的 Matteo 拿起祖父留下的木槌。「這段你可以錄。」他敲了兩下，等她抬起頭，才敲第三下。",
+      "18:20。露台的燈亮了。旅館創意總監 Isabella 聽完木槌聲，把企劃書推過來。映秋先看了 Matteo 一眼。"
+    ],
+    soundscape:{
+      labels:["碼頭的水聲","吧檯的早晨","船身的回音","露台的杯聲"],
+      image:"images/last-landing.webp",
+      alt:"隔天清晨，映秋拎著皮包坐在碼頭長椅，戴著耳機閉眼微笑。船尾的白浪消失在粉金色晨光裡。"
+    },
+    ending:"隔天，5:37。映秋特地早到了十分鐘。她在碼頭坐下，拇指停在紅鍵上。這一次，她按了播放。",
+    lastLine:"I came here to record the silence. I’m leaving with a story.",
+    translation:"我來這裡，原本想錄下寂靜。離開時，卻帶走了一個故事。"
+  },
   cdmx: {
     title:"花的背面", subtitle:"The Other Side of the Flower",
     panorama:"images/alameda.webp", alt:"紫色藍花楹下，白色大理石的美術宮映著晨光，街角花販推著一車紅色大理花。",
