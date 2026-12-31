@@ -1,5 +1,9 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  vancouver:"樣品袋快濕了，改約在遮雨棚下見面。",
+  granvillemarket:"請店員把麵包與蘋果分開包裝。",
+  seawallwalk:"確認步行道與單車道，再提議多走一段。",
+  gastowntrial:"客戶詢問小量試單。先確認包裝、報價或補貨條件，不承諾交期。",
   prague: "遇到老同學，問她去城堡是不是搭這班電車。",
   twocoffees: "點兩杯咖啡，問老朋友現在還加不加糖。",
   stonebird: "看著書店，確認這裡以前是不是戲院。",
@@ -130,6 +134,10 @@ export const shortTasks = {
 
 // Name the communication skill, without implying the learner passed an assessment.
 export const speakingSkills = {
+  vancouver:"用明確地標約定避雨碰面位置",
+  granvillemarket:"禮貌請店員將商品分開包裝",
+  seawallwalk:"確認路線並提出天氣備案",
+  gastowntrial:"接受試單詢問但保留查證與承諾界線",
   prague:"確認交通工具和方向",
   twocoffees:"點飲料時問朋友的口味",
   stonebird:"從街景線索談以前的用途",

@@ -178,6 +178,7 @@ export const cities = [
   { lesson:"venice", slug:"venice", locale:"en-US", name:"威尼斯", en:"Venice", art:"life-venice", topics:["cicchetti","squero","soundrights"], preview:"跟著林映秋的錄音機，聽一座城市從清晨醒來。", alt:"晨霧裡，戴著耳機的林映秋轉過頭，Matteo 看著她手裡的錄音機。遠處是大運河與安康聖母教堂。", intro:"清晨五點四十七分。你按下錄音鍵，想收下威尼斯最安靜的一分鐘。" },
   { lesson:"marrakech", slug:"marrakech", locale:"en-US", name:"馬拉喀什", en:"Marrakech", art:"life-marrakech", topics:["madder","woollight","rugorder"], preview:"母女把地圖留在茶壺底下，走進巷子裡找一種只在記憶裡見過的紅。", alt:"馬拉喀什的橙樹庭院裡，穿米白亞麻的雅雯與短髮的以晴在薄荷茶旁相視而笑。", intro:"母女來替旅館選織毯。早餐還沒吃完，女兒已經把行程表收了起來。" },
   { lesson:"prague", slug:"prague", locale:"en-US", name:"布拉格", en:"Prague", art:"life-prague", topics:["twocoffees","stonebird","lastframe"], preview:"搭錯一班電車，遇見二十八年前的同學。底片只剩最後一格，你想拍什麼？",alt:"布拉格的紅白電車旁，Daniel 認出了朝他揮手的 Elena。",intro:"從一張舊照片找回一條街。拖動街景，比較兩個年代，再決定最後一格底片留給誰。" },
+  { lesson:"vancouver", slug:"vancouver", locale:"en-US", name:"溫哥華", en:"Vancouver", art:"life-vancouver", topics:["granvillemarket","seawallwalk","gastowntrial"], preview:"從加拿大廣場的雨，到格蘭維爾島市集、史丹利公園海堤，再走進煤氣鎮選物店，學會在期待與承諾之間留一步。",alt:"加拿大廣場的白帆與雨後港灣旁，台灣織品設計師 Alex 和溫哥華友人 Claire 在遮雨棚下握手。",intro:"雨愈下愈大，包裡還有兩塊布樣。先找到 Claire，再把今天的行程慢慢走完。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1209,6 +1210,49 @@ lessons.push(
         ["I can take it if you like.","如果你們願意，我可以幫忙拍。","M2"],
       ],"shall we 把決定交給兩人。請路人拍合照時說 of us，才知道你也要入鏡。","接受他的好意，請他幫你們拍一張，把城堡也拍進去。","Could you take a picture of us with the castle in the background?"),
     ],"一格底片，三個選擇。練習請人稍等、先徵求同意，或邀老朋友合照。","你想請對方拍一張橫的合照。","Could you take a horizontal photo of us?"),area:"friends"},
+);
+
+// Vancouver · Four scenes from one fictional autumn day. The trial is an inquiry, not an order.
+const vancouverCast={M:"Alex · 台灣織品業務",W:"Claire · 當地友人",M2:"Noah · 選物店主"};
+lessons.push(
+  {...localLesson("vancouver","travel","08:10 · Under the White Sails","白帆下等你","你是來溫哥華拜訪客戶的台灣織品業務 Alex。加拿大廣場的雨愈下愈大，手提袋裡還放著今天要展示的布樣。先和 Claire 確認碰面位置。",[
+    ["Could we meet under the canopy? My sample bag is getting wet.","我們可以在遮雨棚下碰面嗎？我的樣品袋快濕了。","M"],
+    ["I’m by the glass doors, just below the white sails. Can you see me?","我在白帆下方的玻璃門旁。你看得到我嗎？","W"],
+    ["Yes, I can. Could you give me a minute to get there?","看到了。可以給我一分鐘走過去嗎？","M"],
+    ["Of course. Let’s get those samples inside first.","當然。先把那些樣品拿進室內吧。","W"],
+  ],"under the canopy 說的是在遮棚下；by the glass doors 則是更具體的地標。Could you give me a minute? 把「等一下」說成對方容易配合的請求。","你到了車站，但行李快被雨淋濕了。改約在售票處旁的屋簷下。","Could we meet under the canopy by the ticket office?"),cast:{M:vancouverCast.M,W:vancouverCast.W}},
+  {...localLesson("granvillemarket","cafe","10:40 · Two Separate Bags","請把麵包分開包","格蘭維爾島公共市場裡飄著麵包香。Claire 買了蘋果，你選了一條麵包。店員拿起一個紙袋，你想請她分開包裝，免得麵包被壓壞。",[
+    ["Could you pack the bread separately from the apples?","可以把麵包和蘋果分開包嗎？","M"],
+    ["Sure. Would you like the bread sliced?","可以。麵包要切片嗎？","W"],
+    ["Not this time, thanks. We’re taking it for a picnic.","這次不用，謝謝。我們想帶去野餐。","M"],
+    ["No problem. I’ll put it in its own bag.","沒問題。我幫你另外裝一袋。","W"],
+  ],"separately from 表示和另一樣東西分開。Would you like it sliced? 是問你是否需要店員切片。Not this time, thanks. 可以自然拒絕這次不需要的服務。","你想把一盒餅乾和一杯飲料分開裝，請店員不要放在同一袋。","Could you put the cookies and the drink in separate bags, please?"),cast:{M:vancouverCast.M,W:"市場店員"}},
+  {...localLesson("seawallwalk","friends","13:20 · A Break in the Clouds","走水邊那一條","雨暫時停了。你和 Claire 到史丹利公園海堤散步。路面還濕著，單車從另一條路經過，你先確認走哪一側，再決定要不要繼續往前。",[
+    ["Is this the walking path or the bike path?","這是步行道，還是自行車道？","M"],
+    ["The walking path is closer to the water here. Let’s follow the signs.","這一段步行道比較靠水邊。我們照指示走吧。","W"],
+    ["The clouds are breaking. Shall we walk a little farther?","雲散開了。我們再往前走一點好嗎？","M"],
+    ["Sure, but let’s turn back if it starts raining again.","好，不過要是又下雨，我們就折返。","W"],
+  ],"the clouds are breaking 指雲層散開、露出一點光。Shall we…? 用來提議一起做某件事；Let’s… if… 適合說明備用計畫。","朋友想再走一段，你提議如果風變大就折返。","Let’s walk a little farther, but turn back if the wind picks up."),cast:{M:vancouverCast.M,W:vancouverCast.W}},
+  discussion("gastowntrial","17:10 · A Small Beginning","先談清楚，再寄樣","煤氣鎮一家虛構選物店裡，店主 Noah 想先試賣台灣桌墊。Claire 平常協助店主選品，她提醒你，今天只是詢問條件。你得以賣方身分回應，不替公司承諾價格、交期或補貨。",{...vancouverCast,W:"Claire · 選品顧問"},[
+    ["I’d like to try twenty-four placemats, twelve in each color. Could you send a quote?","我想先試二十四張桌墊，每色十二張。可以寄一份報價嗎？","M2"],
+    ["The packaging matters, especially if they’re shipped in wet weather.","包裝很重要，尤其是遇到潮濕天氣運送時。","W"],
+  ],[
+    reply("gastowntrial-pack","先確認內包裝",[
+      ["Could we test the inner packaging before I quote?","我報價之前，可以先測試內包裝嗎？","M"],
+      ["That would help. I’d want them to arrive dry and flat.","那會有幫助。我希望到貨時是乾燥、平整的。","M2"],
+      ["Let’s check the packing requirements with your team first.","我們先和你的團隊確認包裝要求吧。","W"],
+    ],"before I quote 意味報價還沒發出。test the inner packaging 是先驗證內包裝，不是保證防水。","客人希望運送過程不要受潮，你先確認內袋材質能否符合要求。","Could I check the inner bag material with our team before we quote?"),
+    reply("gastowntrial-quote","確認報價範圍與規格",[
+      ["Would a quote for twenty-four pieces, with packing and estimated shipping costs, be useful?","一份二十四件、列出包裝與預估運費的報價，會有幫助嗎？","M"],
+      ["Yes, please include the product specifications as well.","會，也請列上產品規格。","M2"],
+      ["It’s a quotation, not a confirmed order. We’ll review it first.","這是報價，不是已確認訂單。我們會先審閱。","W"],
+    ],"Would … be useful? 先確認報價內容是否符合客戶需求。estimated shipping costs 是預估運費，不是已確認金額。","客人要兩種尺寸，你先請他確認每種數量，再回去核算成本。","Could you confirm the quantity for each size before I prepare the quote?"),
+    reply("gastowntrial-restock","先查供應，再承諾交期",[
+      ["Before I promise a restock date, could I check our production schedule?","在我承諾補貨日期前，可以先確認我們的生產排程嗎？","M"],
+      ["Of course. I’d rather have a reliable date than a quick answer.","當然。我寧可等到可靠的日期，也不要一個太快的答案。","M2"],
+      ["Please send us an update once the schedule is confirmed.","排程確認後，再請回覆我們最新資訊。","W"],
+    ],"I’d rather have A than B 表示寧可選 A。once the schedule is confirmed 設定了下一個回覆條件，並不是已經承諾交期。","客戶問下個月是否可以補貨，你先確認原料供應，不立即承諾日期。","Could I check material availability before I confirm a restock date?"),
+  ],"對方有試單意願，不等於訂單成立。選一種你最需要查清楚的條件，練習回應並留下下一步。","客人問是否本月底能出貨。不要直接答應，要求先確認生產排程。","Could I confirm the production schedule before I commit to a shipping date?"),
 );
 
 export function cityOf(id) {

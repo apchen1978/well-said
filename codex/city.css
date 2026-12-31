@@ -694,6 +694,12 @@ body:has(.city-guide[open]) {overflow:hidden}
 .film-opening[data-tour=prague] figcaption {display:grid;gap:5px;background:#203a45;color:#ffebcd;padding:16px 20px;font:italic 500 clamp(1.35rem,4vw,2rem)/1.15 var(--book)}
 .film-opening[data-tour=prague] small,.pr-letter small,.pr-street small {font:650 .8rem/1.5 var(--ws-ui);letter-spacing:.09em;color:#ffd293}
 .film-opening[data-tour=prague] img {object-position:center 48%}
+
+/* Vancouver: a small, readable city number above the story title. */
+.film-opening[data-tour=vancouver] figcaption {display:grid;gap:5px;background:#183c40;color:#ffebcd;border-color:#cb9964;padding:clamp(12px,3vw,16px) 20px;font:italic 500 clamp(1.25rem,4vw,1.95rem)/1.2 var(--book)}
+.film-opening[data-tour=vancouver] small {font:650 .76rem/1.5 var(--ws-ui);letter-spacing:.1em;color:#ffd49a}
+.film-opening[data-tour=vancouver] img {object-position:center 56%}
+
 .conversations:has(.film-opening[data-tour=prague]) .town-places .wide-scene img,
 .city-scene:is([data-place=prague],[data-place=twocoffees],[data-place=stonebird],[data-place=lastframe]) img {height:auto;aspect-ratio:1.5;object-position:center 17%}
 .city-postcard:has([href$="#city-prague"]) .postcard-art img {object-position:50% 19%}

@@ -1933,5 +1933,77 @@
     ],
     "transcript": "b1fc5a65adace5623eec3bf0ebae820d4417a62d358f9ecd6eb2eb07cd52c2da",
     "audio": "bdfc85c77bbf7f051ef0ba1be428336f6daae399b4a58bb524dcad04a7f7c002"
+  },
+  "vancouver": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "3c1a8de6e559cd036214043406de684983aea815fcba9b1cd38107ff83b6fcef",
+    "audio": "8d1ee0f3f091aa92b54fdb36c296aca816c5b7468b7935bad4aac049db690a0e"
+  },
+  "granvillemarket": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "3c665a01856b588dcfdc4a014c81537c66c7bdd5f62a1cb80c35fc0aa74460bc",
+    "audio": "7c0c2573066c20f8e743e26682955371029b60a53c8b52e7ca841a5845face40"
+  },
+  "seawallwalk": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6ad165ac8455fd1ffecccf6b88044e868576d331d3d5ca2d20a96ba7834c577b",
+    "audio": "a1acbc4a0a35762b4b01a2b9b2b2195c9204e5752311f91fa968f812875dab65"
+  },
+  "gastowntrial": {
+    "voices": [
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6c72119f58f7bc2d68bd42aacfb86b89fb8dae4eb1bf654850df08af9fc347a7",
+    "audio": "b6f91c2c8b51560459849c7a5424af97c90226c48a1bb7a05dd002075f140221"
+  },
+  "gastowntrial-pack": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "544f45f98a6be9c3040cf9ee8e46120511a3ff792ac7b01cad1afdd67ac990e8",
+    "audio": "950f7d2cbb85d9d4a609583f94ca1b106a825c3f2b9295da272706f67ba23a74"
+  },
+  "gastowntrial-quote": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "acc7cd34bf977a0c01dbd43acb670e9f89e3113741be9f981906ab67cbaaecd3",
+    "audio": "1ccacce65adf455cfa8e3bbc703d3be732432f2313b63729f78b8fe54827c1e5"
+  },
+  "gastowntrial-restock": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "8d1f9b97adb9e92f2b53d5520c2190fbe29fe74cff7c99067bdf5d75800e5364",
+    "audio": "795643e2796c29020d969c670ec8eb03d8bf57da0762382fb6e04849ccf360d2"
   }
 }

@@ -8,6 +8,21 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  vancouver:[
+    pair("M/W","改約室內","Could we wait inside until the rain eases?","可以先在室內等雨小一點嗎？","Of course. We’ve got plenty of time.","當然。我們還有很多時間。"),
+    pair("M/W","確認見面位置","Are you by the entrance facing the water?","你在面向水面的入口旁嗎？","Yes. I’m right next to the glass doors.","對。我就在玻璃門旁邊。"),
+  ],
+  granvillemarket:[
+    pair("M/W","試吃一小口","Could I try a small piece first?","我可以先試吃一小塊嗎？","Sure. This one has a lovely crust.","可以。這款的外皮很香。"),
+    pair("M/W","避免壓壞","Could you put the loaf on top so it doesn’t get crushed?","可以把麵包放上面，以免被壓壞嗎？","Absolutely. I’ll pack it last.","當然。我最後再放進去。"),
+  ],
+  seawallwalk:[
+    pair("M/W","看懂分流指示","So we stay on this side of the path, right?","所以我們走這一側就好，對嗎？","Right. Keep an eye on the signs.","對。留意沿途指示。"),
+    pair("M/W","約定折返","How about we turn back in twenty minutes?","我們二十分鐘後折返如何？","Sounds good. That gives us time to get to the shop.","好啊。這樣還有時間去店裡。"),
+  ],
+  "gastowntrial-pack":[pair("M2/M","不保證防水","Can you guarantee the packaging is waterproof?","可以保證包裝防水嗎？","Not yet. I’d need to confirm the material and test results.","還不能。我需要先確認材質和測試結果。")],
+  "gastowntrial-quote":[pair("W/M","確認用途","Could we use the quote to decide whether to proceed?","我們可以用這份報價來決定要不要進行嗎？","Of course. I’ll mark the costs as estimates where needed.","當然。我會把需要的地方標成預估費用。")],
+  "gastowntrial-restock":[pair("M2/M","約定下一次回覆","When can you give me an update?","何時可以給我最新消息？","I’ll check with the team and let you know when I have a reliable answer.","我會向團隊確認，有可靠答案後再告訴你。")],
   "coffee": [
     pair("W/M", "可頌賣完了", "We’ve sold out of croissants. Would a toasted teacake do?", "可頌賣完了。換烤果乾麵包可以嗎？", "Does it have raisins in it? I’m not keen on them.", "裡面有葡萄乾嗎？我不太喜歡。"),
     pair("W/M", "臨時改外帶", "Would you like me to warm that up?", "幫你加熱嗎？", "Yes, please. Actually, could I have the whole order to take away?", "好，麻煩你。對了，能幫我把整份都改成外帶嗎？"),

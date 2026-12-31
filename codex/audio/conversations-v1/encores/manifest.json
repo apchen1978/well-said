@@ -255,6 +255,18 @@
     "audio": "6416ba051811b002ea8302dd1ff09c193630100d6a6def80922a6b05be9e5037",
     "script": "611d63509cbfb65c9288f1ff5898e4bdbc90db81d7eb5484bc001103a4dd3261"
   },
+  "gastowntrial-pack-0": {
+    "audio": "88808c7912ab63a43f5619343f4de447bf518c3f8346edb2fd947dbb51b3d8b0",
+    "script": "c8b68bede7e04918eea71777d44593f942ebba3cfbddc3244c2ff7bc6c52c79c"
+  },
+  "gastowntrial-quote-0": {
+    "audio": "3e593184f2731b9f573e1d9a56c0012f5123a6102dd83dccd52509f355d54bf7",
+    "script": "76dc52df2fd9bb061be95f8037c9f8b43174e8efabc618776186c1b9431cad05"
+  },
+  "gastowntrial-restock-0": {
+    "audio": "ca30bbba467e09549edcd62e5503e82b848744d12092f424fe1aeb62e4a8c1cc",
+    "script": "e70164b0f761debd81c802bad8f18397c04a0b29ed7f3e2b7a6cbf5718ce3273"
+  },
   "ginza-budget-0": {
     "audio": "f38906713782bdd08376f18cf35539a7466adbd2b53bab66c76462ee789430ab",
     "script": "e0be0aebbafbc650ac9ffdba82e4f84c6348472654da49edbbe1e467ad35ecbb"
@@ -262,6 +274,14 @@
   "ginza-keep-0": {
     "audio": "5f18e02c6bbf734508b022ed43ae3e3ebe93f7a3021860e9d5b550c65af13ca3",
     "script": "4499f68da4e9f7bcaf284e0cb3c72156ef35ae6bdd389d754baab307ce8ff465"
+  },
+  "granvillemarket-0": {
+    "audio": "f009e3358d1b4d7a3f0b3a438074799a4ff480c0d6d72470674626d5f5fd5404",
+    "script": "58a82b82fff852850ed49169d214629c64a4d06be4cfb452a69032a39441e1ee"
+  },
+  "granvillemarket-1": {
+    "audio": "1debfe255036744db27da4ea9a94b557620ed505cafe8e3d015e01d401ee2fd9",
+    "script": "b87f77d707d536215bb97616e67a2ae95afc350504d51e313e1e0ee501a69014"
   },
   "greensauce-0": {
     "audio": "601e83d1e47e6ade7ec99c6334b6b28167ba499e578583572c542dbe4638cfe3",
@@ -671,6 +691,14 @@
     "audio": "df8f11f23dac1179784e5fbbde99764b637af7bfd14e257694ce7466c4f22698",
     "script": "54be56239007df3e8ac2c3431f3c0cbcecdf4343d35461a55d339eef5aa7cd15"
   },
+  "seawallwalk-0": {
+    "audio": "d5f0b7124e0f2c913ece619225959e0f1c5ec10744d7183edf50495b29935231",
+    "script": "a8452ec0a49cb9faecd2329343bee6c63487370cc9fe5709a2979cc26c1f79d0"
+  },
+  "seawallwalk-1": {
+    "audio": "d6bf7fc8d9c0b39cd9b1abee6e749aa1c881c3d4cb2486bcd813a32d8bcca3d1",
+    "script": "bf0d87e1ccd4871e45bccc0a6c53904615012b471df96edb8622808ab7133600"
+  },
   "seongsu-0": {
     "audio": "f7b56f47f7f8d008ccdead93e53ed884d9228d06004a812a0de846789c95e7fc",
     "script": "3ab215cf5b20e773bed919851178025daeccc7c463c5566e64fc046aa55d77d6"
@@ -866,6 +894,14 @@
   "twocoffees-1": {
     "audio": "bab90db430c8e055da2b0fc95e872aa045b50eb69093b2e6b8a3602f94b03578",
     "script": "656a50ca9ce81c60905047f96029ef6f11c432145529303e605e4541cd3747eb"
+  },
+  "vancouver-0": {
+    "audio": "01624dcb5750b5484f4e453005a00976bfecb5b5f94a27539e485408f864d68a",
+    "script": "6916738b4213b71958be24828019d6485b8f6713c0dbf22d545cee97b5ea678f"
+  },
+  "vancouver-1": {
+    "audio": "456ac3910c304f62ba1790d0a98daf11f616808f1e4a1a2407696fe006a4198b",
+    "script": "4e5d511332706f213d37f2a9301f05c0bc7edc7b047650139dfff6177ef9a0e6"
   },
   "venice-0": {
     "audio": "f1cdb13dbecaddd7f650edbdc080e2255a3fff0dee2d0b14fe59b438e3e80e10",

@@ -1,6 +1,19 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  vancouver: {
+    title:"雨後的第一道光", subtitle:"The Light After the Rain",
+    panorama:"images/vancouver-harbour.webp", alt:"秋雨後的溫哥華港灣，城市白帆和遠山映在水上，兩個人沿著濕潤的海堤慢慢走。",
+    scenes:[
+      "出門前，Alex 把家裡工坊織的深藍色桌墊放進袋裡。才到港邊，雨就下了起來。Claire 看見他護著袋子，指了指遮雨棚。",
+      "市場裡，紙袋又多了一個。Claire 買了蘋果，他選了麵包。把東西分開包好時，Alex 想起父親交代過的那句話：樣品要好好照顧。",
+      "雲層露出一線光。海堤上的風吹乾了外衣，兩人停下來看遠山。Alex 想起袋裡的布樣，還沒乾透的紙袋提醒他，寄貨不能只看外表。",
+      "選物店主 Noah 喜歡那兩種桌墊，提出小量試賣。Alex 沒有急著答應；他把要確認的三件事記在筆記本，留到回去逐一查證。"
+    ],
+    ending:"回到飯店，Alex 拿出兩塊布樣。袋底有一道水痕，內層還是乾的。Claire 傳來海堤的照片，水面有一道光。訊息最後寫著：No rush. Let’s get it right.",
+    lastLine:"No rush. Let’s get it right.", translation:"不急。我們先把事情做好。",
+    curtainCall:{prompt:"Noah 隔天來訊問交期。換你說一句，確認排程後再提供更新。",answer:"I’ll send you an update once I’ve confirmed the production schedule.",reply:"Thanks. No rush. Let’s get it right.",translation:"謝謝。不急，我們先把事情做好。"}
+  },
   prague: {
     title:"那張沒有拍下的照片",subtitle:"The Photograph We Never Took",
     panorama:"images/prague-dawn.webp",alt:"秋霧浮在伏爾塔瓦河上，查理大橋彼岸的布拉格城堡迎來第一道光。",
