@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+48);
+  assert.equal(recordingScripts.length, lessons.length+51);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,9 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      venice:["M","M2","M","M2","M"], cicchetti:["M","M2","M","M2","M"], squero:["M","M2","M","M2","M"],
+      soundrights:["W2","M2","M"], "soundrights-scope":["M","W2","M2","M"],
+      "soundrights-consent":["M","M2","W2","M"], "soundrights-terms":["M","W2","M2","M"],
       pilotorder:["W2","W","M"], "pilotorder-range":["M","W","W2","M"], "pilotorder-cost":["M","W2","W","M"], "pilotorder-time":["M","W2","W","M"],
       rainplan:["W2","W","M"], "rainplan-space":["M","W2","W","M"],
       "rainplan-fee":["M","W","W2","M"], "rainplan-sign":["M","W2","W","M"],
@@ -62,7 +65,7 @@ test("every conversation take matches its text, speaker order and accent", () =>
       mockroom:["M2","W","M","M2","W","M","M2","M","M2","M"],
     }[item.id] ?? [first,other,first,other,"M"];
     const guests = {W2:"en-US-JennyNeural", M2:"en-US-ChristopherNeural"};
-    if(["istanbul","lokum","mosaic","lanterns"].includes(item.id.split("-")[0]))guests.M="en-US-AriaNeural";
+    if(["istanbul","lokum","mosaic","lanterns","venice","cicchetti","squero","soundrights"].includes(item.id.split("-")[0]))guests.M="en-US-AriaNeural";
     assert.deepEqual(voices, roles.map(role=>guests[role] ??
       dialog.voices.find(v=>v.role===role).voice
     ));

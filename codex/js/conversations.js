@@ -175,6 +175,7 @@ export const cities = [
   { lesson:"istanbul",slug:"istanbul",locale:"en-US",name:"伊斯坦堡",en:"Istanbul",art:"life-istanbul",topics:["lokum","mosaic","lanterns"],preview:"一杯認錯人的紅茶，帶你走進香料市場、彩燈工坊與旅館。",alt:"伊斯坦堡渡輪上，戴著耳機的若晴望向 Emir。兩杯紅茶映著晨光，海鷗飛過遠處的圓頂。",intro:"靠窗的位置空著。桌上的兩杯茶，卻有一杯還沒有人碰。" },
   { lesson:"nola", slug:"new-orleans", locale:"en-US", name:"紐奧良", en:"New Orleans", art:"life-nola", topics:["beignets","linocut","rainplan"], preview:"從聖查爾斯大道的電車站到法國區的版畫攤，一把黃傘把兩個陌生人帶到同一張桌子前。", alt:"紐奧良的綠色電車進站，阿元護著畫筒，在 Del 的黃傘下躲雨。", intro:"電車鈴響了。有人把傘往你這邊挪了一半。" },
   { lesson:"cdmx", slug:"mexico-city", locale:"en-US", name:"墨西哥城", en:"Mexico City", art:"life-cdmx", topics:["fresco","dahlia","pilotorder"], preview:"早餐攤上的一朵紅花，把台灣選品人阿維帶到美術宮和手工藝市集。到了傍晚，他得替店裡談一筆小量試單。", alt:"墨西哥城美術宮的橘色圓頂前，阿維和設計師 Luz 在紫色花枝下吃早餐。", intro:"綠醬才剛上桌，Luz 就說，今天要找的其實是紅色。" },
+  { lesson:"venice", slug:"venice", locale:"en-US", name:"威尼斯", en:"Venice", art:"life-venice", topics:["cicchetti","squero","soundrights"], preview:"跟著林映秋的錄音機，聽一座城市從清晨醒來。", alt:"晨霧裡，戴著耳機的林映秋轉過頭，Matteo 看著她手裡的錄音機。遠處是大運河與安康聖母教堂。", intro:"清晨五點四十七分。你按下錄音鍵，想收下威尼斯最安靜的一分鐘。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1074,6 +1075,50 @@ lessons.push(
         ["And that’s a window to decide, not a shipping date.","那是留給你們決定的時間，不是出貨日。","W"],
       ],"hold the slot 是暫留時段。要分清保留期限、出貨時間和到貨日期。","告訴合夥人，出貨日還沒確認。","We have until noon to decide, but the ship date is still open."),
     ],"book the slot 可能讓人開始排產。尚未核准時先釐清條件，別說 Go ahead。","請對方先提供十二件的書面報價，不要先排產。","Could you send a written quote for twelve without booking the slot?"),
+);
+
+// Evelyn uses the learner slot (M). Matteo and Isabella have independent voices.
+const boatyard={M:"你 · Evelyn",M2:"Matteo · 木船修復師"};
+lessons.push(
+  {...localLesson("venice","travel","05:47 · Grand Canal","晚了十分鐘","你是來自台灣的聲音紀錄工作者林映秋（Evelyn）。離開廣播電台後，你帶著錄音機旅行。在大運河邊，木船修復師 Matteo 在你身旁停下腳步。",[
+    ["Would you mind stepping back a little?","可以麻煩你稍微退後一點嗎？","M"],
+    ["Oh, sorry. Are you recording the water?","喔，抱歉。你在錄水聲嗎？","M2"],
+    ["Actually, I’m trying to record the silence.","其實，我想錄下這裡的寂靜。","M"],
+    ["Then you’re about ten minutes too late.","那你大概晚了十分鐘。","M2"],
+  ],"Would you mind 後面接動名詞，適合請陌生人幫個小忙。Matteo 在開玩笑，整座城已經醒了。","你決定留下對方剛才的笑話，只供自己回聽。開口徵求同意。","Would you mind if I kept that last bit for my own listening?"),cast:boatyard},
+  {...localLesson("cicchetti","cafe","08:15 · Dorsoduro","先吃一口再告訴我","在小酒館的木吧檯旁，Matteo 推來一盤威尼斯小食 cicchetti。你指著一片抹了白色魚醬的烤麵包。",[
+    ["What’s that white spread on the bread?","麵包上白色的抹醬是什麼？","M"],
+    ["It’s whipped salt cod. Want to try some?","是打成泥的鹽漬鱈魚。想嚐嚐嗎？","M2"],
+    ["Only if you promise not to tell me how it’s made until afterwards.","可以，只要你答應等我吃完再說怎麼做的。","M"],
+    ["Deal. Listen to that crunch. Did you get it?","成交。聽聽那個喀嚓聲。你錄到了嗎？","M2"],
+  ],"這道抹醬叫 baccalà mantecato。Only if… 是「只有在這個條件下才行」，朋友間也能拿來開玩笑。","朋友想請你吃另一塊。你答應，但要他一起分。","Only if you split it with me."),cast:boatyard},
+  {...localLesson("squero","friends","14:30 · Squero","先聽，再下刀","在修船工坊裡，Matteo 讓你錄下木槌聲。牆上的老照片裡，他祖父也把耳朵湊近船身。兩下短的，一下長的。",[
+    ["How do you know which pieces to replace?","你怎麼知道哪些木頭該換了？","M"],
+    ["My grandfather used to say, “Listen before you cut.”","我祖父以前常說：「先聽，再下刀。」","M2"],
+    ["Could you tap that spot again? I think I hear the difference.","可以再敲一次那個地方嗎？我好像聽得出差別了。","M"],
+    ["There. That hollow sound. Now you know what I’m listening for.","就是那個空空的聲音。現在你知道我在留意什麼了。","M2"],
+  ],"listen to the boat 是聽船身的聲音。listen for a hollow sound 則是特別留意某種聲音。","你在剪輯錄音。想問 Matteo 還有哪些聲音值得留意。","What else should I listen for?"),cast:boatyard},
+  discussion("soundrights","18:20 · Hotel Terrace","那段聲音，誰能答應？","旅館創意總監 Isabella 剛聽完你們在露台上播放的木槌聲。Matteo 同意讓她試聽，雙方還沒談過廣告使用。現在由你回應。",
+    {...boatyard,W2:"Isabella · 創意總監"},[
+      ["We love the recording. Could we use it in our campaign?","我們很喜歡這段錄音。能用在我們的廣告裡嗎？","W2"],
+      ["I said you could listen to it. I didn’t know it was for an ad.","我說可以讓你們試聽。我不知道是要做廣告。","M2"],
+    ],[
+      reply("soundrights-scope","先問用途與期限",[
+        ["Before I agree, where would you run the ad, and for how long?","在我答應之前，能先說明廣告會在哪裡播、播多久嗎？","M"],
+        ["Our Italian website for three months. We might want social media later.","先在我們的義大利網站放三個月。之後也許會想用在社群媒體上。","W2"],
+        ["Could we discuss social media separately if that comes up?","如果之後要放社群，可以另外談嗎？","M2"],
+      ],"run the ad 是刊登或播放廣告。詢問投放範圍不代表同意網站或社群使用。","請對方寫下網站、地區和期限，留待審閱。","Could you put the website, territory and duration in writing for us to review?"),
+      reply("soundrights-consent","先聽工坊怎麼想",[
+        ["Matteo, what would you be comfortable sharing?","Matteo，你願意分享錄音裡的哪些部分？","M"],
+        ["Maybe the tapping. I’d like to keep the story about my grandfather private.","敲木頭的聲音也許可以。我想把祖父的故事留給自己。","M2"],
+        ["Understood. Could we hear a version without any voices?","明白。能讓我們聽聽沒有任何人聲的版本嗎？","W2"],
+      ],"be comfortable with 是問對方能接受的範圍。Matteo 只說也許，連敲擊聲都還沒獲准使用。","你願意準備一份試聽版，但還沒同意發布。","I can prepare a preview, but please don’t publish it."),
+      reply("soundrights-terms","釐清費用、剪輯與署名",[
+        ["What fee did you have in mind, and who would approve the final edit?","你們預計付多少費用？最後剪輯由誰核准？","M"],
+        ["I’ll need to check the budget. We can send you a cut before it goes live.","預算得再確認。上線前可以給你們看一版。","W2"],
+        ["I’d like a say in the edit, and I’d like the workshop credited.","我希望能參與剪輯決定，也希望工坊能被署名。","M2"],
+      ],"看過剪輯和有權核准剪輯是兩件事。a say in the edit 表示希望對剪輯有發言權。","請對方把費用、署名和最終核准方式寫進提案。","Please include the fee, the credit and the approval process in your proposal."),
+    ],"試聽、剪輯與公開使用要分開談。先說自己能做的下一步，再講清楚還不能答應什麼。","請對方寄來使用計畫。你會和 Matteo 討論，但現在不核准使用。","Please send us the plan. We’ll review it together, but we haven’t approved any use yet."),
 );
 
 export function cityOf(id) {

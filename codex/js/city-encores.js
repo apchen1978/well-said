@@ -402,6 +402,21 @@ export const encores = {
   "lanterns-color":[pair("W2/M","還沒收到書面回覆","She liked the darker blue. Is that enough?","她喜歡深一點的藍。這樣夠了嗎？","Let’s wait for her to confirm the range in writing.","等她書面確認範圍吧。")],
   "lanterns-six":[pair("M2/M","剩下的燈","Can we put a date on the other eighteen?","另外十八盞可以訂日期嗎？","Not yet. We need the inspection results first.","還不行，要先有檢查結果。")],
   "lanterns-time":[pair("M2/M","一句話重申","What exactly are we promising by noon?","我們答應中午前給什麼？","An update on inspection and transport. The delivery date is still open.","檢查和運輸的進度。到貨日還沒定。")],
+  venice:[
+    pair("M/M2","留作私人回憶","May I keep your voice on the recording?","我可以把你說話的聲音留下來嗎？","For your own collection, sure.","留在你自己的收藏裡，當然可以。"),
+    pair("M/M2","城市的鬧鐘","What did I miss ten minutes ago?","十分鐘前我錯過了什麼？","The first delivery boat. That’s my alarm clock.","第一艘送貨船。那就是我的鬧鐘。"),
+  ],
+  cicchetti:[
+    pair("M/M2","再來一片","I missed the crunch. One more for the microphone?","我漏掉了喀嚓聲。為了麥克風，再來一片？","Funny how that keeps happening.","好巧，怎麼老是漏掉呢？"),
+    pair("M/M2","問做法","All right, how do you make it so light?","好啦，怎麼把魚醬做得這麼輕盈？","They whip in the oil a little at a time.","他們把油一點一點地打進去。"),
+  ],
+  squero:[
+    pair("M/M2","分辨兩處","Could you tap the other side for comparison?","可以也敲敲另一邊，讓我比較嗎？","Hear how much sharper that one sounds?","有沒有聽出這邊清脆多了？"),
+    pair("M/M2","牆上的照片","Is that your grandfather in the photo?","照片裡是你祖父嗎？","Yes. That’s his mallet in my hand.","對，我手上這把木槌就是他的。"),
+  ],
+  "soundrights-scope":[pair("W2/M","擴大範圍","What if we want to run it worldwide?","如果我們想在全球播放呢？","Please send a separate proposal for that.","這部分請另外提案。")],
+  "soundrights-consent":[pair("M2/M","保留私事","Can we leave my voice out entirely?","能不能完全不放我的聲音？","Of course. I’ll leave it out of the preview.","當然，試聽版裡我會拿掉你的人聲。")],
+  "soundrights-terms":[pair("W2/M","剪輯確認","Would a preview link be enough?","給你們試看片連結就可以嗎？","We’d also need to agree on who signs off.","還要談妥誰來做最後核准。")],
   cdmx:[
     pair("M/W","想加點酸味","Could I get a wedge of lime, too?","可以再給我一角萊姆嗎？","Here you go. Try it with the green sauce.","給你。試試配綠醬。"),
     pair("M/W","辣度不對勁","Did you switch the bowls?","你把兩碗醬的位置對調了嗎？","No, but I did warn you about the green one!","沒有，但我提醒過你綠醬很辣！"),

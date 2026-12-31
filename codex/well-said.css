@@ -1095,3 +1095,5 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
 #app.home-focus .day-rail .home-extra {display:none}
 #app .day-page:not([hidden]) ~ .buyer-call-link {border:1px solid var(--ws-edge);border-radius:14px;margin-top:12px}
 #app .day-page:not([hidden]) ~ #business-path {margin-top:18px}
+#app [data-page="explore"] .day-cover img {object-position:center 28%}
+.ct .ct-art img[src*="life-venice"] {object-position:center 14%}
