@@ -2,10 +2,11 @@
 // practice controls, so there is only one recorder, progress state and settings UI.
 import { cities, cityHash, cityOf, cityLessons } from "./conversations.js";
 import { progress, nextLesson, recentCityVoice, dueVoiceLines } from "./conversation-progress.js";
-import { cityName, cityRecord, openGuide, stamp } from "./city-guide.js";
-import { loadDaily, minutesOn, shownMinutes, weekDays } from "./course-goal.js";
+import { journeyModel, journeyHtml, bindJourney } from "./journey.js";
+import { cityName, cityRecord, openGuide } from "./city-guide.js";
+import { loadDaily, minutesOn, shownMinutes } from "./course-goal.js";
 import { loadProgress } from "./course.js";
-import { savedKeys } from "./course-srs.js";
+import { savedKeys, loadSrs } from "./course-srs.js";
 import { todayText, voiceDay, lastRead } from "./voice-day.js";
 
 const tabs = [
@@ -80,17 +81,12 @@ function explore(state) {
     return '<a href="conversation.html'+cityHash(c)+'"><img src="images/'+c.art+'-480.webp" loading="lazy" width="480" height="320" alt=""><div><strong>'+c.name+'</strong><i lang="en">'+cityName(c)+'</i><small>'+(r.earned?"已集章":r.count+" / 4 課")+'</small></div></a>';
   }).join("")+'</div>';
 }
-function me(state) {
-  const days=weekDays(loadDaily()).filter(d=>d.minutes>0).length;
-  const voice=voiceDay();
-  const spoken=[voice.done.length?"錄了 "+voice.done.length+" 段":"",lastRead()?"完成跟讀":""].filter(Boolean).join("、");
-  const earned=cities.filter(c=>cityRecord(c,state).earned);
+function me(model) {
   const saved=(id,label)=>{
     const n=savedKeys(id).length;
     return '<a href="#learn/'+id+(n?'/saved':'')+'">'+label+'<small>'+(n?n+" 項":"去選課")+' →</small></a>';
   };
-  return cover("MY WELL SAID","我的學習手帳",spoken?"今天已開口 · "+spoken+"。完整課程另外累計。":days||earned.length?"近七天練了 "+days+" 天，已收集 "+earned.length+" 枚城市章。":"挑一座想去的城市。練完四段對話，收下第一枚城市章。","home-library",passportButton())+
-    (earned.length?'<div class="day-stamps">'+earned.slice(-5).map(c=>'<a href="conversation.html'+cityHash(c)+'" aria-label="'+c.name+'">'+stamp(c)+'</a>').join("")+'</div>':"")+
+  return journeyHtml(model)+
     '<div class="day-goals"></div><div class="day-heading"><h2>我的收藏</h2></div><div class="day-links">'+
     saved("vocab","單字本")+saved("phrase","片語本")+
     '<button data-action="mk-saved">會議常用句庫　→</button><a href="conversation.html#review">再練會話　→</a></div>'+
@@ -117,7 +113,7 @@ export function mountDaybook(app, badge) {
   const strip=document.createElement("div");
   strip.className="day-today";
   app.querySelector(".learning-paths").before(strip);
-  let callsOpen=false, journalOpen=false;
+  let callsOpen=false, journalOpen=false, releaseJourney;
   // Keep the original nodes and handlers. Only Today has a compact view.
   const more=document.createElement("button");
   more.type="button";
@@ -150,6 +146,8 @@ export function mountDaybook(app, badge) {
   nav.refreshSummary=refreshSummary;
 
   function select(id,restore=false) {
+    releaseJourney?.();
+    releaseJourney=null;
     if(active==="today"){callsOpen=!calls.hidden;journalOpen=journal?.open}
     if(active==="me" && journal){copy.append(journal);journal.open=journalOpen}
     const state=progress();
@@ -178,8 +176,10 @@ export function mountDaybook(app, badge) {
     } else if(id==="work")page.innerHTML=cover("BUSINESS STUDIO","今天，輪到你回覆","先聽買家怎麼問，練習釐清條件，再決定怎麼回。","home-negotiation",
       '<a href="negotiation.html">進入談判室　→</a>');
     else {
-      page.innerHTML=me(state);
-      if(journal){journal.open=true;page.querySelector(".day-goals").append(journal)}
+      const model=journeyModel(state,loadDaily(),voiceDay(),lastRead(),new Date(),loadSrs());
+      page.innerHTML=me(model);
+      releaseJourney=bindJourney(page,model);
+      if(journal){journal.open=false;page.querySelector(".day-goals").append(journal)}
     }
     if(restore)window.scrollTo({top:offsets.get(id)||0,behavior:"instant"});
   }

@@ -1,3 +1,4 @@
+import {newAwards} from "./journey.js";
 import {streetStudy,chooseFrame,framePhoto,praguePostcard,frameCue,ending,letterAction,pauseLetter} from "./prague.js";
 import { cityTapeButton, openCityTape } from "./city-tape.js";
 import {rugStudy, switchLight, lightStudies, marrakechPostcard, dawnCue} from "./marrakech.js";
@@ -586,7 +587,8 @@ function dueTomorrow(id) {
 function finish() {
   stop();
   dropTake();
-  const {state,saved}=completeConversation(item.id);
+  const {state,saved,first}=completeConversation(item.id);
+  const awards=saved && first && cityOf(item.id)?newAwards(state,item.id):[];
   if(started)active+=Date.now()-started;
   started=null;
   if(saved){
@@ -607,6 +609,7 @@ function finish() {
   root.innerHTML=`${cityBack(city)}<section class="celebrate">
     ${collected ? `<div class="stamp-award">${stamp(city)}${guideButton("passport",city.name+"已集章 · 看護照")}</div>` : preview ? "" : city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
     <b>${!saved?"這次的進度無法儲存":city?city.name+" · 已完成 "+record.count+" / "+record.total+" 站":"已完成 "+state.done.length+" / "+lessons.length+" 課"}</b>
+    ${awards.length?`<a class="j-earned" href="./#me">新徽章　·　${awards.map(a=>a.title).join("、")}　看手帳 →</a>`:""}
     <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
     <p class="take-home-line" lang="en">${item.example}</p><p class="note">先跟著說一次，再把這句換成自己的說法。</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
     ${preview?`<section class="next-print" aria-label="下一站預告">
