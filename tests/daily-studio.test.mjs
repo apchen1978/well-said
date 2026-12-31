@@ -62,3 +62,18 @@ test("voice postcard envelopes retain peaks from both polarities and silence",()
   assert.deepEqual([...tapePeaks(Float32Array.of(0,.5,-.75,0,0,0),3)],[.5,.75,0]);
   assert.equal(tapePeaks(new Float32Array(1200)).every(n=>n===0),true);
 });
+
+test("the new day uses unfinished city progress, then the next uncompleted scene",()=>{
+  const data=new Map();
+  globalThis.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  try{
+    const pick=(day,state)=>dailyLine(state,voiceDay(day),day).lesson.id;
+    const first=new Date(2027,0,1), second=new Date(2027,0,2), third=new Date(2027,0,3);
+    assert.equal(pick(first,{}),"taipei");
+    assert.equal(pick(second,{current:"prague",done:[]}),"prague");
+    assert.equal(pick(third,{last:"prague",done:["prague"]}),"twocoffees");
+    remindVoice("marrakech",second);
+    assert.equal(pick(third,{current:"prague",done:[]}),"marrakech");
+    assert.equal(data.has("wellsaid.conversations.v1"),false);
+  }finally{delete globalThis.localStorage}
+});

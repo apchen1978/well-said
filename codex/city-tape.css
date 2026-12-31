@@ -194,3 +194,14 @@ dialog.ct.ct-quick .ct-status {color:var(--sea);line-height:1.5}
   .ct .ct-practice button {font-size:.875rem}
   .ct .ct-player {padding-inline:10px}
 }
+
+.ct.ct-quick .ct-skill {margin:8px 0;padding:10px 14px;border-left:3px solid #c58a36;background:#f6eddb;border-radius:0 12px 12px 0;color:#15374b;font-size:.96rem;line-height:1.55}
+.ct.ct-quick .ct-skill b {color:#8c4926}
+.ct.ct-quick .ct-skill p[lang=en] {font:italic 600 1.25rem/1.35 var(--book);margin:4px 0;color:#15374b}
+.ct.ct-quick .ct-skill small {font-size:.94rem}
+.ct.ct-quick .ct-controls [data-ct=read].ct-main-button {background:#0c605b;color:#fff;min-height:50px}
+
+.ct .ct-next-choice {min-width:0;border:0;border-top:1px solid var(--rule);padding:4px 0;margin:12px 0}
+.ct .ct-next-choice label {display:inline-flex;align-items:center;min-height:44px;gap:5px;margin-right:9px}
+.ct .ct-next-choice input {accent-color:var(--sea);width:18px;height:18px}
+.ct .ct-next-choice .ct-hint {line-height:1.6;color:var(--ink-life)}

@@ -152,7 +152,7 @@ export function refreshPlan(root, recent, opened, now = Date.now()) {
   const readId = lastRead(yesterday);
   const plan = returnPlan({
     progress, srs:loadSrs(), conversation:conversations(), daily:loadDaily(),
-    previousVoice:voiceDay(yesterday), read:talks.find(l=>l.id===readId),
+    voice:voiceDay(new Date(now)), previousVoice:voiceDay(yesterday), read:talks.find(l=>l.id===readId),
     recent, opened, groups:readingGroups, now
   });
   const html = planHtml(plan);

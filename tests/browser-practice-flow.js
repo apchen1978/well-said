@@ -9,6 +9,10 @@ export default async function practiceFlow(page,base,width,snapshot=async()=>{})
   const height=()=>page.evaluate(()=>document.documentElement.scrollHeight);
   const open=async(selector)=>{
     await at(selector).first().waitFor({state:"attached"});
+    if(await at(selector).first().evaluate(el=>!!el.closest(".today-folded"))){
+      await page.getByRole("button",{name:/更多練習/}).click();
+      check(await at(".today-more").getAttribute("aria-expanded")==="true","more exercises did not open");
+    }
     await at(selector).first().evaluate(el=>{for(let a=el;a;a=a.parentElement)if(a.tagName==="DETAILS")a.open=true;});
     await at(selector).first().click();
   };

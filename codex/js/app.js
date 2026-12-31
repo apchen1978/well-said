@@ -1132,6 +1132,7 @@ function updateReturnPlan() {
 }
 function refreshReturnDay() {
   if (!app.querySelector("#return-slot")) return;
+  app.querySelector(".cover-page")?.dispatchEvent(new Event("practice-refresh"));
   updateReturnPlan();
   app.querySelector(".day-tabs")?.refreshSummary?.();
   const shelf = app.querySelector("#nav-course .cx-today");
@@ -1142,6 +1143,7 @@ function refreshReturnDay() {
     if (current && current.innerHTML !== shelf.innerHTML) shelf.replaceWith(current);
   }
 }
+app.addEventListener("practice-changed",refreshReturnDay);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshReturnDay(); });
 window.addEventListener("storage", e => {
   if (!e.key || e.key.startsWith("wellsaid.") || e.key === PROGRESS_KEY) refreshReturnDay();
@@ -3171,6 +3173,7 @@ app.addEventListener("click", async (e) => {
       if (location.hash) history.pushState(null, "", location.pathname + location.search);
       renderHome();
       const el = d.action === "ws-up" && document.getElementById(d.target);
+      if(el && el.closest(".today-extra"))app.querySelector(".day-tabs")?.expandToday?.();
       if (el) {
         for (let fold = el.closest("details"); fold; fold = fold.parentElement?.closest?.("details")) { if (!fold.open) { fold.open = true; wakeImages(fold); } }
         focusItem(el);
@@ -3424,6 +3427,7 @@ app.addEventListener("click", async (e) => {
     }
     case "home-jump": {
       const el = document.getElementById(d.target);
+      if(el && el.closest(".today-extra"))app.querySelector(".day-tabs")?.expandToday?.();
       // Open the target and every fold around it (the TOEIC area has folds inside a fold).
       for (let fold = el?.closest?.("details"); fold; fold = fold.parentElement?.closest?.("details")) {
         if (!fold.open) { fold.open = true; wakeImages(fold); }
