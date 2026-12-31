@@ -1,10 +1,11 @@
 // 有網路時，程式殼與題庫走網路優先，題庫更新會生效。
 // 安裝只預先快取程式殼與資料。圖片與音檔在第一次成功載入後改為 cache-first，
 // 已看過的圖、已聽過的音檔可離線再使用。手機音檔的 Range 要求會從完整快取切出 206。
-const CACHE = "toeic950-codex-v288";
+const CACHE = "toeic950-codex-v289";
 // 音檔放在獨立快取：網站更新（版本號變動）不會清掉已下載的離線音檔。
 const MEDIA_CACHE = "toeic950-audio-offline";
 const SHELL = [
+  "js/pathways.js", "js/learning-prefs.js", "pathways.css",
   "js/reunion.js", "js/journey-months.js", "js/journey-postcards.js",
   "voice-diary.html", "voice-diary.css", "js/diary-store.js", "js/diary-keep.js", "js/voice-diary.js", "js/diary-backup.js",
   "triangle.html","triangle.css","js/triangle.js","js/two-tables.js","js/triangle-model.js","js/back-to-table.js","js/counter-room.js","js/counter-wire.js",

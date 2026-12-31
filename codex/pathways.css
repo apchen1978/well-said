@@ -1,0 +1,162 @@
+/* Pathways · use the same notebook palette as My English Journey. */
+html[data-text-size=large] {font-size:112.5%}
+html[data-text-size=xl] {font-size:125%}
+#app .pw-entry {margin:10px 0 14px}
+#app :is(.pw-entry,.pw) a,#app .pw-settings-link {text-decoration:none}
+#app .pw-invite,#app .pw-settings-link,#app .pw-edit,#app .pw-next {
+  display:flex;align-items:center;justify-content:space-between;gap:6px 12px;min-height:48px;
+  padding:10px 14px;border-radius:13px;background:var(--ws-tint);color:var(--ws-brass);font-weight:650;
+  border:1px solid color-mix(in srgb,var(--ws-gold) 35%,transparent);font-size:.96rem;line-height:1.45;
+  flex-wrap:wrap;text-align:left
+}
+#app .pw-invite small {color:inherit;font-size:.88rem;font-weight:500}
+#app .pw-settings-link {justify-content:center;margin:0 0 14px}
+#app .pw-shortcut {border-radius:14px;background:var(--ws-wash);padding:0 14px}
+#app .pw-shortcut a {border:0;padding-inline:0;background:none;border-radius:0;color:var(--ws-accent);font-size:.93rem}
+#app .pw-shortcut .pw-next {border-top:1px solid var(--ws-edge);color:var(--ws-ink)}
+#app .pw {color:var(--ws-ink);font:1rem/1.6 var(--ws-ui);text-align:left;padding-bottom:20px;overflow-wrap:anywhere}
+#app .pw * {box-sizing:border-box;min-width:0}
+#app .pw :is(button,a,summary) {display:flex;align-items:center;justify-content:center;background:none;
+  color:var(--ws-accent);border:1px solid var(--ws-edge);font:650 1rem/1.4 var(--ws-ui);letter-spacing:0;
+  box-shadow:none;padding:10px 14px;margin:0;min-height:46px;white-space:normal;border-radius:12px;cursor:pointer;text-align:center}
+#app .pw [hidden] {display:none!important}
+#app .pw :is(button,a,summary):focus-visible,#app :is(.pw-settings-link,.pw-entry a):focus-visible {outline:3px solid var(--ws-focus);outline-offset:3px}
+#app .pw :is(button,a):active {transform:translateY(1px)}
+#app .pw h1 {font:700 clamp(1.6rem,4vw,2.25rem)/1.34 var(--ws-book);color:var(--ws-ink);text-wrap:balance;margin:16px 0 5px}
+#app .pw h2 {font:700 1.45rem/1.35 var(--ws-book);color:inherit;margin:5px 0}
+#app .pw p {font-size:1rem;line-height:1.6;color:var(--ws-muted);margin:6px 0 14px}
+#app .pw small {font:650 .8rem/1.5 var(--ws-ui);letter-spacing:.11em;color:var(--ws-brass)}
+#app .pw-top,#app .pw-save,#app .pw-list>div {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app .pw .pw-top button {padding:0;border:0}
+#app .pw-layout,#app .pw-settings-grid {display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:start}
+#app .pw fieldset {border:0;min-inline-size:0;margin:14px 0 0;padding:0}
+#app .pw legend {font-size:1.08rem;color:var(--ws-ink);font-weight:700;margin-bottom:9px;padding:0}
+#app .pw-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#app .pw .pw-grid button {display:block;text-align:left;background:var(--ws-panel);overflow:hidden;position:relative;padding:0;border-color:var(--ws-rule)}
+#app .pw-grid img {display:block;width:100%;height:94px;object-fit:cover;object-position:50% 32%}
+#app .pw-grid span {display:block;padding:9px 12px 11px}
+#app .pw-grid i {display:block;font:italic .96rem/1.35 var(--ws-book);margin-top:2px;color:var(--ws-muted)}
+#app .pw .pw-grid [aria-pressed=true] {color:#fff6e2;background:#16394b;border-color:#16394b;box-shadow:0 0 0 2px #be975b}
+#app .pw-grid [aria-pressed=true] i {color:#ffdc9e}
+#app .pw-grid [aria-pressed=true]:after {content:"✓";position:absolute;top:6px;right:6px;display:grid;place-items:center;background:#ffdc9e;color:#14344b;border-radius:50%;width:26px;height:26px}
+#app .pw .pw-more {background:none;margin:4px 0 12px;padding:0;border:0}
+#app .pw .pw-more summary {justify-content:flex-start;gap:10px;border:0;font-size:.96rem;padding:6px 0}
+#app .pw-more summary:before {content:"＋"}
+#app .pw-more[open] summary:before {content:"−"}
+#app .pw-opts,#app .pw-presets {display:flex;gap:7px;flex-wrap:wrap}
+#app .pw-opts button,#app .pw-presets button {flex:1 0 auto;padding:10px 11px;background:var(--ws-panel);font-size:.96rem}
+#app .pw-more .pw-opts button {flex-basis:30%}
+#app .pw-opts [aria-pressed=true],#app .pw-presets [aria-pressed=true] {background:var(--ws-accent);color:var(--ws-on-accent);border-color:var(--ws-accent)}
+#app .pw .pw-foot {font-size:.92rem;margin:11px 0 16px;line-height:1.7}
+#app .pw-picks {border-radius:19px;border:1px solid var(--ws-rule);overflow:hidden;background:var(--ws-panel);margin-top:14px}
+#app .pw-ticket {background:#15374b;color:#fffaf0;scroll-margin:15px}
+#app .pw-illustration {position:relative;height:175px;overflow:hidden}
+#app .pw-illustration img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%}
+#app .pw-illustration span {position:absolute;inset:auto 0 0;padding:38px 18px 12px;background:linear-gradient(transparent,#0e293dde);color:#fff4d7;font:italic bold 1.85rem var(--ws-book)}
+#app .pw-intent {padding:15px 18px 4px}
+#app .pw-intent small {color:#ffda9b}
+#app .pw-intent p {color:#dceeea}
+#app .pw-intent button,#app .pw .pw-sample button {background:#ffda98;color:#143449;border:0;width:100%;padding-block:13px}
+#app .pw-intent a {border:none;color:#ffebcc;font-size:.92rem}
+#app .pw-intent :is(button,a):focus-visible {outline-color:#ffdf9f;outline-offset:-3px}
+#app .pw-list {padding:14px 17px 6px}
+#app .pw-list>div {padding-bottom:8px}
+#app .pw-list a {display:grid;grid-template-columns:26px 1fr 18px;gap:10px;justify-content:space-between;border:0;border-top:1px solid var(--ws-rule);border-radius:0;text-align:left;color:var(--ws-ink);padding:10px 3px;font-size:.98rem}
+#app .pw-list a span:first-child {color:var(--ws-brass);font:italic 1rem var(--ws-book)}
+#app .pw-list a small {display:block;font-weight:500;letter-spacing:0;color:var(--ws-muted);font-size:.86rem}
+#app .pw-list .pw-current {color:var(--ws-accent);background:var(--ws-wash)}
+#app .pw-side>* {width:calc(100% - 32px);margin:0 16px 16px}
+#app .pw-settings {padding:22px;background:var(--ws-panel);border:1px solid var(--ws-rule);border-radius:18px;margin-top:24px}
+#app .pw-settings-grid {margin-top:18px}
+#app .pw-sample {background:#15374b;color:#fdf7e9;padding:17px 20px;border-radius:14px;margin-top:15px}
+#app .pw-sample small {color:#ffdc9a}
+#app .pw .pw-sample p[lang=en] {color:inherit;font:italic 1.48em/1.36 var(--ws-book);margin:6px 0}
+#app .pw[data-size=large] .pw-sample {font-size:18px}
+#app .pw[data-size=xl] .pw-sample {font-size:20px}
+#app .pw .pw-sample summary {color:#ffe1aa;border:none;justify-content:start;padding:0}
+#app .pw-zh {margin-bottom:14px}
+#app .pw-zh details {color:inherit;background:none;padding:0;border:none}
+#app .pw .pw-save {margin:18px auto 0;max-width:610px}
+#app .pw-save button {flex:1}
+#app .pw-save [data-save] {background:var(--ws-accent);color:var(--ws-on-accent);flex:2}
+#app .pw-message {color:var(--ws-brass);text-align:center}
+:is(.ct, .conversations, #app) details.pw-translation {padding:0;margin:2px 0;border:0;background:none;color:inherit}
+:is(.ct, .conversations, #app) .pw-translation summary {font:600 .94rem/1.5 system-ui;cursor:pointer;min-height:44px;padding:10px 0;color:var(--sea,#07605b)}
+@media(hover:hover){
+  #app .pw button[aria-pressed=false]:hover,#app .pw-list a:hover {border-color:var(--ws-accent);background:var(--ws-wash)}
+}
+@media(max-width:760px){
+  #app .pw-layout,#app .pw-settings-grid {grid-template-columns:minmax(0,1fr);gap:0}
+  #app .pw-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #app .pw .pw-grid button {display:flex;justify-content:start;align-items:stretch}
+  #app .pw-grid img {width:34%;height:auto;min-height:78px;position:absolute;left:0;top:0;bottom:0;object-fit:cover;height:100%}
+  #app .pw-grid span {padding:10px 5px 10px 8px;margin-left:34%;flex:1;align-self:center}
+  #app .pw-grid i {font-size:.87rem}
+  #app .pw-grid [aria-pressed=true]:after {left:5px;right:auto;top:5px}
+  #app .pw .pw-top small {font-size:.72rem}
+  #app .pw-opts button,#app .pw-presets button {padding:10px 6px;font-size:.92rem}
+  #app .pw .pw-foot {margin:8px 0}
+  #app .pw fieldset {margin-top:9px}
+  #app .pw-settings {padding:16px 12px}
+  #app .pw-invite {gap:3px;font-size:.92rem;padding:10px 12px}
+  #app .pw-invite small {font-size:.84rem}
+  #app .pw-illustration {height:148px}
+}
+@media(max-width:370px){
+  #app .pw-grid i {display:none}
+  #app .pw-grid img {min-height:64px}
+  #app .pw-grid span {font-size:.92rem}
+  #app .pw .pw-grid button {min-height:70px}
+}
+
+#app .journey a.pw-settings-link {margin:6px 0 14px;background:var(--ws-wash);color:var(--ws-accent);font-size:.94rem;font-weight:650}
+#app .pw .pw-top button {white-space:nowrap;padding-inline:6px}
+#app .pw .pw-illustration img[src*="prague"] {object-position:center 19%}
+#app .pw-entry {scroll-margin-block:96px}
+#app .pw-settings h2:focus {outline:none}
+#app .pw-grid button[data-value="exam"] img {object-position:center 22%}
+#app .pw-grid button[data-value="travel"] img {object-position:32% 20%}
+#app .cover-page [hidden].daily-task {display:none!important}
+@media(max-width:640px){
+  html:is([data-text-size=large],[data-text-size=xl]) #app .home-header .cover-page .postcard-art {height:clamp(85px,13svh,144px);aspect-ratio:auto}
+  html:is([data-text-size=large],[data-text-size=xl]) .portfolio-bar :is(a,button) {font-size:.8rem}
+  html[data-text-size=xl] #app .pw .pw-grid button {min-height:90px}
+  html[data-text-size=xl] #app .pw-grid i {display:none}
+  html[data-text-size=xl] #app .j-picture {height:122px}
+  html[data-text-size=xl] #app .day-tabs a {font-size:.78rem}
+  html[data-text-size=xl] #app .pw .pw-opts button {flex-basis:40%}
+  html[data-text-size=xl] #app .pw .pw-presets button {flex-basis:40%}
+  html[data-text-size=xl] #app .pw .pw-opts button:last-child:nth-child(odd){flex-basis:100%}
+  #app .pw-invite small {letter-spacing:0}
+}
+@media(max-width:640px) and (max-height:690px){
+  html:is([data-text-size=large],[data-text-size=xl]) #app .home-header .cover-page .postcard-art {height:62px}
+  html:is([data-text-size=large],[data-text-size=xl]) .portfolio-bar :is(a,button){font-size:14px}
+  html:is([data-text-size=large],[data-text-size=xl]) #app .day-tabs a {font-size:14px}
+  html[data-text-size=xl] #app .j-picture {height:84px}
+  html[data-text-size=xl] #app .j-date {display:none}
+}
+
+@media(max-width:760px){
+  html:is([data-text-size=large],[data-text-size=xl]) #app .home-header .cover-copy .studio-brand .brand-gold {font-size:min(12vw,56px)}
+  html:is([data-text-size=large],[data-text-size=xl]) #app .studio-brand .start-tag {font-size:16px}
+  html:is([data-text-size=large],[data-text-size=xl]) #app .home-header .cover-copy .studio-brand .brand-sub-zh {font-size:1rem}
+  #app .pw .pw-grid img {min-height:0}
+  #app .pw .pw-grid button {min-height:76px}
+  #app .pw .pw-grid i {text-wrap:balance}
+  #app .pw .pw-top button {font-size:1rem}
+}
+@media(max-width:370px) and (max-height:690px){
+  html:is([data-text-size=large],[data-text-size=xl]) #app .home-header .cover-copy .studio-brand .brand-gold {font-size:31px}
+  html:is([data-text-size=large],[data-text-size=xl]) #app .home-header .cover-page .postcard-art {height:50px}
+  html:is([data-text-size=large],[data-text-size=xl]) .portfolio-bar a.portfolio-back {font-size:13px}
+}
+
+#app .pw .pw-jump {display:none}
+@media(min-width:761px){
+  html:is([data-text-size=large],[data-text-size=xl]) #app .home-header .studio-brand .start-tag {position:static;padding:6px 0;margin-top:2px}
+  html:is([data-text-size=large],[data-text-size=xl]) #app .home-header .studio-brand .brand-gold {font-size:min(7.55vw,90px)}
+}
+@media(max-width:760px){
+  #app .pw .pw-jump {display:block;width:100%;background:var(--ws-wash);color:var(--ws-accent);text-align:left;padding:9px 12px}
+}

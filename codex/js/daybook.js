@@ -1,3 +1,5 @@
+import {mountPathways,routeLink} from "./pathways.js";
+import {goalHtml} from "./course-goal.js";
 import {library} from "./diary-store.js";
 import {travelMonths} from "./journey-months.js";
 import {reunionPlan,monthOf} from "./reunion.js";
@@ -25,6 +27,7 @@ export function tabBar() {
     '<a href="#'+id+'" data-space="'+id+'" aria-label="'+zh+' '+en+'"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg></span>'+zh+'</a>').join("")+'</nav>';
 }
 export function spaceId() {
+  if(location.hash==="#paths")return "paths";
   if(location.hash==="#business-path")return "work";
   const hash=location.hash.split("/");
   const name=hash[0]==="#tool"?hash[1]:hash[0].slice(1);
@@ -101,6 +104,7 @@ function me(model) {
 }
 
 const included = {
+  paths:".no-path-content",
   explore:".life-shelf,#nav-course,#daily-path,.practice-pair,#toolkit-fold",
   speak:".home-speaking,.buyer-call-link",
   work:"#business-path,.work-lessons,.buyer-call-link",
@@ -110,6 +114,22 @@ export function mountDaybook(app, badge) {
   const nav=app.querySelector(".day-tabs");
   if(!nav)return;
   let active="today";
+  const routeEntry=document.createElement("div");
+  routeEntry.className="pw-entry";
+  routeEntry.innerHTML=routeLink();
+  app.querySelector(".voice-journal").before(routeEntry);
+  const settings='<a class="pw-settings-link" href="#paths">學習路線與偏好　→</a>';
+  function leavePaths(dest){
+    const target=dest==="exam"?"today":dest||history.state?.pathFrom||"today";
+    history.replaceState(null,"","#"+target);
+    select(target,!dest);
+    if(dest==="exam")app.querySelector('.day-rail [data-target="toeic"]').click();
+    else {
+      if(dest)routeEntry.scrollIntoView({block:"center",behavior:"instant"});
+      const el=app.querySelector(target==="today"?".pw-entry a":".pw-settings-link");
+      el?.focus({preventScroll:true});
+    }
+  }
   const page=document.createElement("div");
   page.className="day-page";
   app.prepend(page);
@@ -213,12 +233,16 @@ export function mountDaybook(app, badge) {
     });
     page.hidden=id==="today";
     page.dataset.page=id;
-    if(id==="today"){
+    if(id==="paths"){
+      releaseJourney=mountPathways(page,leavePaths);
+      page.querySelector("h1").focus({preventScroll:true});
+    }else if(id==="today"){
       page.replaceChildren();
+      routeEntry.innerHTML=routeLink();
       refreshSummary();
       refreshLetters();
       if(done>=3 && !strip.querySelector(".day-install"))strip.insertAdjacentHTML("beforeend",installInfo());
-    } else if(id==="explore")page.innerHTML=explore(state);
+    } else if(id==="explore")page.innerHTML=settings+explore(state);
     else if(id==="speak"){
       page.innerHTML=cover("VOICE STUDIO　 /　 MINI TAPE","先聽，再接一句","跟著今天的城市對話開口。錄音由你決定，回聽後可以再試一次。","home-studio",
         '<button data-say-today>聽今天這一句　▶</button>')+
@@ -228,12 +252,29 @@ export function mountDaybook(app, badge) {
     else {
       const model=journeyModel(state,loadDaily(),voiceDay(),lastRead(),new Date(),loadSrs());
       page.innerHTML=me(model);
+      page.querySelector(".j-mast").after(document.createRange().createContextualFragment(settings));
       releaseJourney=bindJourney(page,model);
       refreshLetters(model);
       if(journal){journal.open=false;page.querySelector(".day-goals").append(journal)}
     }
     if(restore)window.scrollTo({top:offsets.get(id)||0,behavior:"instant"});
   }
+  page.addEventListener("pathways-changed",()=>{
+    const old=journal?.querySelector("[data-goal]");
+    if(old)old.outerHTML=goalHtml();
+    app.querySelector(".cover-page")?.dispatchEvent(new Event("pw-refresh"));
+  });
+  function choosePaths(e){
+    const a=e.target.closest('a[href="#paths"]');
+    if(!a||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();
+    offsets.set(active,window.scrollY);
+    history.pushState({pathFrom:active},"","#paths");
+    select("paths");
+    window.scrollTo(0,0);
+  }
+  page.addEventListener("click",choosePaths);
+  routeEntry.addEventListener("click",choosePaths);
   nav.onclick=e=>{
     const a=e.target.closest("[data-space]");
     if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;

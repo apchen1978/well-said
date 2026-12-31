@@ -29,7 +29,7 @@ const ALLOWED = [
   /^\/(?:ai|deal)-guide\.css$/,
   /^\/(?:voice-diary|negotiation|negotiation-tape|conversation|call|mia|triangle)\.(?:html|css)$/,
   /^\/buyer-call\.html$/,
-  /^\/(?:city|city-tape|buttons|course|journey|well-said|london|alternatives)\.css$/,
+  /^\/(?:city|city-tape|buttons|course|journey|pathways|well-said|london|alternatives)\.css$/,
   /^\/audio\/(?:conversations-v1|buyer-calls-v1)\/[a-z0-9-]+\.mp3$/,
   /^\/audio\/conversations-v1\/encores\/[a-z0-9-]+-[01]\.mp3$/,
   /^\/audio\/depth-v1\/[a-z0-9-]+\.mp3$/,
