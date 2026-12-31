@@ -19,6 +19,12 @@ if(!market){
 const $=id=>document.getElementById(id)
 const txt=(id,value)=>{$(id).textContent=value}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const sourceParams=new URLSearchParams(location.search)
+const episode=sourceParams.get("ep")
+const originalBuyer=sourceParams.get("person")
+const sourceLesson=sourceParams.get("from")
+const backQuery=/^[1-4]$/.test(episode)?"ep="+episode+(/^[0-5]$/.test(originalBuyer)?"&person="+originalBuyer:"")+
+  (["quote","writing"].includes(sourceLesson)?"&from="+sourceLesson:""):""
 let zh=new URLSearchParams(location.search).get('lang')!=='en'
 const t=(cn,en)=>zh?cn:en
 const finance=market==='au'?fundingDesk(radar,t):orderDesk(radar,t,()=>name)
@@ -120,7 +126,8 @@ function render(){
   txt('coachTitle',t('私人教練','Private coach'))
   txt('private',t('僅自己可見','PRIVATE'))
   txt('disclaimer',t('合成案例與 AI 示意肖像 · 成效未驗證 · 練習不構成報價或核准','Simulation · AI portrait · Outcomes unverified · No quote or approval'))
-  txt('more',t('其他談判情境','More negotiations')+' →')
+  txt('more',backQuery?t('回第 '+episode+' 場談判','Return to scene '+episode):t('其他談判情境','More negotiations')+' →')
+  if(backQuery)$('more').href=document.querySelector('.brand').href='negotiation.html?'+backQuery
   $('deal').innerHTML=c?`<small>${t('買方來信與示範假設','BRIEF & ASSUMPTIONS')}</small><h3>${c.product}</h3><dl>${c.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p>${c.notes[0]}</p>`:`<small>${t('買方來信','BUYER BRIEF')}</small><h3>${t('白馬保溫瓶','White Horse bottle')}</h3>
     <dl>${[[t('首批','First lot'),'300'],[t('年度預估','Forecast'),'1,200'],[t('代存備蓋','Spare lids'),'700']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <p>${t('來信只提代存，沒有承諾承購。','Storage offered. No purchase commitment.')}</p>`
@@ -216,7 +223,7 @@ $('back').onclick=e=>{
 }
 $('lang').onclick=()=>{
   zh=!zh
-  history.replaceState(null,'','?lang='+t('zh','en')+(team()?'&buyer='+market:''))
+  history.replaceState(null,'','?lang='+t('zh','en')+(team()?'&buyer='+market:'')+(backQuery?'&'+backQuery:''))
   render()
 }
 function insert(text){

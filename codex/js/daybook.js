@@ -25,7 +25,10 @@ export function tabBar() {
     '<a href="#'+id+'" data-space="'+id+'" aria-label="'+zh+' '+en+'"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg></span>'+zh+'</a>').join("")+'</nav>';
 }
 export function spaceId() {
-  return tabs.find(([id])=>location.hash==="#"+id)?.[0] || "today";
+  if(location.hash==="#business-path")return "work";
+  const hash=location.hash.split("/");
+  const name=hash[0]==="#tool"?hash[1]:hash[0].slice(1);
+  return tabs.find(([id])=>id===name)?.[0] || "today";
 }
 const offsets = new Map();
 let expanded=false;

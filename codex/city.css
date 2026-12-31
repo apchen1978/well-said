@@ -780,3 +780,5 @@ html:has(.city-forward) {scroll-padding-bottom:calc(84px + env(safe-area-inset-b
 .conversations .next-print img {object-position:center 34%}
 
 .conversations .j-earned {display:block;width:fit-content;max-width:100%;margin:10px auto;padding:11px 16px;border:1px solid #b68b4e;border-radius:14px;color:#634416;background:#ffe9bb;font-weight:650}
+
+.conversations .branch-note {padding:12px 16px;border-inline-start:3px solid #bd9150;line-height:1.65;color:var(--ink-life)}

@@ -132,3 +132,10 @@ body:has(.cx-page) :is(.portfolio-back, .portfolio-practice, .portfolio-share) {
   body:has(.cx-page) :is(.portfolio-back, .portfolio-practice, .portfolio-share) { color: #fff3d8; }
 }
 @media (prefers-reduced-motion: reduce) { .cx-tab, .cx-continue, .cx-home .cx-track-card { transition: none; } }
+
+/* A wide document scrolls inside its table, not across the answer controls. */
+.cx-reader,.cx-reader :is(.cx-passage,.cx-doc,.cx-doc-text,.cx-doc-zh,.cx-qpanel,.cx-question,.cx-nav,.cx-table) {min-width:0;max-width:100%;box-sizing:border-box}
+.cx-reader :is(.cx-question,.cx-doc-text p,.cx-doc-zh p) {overflow-wrap:anywhere}
+.cx-reader .cx-table {overflow-x:auto;overscroll-behavior-inline:contain}
+.cx-reader .cx-jump {min-height:44px}
+@media(max-width:899px){.cx-reader,.cx-reader .cx-passage {grid-template-columns:minmax(0,1fr)}}

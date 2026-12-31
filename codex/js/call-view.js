@@ -129,7 +129,7 @@ function ringing() {
   root.className = "is-ringing";
   root.innerHTML = `<p class="call-kicker">${fixed ? "MINI TAPE · AIRPORT PICKUP" : "英文來電"}</p><div class="call-ring">${face}</div><h1>${from}</h1>
     <p class="call-brief">${brief}</p>
-    <div class="call-keys"><a class="call-key is-off" href="./"><span>${phoneIcon}</span>晚點再接</a>
+    <div class="call-keys"><a class="call-key is-off" href="./#speak"><span>${phoneIcon}</span>回開口練習</a>
     <button class="call-key is-on" data-do="answer"><span>${phoneIcon}</span>接聽 · Answer</button></div>
     <p class="call-note">${fixed ? "五輪固定對話，不分析你的回答。未收藏的錄音離開就清除。" : "接起來沒有字幕，用聽的就好。"}聽不懂可以請對方再說一次。你也可以錄下自己的回答，通話後組成一段 Mini Tape。</p>
     ${fixed ? '<a class="tape-practice-link" href="call.html">回到每日來電</a>' : '<a class="tape-practice-link" href="call.html?practice=ride">隨時練習接機司機來電 · Mini Tape</a>'}`;
@@ -201,7 +201,7 @@ function hangUp(finished) {
       }).join("")}</div></section>
     ${fixed ? '<p class="call-note">固定情境練習，不影響每日來電紀錄。</p>' : weekStripHtml()}
     <div class="recap-footer"><a class="call-say is-home" href="./">回首頁</a>
-    <div class="call-asks"><button data-do="answer">再接一次<br><small>清除本次錄音</small></button><a href="conversation.html#${lesson.id}">細練這段對話</a></div></div>`;
+    <div class="call-asks"><button data-do="answer">${fixed?"重練完整五輪":"再接一次"}<br><small>清除本次暫存錄音</small></button><a href="conversation.html#${lesson.id}">${fixed?"複習前兩輪基礎句":"細練這段對話"}</a><a href="voice-diary.html">查看聲音日記</a></div></div>`;
   paintTape(); title("通話結束");
 }
 async function playTake(url, isAll = false) {
@@ -253,8 +253,12 @@ root.addEventListener("click", async event => {
   }
   if (button.dataset.ask) { if (!tape.busy) { stopPlayback(); helped++; hear(button.dataset.ask === "slow" ? .78 : 1); } return; }
   switch (button.dataset.do) {
-    case "answer": answer(); break;
-    case "hang": hangUp(false); break;
+    case "answer":
+      if(!tape.takes.size || confirm("重練會清除這一輪未收藏的錄音。確定重新開始？"))answer();
+      break;
+    case "hang":
+      if(!tape.takes.size || confirm("掛斷會清除本次錄音。確定要掛斷嗎？"))hangUp(false);
+      break;
     case "said": if (!tape.busy) { stopPlayback(); at += 2; if (at >= lesson.lines.length) hangUp(true); else hear(1); } break;
   }
 });

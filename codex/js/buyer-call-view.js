@@ -38,9 +38,19 @@ function list() {
   root.innerHTML = `<p class="call-kicker">買家來電 · 模擬練習</p><h1>今天要接誰的電話？</h1>
     <p class="call-brief">先聽買家的要求，用英文說出你的回應，再選最接近的意思。一般來電不錄音，買家依選項追問。</p>
     <div class="buyer-list">${Object.entries(BUYER_CALLS).map(([key, c]) => `<a href="#${key}"><img src="images/call-${key}.webp" width="360" height="360" alt=""><span><b lang="en">${c.name}</b><small>${c.role}</small><em>${c.topic}</em></span><i>${key in done ? `守住 ${done[key]} / 3` : "接聽"}</i></a>`).join("")}</div>
-    <div class="call-asks"><a href="negotiation.html">談判室文字版</a><a href="./">回首頁</a></div>
+    <div class="call-asks">${studioReturn()||'<a href="negotiation.html">談判室文字版</a>'}<a href="./">回首頁</a></div>
     <p class="call-note">人物、公司與報價都是虛構的練習情境，肖像與語音為合成。</p>`;
   heading("買家來電");
+}
+function studioReturn(){
+  const query=new URLSearchParams(location.search);
+  const n=query.get("studio");
+  if(!/^[1-4]$/.test(n))return "";
+  const buyer=query.get("person");
+  const from=query.get("from");
+  const link="negotiation.html?ep="+n+(/^[0-5]$/.test(buyer)?"&person="+buyer:"")+
+    (["quote","writing"].includes(from)?"&from="+from:"");
+  return `<a class="call-link" data-return-studio href="${link}">← 回第 ${n} 場文字談判</a>`;
 }
 function route() {
   run++; audio.stop(); clearInterval(clock);
@@ -55,7 +65,8 @@ function ringing() {
   root.className = "is-ringing";
   root.innerHTML = `<p class="call-kicker">買家來電 · 模擬練習</p>${face()}<h1 lang="en">${call.name}</h1><p>${call.role}</p>
     <p class="call-brief">${call.brief}</p>
-    <div class="call-keys"><a class="call-key is-off" href="#list"><span>${phoneIcon}</span>晚點再接</a>
+    ${studioReturn()}
+    <div class="call-keys"><a class="call-key is-off" href="#list"><span>${phoneIcon}</span>換買家</a>
     <button class="call-key is-on" data-do="answer"><span>${phoneIcon}</span>接聽</button></div>
     <p class="call-note">一般來電不錄音、沒有字幕。說完選策略，買家依選項回應。</p>
     <button class="nt-open" data-do="tape" aria-haspopup="dialog">${tapeEntry(id)}</button>`;
@@ -122,7 +133,8 @@ function over() {
     }).join("")}</div>
     <button class="call-say is-home" data-do="answer">再接一次，換個說法</button>
     <div class="call-asks"><a href="#${next}">下一通：${BUYER_CALLS[next].name.split(" ")[0]}</a><a href="#list">全部買家</a></div>
-    <p><a class="call-link" href="negotiation.html?ep=${call.scene}">到談判室，用文字練同一題 →</a></p>
+    ${studioReturn()}
+    ${new URLSearchParams(location.search).get("studio")===String(call.scene)?"":`<p><a class="call-link" href="negotiation.html?ep=${call.scene}">用文字練這通電話的主題 →</a></p>`}
     <p class="call-note">人物、報價與對話都是虛構的練習情境，語音為合成配音。</p>`;
   heading("通話結束");
 }

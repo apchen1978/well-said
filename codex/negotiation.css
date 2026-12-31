@@ -269,3 +269,10 @@ dialog blockquote{background:#f0f5f9;color:#153753;padding:15px 19px;margin:15px
   #log {padding-top:10px}
   #log .message p {margin-top:3px;padding-block:10px}
 }
+
+@media(max-width:360px){
+  header .wrap .back {display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:.84rem}
+  header .wrap .brand {font-size:17px}
+  header .wrap .brand svg {display:none}
+  header .wrap #settings {margin-left:0;padding-inline:4px}
+}

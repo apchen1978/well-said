@@ -1154,3 +1154,11 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
   #app .home-header .cover-page .opening-line .cover-quote [lang=en] {font-size:1.16rem;line-height:1.22}
   #app .home-header .cover-page .daily-task {font-size:.94rem;line-height:1.4}
 }
+
+#app #daily-expression .short-finish:not([hidden]) {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;border-top:1px solid var(--ws-rule);padding-top:14px}
+#app #daily-expression .short-finish [role=status]:empty {display:none}
+#app #daily-expression .short-finish button {min-height:46px}
+#app #daily-expression .short-finish span {color:var(--ws-accent);font-weight:600}
+
+#app .day-rail .exam-resume-hint {display:inline-block;margin-left:4px;color:var(--ws-brass);font-size:.84rem}
+#app .cx-lesson:focus-visible {outline:3px solid var(--ws-focus);outline-offset:-3px}

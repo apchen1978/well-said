@@ -86,7 +86,7 @@ export const DEPTH = {
     takeaway: "I’ll check with finance and get back to you.",
     next: "下一步：到談判室第 4 場，換到另一筆交易，練習談 90 天付款與起算條件。",
     promise: "從明天起，這堂課會排入「再說一次」，首頁會依序顯示，讓你每天練一點。",
-    link: ["negotiation.html?ep=4", "去練 90 天付款談判 →"],
+    link: ["negotiation.html?ep=4&from=quote", "去練 90 天付款談判 →"],
   },
   ...CORE_DEPTH,
 };
