@@ -1616,8 +1616,7 @@ function homeFooter() {
   return `
     <section class="card offline-card${offlineIsDone() ? " is-done" : ""}" id="offline-card" aria-labelledby="offline-title">${offlineCardHtml()}</section>
     <details class="card fold" id="voicecard"><summary><h2>聽力音色</h2><span class="fold-hint">試聽裝置語音，調整播放速度。</span></summary><p class="muted">先試聽，再開始。音色依此裝置與瀏覽器提供，清單優先排列較自然的候選音色。</p><label for="speech-rate">語速</label> <select class="btn" id="speech-rate"><option value="0.85">0.85× · 精聽</option><option value="1">1× · 正常</option><option value="1.1">1.1× · 挑戰</option></select><div id="voices" class="muted">載入語音中…</div></details>
-      <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
-    <p class="home-collab-note muted"><b>Paul × AI</b> 一起學習：Paul 決定方向與取捨，AI 一起腦力激盪、協助出題，並整理文法與題型，再由 Paul 實際練習、回饋、調整。</p>
+      <p class="home-collab"><b>Paul × AI</b> 一起學習：Paul 決定方向與取捨，AI 一起腦力激盪、協助出題，並整理文法與題型，再由 Paul 實際練習、回饋、調整。 <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
   `;
 }
 

@@ -149,7 +149,7 @@ export function courseHomeHtml() {
       <img class="feature-art" src="images/home-library-480.webp" srcset="images/home-library-480.webp 480w, images/home-library.webp 880w" sizes="(max-width: 640px) 92vw, 520px" width="880" height="586" loading="lazy" decoding="async" alt="">
     </header>
     ${todayHtml(progress, srs)}
-    <h3 class="cx-home-sub">五條學習路線 <span class="cx-muted">依程度選課，學完做個小測驗。</span></h3>
+    <h3 class="cx-home-sub">五大課程 <span class="cx-muted">依程度選課，學完做個小測驗。</span></h3>
     <div class="cx-track-grid">${cards}</div>
     <a class="cx-link" href="#learn" data-action="course-hub">看完整課程地圖 →</a>
   </section>`;
