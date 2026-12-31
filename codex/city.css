@@ -639,3 +639,53 @@ body:has(.city-guide[open]) {overflow:hidden}
   .city-postcard:has([href$="#city-venice"]) .guide-cities {font-size:.85rem;padding-inline:9px}
   .city-postcard:has([href$="#city-venice"]) .guide-cities svg {display:none}
 }
+
+/* Marrakech, a fixed view of one rug at three times of day. */
+.film-opening[data-tour=marrakech] figcaption {background:#134a47;color:#ffdfab;border-color:#dd9d53;display:flex;align-items:baseline;justify-content:space-between;gap:5px 20px;flex-wrap:wrap}
+.film-opening[data-tour=marrakech] small,.rug-head small {font:650 .78rem/1.5 var(--ws-ui);letter-spacing:.1em}
+.city-postcard:has(.postcard-link[href$="#city-marrakech"]) .postcard-menu {top:calc(var(--gutter) + 4px);left:50%;transform:translateX(-50%)}
+.city-postcard:has(.postcard-link[href$="#city-marrakech"]) .postcard-menu .guide-open {font-size:.87rem;min-height:44px;padding-inline:10px}
+.city-postcard:has([href$="#city-marrakech"]) .postcard-art img {object-position:50% 36%}
+.conversations:has(.city-scene:is([data-place=marrakech],[data-place=madder],[data-place=woollight],[data-place=rugorder])) button.sound-scene {background:#164d47;color:#ffdc9f}
+.rug-study {margin:22px 0 25px;overflow:hidden;background:var(--ws-panel);border-radius:18px;border:1px solid var(--ws-rule);box-shadow:var(--ws-shadow);color:var(--ws-ink)}
+.rug-head {padding:18px 20px}
+.rug-head small {color:var(--ws-brass)}
+.conversations .rug-head h2 {font:650 clamp(1.35rem,4vw,1.7rem)/1.45 var(--ws-book);margin:3px 0 6px}
+.conversations .rug-study p {font:400 1rem/1.7 var(--ws-ui);margin:0;color:inherit}
+.rug-window figure {position:relative;margin:0}
+.rug-window img {display:block;width:100%;height:auto;aspect-ratio:3/2}
+.rug-window figcaption {background:#192a2ee8;color:#ffedce;font:600 .9rem/1.4 var(--ws-ui);border-radius:7px;position:absolute;left:12px;bottom:12px;padding:6px 11px}
+.rug-select {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:14px 14px 0}
+.conversations .rug-select button {padding:9px 3px;min-height:48px;border:1px solid var(--ws-edge);background:var(--ws-panel);color:var(--ws-ink);border-radius:10px;font:600 .97rem/1.5 var(--ws-ui)}
+.conversations .rug-select button[aria-pressed=true] {background:#134a47;color:#fff6e7;border-color:#134a47}
+.rug-study [data-light-view][hidden] {display:none}
+.rug-lines {padding:14px 20px 18px}
+.conversations .rug-study [lang=en] {font:italic 500 1.3rem/1.46 var(--ws-book);margin-bottom:4px}
+.rug-lines .listen {margin-top:10px;min-height:44px}
+.rug-note {padding:18px 20px;background:var(--ws-tint);line-height:1.6}
+.conversations .rug-note [lang=en] {margin:6px 0 10px}
+.rug-note small {font:400 .94rem/1.6 var(--ws-ui)}
+.rug-study button:focus-visible {outline:3px solid var(--ws-focus);outline-offset:2px}
+.story-note .marrakech-end {background:#103d39}
+.conversations .marrakech-end .reel-cue {min-height:10rem;margin:0 0 12px;color:#fff5db}
+.conversations .marrakech-end .reel-cue b {font:650 .95rem/1.5 var(--ws-ui);letter-spacing:.065em;color:#ffda99}
+.conversations .marrakech-end .reel-cue [lang=en] {font:italic 500 1.35rem/1.35 var(--ws-book)}
+.conversations .marrakech-end .reel-label {padding:13px 16px}
+.conversations .marrakech-end .reel-label :is(b,span) {font-size:.74rem;letter-spacing:.07em}
+.conversations .marrakech-end .reel-copy details p {padding-block:8px}
+@media(max-width:550px) {
+  .film-opening[data-tour=marrakech] img {aspect-ratio:2.22;object-fit:cover;object-position:40% 50%}
+  .film-opening[data-tour=marrakech] figcaption {display:grid}
+  .city-postcard:has(.postcard-link[href$="#city-marrakech"]) .guide-cities svg {display:none}
+  .rug-select {padding-inline:9px}
+  .conversations .rug-select button {font-size:.9rem}
+  .conversations .marrakech-end .reel-cue {min-height:12.5rem}
+}
+.conversations .marrakech-end .reel-cue {display:flex;flex-direction:column;justify-content:center;margin-top:0;min-height:11.8rem}
+.marrakech-end progress {width:100%;display:block;height:5px;border:0;background:#47746b;accent-color:#ffda99;margin:0 0 16px;border-radius:6px;overflow:hidden}
+.marrakech-end progress::-webkit-progress-bar {background:#47746b}
+.marrakech-end progress::-webkit-progress-value {background:#ffda99}
+.marrakech-end progress::-moz-progress-bar {background:#ffda99}
+.conversations .marrakech-end .reel-actions button {flex-basis:140px}
+@media(max-width:359px){.conversations .marrakech-end .reel-cue {min-height:13rem}.conversations .marrakech-end .reel-actions button{flex-basis:100%}}
+@media(min-width:760px){.conversations .marrakech-end .reel-cue {min-height:9rem}}

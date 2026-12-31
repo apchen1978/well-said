@@ -402,6 +402,21 @@ export const encores = {
   "lanterns-color":[pair("W2/M","還沒收到書面回覆","She liked the darker blue. Is that enough?","她喜歡深一點的藍。這樣夠了嗎？","Let’s wait for her to confirm the range in writing.","等她書面確認範圍吧。")],
   "lanterns-six":[pair("M2/M","剩下的燈","Can we put a date on the other eighteen?","另外十八盞可以訂日期嗎？","Not yet. We need the inspection results first.","還不行，要先有檢查結果。")],
   "lanterns-time":[pair("M2/M","一句話重申","What exactly are we promising by noon?","我們答應中午前給什麼？","An update on inspection and transport. The delivery date is still open.","檢查和運輸的進度。到貨日還沒定。")],
+  marrakech:[
+    pair("M/W2","誰來帶路","All right. Which way?","好吧，往哪走？","Whichever way smells like cinnamon.","哪邊有肉桂香就往哪走。"),
+    pair("M/W2","茶要多甜","Would you like more sugar in your tea?","你的茶要再加糖嗎？","Just a little. I want to taste the mint.","一點就好。我想喝得到薄荷的味道。"),
+  ],
+  madder:[
+    pair("M/W2","兩塊一起買","Could you ask if there’s a better price for two?","你能不能問問買兩塊是否有優惠？","Sure. Two pieces the same size?","好啊。兩塊一樣大嗎？"),
+    pair("M/W2","那時幾歲","How old were you when we played that game?","我們玩那個遊戲的時候，你幾歲？","Five, maybe. You always let me win.","五歲吧。你每次都故意讓我贏。"),
+  ],
+  woollight:[
+    pair("M/W2","鏡頭朝哪裡","Why are you taking a picture of me?","你怎麼在拍我？","You smiled when he opened the curtain.","他拉開窗簾時，你笑了。"),
+    pair("M/M2","帶回房間看看","Could I borrow a swatch overnight?","我可以借一塊色樣回去看一晚嗎？","Of course. Bring it back in the morning.","可以，明早帶回來就好。"),
+  ],
+  "rugorder-range":[pair("M2/M","先看照片","Can I send a photo instead?","改寄照片可以嗎？","For a first look, yes. We’ll still need the swatches.","初步參考可以，實體色樣還是需要。")],
+  "rugorder-trial":[pair("M2/M","先做三張嗎","Shall we start on the three rugs?","我們先做三張嗎？","Not yet. Please send the quote first.","先不要。請先寄報價。")],
+  "rugorder-batch":[pair("W2/M","回覆期限","What should we tell the hotel tonight?","今晚該怎麼跟旅館說？","We’re checking the wool supply. The dates are still open.","我們在查羊毛供應，日期還沒定。")],
   venice:[
     pair("M/M2","留作私人回憶","May I keep your voice on the recording?","我可以把你說話的聲音留下來嗎？","For your own collection, sure.","留在你自己的收藏裡，當然可以。"),
     pair("M/M2","城市的鬧鐘","What did I miss ten minutes ago?","十分鐘前我錯過了什麼？","The first delivery boat. That’s my alarm clock.","第一艘送貨船。那就是我的鬧鐘。"),

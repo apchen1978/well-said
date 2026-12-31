@@ -431,6 +431,14 @@
     "audio": "c4150575b9b055e4444e4d43a2ee9df0388328be03f8b4add4e5199c69edf6fc",
     "script": "cec3e4f52b597b919cbe13284b20a32b6acb02fd39801a8b655aff3fa2691a47"
   },
+  "madder-0": {
+    "audio": "482f9f6f463fbacfb01e08e4be83d3881bb1f0d022005c90f39a7c69033228e5",
+    "script": "9982f8010fe2b8c1c2499ce4c673d2807cafb4ecdac34b4b60996cc900af4b22"
+  },
+  "madder-1": {
+    "audio": "d5c9a3b654c7fa6b37e86aee265da07b76f27bb393a08cc8f2259240a5415157",
+    "script": "88854d71b035eca15c0b8e13af39120a88fc039b77057b2859a45e8ac091c5b6"
+  },
   "maison-craft-0": {
     "audio": "39196cca3e63488edac238aaea02c484b16f0b1bb96f63860a9a4857c1120929",
     "script": "4ab30ca440b40b04bf7bfaa1358f61c0d18b437d8acc52d19795df0cdf9a404c"
@@ -458,6 +466,14 @@
   "marais-1": {
     "audio": "d63e4306ac3959030cd58aac60a0856ab01e3449404f0f1f1651f2e435df0883",
     "script": "21cbb754c8b5e198af8bf35d15aadc96d21b892bed45398f762326ea50a367f5"
+  },
+  "marrakech-0": {
+    "audio": "5ad637fe3676075ecf8d936e36439016a07bc2c2ae4ee30497332f4aa0134cfa",
+    "script": "0acf6947c6aa26468105c1731bb1c190f6c758edbce5e263018a9a8f0885e44e"
+  },
+  "marrakech-1": {
+    "audio": "2cd6febc864e740bd8c32389b60b4877c8cf94dc5b306117afeec32ac282cf15",
+    "script": "8e98bcd7637917227fc0d544f6a3fa2711b9c8496628c0a508b0782b4a80f1b1"
   },
   "mercadao-0": {
     "audio": "cedb82bb04af4525f85afd5db38f660301e420a317551452a25bd2d073460607",
@@ -606,6 +622,18 @@
   "rovaniemi-1": {
     "audio": "5e7c5cd072b8ed615701b35ad67f57a3b1688f58ce2cd3653692c31c4a9e050a",
     "script": "2e72ca58e729eaabff632bfcd446e35074f5a2c85363afda4171de2b91f38948"
+  },
+  "rugorder-batch-0": {
+    "audio": "81dc95bcd7f3f074c6a75f9f803c08bc30e2682068217949c7c5669ee67fb830",
+    "script": "3567def47f38a40302601d0a1d29ed2edb4054b4b0e8adfe3c96792b2705cd3d"
+  },
+  "rugorder-range-0": {
+    "audio": "716e0c7856edf4bef0bb374b0ea73a24ed165036ddca1eb51834ef9802a267e1",
+    "script": "314586578fe4b3cad9198e111147fb8830fb3808d09410a3fdeca0f3d48f2922"
+  },
+  "rugorder-trial-0": {
+    "audio": "50ba6aade29f794a1db05bb81ee41552e39d719de6b84359135be07080a72679",
+    "script": "8cb423db6e5fa13735b4cb01eb93c672ed9359a0d5a6838856a9fadc24627ff1"
   },
   "salone-0": {
     "audio": "8441ced8f09e4e785861e4fbc86f5be69d8b78e957d7203b84ea1ab49505136c",
@@ -842,6 +870,14 @@
   "watershed-weave-0": {
     "audio": "550163c0c9b6aa08d220f9d80d34ef3de9d6b12ff71bc7cd38de2dd126e68217",
     "script": "1178356226e8e31585fb8d477a588f25fb2c074f2dd44ecafa6ee187acdfa673"
+  },
+  "woollight-0": {
+    "audio": "0a670c1fbecbf506c1fde367d8fbd2d579c960efaed22a962393da2191b57a96",
+    "script": "fe843bbf81e87927f3ac5c1e1755343fe30812183440f4a7c036d2809de39f5c"
+  },
+  "woollight-1": {
+    "audio": "868ac6532a00d323d56db23f1bd28b51a684dd3d09e95f4957c1272fedb52e8d",
+    "script": "ce7f83e43fdc81f115c848e628b1853f0fa9736aa38861d1840764af6715241e"
   },
   "xintiandi-0": {
     "audio": "17977bb2a06424af4f72892c2cf856c429d46e284e6c14f644a9ada293adaa89",
