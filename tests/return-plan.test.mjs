@@ -17,7 +17,7 @@ test("first visits have no synthetic history or review",()=>{
   assert.equal(plan({progress:{last}}).past,"上次");
   assert.equal(plan({progress:{last}}).next.hash,"#learn/vocab/"+last.lesson);
 });
-test("local midnight is distinct from a 24-hour review deadline, even across years",()=>{
+test("new reviews open at local midnight, even across years",()=>{
   const srs={};
   for (const term of ["mother","father"]) recordAnswer(srs,"vocab:"+term,false,evening);
   const raw=JSON.stringify({progress,srs});
@@ -25,9 +25,9 @@ test("local midnight is distinct from a 24-hour review deadline, even across yea
   assert.match(early.summary,/家人/);
   assert.equal(early.past,"昨天練過");
   assert.equal(early.next.hash,"#learn/vocab/vocab.beginner.1.2");
-  assert.equal(early.review.length,0);
-  assert.match(early.waiting,/單字 2 個.*20:04/);
-  assert.equal(early.refreshAt,evening+86400000);
+  assert.equal(early.review.length,1);
+  assert.equal(early.waiting,"");
+  assert.equal(early.refreshAt,+new Date(2027,0,2));
   const due=plan({progress,srs,now:early.refreshAt});
   assert.equal(due.review[0].hash,"#learn/vocab/review");
   assert.match(due.review[0].hint,/mother/);

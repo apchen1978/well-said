@@ -31,11 +31,11 @@ export default async function returnVisit(page, base, snapshot = async () => {})
   const before = await history();
   await visit("2027-01-01T08:00:00");
   check((await plan.innerText()).includes("昨天練過"), "lost yesterday");
-  check((await plan.innerText()).includes("20:04"), "missing upcoming review");
-  check(await plan.locator('[data-hash$="/review"]').count() === 0, "early review");
+  check(!(await plan.innerText()).includes("20:04"), "should not wait until evening");
+  check(await plan.locator('[data-hash$="/review"]').count() === 1, "missing morning review");
   check(before === await history(), "visit changed due dates");
   await snapshot("morning");
-  await plan.locator("[data-hash]").click();
+  await plan.locator('[data-hash="'+next+'"]').click();
   check(page.url().endsWith(next), "wrong next lesson");
   await page.waitForSelector(".cx-lesson-page");
   await visit("2027-01-01T20:05:00");

@@ -1,4 +1,4 @@
-import {mountPathways,routeLink} from "./pathways.js";
+import {mountPathways,routeLink,myStrengths} from "./pathways.js";
 import {goalHtml} from "./course-goal.js";
 import {library} from "./diary-store.js";
 import {travelMonths} from "./journey-months.js";
@@ -261,7 +261,7 @@ export function mountDaybook(app, badge) {
     else {
       const model=journeyModel(state,loadDaily(),voiceDay(),lastRead(),new Date(),loadSrs());
       page.innerHTML=me(model);
-      page.querySelector(".j-mast").after(document.createRange().createContextualFragment(settings));
+      page.querySelector(".j-mast").after(document.createRange().createContextualFragment(settings+myStrengths()));
       releaseJourney=bindJourney(page,model);
       refreshLetters(model);
       if(journal){journal.open=false;page.querySelector(".day-goals").append(journal)}

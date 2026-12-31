@@ -132,7 +132,7 @@ export function returnPlan({progress, srs, conversation, daily, previousVoice, v
   return {past,summary,review,waiting,next,again,show,idle,spokenDue,refreshAt:due?.due ?? +tomorrow};
 }
 
-export function planHtml(plan) {
+export function planHtml(plan, compact=false) {
   if (!plan.show) return "";
   const {past,summary,review,waiting,next,again=[]} = plan;
   const cue=plan.spokenDue;
@@ -142,9 +142,11 @@ export function planHtml(plan) {
     return '<'+tag+' '+attrs+(item===next?' data-other-next':'')+'><span>'+esc(label)+'</span><b>'+esc(text)+'</b><i aria-hidden="true">→</i></'+tag+'>';
   };
   const reviews = review.map(r => link(r, "今日複習", r.label + (r.hint ? " · "+r.hint : ""))).join("");
+  const links=reviews+again.map(a=>link(a,"再說一次",a.title)).join("");
+  const queue=compact&&links?'<details class="ae-queue"><summary>今日複習 · '+(review.length+again.length)+' 組　＋</summary>'+links+'</details>':links;
   return '<section class="return-plan"'+(cue?' data-voice-due':'')+' aria-label="今天的學習安排">'+
     '<div class="return-note"><span>'+esc(summary?past:cue?"今天先練":"今天")+'</span><b>'+esc(summary || (cue?cue.title:"從這裡開始"))+'</b></div>'+
-    reviews+(waiting || (!review.length && !plan.spokenDue && !next?.href) ? '<p><span>今日複習</span>'+esc(waiting || plan.idle)+'</p>' : "")+
-    again.map(a => link(a, "再說一次", a.title)).join("")+
+    queue+(waiting || (!review.length && !plan.spokenDue && !next?.href) ? '<p><span>今日複習</span>'+esc(waiting || plan.idle)+'</p>' : "")+
+
     (next ? link(next,next.label,next.title) : "")+'</section>';
 }

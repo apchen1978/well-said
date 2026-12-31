@@ -1,3 +1,5 @@
+import {capture} from "./adaptive.js";
+import {coach,daily,options,rating,strengths} from "./adaptive-ui.js";
 import {lessons,cityOf} from "./conversations.js";
 import {progress} from "./conversation-progress.js";
 import {loadProgress} from "./course-progress.js";
@@ -125,25 +127,46 @@ function memory(){
 function ribbon(s){
   return '<div class="wk-track" aria-label="完成 '+s.count+' 堂，共七堂">'+s.list.map(id=>'<i class="'+(s.finished(id)?"ink":id===s.id?"now":"")+'"></i>').join("")+'</div>';
 }
-function practice(id,showTask=true){
+export function myStrengths(){return strengths(pathways,preferences(),title)}
+export function observe(id,kind,details){
+  const s=suggest(preferences());
+  return s?.list.includes(id)?capture(s.chosen.id,id,kind,details):null;
+}
+function practice(id,showTask=true,review=false){
+  const route=preferences().routes[0];
+  const advice=coach(route);
+  const guided=advice?.needs;
+  const start=guided?0:1;
   const [task,line]=promptFor(id), isRead=id.startsWith("reading."), mins=dailyGoal();
-  const support=isRead?"先找出認識的單字，再猜整句。":"先看示範，分成兩小段，跟著說一次。";
+  const support=advice?.tip||(isRead?"先找出認識的單字，再猜整句。":"先看示範，分成兩小段，跟著說一次。");
   const core=isRead?"先自己猜主題，再對照提示。":"先試著說一次，再打開示範。";
-  const extra=isRead?"用英文說明收件人下一步要查什麼。":"把人物、時間或地點換成自己的，再說一次。";
+  const extra=advice?.extra||(isRead?"用英文說明收件人下一步要查什麼。":"把人物、時間或地點換成自己的，再說一次。");
   const plan=mins===3?"先做下面的小任務，整堂課可留到下次。":mins===5?"先回想，再進課堂練一段。":mins===10?"先回想、進課堂，再用自己的話說一次。":mins===15?"練完課文後，換一個條件再練一次。":"練完課文，再複習上一堂。比較兩次說法。";
   const done=memory()[id]===dayKey();
-  return `<div class="wk-mini" data-lesson="${id}">
-    <small>今天有 ${mins} 分鐘　·　${plan}</small>
+  return `<div class="wk-mini" data-lesson="${id}" data-shown="${guided?"yes":"no"}">
+    <small>${review?"先回想這一句，想繼續再進課堂。":plan}</small>
     ${showTask?`<p>${task}</p>`:""}
-    <div class="wk-steps">${["簡單一點","剛剛好","挑戰一下"].map((x,i)=>`<button type="button" aria-pressed="${i===1}" data-scaffold="${i}">${x}</button>`).join("")}</div>
-    <div class="wk-help" aria-live="polite"><span hidden>${support}</span><span>${core}</span><span hidden>${extra}</span></div>
-    <details><summary>${isRead?"看中文主題":"看一句示範"}</summary><p>${line}</p></details>
+    <div class="wk-steps">${["簡單一點","剛剛好","挑戰一下"].map((x,i)=>`<button type="button" aria-pressed="${i===start}" data-scaffold="${i}">${x}</button>`).join("")}</div>
+    <div class="wk-help" aria-live="polite"><span ${guided?"":"hidden"}>${support}</span><span ${guided?"hidden":""}>${core}</span><span hidden>${extra}</span></div>
+    <details ${guided?"open":""}><summary>${isRead?"看中文主題":"看一句示範"}</summary><p>${line}</p></details>
     <button type="button" data-small-done ${done?"disabled":""}>${done?"今天已練過這一句 ✓":"我練過了"}</button>
     <small role="status">短練不計整堂進度或分數。</small></div>`;
 }
+if(typeof document!=="undefined")document.addEventListener("toggle",event=>{
+  if(event.target.open&&event.target.parentElement?.matches(".wk-mini"))event.target.parentElement.dataset.shown="yes";
+},true);
 if(typeof document!=="undefined")document.addEventListener("click",event=>{
+  const challenge=event.target.closest?.(".ae-challenge");
+  if(challenge){
+    const panel=challenge.closest(".pw-shortcut").querySelector(":scope>details:not(.ae-return)");
+    panel.open=true;
+    const tab=panel.querySelector('[data-scaffold="2"]');
+    tab.click();
+    tab.focus();
+    return;
+  }
   const button=event.target.closest?.(".wk-mini button");
-  if(!button)return;
+  if(!button||button.hasAttribute("data-judge"))return;
   const box=button.closest(".wk-mini");
   if(button.hasAttribute("data-small-done")){
     try{
@@ -151,6 +174,8 @@ if(typeof document!=="undefined")document.addEventListener("click",event=>{
       localStorage.setItem(memoryKey,JSON.stringify({...memory(),[id]:dayKey()}));
       button.disabled=true;
       button.textContent="今天已練過這一句 ✓";
+      const row=observe(id,"short",{help:box.dataset.shown==="yes"||box.querySelector("details").open});
+      if(row)button.insertAdjacentHTML("afterend",rating(row));
       const summary=box.closest(".pw-shortcut>details")?.querySelector("summary");
       if(summary)summary.textContent=summary.textContent.replace("先練一句","短練已完成 ✓");
     }catch{box.querySelector("[role=status]").textContent="已練習，這台裝置無法儲存。"}
@@ -159,6 +184,7 @@ if(typeof document!=="undefined")document.addEventListener("click",event=>{
   const n=Number(button.dataset.scaffold);
   box.querySelectorAll("[data-scaffold]").forEach((el,i)=>el.setAttribute("aria-pressed",String(i===n)));
   box.querySelectorAll(".wk-help span").forEach((el,i)=>el.hidden=i!==n);
+  if(n===0)box.dataset.shown="yes";
   box.querySelector("details").open=n===0;
 });
 const intro={
@@ -197,6 +223,7 @@ export function routeLink(){
   const s=suggest(preferences());
   if(!s)return '<a class="pw-invite" href="#paths"><span>選我的學習路線</span><small>6 種目標 · 字級與語速　→</small></a>';
   const complete=s.count===7;
+  const advice=daily(s,dailyGoal(),title);
   const dates=memory();
   const last=s.list.filter(s.finished).sort((a,b)=>(dates["at:"+a]||0)-(dates["at:"+b]||0)).at(-1);
   const at=dates["at:"+last],yesterday=new Date();
@@ -205,11 +232,14 @@ export function routeLink(){
   return `<section class="pw-shortcut" data-path="${s.chosen.id}">
     <a href="#paths" class="pw-edit">${s.chosen.name}　·　${s.count} / 7　<span>七日計畫與偏好 →</span></a>
     ${ribbon(s)}
+    ${advice.html}
+    ${advice.challenge&&!complete?'<button type="button" class="ae-challenge">試試看 · 換個條件 →</button>':""}
+    ${advice.pick&&advice.pick.id!==s.id?`<details class="ae-return"><summary>${advice.pick.id===last?label:"先暖身"} · ${title(advice.pick.id)}</summary>${practice(advice.pick.id,true,true)}${a(advice.pick.id,"回課文核對 →")}</details>`:""}
     ${complete?'<h2>這條路線，七堂都練過了。</h2><a class="pw-next" href="#paths">換個起點或選新路線 →</a>':
       `<h2>${s.title}</h2><p>${intro[s.id]||promptFor(s.id)[0]}</p>
       ${a(s.id,(s.resume?"繼續上次":"第 "+(s.list.indexOf(s.id)+1)+" 天　開始這堂課")+" →","pw-next")}
-      <details><summary>${dailyGoal()} 分鐘怎麼練　·　${memory()[s.id]===dayKey()?"短練已完成 ✓":"先練一句"}</summary>${practice(s.id,Boolean(intro[s.id]))}</details>`}
-    ${last?'<details><summary>'+label+' · '+title(last)+'</summary>'+practice(last)+a(last,"回到課文 →")+'</details>':""}
+      <details><summary>${advice.back?"3 分鐘暖身":dailyGoal()+" 分鐘怎麼練"}　·　${memory()[s.id]===dayKey()?"短練已完成 ✓":"先練一句"}</summary>${practice(s.id,Boolean(intro[s.id]),advice.back)}</details>`}
+    ${last&&!advice.pick?'<details><summary>'+label+' · '+title(last)+'</summary>'+practice(last)+a(last,"回到課文 →")+'</details>':""}
     </section>`;
 }
 function persist(draft,goal){
@@ -267,7 +297,7 @@ export function mountPathways(host,leave){
     <section class="pw-settings">
       <small>MAKE IT YOURS</small><h2 tabindex="-1">調成舒服的練習方式</h2>
       <p>通勤時先聽，和家人一起跟讀，或挑戰自己說。以下選項都能再調整。</p>
-      <div class="pw-presets">${presets.map(([label],i)=>option("preset",i,label)).join("")}</div>
+      ${options()}<div class="pw-presets">${presets.map(([label],i)=>option("preset",i,label)).join("")}</div>
       <div class="pw-settings-grid"><div>${fields}</div>
       <div><div class="pw-sample"><small>即時試聽　/　TAIPEI</small><p lang="en">That looks good. What’s it called?</p><div class="pw-zh"></div>
         <button type="button" data-preview>▶　聽聽語速</button><span role="status"></span></div>

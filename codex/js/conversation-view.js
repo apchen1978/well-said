@@ -1,4 +1,5 @@
-import {warmup,postcard,recordStop} from "./pathways.js";
+import {rating} from "./adaptive-ui.js";
+import {warmup,postcard,recordStop,observe} from "./pathways.js";
 import {practiceRate,translation} from "./learning-prefs.js";
 import {newAwards} from "./journey.js";
 import {streetStudy,chooseFrame,framePhoto,praguePostcard,frameCue,ending,letterAction,pauseLetter} from "./prague.js";
@@ -373,6 +374,7 @@ function showRecall() {
 }
 function rate(good) {
   rateTalk(item.id,good);
+  observe(item.id,"talk",{rating:good?"ok":"help"});
   if(good)recall.good++;
   recall.at++;
   if(recall.at<recall.queue.length){ showRecall(); return; }
@@ -556,6 +558,7 @@ async function play(button, key=button.dataset.play) {
     }
   } catch { /* Keep the transcript available when the browser blocks audio. */ }
   if(playing!==run)return;
+  if(ok&&item)observe(item.id,"listen");
   if(!ok){
     (extra ?? button).after(status);
     status.textContent=key==="scene"?"電影版暫時無法播放，請試下方的純對話。":audio.errorMessage()||"目前無法播放，請先看文字跟讀。";
@@ -633,6 +636,7 @@ function finish() {
     destination && city ? "下一城 · "+destination.name : "下一課";
   if(saved)recordStop(item.id);
   const card=saved?postcard(item.id,true):"";
+  const reflection=card?rating(observe(item.id,"talk")):"";
   const onward=card?"":next ? lessonLink(next,prefix+" · "+next.title) : '<a class="primary" href="./">回首頁</a>';
   const preview=!card && city && saved && destination===city && !collected;
   const controls=`<div class="actions"><button data-do="again">重練本課</button>${onward}</div>`;
@@ -642,6 +646,7 @@ function finish() {
     ${awards.length?`<a class="j-earned" href="./#me">新徽章　·　${awards.map(a=>a.title).join("、")}　看手帳 →</a>`:""}
     <h1>${next||card?"今天帶走這一句":"四個主題都練過了"}</h1>
     ${card?"":`<p class="take-home-line" lang="en">${item.example}</p>`}<p class="note">先跟著說一次，再把這句換成自己的說法。</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
+    ${reflection}
     ${preview?`<section class="next-print" aria-label="下一站預告">
       ${illustration(next,city)}
       <div><small>UP NEXT　·　${city.name} 第 ${cityLessons(city).indexOf(next)+1} 站</small>
