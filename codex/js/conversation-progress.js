@@ -41,10 +41,20 @@ export function completeConversation(id) {
   return { state, first, saved: remember(state) };
 }
 
+// Stay with the chosen story, including when its scenes were played out of order.
 export function nextLesson({ done, current, last }) {
+  const resume=lessons.find(l=>l.id===current);
+  if(resume)return resume;
+  const city=cityOf(last);
+  if(city){
+    const start=cities.indexOf(city);
+    for(let i=0;i<cities.length;i++){
+      const next=cityLessons(cities[(start+i)%cities.length]).find(l=>!done.includes(l.id));
+      if(next)return next;
+    }
+  }
   const offset = lessons.findIndex(item => item.id === last) + 1;
-  return lessons.find(item => item.id === current) ||
-    [...lessons.slice(offset), ...lessons.slice(0,offset)].find(item => !done.includes(item.id));
+  return [...lessons.slice(offset), ...lessons.slice(0,offset)].find(item => !done.includes(item.id));
 }
 
 export function homeConversation(selected, state=progress(), {directLesson=false,preview,chosen,practiceLabel,task,phase}={}) {

@@ -70,8 +70,7 @@ export function returnPlan({progress, srs, conversation, daily, previousVoice, r
   const onlyOpened = !recap.length && openedYesterday;
   if (onlyOpened) recap.push(onlyOpened.title);
   const lastTalk = talk(conversation.last);
-  const city = cityOf(lastTalk?.id);
-  const nextTalk = talk(conversation.current) || (city && cityLessons(city).find(l=>!conversation.done.includes(l.id))) || nextLesson(conversation);
+  const nextTalk = nextLesson(conversation);
   const latestCourse = Date.parse(completed[0]?.[1].at) || 0;
   const latestTalk = srs["talk:"+conversation.last]?.last || 0;
   // Unfinished work takes precedence over a new lesson. Older conversation records

@@ -82,7 +82,7 @@ function storyNote(city,next,earned,album=false) {
   const card = city.lesson==="prague" ? praguePostcard : city.lesson==="marrakech" ? marrakechPostcard : city.lesson==="venice" ? venicePostcard : null;
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
-    ${earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先保存錄音，再到城市護照打開${city.name}。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
+    ${earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
       <figcaption lang="en">${story.lastLine}</figcaption></figure>`:""}
     ${encore?`<div class="curtain-call">
       <strong>散場後，再接一句</strong><p>${encore.prompt}</p>
@@ -92,6 +92,14 @@ function storyNote(city,next,earned,album=false) {
       </details>
     </div>`:""}
     ${photoClue(story,index,earned)}</div>`;
+}
+
+function cityStart(group,next,state){
+  const current=next.id===state.current;
+  const label=current?"繼續 · "+steps[state.step]:group.some(l=>state.done.includes(l.id))?"接著練":"開始練習";
+  return `<a class="city-start" href="#${next.id}">
+    <span><small>${label}　/　第 ${group.indexOf(next)+1} 站</small><strong>${next.title}</strong></span>
+    <span aria-hidden="true">→</span></a>`;
 }
 
 function cityPage(city) {
@@ -109,6 +117,7 @@ function cityPage(city) {
         <span>${record.earned?"已集章 · ":""}已完成 ${record.count} / ${record.total} 課</span></div>
       ${stamp(city)}
     </div>
+    ${record.next ? cityStart(group,record.next,state) : ""}
     ${city.lesson==="prague" && !record.earned?'<p class="venice-invite">第三幕拖動街景，找出二十八年來的變化。第四幕選一張照片，完成四課就能聽三種尾聲，錄一段話給當年的自己。</p>':""}
     ${city.lesson==="marrakech" && !record.earned?'<p class="venice-invite">四幕電影英語 · 第三幕可以親手換光，第四幕由你選擇談判方向。完成四課，打開母女的信封。</p>':""}
     ${city.lesson==="venice" && !record.earned?'<p class="venice-invite">四幕英語故事 · 可選電影音景或純對話。完成四課，聽尾聲、收藏第 25 城明信片。</p>':""}
@@ -548,10 +557,11 @@ function showStep() {
     ${voiceTools(step===0,step===1 && isGroup(item) && !item.speakFirst)}
     ${city && step<2 ? cityTapeButton : ""}
     ${city && step===0 && stories[city.lesson]?.keepsake ? photoClue(stories[city.lesson],cityLessons(city).indexOf(item)) : ""}
+    ${city && step===0?`<p class="note" tabindex="-1" id="city-dialogue">${isGroup(item)?"三人":"雙人"}合成配音 · 逐句聽，跟著說</p>`:""}
     ${item.id==="stonebird" && step===0 ? streetStudy() : ""}
     ${item.id==="woollight" && step===0 ? rugStudy() : ""}
     ${activity()}
-    <div class="actions">${step?'<button data-do="back">← 上一步</button>':isGroup(item)?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
+    <div class="actions${city && step===0?" city-forward":""}">${step?'<button data-do="back">← 上一步</button>':city?'<button type="button" data-do="dialogue">對話原文</button>':isGroup(item)?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",item.branches && step===0?"選一句回應":steps[step+1])}</div>
     <p class="note">${saved?"進度保留在這台裝置。錄音只留在當下這個畫面，換頁就清除，不會上傳。":"目前無法保存進度，可以繼續練習。"}</p>`;
   if(step===1){
@@ -585,20 +595,26 @@ function finish() {
     saveDaily(addMinutes(loadDaily(),lessonMinutes(now-active,now,3)));
   }
   const city=cityOf(item.id);
-  const collected=saved && city && cityRecord(city,state).earned;
-  const next=(city && cityLessons(city).find(l=>!state.done.includes(l.id))) || nextLesson(state);
+  const record=city && cityRecord(city,state);
+  const collected=saved && record?.earned;
+  const next=nextLesson(state);
+  const destination=cityOf(next?.id);
+  const prefix=city && destination===city ? "第 "+(cityLessons(city).indexOf(next)+1)+" 站" :
+    destination && city ? "下一城 · "+destination.name : "下一課";
+  const onward=next ? lessonLink(next,prefix+" · "+next.title) : '<a class="primary" href="./">回首頁</a>';
+  const controls=`<div class="actions"><button data-do="again">重練本課</button>${onward}</div>`;
   root.innerHTML=`${cityBack(city)}<section class="celebrate">
     ${collected ? `<div class="stamp-award">${stamp(city)}${guideButton("passport",city.name+"已集章 · 看護照")}</div>` : city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
-    <b>${saved?"已完成 "+state.done.length+" / "+lessons.length+" 課":"這次的進度無法儲存"}</b>
+    <b>${!saved?"這次的進度無法儲存":city?city.name+" · 已完成 "+record.count+" / "+record.total+" 站":"已完成 "+state.done.length+" / "+lessons.length+" 課"}</b>
     <h1>${next?"今天帶走這一句":"四個主題都練過了"}</h1>
     <p class="take-home-line" lang="en">${item.example}</p><p class="note">先跟著說一次，再把這句換成自己的說法。</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
+    ${city && !collected?controls:""}
     <div><button data-do="mark" aria-pressed="${state.revisit.includes(item.id)}">${state.revisit.includes(item.id)?"已加入再練 · 移除":"＋ 加入再練"}</button></div>
     ${saved?weekStripHtml():""}
     ${saved?'<p class="note">這一句會排進「今日複習」，到期時在首頁提醒你。</p>':""}
     ${depthFor(item.id)?nextStepHtml(depthFor(item.id),depthSay,dueTomorrow(item.id)):""}
     ${city && saved?storyNote(city,next,collected):""}
-    <div class="actions"><button data-do="again">重練本課</button>
-    ${next?lessonLink(next,"下一課 · "+next.title):'<a class="primary" href="./">回首頁</a>'}</div>
+    ${!city || collected?controls:""}
     </section>`;
   focusTitle();
 }
@@ -729,6 +745,12 @@ root.addEventListener("click",e=>{
     return onTakeClick(button,()=>({url:conversationRecording(script,key),rate:lessonRate()}));
   }
   switch(button.dataset.do){
+    case "dialogue": {
+      const section=document.getElementById("city-dialogue");
+      section.focus({preventScroll:true});
+      section.scrollIntoView({block:"start"});
+      break;
+    }
     case "next":step++;showStep();break;
     case "back":step--;showStep();break;
     case "mark": {
