@@ -43,10 +43,10 @@ const lines={
 };
 const labels={river:"河上的船",portrait:"她的笑",together:"兩人合照"};
 const notes={river:"船過去了。兩個人都沒說要走。",portrait:"她笑得閉上了眼睛。他這次沒有請她重來。",together:"相紙背面，這次他只寫了兩個字。明天。"};
-let frame="together";
+let frame;
 export function chooseFrame(id){
   const key=id?.replace("lastframe-","");
-  if(Object.hasOwn(lines,key))frame=key;
+  frame=Object.hasOwn(lines,key)?key:undefined;
 }
 export function frameCue(time){
   const [at,who,en,zh]=lines[frame].filter(row=>row[0]<=time).at(-1)??[0,"查理大橋","One frame left.","最後一格底片。"];
@@ -56,6 +56,8 @@ export function framePhoto(){
   return `<img class="lagoon-still" width="762" height="506" src="images/frame-${frame}.webp" alt="最後一格 · ${labels[frame]}">`;
 }
 export function ending(){
+  if(!frame)return `<div class="reel-copy"><h2>想先看哪一格底片？</h2><p>還沒有選擇紀錄。選一張照片，聽聽這一幕的結局。</p>
+    <div class="pr-actions">${Object.entries(labels).map(([id,label])=>`<button data-ending="${id}">${label}</button>`).join("")}</div></div>`;
   return `<div class="reel-label"><b>PRAGUE　/　27</b><span>16:52　·　${labels[frame]}</span></div>
     ${framePhoto()}
     <div class="reel-copy">

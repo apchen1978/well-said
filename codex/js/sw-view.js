@@ -68,7 +68,7 @@ export function swItemHtml(id, drafts) {
     <section class="card sw-task"><p class="section-kicker">${esc(item.kind === "email" ? "WRITING · EMAIL" : item.kind === "essay" ? "WRITING · OPINION" : "SPEAKING")}</p><h1>${esc(item.title)}</h1><p class="zh-line" lang="zh-Hant">${esc(item.titleZh)}</p><p class="practice-cue">${item.incoming ? "讀完題目，按下方要點寫一版，再對照範例。" : "先想好第一句。按開始後會先倒數，再錄下回答。"}</p></section>`;
   const body = item.incoming
     ? `<section class="card"><div class="passage">${lines(item.incoming)}</div><div class="zh-passage" lang="zh-Hant"><p class="zh-label">中文翻譯</p><div class="passage zh-doc">${lines(item.incomingZh)}</div></div>${tasks}
-      ${item.id==="tw-price-negotiation"?'<a class="btn primary" href="./negotiation.html">換你上場：和買家談 10% 折扣 ↗</a>':""}</section>
+      ${item.id==="tw-price-negotiation"?'<a class="btn primary" href="./negotiation.html?from=writing">換你上場：和買家談 10% 折扣 ↗</a>':""}</section>
       <section class="card"><h3>Your answer 你的作答 <span class="muted" id="sw-count">0 字 · 目標 ${esc(item.words)} 字</span></h3>
         <textarea id="sw-text" class="sw-text" rows="12" data-id="${esc(item.id)}" placeholder="Write here… 在這裡寫（只存在這台裝置）"></textarea>
         <div class="row"><button type="button" class="btn" data-action="sw-timer" data-minutes="${item.minutes}">開始 ${item.minutes} 分鐘計時</button><span class="timer" id="sw-clock">--:--</span></div></section>`

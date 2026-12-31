@@ -123,7 +123,7 @@ test("voice studio paper text and accent colors meet AA contrast; buyer calls re
   assert.match(view,/function ringing\(\) \{\s+setStudio\(false\)/);
   assert.match(view,/function answer\(\) \{\s+setStudio\(true\)/);
   assert.match(view,/class="call-ring"\>\$\{face\}/);
-  assert.match(view,/class="call-key is-off" href="\.\/"/);
+  assert.match(view,/class="call-key is-off" href="\.\/#speak"/);
   assert.match(view,/class="call-key is-on" data-do="answer"/);
   assert.doesNotMatch(buyer,/voice-studio/);
   const palette=css.match(/\.voice-studio\s*\{([\s\S]*?)\}/)[1];

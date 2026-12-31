@@ -75,7 +75,25 @@ function photoClue(story,index,earned=false) {
   </details>`;
 }
 
+// Only a validated branch ID is persisted, separately from lesson credit.
+// Keep an in-page choice even if this browser refuses storage.
+const choices=new Map();
+const branchKey=id=>"wellsaid.branch.v1."+id;
+function chosen(lesson){
+  if(!lesson?.branches)return;
+  let id=choices.get(lesson.id);
+  if(!id)try{id=localStorage.getItem(branchKey(lesson.id))}catch{}
+  return lesson.branches.find(b=>b.id===id);
+}
+function rememberBranch(lesson,id){
+  if(!lesson?.branches?.some(b=>b.id===id))return;
+  choices.set(lesson.id,id);
+  try{localStorage.setItem(branchKey(lesson.id),id)}catch{}
+  if(lesson.id==="lastframe")chooseFrame(id);
+}
+
 function storyNote(city,next,earned,album=false) {
+  if(city.lesson==="prague" && earned)chooseFrame(chosen(cityLessons(city)[3])?.id);
   const story=stories[city.lesson];
   const index=cityLessons(city).indexOf(next);
   if(!story || (!earned && index<0))return "";
@@ -211,10 +229,11 @@ function replyChoices() {
   </div>`;
 }
 
-function chooseReply(id) {
+function chooseReply(id,restoring=false) {
   releaseClock();
   const branch=item.branches.find(b=>b.id===id);
-  if(item.id==="lastframe" && branch)chooseFrame(id);
+  if(branch && !restoring)rememberBranch(item,id);
+  if(branch && restoring && item.id==="lastframe")chooseFrame(id);
   const host=root.querySelector("#reply");
   stop();
   dropTake();
@@ -237,8 +256,9 @@ function chooseReply(id) {
       </div>
       <button data-reply="" class="key-soft">← 換個回應再試</button>
     </section>`;
-    play(host.querySelector('[data-play="all"]'));
+    if(!restoring)play(host.querySelector('[data-play="all"]'));
   }
+  if(restoring)return;
   host.querySelector("h2").focus({preventScroll:true});
   host.scrollIntoView({block:"start"});
 }
@@ -391,6 +411,7 @@ function setUpTalk() {
   });
   // The way out is always open; it becomes the main button once the exchange is done.
   next.className="key-soft";
+  next.textContent="先跳過接話，換個情境 →";
   showTurnTake();
 }
 function answered() {
@@ -405,6 +426,7 @@ function talkDone(button) {
   button.hidden=true;
   const next=root.querySelector('[data-do="next"]');
   next.className="primary";
+  next.textContent="換個情境 →";
   next.focus({preventScroll:true});
 }
 async function playOpening(button) {
@@ -561,12 +583,15 @@ function showStep() {
     ${city && step===0?`<p class="note" tabindex="-1" id="city-dialogue">${isGroup(item)?"三人":"雙人"}合成配音 · 逐句聽，跟著說</p>`:""}
     ${item.id==="stonebird" && step===0 ? streetStudy() : ""}
     ${item.id==="woollight" && step===0 ? rugStudy() : ""}
+    ${step===2 && chosen(item)?`<p class="branch-note">剛才選了「${chosen(item).label}」。接下來換個情境，不會改變剛才的選擇。</p>`:""}
     ${activity()}
     <div class="actions${city && step===0?" city-forward":""}">${step?'<button data-do="back">← 上一步</button>':city?'<button type="button" data-do="dialogue">對話原文</button>':isGroup(item)?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
     ${step===2?action("finish","完成這一課"):action("next",item.branches && step===0?"選一句回應":steps[step+1])}</div>
     <p class="note">${saved?"進度保留在這台裝置。未收藏的錄音離開練習即清除，不會上傳。":"目前無法保存進度，可以繼續練習。"}</p>`;
   if(step===1){
-    if(item.branches)prepareReply();
+    const previous=chosen(item);
+    if(previous)chooseReply(previous.id,true);
+    else if(item.branches)prepareReply();
     else setUpTalk();
   }
   if(step===2){
@@ -697,7 +722,7 @@ root.addEventListener("click",e=>{
   if(button.dataset.ending){
     pauseLetter();
     stop();
-    chooseFrame(button.dataset.ending);
+    rememberBranch(lessons.find(l=>l.id==="lastframe"),"lastframe-"+button.dataset.ending);
     const host=button.closest(".pr-end");
     host.innerHTML=ending();
     host.querySelector("[data-dawn]").focus({preventScroll:true});
@@ -715,9 +740,9 @@ root.addEventListener("click",e=>{
   if(button.matches("[data-city-tape],[data-city-pair]")){
     stop();
     rehearsal?.pause();
-    const branch=root.querySelector("[data-script]")?.dataset.script;
+    const branch=root.querySelector("[data-script]")?.dataset.script ?? (step===0?chosen(item)?.id:undefined);
     const selected=root.querySelector("[data-encore]")?.dataset.encore;
-    return openCityTape(item, {branch, selected, slow:slower, onComplete:enrolTalk,storyNote:(town,next,earned,path)=>{if(town.lesson==="prague")chooseFrame(path);return storyNote(town,next,earned,true);},
+    return openCityTape(item, {branch, selected, slow:slower, onComplete:enrolTalk,storyNote:(town,next,earned,path)=>{if(path)rememberBranch(item,path);return storyNote(town,next,earned,true);},
       artwork:illustration(item,cityOf(item.id))});
   }
   if(button.dataset.guide){

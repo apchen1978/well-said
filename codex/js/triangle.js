@@ -33,7 +33,7 @@ function render(){
  document.documentElement.lang=t('zh-Hant','en')
  $('#lang').textContent=t('EN','中文')
  if(!x){
-   root.innerHTML=`<section class="empty"><small>THE NEGOTIATION TRIANGLE</small><h1>${t('從一筆交易開始','Start with one order')}</h1><p>${t('請從 TradeRadar 選一份工廠報價，核對後開啟談判室。','Select a quote in TradeRadar and review your brief first.')}</p><a href="${home()}">Product DNA →</a></section>`
+   root.innerHTML=`<section class="empty"><small>THE NEGOTIATION TRIANGLE</small><h1>${t('從一筆交易開始','Start with one order')}</h1><p>${t('請從 TradeRadar 選一份工廠報價，核對後開啟談判室。','Select a quote in TradeRadar and review your brief first.')}</p><a href="${home()}">Product DNA →</a><p><a href="./#work">${t("← 回 Well Said 職場","← Well Said · Work")}</a></p></section>`
    return
  }
  const d=side(),n=d.history.length,r=start(),last=d.history.at(-1)

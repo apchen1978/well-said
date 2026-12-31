@@ -51,7 +51,8 @@ export function chooseVoice(items){
       status.textContent="正在儲存…";
       try{
         const item=choices[Number(pick.value)];
-        await saveClip(item,item.take);
+        const saved=await saveClip(item,item.take);
+        q(".vd-open").href="voice-diary.html#saved-"+saved.id;
         status.textContent="已收藏。從「我的 → 聲音日記」找回這句。";
         q(".vd-open").hidden=false;
         save.disabled=true;

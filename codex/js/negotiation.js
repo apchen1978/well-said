@@ -1,3 +1,4 @@
+import {BUYER_CALLS} from "./buyer-call.js";
 import { buyerRole, stopVoice, voiceControls } from "./studio-voice.js";
 import { tapeEntry, openNegotiationTape, sceneBuyer } from "./negotiation-tape.js";
 import {aiGuide} from "./ai-guide.js";
@@ -27,7 +28,28 @@ const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;
 const options=["預寫示範","自帶 AI","Gemini"];
 const blank=()=>({turns:[],draft:"",review:-1});
 const sessions=SCENES.map(s=>s.buyers.map(blank));
-let index=0, mode=0, call;
+const params=new URLSearchParams(location.search);
+const origin=params.get("from");
+const source=["writing","quote"].includes(origin)?origin:"";
+const suffix=source?"&from="+source:"";
+const requestedBuyer=Number(params.get("person"));
+let index=Number.isInteger(requestedBuyer)&&requestedBuyer>=0&&requestedBuyer<sc().buyers.length?requestedBuyer:0, mode=0, call;
+function studioLinks(){
+  const episode=scene+1;
+  const back=document.querySelector(".back");
+  back.href=source==="quote"?"./#learn/biz/biz.intermediate.quote":
+    source==="writing"?"./#writing-price":"./?scene="+episode+"#work";
+  back.textContent=source?"← 回原課":"← 職場";
+  const brand=document.querySelector(".brand");
+  brand.href=back.href;
+  brand.setAttribute("aria-label",source?"回原課程":"回職場 · 第 "+episode+" 場");
+  const buyer=sceneBuyer(episode);
+  const callLink=document.querySelector(".call-in");
+  callLink.href="buyer-call.html?studio="+episode+"&person="+index+suffix+"#"+buyer;
+  callLink.querySelector("b").textContent="接 "+BUYER_CALLS[buyer].name.split(" ")[0]+" 的來電";
+  callLink.querySelector("small").textContent="選策略 · 不錄音";
+  document.querySelector(".mia-link").href="mia.html?lang=zh&ep="+episode+"&person="+index+suffix;
+}
 const room=()=>sessions[scene][index],turn=()=>room().turns.length;
 const agent=()=>sc().buyers[index];
 const addButton=(parent,text,fn,cls="")=>{const b=node("button",cls,text);b.onclick=fn;parent.append(b);return b};
@@ -64,6 +86,7 @@ $("to-text").onclick=()=>{
   target.scrollIntoView({block:"center"});
 };
 function drawScene(){
+  studioLinks();
   say("text-name",turn()===5?"看回顧":"寫回覆");
   $("to-text").setAttribute("aria-label",$("text-name").textContent+" · 文字談判 · "+agent()[0]+" · 五輪");
   $("nt-open").innerHTML=tapeEntry(sceneBuyer(scene+1));
@@ -76,7 +99,7 @@ function drawScene(){
 document.querySelectorAll("#scenes button").forEach((b,n)=>b.onclick=()=>{
   if(n===scene)return;
   picks[scene]=index;scene=n;index=picks[n];shown=null;
-  history.replaceState(null,"",n?"?ep="+(n+1):location.pathname);
+  history.replaceState(null,"","?ep="+(n+1)+suffix);
   draw();
 });
 let shown=null;
@@ -206,7 +229,7 @@ function draw(){
   $("ticks").replaceChildren(...sc().phases.map((_,j)=>node("i",j<=i?"lit":"","")));
   $("buyers").replaceChildren();
   sc().buyers.forEach(([name],j)=>{
-    const b=addButton($("buyers"),"",()=>{index=j;draw();$("buyers").children[j].focus({preventScroll:true})});
+    const b=addButton($("buyers"),"",()=>{index=j;history.replaceState(null,"","?ep="+(scene+1)+"&person="+index+suffix);draw();$("buyers").children[j].focus({preventScroll:true})});
     b.setAttribute("aria-pressed",String(j===index));b.setAttribute("aria-label",name);b.title=name;
     const face=node("span","","");portrait(face,j);b.append(face);
   });

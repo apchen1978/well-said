@@ -105,7 +105,16 @@ const icon = {
 };
 
 function go(hash) {
-  if (location.hash !== hash) history.pushState(null, "", hash);
+  if (location.hash !== hash) {
+    const from=history.state?.courseFrom;
+    if(from && from===hash){history.back();return}
+    const list=document.querySelector(".cx-units");
+    const exact=list && [...list.querySelectorAll(".cx-lesson")].find(l=>l.hash===hash);
+    if(exact){
+      history.replaceState({lessonAnchor:hash},"",location.href);
+      history.pushState({courseFrom:location.hash},"",hash);
+    }else history.pushState(null,"",hash);
+  }
   renderCourseRoute(document.getElementById("app"));
   window.scrollTo(0, 0);
 }
@@ -361,6 +370,18 @@ function renderTrack(app, track, levelId = null) {
     ${SRS_TRACKS.has(track.id) ? practiceStrip(track) : track.id === "grammar" ? grammarStrip(track) : track.id === "biz" ? bizStrip() : ""}
     <div class="cx-units">${units}</div>
   </section>`;
+  const anchor=history.state?.lessonAnchor;
+  if(anchor){
+    const link=[...app.querySelectorAll(".cx-lesson")].find(el=>el.hash===anchor);
+    if(link){
+      link.closest(".cx-unit").open=true;
+      requestAnimationFrame(()=>{
+        if(!link.isConnected)return;
+        link.focus({preventScroll:true});
+        link.scrollIntoView({block:"center",behavior:"instant"});
+      });
+    }
+  }
 }
 
 // Grammar rule cards: a compact summary of each rule, collected from finished or saved lessons.

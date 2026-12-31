@@ -46,6 +46,8 @@ export default async function diary(page,base,shot=async()=>{}){
   await page.click("[data-keep-voice]");
   await page.click("[data-save-keep]");
   await page.waitForSelector(".vd-open");
+  const direct=await page.getAttribute(".vd-open","href");
+  assert.match(direct,/^voice-diary\.html#saved-[a-f0-9-]{36}$/);
   assert.equal(await size(),1);
   await page.click("[data-close-keep]");
   await page.click("[data-keep-voice]");
@@ -97,6 +99,12 @@ export default async function diary(page,base,shot=async()=>{}){
   const [a,b]=await page.evaluate(()=>diaryQA.played);
   assert.ok(a>.5 && b>a+.35,"wrong playback order or mixed the guest into A");
   await action("stop");
+  await page.goto(home+direct);
+  await wait("latest");
+  assert.equal(await page.getAttribute(".vd-track","data-id"),old);
+  assert.equal(new URL(page.url()).hash,"");
+  await action("latest");
+  await wait("pair");
   await action("star");
   await page.waitForFunction(()=>document.querySelector("[data-action=star]").textContent.includes("已加星"));
   await page.click("[data-filter=star]");

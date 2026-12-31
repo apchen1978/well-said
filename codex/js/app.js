@@ -124,7 +124,7 @@ function renderReference(kind) {
   app.classList.remove("home-focus");
   const grammar = kind === "grammar";
   app.innerHTML = `<section class="ref-page">
-    <div class="row ref-top"><button type="button" class="btn small" data-action="course-open" data-track="${grammar ? "grammar" : "phrase"}">← 回${grammar ? "文法" : "片語"}課程</button><button type="button" class="btn small" data-action="home">回首頁</button></div>
+    <div class="row ref-top"><button type="button" class="btn small" data-action="course-open" data-track="${grammar ? "grammar" : "phrase"}">${window.history.state?.wsTool?"前往":"← 回"}${grammar ? "文法" : "片語"}課程</button><button type="button" class="btn small" data-action="home">回首頁</button></div>
     ${grammar ? grammarSection() : phrasesSection()}
   </section>`;
   const list = app.querySelector(".grammar-list");
@@ -315,6 +315,45 @@ const ACCENT_LOCALE = { US: "en-US", UK: "en-GB", CA: "en-CA", AU: "en-AU" };
 const app = document.getElementById("app");
 // Where on the home page the visitor last left from, so "← 回上一層" can return there.
 let homeSpot = null;
+// Only navigation controls belong in browser history. Never replay a recording,
+// submission, answer, timer or download on Back / Forward.
+const toolLabels = new Map(Object.entries({
+  "business-open":"商務日常","work-scene":"商務情境","tone-open":"語氣光譜",
+  "mk-open":"會議急救包","mk-saved":"我的常用句庫","mk-tab":"跟讀練習",
+  "sw-open":"商務說與寫","industry-open":"行業字彙包","lessons":"聽力小課",
+  "grammar-ref":"文法速查","phrases-ref":"片語速查","portfolio":"作品介紹"
+}));
+function toolButton(route){
+  if(!route || !toolLabels.has(route.action))return;
+  return [...app.querySelectorAll('[data-action="'+route.action+'"]')].find(b=>
+    (b.dataset.scene||"")===route.scene && (b.dataset.tab||"")===route.tab &&
+    (b.closest("section[id], details[id]")?.id||"")===route.section);
+}
+function returnToControl(el){
+  if(!el)return;
+  if(el.closest(".today-extra"))app.querySelector(".day-tabs")?.expandToday?.();
+  for(let fold=el.closest("details");fold;fold=fold.parentElement?.closest("details")){
+    fold.open=true;wakeImages(fold);
+  }
+  focusItem(el);
+}
+function restoreVisit(){
+  const route=window.history.state?.wsTool;
+  const direct=location.hash.match(/^#tool\/(?:today|work|me|explore|speak)\/([a-z-]+)$/)?.[1];
+  const tool=toolButton(route) || (toolLabels.has(direct) && !["mk-tab","work-scene"].includes(direct) &&
+    app.querySelector('[data-action="'+direct+'"]'));
+  if(tool){
+    tool.click();
+    return;
+  }
+  const origin=toolButton(window.history.state?.wsOrigin);
+  if(origin)returnToControl(origin);
+  else if(location.hash==="#business-path")returnToControl(document.getElementById("business-path"));
+  else if(location.hash==="#work"){
+    const ep=new URLSearchParams(location.search).get("scene");
+    if(/^[1-4]$/.test(ep))returnToControl(app.querySelector('.work-choices a[href*="ep='+ep+'"]'));
+  }
+}
 // The HTML shell already paints this illustration and title before modules load.
 const homePaths = app.querySelector(".learning-paths").outerHTML;
 let firstCover = takeFirstCover();
@@ -487,6 +526,16 @@ function init() {
   app.classList.remove("first-paint");
   document.documentElement.classList.remove("route-pending");
   if (location.hash === "#business") document.getElementById("business")?.scrollIntoView({behavior:"instant"});
+  if(app.querySelector(".day-tabs"))restoreVisit();
+  if(location.hash==="#writing-price"){
+    window.history.replaceState(null,"","#work");
+    app.querySelector(".day-tabs").selectSpace("work");
+    renderSwItem(app,store,KEY_SW_DRAFTS,"tw-price-negotiation");
+  }
+  if(location.hash==="#say-now"){
+    window.history.replaceState(null,"",location.pathname+location.search);
+    app.querySelector(".quick-voice")?.click();
+  }
   const pending = app.dataset.pendingPath;
   delete app.dataset.pendingPath;
   if (pending && !location.hash) app.querySelector(`.learning-paths [data-action="${pending}"]`)?.click();
@@ -494,8 +543,12 @@ function init() {
   // Back / forward between course pages and home.
   window.addEventListener("popstate", () => {
     if (isCourseHash()) renderCourseRoute(app);
-    else if (app.querySelector(".day-tabs")) app.querySelector(".day-tabs").selectSpace(spaceId(),location.hash!=="#business");
-    else if (app.querySelector(".cx-page") || spaceId() !== "today") renderHome();
+    else {
+      const nav=app.querySelector(".day-tabs");
+      if(nav)nav.selectSpace(spaceId(),location.hash!=="#business");
+      else if(app.querySelector(".cx-page") || spaceId()!=="today" || window.history.state?.wsOrigin || window.history.state?.wsTool)renderHome();
+      if(app.querySelector(".day-tabs"))restoreVisit();
+    }
   });
 }
 
@@ -531,6 +584,7 @@ async function loadPractice() {
     const review = reviewQueue();
     pending.outerHTML = practiceHtml(review, homeFocus());
     app.querySelector('.day-rail [data-target="toeic"]')?.insertAdjacentHTML("beforeend", reviewBadge(review.dueQuestions.length));
+    showPausedTest();
     applyLevelBadges(app);
     paintVocab();
   }
@@ -1064,6 +1118,11 @@ function meetingHomePreviewHtml() {
   return `<div id="daily-expression" class="home-preview mk-preview" data-phrase-id="${esc(phrase.id)}" aria-label="會議金句試聽與複製">
     <p class="home-preview-tag">跟讀練習 · ${esc(phrase.groupZh)}</p>
     <p class="short-instructions" hidden>先聽再跟讀，遮住英文後試著自己說。</p>
+    <div class="short-finish" hidden>
+      <button class="btn primary" data-action="short-done">我跟讀過了</button>
+      <span role="status"></span>
+      <button class="btn" data-action="short-return">回到時間選單</button>
+    </div>
     <p class="home-preview-en" lang="en" id="daily-en">${esc(phrase.en)}</p>
     <p class="home-preview-zh" lang="zh-Hant">${esc(phrase.zh)}</p>
     <div class="row home-preview-actions">
@@ -1150,6 +1209,12 @@ window.addEventListener("storage", e => {
 });
 
 const homeObservers=[];
+function showPausedTest(){
+  const button=app.querySelector('.day-rail [data-target="toeic"]');
+  if(session && button && !button.querySelector(".exam-resume-hint")){
+    button.insertAdjacentHTML("beforeend",'<small class="exam-resume-hint">可接續</small>');
+  }
+}
 function renderHome(keepGroups = false) {
   homeObservers.splice(0).forEach(observer=>observer.disconnect());
   guidedBusinessLevel = null;
@@ -1292,6 +1357,7 @@ function renderHome(keepGroups = false) {
   }
   document.getElementById('speech-rate').value = String(audio.getRate());
   mountDaybook(app,reviewBadge(dueQuestions.length));
+  showPausedTest();
   applyLevelBadges(app);
   afterEntryRender();
   paintVocab();
@@ -2818,7 +2884,22 @@ app.addEventListener("click", async (e) => {
     // The home area the click sits in: the last area marker that comes before it on the page.
     const area = HOME_NAV.filter(([id]) => { const m = document.getElementById(id); return m && m.offsetParent !== null && (m === t || m.contains(t) || (m.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)); }).pop();
     const section = t.closest("section[id], details[id]");
+    const label=toolLabels.get(d.action);
     homeSpot = area ? { target: section?.id ?? area[0], label: area[1] } : null;
+    if(label){
+      const route={action:d.action,section:section?.id||"",scene:d.scene||"",tab:d.tab||""};
+      const target=section?.id || (d.action==="mk-tab"?"daily-expression":"nav-course");
+      const place={work:"職場",me:"我的",explore:"探索",speak:"開口"}[spaceId()];
+      const group=t.closest("#toolkit-fold")?"學習工具":t.closest(".work-lessons,#business-path")?"商務英文":"今日";
+      homeSpot={target,label:place||group};
+      if(!window.history.state?.wsTool){
+        const backURL=location.hash.startsWith("#tool/")?"#"+spaceId():location.href;
+        window.history.replaceState({wsOrigin:route},"",backURL);
+        window.history.pushState({wsTool:route},"","#tool/"+spaceId()+"/"+route.action);
+      }
+    }else if(["grammar-drill","part-guide","tips","preexam-open"].includes(d.action)){
+      homeSpot={target:section?.id||"toeic",label:t.closest("#toeic")?"TOEIC 練習區":"文法速查"};
+    }
   }
   // Leaving a course page for an app tool (e.g. the tone page): the way back is that course page.
   else if (app.querySelector(".cx-page") && !d.action.startsWith("course-") && !d.action.startsWith("ws-") && location.hash) {
@@ -2879,8 +2960,30 @@ app.addEventListener("click", async (e) => {
     }
     case "short-lesson": {
       const card = document.getElementById("daily-expression");
-      card.querySelector(".short-instructions").hidden = false;
+      if(card.closest(".today-folded"))card.dataset.foldOnReturn="true";
+      app.querySelector(".day-tabs")?.expandToday?.();
+      card.querySelector(".short-instructions").hidden=false;
+      const finish=card.querySelector(".short-finish");
+      finish.hidden=false;
+      card.append(finish);
       focusItem(card);
+      break;
+    }
+    case "short-done": {
+      audio.stop();
+      t.disabled=true;
+      t.nextElementSibling.textContent="已跟讀 ✓　想再試一次，可以遮住英文。";
+      t.parentElement.querySelector('[data-action="short-return"]').focus();
+      break;
+    }
+    case "short-return": {
+      audio.stop();
+      const card=t.closest("#daily-expression");
+      if(card.dataset.foldOnReturn){
+        delete card.dataset.foldOnReturn;
+        app.querySelector('.today-more[aria-expanded="true"]')?.click();
+      }
+      focusItem(app.querySelector('[data-action="short-lesson"]'));
       break;
     }
     case "daily-recall": {
@@ -3166,18 +3269,15 @@ app.addEventListener("click", async (e) => {
     }
     case "view": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id)); break;
     case "toggle-all": renderResult(store.get(KEY_HISTORY, []).find((h) => h.id === d.id), d.all === "1"); break;
-    case "home": stopSpeakWrite(); renderHome(); if(spaceId()==="today") window.scrollTo(0, 0); break;
+    case "home": stopSpeakWrite(); if(window.history.state?.wsTool)window.history.pushState(null,"",location.pathname+location.search); renderHome(); if(spaceId()==="today") window.scrollTo(0, 0); break;
     case "ws-home": case "ws-up": {
       stopSpeakWrite();
+      if(d.action==="ws-up" && window.history.state?.wsTool){window.history.back();break;}
       if (d.action==="ws-up" && spaceId()!=="today") {renderHome();break;}
-      if (location.hash) history.pushState(null, "", location.pathname + location.search);
+      if (location.hash || window.history.state?.wsTool) window.history.pushState(null, "", location.pathname + location.search);
       renderHome();
       const el = d.action === "ws-up" && document.getElementById(d.target);
-      if(el && el.closest(".today-extra"))app.querySelector(".day-tabs")?.expandToday?.();
-      if (el) {
-        for (let fold = el.closest("details"); fold; fold = fold.parentElement?.closest?.("details")) { if (!fold.open) { fold.open = true; wakeImages(fold); } }
-        focusItem(el);
-      } else window.scrollTo(0, 0);
+      if(el)returnToControl(el);else window.scrollTo(0,0);
       break;
     }
     case "preexam-open": renderPreExam(); break;

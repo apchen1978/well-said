@@ -17,7 +17,8 @@ const picture=card=>/^[a-z0-9-]+$/.test(card.art)?'<img alt="" loading="lazy" sr
 const button=(act,text,style="")=>`<button type="button" class="${style}" data-action="${act}">${text}</button>`;
 let cards=[],current,earlier,filter="all",token=0,loader=0,active=null,recording=null;
 const player=new Audio();
-const originMonth=location.hash.match(/^#month-(\d{4}-\d\d)-([a-z]+)$/);
+const monthRoute=()=>location.hash.match(/^#month-(\d{4}-\d\d)-([a-z]+)$/);
+let originMonth=monthRoute();
 const fromMonth=c=>originMonth && monthOf(c.time)===originMonth[1] && cityOf(citySource(c)?.id)?.lesson===originMonth[2];
 const allowed=c=>filter==="all" || (filter==="month"?fromMonth(c):filter==="star"?c.starred:c.kind===filter);
 const versions=()=>cards.filter(c=>samePrompt(c,current));
@@ -68,6 +69,13 @@ async function acknowledge(pick,complete){
 }
 
 function linkedCard(){
+  if(location.hash.startsWith("#saved-")){
+    const id=location.hash.slice(7);
+    history.replaceState(null,"",location.pathname+location.search);
+    const entry=cards.find(c=>c.id===id);
+    if(!entry)status.textContent="這段收藏已不在這個瀏覽器，請查看其他錄音。";
+    return entry;
+  }
   if(location.hash==="#revisit")return plan.pick?.first;
   return cards.find(fromMonth);
 }
@@ -106,7 +114,7 @@ function paint(){
     deck.innerHTML=`<div class="vd-empty">${tape({kind:"city",title:"等你的第一句",art:"life-taipei-480",time:Date.now(),seconds:0})}
       <div><small>YOUR FIRST TAPE</small><h2>先留一句，給明天的自己。</h2>
       <p>回首頁按「聽對方，練一句」，錄好後選「收藏到聲音日記」。下次再錄同一句，就能聽見兩次的差別。</p>
-      <a class="vd-main" href="./">練今天這一句　→</a><p>不會自動收藏。這裡只播放你選擇留下的聲音。</p></div></div>`;
+      <a class="vd-main" href="./#say-now">練今天這一句　→</a><p>不會自動收藏。這裡只播放你選擇留下的聲音。</p></div></div>`;
     shelf.innerHTML="";return;
   }
   const list=versions(),pair=!!earlier;
@@ -404,5 +412,11 @@ document.addEventListener("visibilitychange",()=>{
   else if(!modal.open && !working && calendarDay!==dayNumber(Date.now()))refresh();
 });
 window.addEventListener("pagehide",()=>{suspend();if(recording)close()});
+window.addEventListener("hashchange",()=>{
+  if(working || modal.open)return;
+  originMonth=monthRoute();
+  filter="all";
+  refresh();
+});
 window.addEventListener("pageshow",e=>{if(e.persisted)refresh(current?.id)});
 refresh();
