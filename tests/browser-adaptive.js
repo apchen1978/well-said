@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+// Playwright in a disposable profile with Asia/Taipei local time.
+export default async function adaptive(page,base,snapshot=async()=>{}){
+  const home=base+"/codex/",click=s=>page.locator(s).first().click();
+  const day=async d=>{
+    await page.clock.setFixedTime(new Date(2027,1,d,8).toISOString());
+    await page.goto(home);
+    await page.waitForSelector(".pw-next");
+  };
+  const capture=async(tag,s)=>{
+    await page.locator(s).first().evaluate(el=>el.scrollIntoView({block:"start"}));
+    await snapshot(tag);
+  };
+  const events=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("wellsaid.adaptive.v1")).events);
+  const mini=async()=>click(".pw-shortcut>details:not(.ae-return)>summary");
+  await page.goto(home);
+  await click(".pw-invite");
+  await click("[data-value=travel]");
+  await click('[data-pref=level][data-value="1"]');
+  await click("[data-save]");
+  await day(1);
+  await mini();
+  await click('[data-scaffold="0"]');
+  await click('[data-scaffold="1"]');
+  await click("[data-small-done]");
+  await click("[data-judge=ok]");
+  assert.equal((await events())[0].help,true);
+  await click("[data-judge=help]");
+  assert.equal((await events()).length,1);
+  await day(2);
+  await mini();
+  await click("[data-small-done]");
+  await click("[data-judge=help]");
+  await day(3);
+  await mini();
+  assert.ok(await page.isVisible(".wk-mini details p"));
+  await capture("support",".pw-shortcut");
+  await click("[data-small-done]");
+  await click("[data-judge=ok]");
+  await day(4);
+  await mini();
+  await click("[data-small-done]");
+  await click("[data-judge=ok]");
+  assert.equal((await events()).at(-1).help,true);
+  await day(5);
+  await mini();
+  assert.ok(!(await page.isVisible(".wk-mini details p")));
+  await click("[data-small-done]");
+  await click("[data-judge=ok]");
+  assert.equal((await events()).at(-1).help,false);
+  await click("[data-space=me]");
+  assert.match(await page.innerText(".ae-hero"),/少了提示/);
+  await capture("strengths",".ae-book");
+  await day(12);
+  assert.match(await page.innerText(".ae-daily"),/WELCOME BACK/);
+  await capture("welcome",".pw-shortcut");
+  await click(".pw-edit");
+  await click("[data-value=trade]");
+  await click('[data-pref=level][data-value="1"]');
+  await click("[data-begin]");
+  const quiz=async picks=>{
+    await click("[data-action=course-quiz]");
+    for(const i of picks){
+      await click('[data-action=course-answer][data-index="'+i+'"]');
+      await click("[data-action=course-next-q]");
+    }
+    await page.waitForSelector(".cx-done .ae-rate");
+  };
+  await quiz([1,2]);
+  await click("[data-judge=more]");
+  await click("[data-action=course-retry]");
+  await quiz([0,0]);
+  await click("[data-judge=more]");
+  assert.match(await page.innerText(".ae-rate"),/答錯/);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("wellsaid.course.v1"))["biz.intermediate.quote"].score),1);
+  await capture("confidence",".ae-rate");
+  await day(13);
+  assert.match(await page.innerText(".ae-daily"),/有把握/);
+  await capture("trade",".pw-shortcut");
+  await click(".pw-edit");
+  await click("[data-adapt]");
+  await click("[data-save]");
+  await page.waitForSelector(".pw-next");
+  assert.equal(await page.locator(".ae-daily").count(),0);
+  const before=await events();
+  await mini();
+  await click("[data-small-done]");
+  assert.deepEqual(await events(),before);
+  assert.equal(await page.locator(".ae-rate").count(),0);
+}

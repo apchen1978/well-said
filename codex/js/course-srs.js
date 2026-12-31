@@ -7,7 +7,12 @@ export const INTERVAL_DAYS = [0, 1, 3, 7, 14, 30]; // box 1..5 → days until th
 export const MAX_BOX = INTERVAL_DAYS.length - 1;
 export const REVIEW_SIZE = 12;
 
-const DAY = 24 * 60 * 60 * 1000;
+// New intervals use local calendar days. Existing absolute deadlines remain valid.
+function reviewDay(now,days){
+  const date=new Date(now);
+  date.setDate(date.getDate()+days);
+  return date.setHours(0,0,0,0);
+}
 export const itemKey = (trackId, term) => `${trackId}:${String(term).trim().toLowerCase()}`;
 
 function read(key, fallback, storage) {
@@ -25,7 +30,7 @@ export function recordAnswer(srs, key, correct, now = Date.now()) {
   const before = srs[key] ?? { box: 0, seen: 0, wrong: 0 };
   const box = correct ? Math.min(MAX_BOX, Math.max(1, before.box + 1)) : 1;
   const days = correct ? INTERVAL_DAYS[box] : 1;
-  srs[key] = { box, seen: before.seen + 1, wrong: before.wrong + (correct ? 0 : 1), due: now + days * DAY, last: now };
+  srs[key] = { box, seen: before.seen + 1, wrong: before.wrong + (correct ? 0 : 1), due: reviewDay(now,days), last: now };
   return srs[key];
 }
 

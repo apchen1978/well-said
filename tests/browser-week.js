@@ -22,7 +22,7 @@ export default async function week(page,base,snapshot=async()=>{}){
   await click("[data-save]");
   await visit("01");
   await snapshot("today");
-  await click(".pw-shortcut summary");
+  await click(".pw-shortcut>details:not(.ae-return)>summary");
   await click("[data-scaffold='0']");
   assert.ok(await page.isVisible(".wk-mini details p"));
   await click("[data-scaffold='2']");

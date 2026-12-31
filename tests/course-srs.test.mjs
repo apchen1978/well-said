@@ -10,7 +10,7 @@ test("a right answer climbs a box and spaces the next review; a wrong one comes 
   const srs = {};
   const key = itemKey("vocab", "Colleague");
   assert.equal(key, "vocab:colleague");
-  const t0 = Date.UTC(2026, 11, 16);
+  const t0 = +new Date(2026, 11, 16);
   let e = recordAnswer(srs, key, true, t0);
   assert.equal(e.box, 1);
   assert.equal(e.due, t0 + INTERVAL_DAYS[1] * DAY);

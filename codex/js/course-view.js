@@ -1,4 +1,6 @@
-import {warmup,postcard,recordStop} from "./pathways.js";
+import {historyData} from "./adaptive.js";
+import {rating} from "./adaptive-ui.js";
+import {warmup,postcard,recordStop,observe} from "./pathways.js";
 import {practiceRate,preferences} from "./learning-prefs.js";
 // course-view.js: renders the structured curriculum (#learn routes) and runs its lessons.
 // Hub (#learn) → track (#learn/vocab) → lesson (#learn/vocab/<lessonId>).
@@ -166,7 +168,7 @@ export function refreshPlan(root, recent, opened, now = Date.now()) {
     voice:voiceDay(new Date(now)), previousVoice:voiceDay(yesterday), read:talks.find(l=>l.id===readId),
     recent, opened, groups:readingGroups, now
   });
-  const html = planHtml(plan);
+  const html = planHtml(plan, preferences().routes.length>0 && !historyData().off);
   if (root.innerHTML !== html) root.innerHTML = html;
   if (progress.last?.track === "reading" && progress[progress.last.lesson]?.done && !readingGroups && !readingLoad) {
     loadReading().then(() => {
@@ -827,7 +829,15 @@ function renderDone() {
   // Count the real time once per run of the lesson (the done screen can redraw).
   if (!st.timed) {
     st.timed = true;
-    if(!st.lesson.practice)recordStop(st.lesson.id);
+    if(!st.lesson.practice){
+      recordStop(st.lesson.id);
+      if(total){
+        // Only fixed question sequences have meaningful question numbers on return.
+        const missed=["reading","grammar","scenario"].includes(st.lesson.kind)
+          ? st.quiz.flatMap((q,i)=>rightAt(q,i)?[]:[i+1]).slice(0,3):undefined;
+        st.attempt=observe(st.lesson.id,"quiz",{right,total,missed});
+      }
+    }
     const estimate = st.lesson.minutes ?? Math.max(2, Math.ceil((st.quiz?.length ?? 6) / 2));
     const daily = loadDaily();
     const before = minutesOn(daily, Date.now());
@@ -867,6 +877,7 @@ function renderDone() {
       ${total ? `<p class="cx-score"><b>${right}</b> / ${total} 題答對</p>` : ""}
       </div>
       <p class="cx-takeaway">${revisit ? `回看 ${missed.length} 題 · ${tip ?? "看完解析，試著再答一次。"}` : total ? "這輪全答對了。選一句剛學的英文，換成自己的情境說一次。" : "挑一句今天用得到的英文，試著不看提示說一遍。"}</p>
+      ${rating(st.attempt)}
       ${depthBlocks}
       ${preferences().routes.length?'<a class="cx-link" href="#paths">回我的學習路線 →</a>':""}
       <div class="cx-done-actions">${revisit ? retry + forward : forward + retry}
