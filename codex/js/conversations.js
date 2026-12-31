@@ -177,6 +177,7 @@ export const cities = [
   { lesson:"cdmx", slug:"mexico-city", locale:"en-US", name:"墨西哥城", en:"Mexico City", art:"life-cdmx", topics:["fresco","dahlia","pilotorder"], preview:"早餐攤上的一朵紅花，把台灣選品人阿維帶到美術宮和手工藝市集。到了傍晚，他得替店裡談一筆小量試單。", alt:"墨西哥城美術宮的橘色圓頂前，阿維和設計師 Luz 在紫色花枝下吃早餐。", intro:"綠醬才剛上桌，Luz 就說，今天要找的其實是紅色。" },
   { lesson:"venice", slug:"venice", locale:"en-US", name:"威尼斯", en:"Venice", art:"life-venice", topics:["cicchetti","squero","soundrights"], preview:"跟著林映秋的錄音機，聽一座城市從清晨醒來。", alt:"晨霧裡，戴著耳機的林映秋轉過頭，Matteo 看著她手裡的錄音機。遠處是大運河與安康聖母教堂。", intro:"清晨五點四十七分。你按下錄音鍵，想收下威尼斯最安靜的一分鐘。" },
   { lesson:"marrakech", slug:"marrakech", locale:"en-US", name:"馬拉喀什", en:"Marrakech", art:"life-marrakech", topics:["madder","woollight","rugorder"], preview:"母女把地圖留在茶壺底下，走進巷子裡找一種只在記憶裡見過的紅。", alt:"馬拉喀什的橙樹庭院裡，穿米白亞麻的雅雯與短髮的以晴在薄荷茶旁相視而笑。", intro:"母女來替旅館選織毯。早餐還沒吃完，女兒已經把行程表收了起來。" },
+  { lesson:"prague", slug:"prague", locale:"en-US", name:"布拉格", en:"Prague", art:"life-prague", topics:["twocoffees","stonebird","lastframe"], preview:"搭錯一班電車，遇見二十八年前的同學。底片只剩最後一格，你想拍什麼？",alt:"布拉格的紅白電車旁，Daniel 認出了朝他揮手的 Elena。",intro:"從一張舊照片找回一條街。拖動街景，比較兩個年代，再決定最後一格底片留給誰。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1165,6 +1166,49 @@ lessons.push(
         ["And if we need a second dye lot, let’s see a new swatch first.","如果得用到第二個染批，就先看看新的色樣吧。","W2"],
       ],"a dye lot 指同一批染色的材料。分批出貨不等於一定要分批染色；同一染批也不保證手工成品完全相同。","請對方確認庫存後，分別列出兩批預計出貨日。","Once you’ve checked the stock, could you give us an estimated ship date for each batch?"),
     ],"match the design 是花樣一致，same shade 才是色調相同。先釐清再請旅館核准。","請 Youssef 寄來討論過的條件。說明你還在等旅館確認。","Please send me the terms we discussed. I still need the hotel’s approval."),
+);
+
+const classmates={M:"你 · Daniel",W:"Elena · 老同學"};
+lessons.push(
+  {...localLesson("prague","travel","08:05 · The Wrong Tram","搭錯的那班電車","你是台灣建築師 Daniel。電車門一開，有人叫了你的英文名字。上次聽見她這樣喊你，是二十八年前。",[
+    ["Elena? Am I on the right tram for the castle?","Elena？去城堡是搭這班車嗎？","M"],
+    ["Right stop. Wrong direction.","站是對的，方向反了。","W"],
+    ["So I should cross the street?","所以我要過馬路去搭？","M"],
+    ["Or you could buy me that coffee you owe me.","或者，你可以請我喝那杯欠了我的咖啡。","W"],
+  ],"先用 Am I on the right tram for …? 問方向，再用 So I should …? 複述下一步。那杯咖啡，是老同學的邀請。","你改去河邊。確認是不是要在下一站下車。","So I should get off at the next stop for the river?"),cast:classmates},
+  {...localLesson("twocoffees","cafe","09:15 · Two Coffees, Please","欠了二十八年的咖啡","你們在窗邊坐下。Elena 現在修復老電影。她把你當年寄給她的街景照推過來，背面有一個咖啡杯印。",[
+    ["Two coffees, please. Do you still take sugar?","麻煩來兩杯咖啡。妳現在還加糖嗎？","M"],
+    ["Not since you put salt in mine.","自從你把鹽加進我那杯就不加了。","W"],
+    ["You kept that photo?","那張照片妳還留著？","M"],
+    ["I kept the envelope, too. You drew me a map.","信封我也留著。你在上面給我畫了張地圖。","W"],
+  ],"still 問現在是否還有這個習慣。You kept that photo? 用陳述句語序加上揚語調，帶出驚喜。","想起她以前常畫畫。問她現在還有沒有時間畫。","Do you still find time to sketch?"),cast:classmates},
+  {...localLesson("stonebird","friends","14:20 · Where We Stood","石燕子還在","沿著信封上的鉛筆線走到小城區。你記得戲院旁邊有間咖啡館，眼前卻只看見一家書店。",[
+    ["This used to be a cinema, didn’t it?","這裡以前是間戲院，對吧？","M"],
+    ["What makes you think so?","你怎麼看出來的？","W"],
+    ["See that swallow above the door? It’s in your photo.","看到門上那隻燕子嗎？妳那張照片裡也有。","M"],
+    ["Then our café was next door. We’re standing right where you took it.","那我們常去的咖啡館就在隔壁。我們正站在你拍照的地方。","W"],
+  ],"used to be 說以前的樣子，still 說留下的線索。先說你猜的，再讓對方看證據。","這裡以前是郵局。指給朋友看牆上還在的舊時鐘。","This used to be a post office. The old clock is still on the wall."),cast:classmates},
+  {...discussion("lastframe","16:35 · The Last Frame","最後一格留給誰？","查理大橋上，一位攝影學生看見你的老相機，停下腳步。你看了一眼計數器。這卷底片還能拍一張。",
+    {...classmates,M2:"Tomáš · 攝影學生"},[
+      ["I have the same camera. How many shots do you have left?","我也有同一台相機。你還能拍幾張？","M2"],
+      ["Just one. He’s been saving it all afternoon.","只剩一張。他已經留了整個下午。","W"],
+    ],[
+      reply("lastframe-river","拍下河面上的船",[
+        ["Could we wait for that boat to catch the light?","能等那艘船駛進亮處嗎？","M"],
+        ["I’ll step out of the way.","我讓開一點。","M2"],
+        ["You always waited for something to move.","你總要等畫面裡有什麼動起來。","W"],
+      ],"wait for 加上人或物，再接 to 和動詞，說出你在等哪個瞬間。","請朋友等到橋燈亮起再走。","Could we wait for the lamps to come on before we leave?"),
+      reply("lastframe-portrait","先問 Elena 能不能拍她",[
+        ["Would you mind if I took your picture?","妳介意我替妳拍張照嗎？","M"],
+        ["Not at all. Just don’t tell me to smile.","不介意。只要別叫我笑就好。","W"],
+        ["I’ll leave you two to it.","我就不打擾兩位了。","M2"],
+      ],"Would you mind if I took …? 禮貌徵求同意。Not at all 在這裡是「完全不介意」。","她同意拍照。另問她是否願意讓你把照片放進展覽。","Would you mind if I included the photo in my exhibition?"),
+      reply("lastframe-together","請路人幫你們合照",[
+        ["Elena, shall we get one together?","Elena，一起拍一張好嗎？","M"],
+        ["Yes. And this time, get in the picture.","好啊。這一次，你也要入鏡。","W"],
+        ["I can take it if you like.","如果你們願意，我可以幫忙拍。","M2"],
+      ],"shall we 把決定交給兩人。請路人拍合照時說 of us，才知道你也要入鏡。","接受他的好意，請他幫你們拍一張，把城堡也拍進去。","Could you take a picture of us with the castle in the background?"),
+    ],"一格底片，三個選擇。練習請人稍等、先徵求同意，或邀老朋友合照。","你想請對方拍一張橫的合照。","Could you take a horizontal photo of us?"),area:"friends"},
 );
 
 export function cityOf(id) {

@@ -689,3 +689,39 @@ body:has(.city-guide[open]) {overflow:hidden}
 .conversations .marrakech-end .reel-actions button {flex-basis:140px}
 @media(max-width:359px){.conversations .marrakech-end .reel-cue {min-height:13rem}.conversations .marrakech-end .reel-actions button{flex-basis:100%}}
 @media(min-width:760px){.conversations .marrakech-end .reel-cue {min-height:9rem}}
+
+/* Prague · a darkroom around the two prints */
+.film-opening[data-tour=prague] figcaption {display:grid;gap:5px;background:#203a45;color:#ffebcd;padding:16px 20px;font:italic 500 clamp(1.35rem,4vw,2rem)/1.15 var(--book)}
+.film-opening[data-tour=prague] small,.pr-letter small,.pr-street small {font:650 .8rem/1.5 var(--ws-ui);letter-spacing:.09em;color:#ffd293}
+.film-opening[data-tour=prague] img {object-position:center 48%}
+.conversations:has(.film-opening[data-tour=prague]) .town-places .wide-scene img,
+.city-scene:is([data-place=prague],[data-place=twocoffees],[data-place=stonebird],[data-place=lastframe]) img {height:auto;aspect-ratio:1.5;object-position:center 17%}
+.city-postcard:has([href$="#city-prague"]) .postcard-art img {object-position:50% 19%}
+.conversations .pr-street,.conversations .pr-letter {max-width:730px;margin:20px auto;padding:clamp(14px,3vw,26px);border-radius:17px;background:#173640;color:#fff5df;line-height:1.65}
+.conversations :is(.pr-street,.pr-letter) :is(h2,p,summary,details) {background:none;color:inherit;margin:8px 0}
+.conversations :is(.pr-street,.pr-letter) p[lang=en],.conversations .story-note .pr-end .reel-cue p[lang=en] {font:italic 500 1.35rem/1.35 var(--book);color:#ffda9f}
+.pr-slide {--split:50%;position:relative;aspect-ratio:2.84;overflow:hidden;border-radius:8px;margin-top:16px}
+.pr-slide img,.pr-slide input {position:absolute;inset:0;width:100%;height:100%;margin:0;max-width:none;object-fit:cover}
+.pr-slide img+img {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.pr-slide span {position:absolute;left:var(--split);top:0;height:100%;width:2px;background:#fff6db;display:grid;place-content:center;font-size:0}
+.pr-slide span:before {content:"↔";display:grid;place-content:center;background:#173640;color:#fff2d9;font:24px/1 sans-serif;border:2px solid;width:38px;height:38px;border-radius:50%}
+.pr-slide input {opacity:0;cursor:ew-resize;touch-action:pan-y}
+.pr-slide:focus-within {outline:3px solid #ffcf82;outline-offset:3px}
+.pr-years,.pr-actions {display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.pr-street summary {cursor:pointer;min-height:44px}
+.conversations .pr-letter button,.pr-review a {padding:12px 16px;color:#12303c;background:#ffdaa1;border-radius:10px;min-height:46px;font-weight:700;display:inline-block}
+.conversations .pr-letter button[hidden] {display:none}
+.pr-review audio,.pr-end progress,[data-script^="lastframe-"] img {width:100%;height:auto;display:block;margin:12px 0;border-radius:12px}
+.pr-review audio {height:50px}
+.pr-letter h2 {text-wrap:balance}
+.pr-end progress {height:5px;accent-color:#ffce87}
+.pr-end progress::-webkit-progress-value {background:#ffce87}
+.pr-end progress::-webkit-progress-bar {background:#476271}
+.conversations .story-note .pr-end .reel-cue b {color:#ffdcaa}
+.conversations .pr-end .pr-actions button {flex:1 1 100px;padding-inline:6px}
+.pr-end .reel-cue {min-height:9em}
+.conversations .pr-end [data-ending] {flex-basis:110px}
+@media(max-width:560px){
+  .pr-slide {aspect-ratio:2.84;margin-inline:-8px}
+  .pr-end .reel-cue {min-height:10em}
+}

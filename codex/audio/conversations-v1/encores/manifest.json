@@ -407,6 +407,18 @@
     "audio": "75abe7a56f206ce1afa4812000b5c65ceba7aa0ba4bcf747ea911082d7ff2672",
     "script": "29c8eda56b472ee4699bd0704e825df57fa8ce57ba6d5534061d361d9263a009"
   },
+  "lastframe-portrait-0": {
+    "audio": "15a5e1415725b583c2d4448ca6a33f59168a84b28f33301c346dd3bc92e07d2b",
+    "script": "cda382208025b10e9271e2b5492527d05cd62fbf9104e2431669cf254fefc9cd"
+  },
+  "lastframe-river-0": {
+    "audio": "4b2628ccecad51caa9b7cfb87d4d7e99e30be2ddb5f5d0019fe59bfd13bd9d9c",
+    "script": "135a1c657e73b27bea364c3a661e36a3cd7267ed9cab0028200ec107dea79d79"
+  },
+  "lastframe-together-0": {
+    "audio": "5ff4cbfa35d1c0939309f2047b60963ebc364ab732325b9c158de2d9e0d4310b",
+    "script": "59ff4556ca4226646b0cf124995fb349ac1350fc874aba826eed83c11fc1fd9c"
+  },
   "linocut-0": {
     "audio": "36d5b9fffb240c098c18ee0956be2a89d44312642996aa7f5813e6e70a76f2df",
     "script": "9df680e90ff95444c9a9c97098b595cf348f18b14933b5f1fa539789ca1f88de"
@@ -566,6 +578,14 @@
   "pilotorder-time-0": {
     "audio": "aa2103f2acf55e4063e3ac212aba02a1936f7dfbbe279f1a9656f59600b27bf4",
     "script": "746532f5bcc4fec768bc042b8811495f0c08ea96415a2bbb62cce6c7c660f9d0"
+  },
+  "prague-0": {
+    "audio": "415ea3de92353fe2b3b3661b1bdd1dd435b253d490749d52439a1b47174b606c",
+    "script": "19fdf5a2cbb490f385a0c6f5c00fc39e3d8e56c817a08e6c80c0346e9d14a6ae"
+  },
+  "prague-1": {
+    "audio": "595ee23a4a638e2adf36576c3f4d18bb65ff72449695790f9ecaa4636eca7e09",
+    "script": "06028cd4a40fc435b20894c388f62657866ae6b8d27772654639862732388fe9"
   },
   "rainplan-fee-0": {
     "audio": "3b3d59080bfa41cfc4b0da42cc80091da785e4987bc222402af967214aa59e5e",
@@ -763,6 +783,14 @@
     "audio": "b5ef6ece1380095f1fc90567489f41ec80d2cbe64669aa951e0ffc264d42dcb2",
     "script": "59630b9ee9276cd6140ee74a26aae2408b517a3615870f8999acf1971ad9e8ad"
   },
+  "stonebird-0": {
+    "audio": "6a0cf148edff5e68d7cb35923a2f6283c112298e2285e07fbc4b7997a83d1564",
+    "script": "22bed988b6869e273e3d556035c0c015ce49e50f00bf6d0217143ab9e2fa6274"
+  },
+  "stonebird-1": {
+    "audio": "a0aba5ddf5d7981118c9852945d72df38ed44bbef2365bda151d35ad3fc2867a",
+    "script": "7324fb1b00d820a599b181224d08d8236c93051e9de82e261fd39c72eebf4db9"
+  },
   "studio-color-0": {
     "audio": "6706d6218aaa56282eba751bb9b8b08291c2dfd448320a7642fa7b781dacd0b6",
     "script": "1c7da478c411fa77cb1d26383c0e45ea9e243083c393d3c62d81e6eaf8558ff8"
@@ -830,6 +858,14 @@
   "tsukiji-1": {
     "audio": "cbad78c4204dd6f349ea3cdac10713cb83f7d6c4c766a5e09a005a8e28e418f5",
     "script": "9e8575fa093351a0332bb79523e2f875dd31baee26d27ec38d9f9e20f7bd459d"
+  },
+  "twocoffees-0": {
+    "audio": "91edbeb028a0d9025ddebcb62eeb84925bc812d133da5d1a2f999f8005a5592c",
+    "script": "99cf20337f74de5d615077b07b0ce1183ce5809305b65df93579bd20fad783aa"
+  },
+  "twocoffees-1": {
+    "audio": "bab90db430c8e055da2b0fc95e872aa045b50eb69093b2e6b8a3602f94b03578",
+    "script": "656a50ca9ce81c60905047f96029ef6f11c432145529303e605e4541cd3747eb"
   },
   "venice-0": {
     "audio": "f1cdb13dbecaddd7f650edbdc080e2255a3fff0dee2d0b14fe59b438e3e80e10",

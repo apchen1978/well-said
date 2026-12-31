@@ -1,3 +1,4 @@
+import {streetStudy,chooseFrame,framePhoto,praguePostcard,frameCue,ending,letterAction,pauseLetter} from "./prague.js";
 import { cityTapeButton, openCityTape } from "./city-tape.js";
 import {rugStudy, switchLight, lightStudies, marrakechPostcard, dawnCue} from "./marrakech.js";
 import {venicePostcard, downloadPostcard} from "./venice-card.js";
@@ -78,7 +79,7 @@ function storyNote(city,next,earned,album=false) {
   const index=cityLessons(city).indexOf(next);
   if(!story || (!earned && index<0))return "";
   const encore=earned && story.curtainCall;
-  const card = city.lesson==="marrakech" ? marrakechPostcard : city.lesson==="venice" ? venicePostcard : null;
+  const card = city.lesson==="prague" ? praguePostcard : city.lesson==="marrakech" ? marrakechPostcard : city.lesson==="venice" ? venicePostcard : null;
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
     ${earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先保存錄音，再到城市護照打開${city.name}。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
@@ -98,16 +99,17 @@ function cityPage(city) {
   const group=cityLessons(city);
   const record=cityRecord(city,state);
   const story=stories[city.lesson];
-  const phrase=group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
+  const phrase=city.lesson==="prague" ? group[2].lines[0] : group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
     ${story?.subtitle?`<figure class="film-opening" data-tour="${city.lesson}"><img src="${story.panorama}" alt="${story.alt}">
-      <figcaption lang="en">${city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
+      <figcaption lang="en">${city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
       :story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
     <div class="town-intro">
       <div><i lang="en">${cityName(city)}</i><h1>${city.name}${story?.subtitle?"":"街頭會話"}</h1>
         <span>${record.earned?"已集章 · ":""}已完成 ${record.count} / ${record.total} 課</span></div>
       ${stamp(city)}
     </div>
+    ${city.lesson==="prague" && !record.earned?'<p class="venice-invite">第三幕拖動街景，找出二十八年來的變化。第四幕選一張照片，完成四課就能聽三種尾聲，錄一段話給當年的自己。</p>':""}
     ${city.lesson==="marrakech" && !record.earned?'<p class="venice-invite">四幕電影英語 · 第三幕可以親手換光，第四幕由你選擇談判方向。完成四課，打開母女的信封。</p>':""}
     ${city.lesson==="venice" && !record.earned?'<p class="venice-invite">四幕英語故事 · 可選電影音景或純對話。完成四課，聽尾聲、收藏第 25 城明信片。</p>':""}
     ${storyNote(city,record.next,record.earned)}
@@ -202,6 +204,7 @@ function replyChoices() {
 function chooseReply(id) {
   releaseClock();
   const branch=item.branches.find(b=>b.id===id);
+  if(item.id==="lastframe" && branch)chooseFrame(id);
   const host=root.querySelector("#reply");
   stop();
   dropTake();
@@ -212,7 +215,7 @@ function chooseReply(id) {
   } else {
     host.innerHTML=`<section data-script="${branch.id}">
       <div class="line"><h2 tabindex="-1">${branch.label}</h2>${listen("all","重聽這段")}</div>
-      ${roomStudy(branch)}
+      ${item.id==="lastframe"?framePhoto():roomStudy(branch)}
       ${item.room?`<div class="room-options" role="group" aria-label="切換情境並播放對話">
         ${item.branches.map(b=>`<button data-reply="${b.id}" aria-pressed="${b===branch}" ${b===branch?"disabled":""}>${b.label}</button>`).join("")}
       </div>`:""}
@@ -450,6 +453,8 @@ async function playDawn(button) {
   if(repeat)return;
   const card=button.closest(".venice-end");
   const status=card.querySelector(".reel-status"), cue=card.querySelector(".reel-cue");
+  const film=button.dataset.film;
+  const cueAt=film?frameCue:dawnCue;
   const isRiad=card.classList.contains("marrakech-end");
   const reel=card.querySelector("progress");
   let currentCue=-1;
@@ -461,11 +466,11 @@ async function playDawn(button) {
   status.textContent="";
   let ok=false;
   try{
-    ok=await audio.playFile(isRiad?"audio/conversations-v1/marrakech-window.mp3":"audio/conversations-v1/venice-dawn.mp3",1,t=>{
+    ok=await audio.playFile(film?"audio/conversations-v1/frame-"+film+".mp3":isRiad?"audio/conversations-v1/marrakech-window.mp3":"audio/conversations-v1/venice-dawn.mp3",1,t=>{
       if(playing!==run)return;
-      if(isRiad){
+      if(isRiad||film){
         reel.value=t;
-        const line=dawnCue(t);
+        const line=cueAt(t);
         if(currentCue!==line.at){cue.innerHTML=line.html;currentCue=line.at}
         return;
       }
@@ -476,7 +481,7 @@ async function playDawn(button) {
   if(playing!==run)return;
   playing=null;
   reset();
-  if(ok && isRiad){reel.value=reel.max;cue.innerHTML=dawnCue(reel.max).html;}
+  if(ok && (isRiad||film)){reel.value=reel.max;cue.innerHTML=cueAt(reel.max).html;}
   button.textContent="▶　再聽一次";
   if(!ok)status.textContent="尾聲暫時無法播放。請檢查連線後重試，或展開下方台詞。";
 }
@@ -543,6 +548,7 @@ function showStep() {
     ${voiceTools(step===0,step===1 && isGroup(item) && !item.speakFirst)}
     ${city && step<2 ? cityTapeButton : ""}
     ${city && step===0 && stories[city.lesson]?.keepsake ? photoClue(stories[city.lesson],cityLessons(city).indexOf(item)) : ""}
+    ${item.id==="stonebird" && step===0 ? streetStudy() : ""}
     ${item.id==="woollight" && step===0 ? rugStudy() : ""}
     ${activity()}
     <div class="actions">${step?'<button data-do="back">← 上一步</button>':isGroup(item)?"<span>三人合成配音</span>":"<span>雙人合成配音</span>"}
@@ -603,6 +609,7 @@ function focusTitle(){
   window.scrollTo(0,0);
 }
 function route(){
+  pauseLetter(true);
   releaseClock();
   stop();
   dropTake();
@@ -628,15 +635,25 @@ function route(){
   showStep();
 }
 window.addEventListener("hashchange",route);
-window.addEventListener("pagehide",()=>{ rehearsal?.pause(); stop(); dropTake(); });
+window.addEventListener("pagehide",()=>{ pauseLetter(true); rehearsal?.pause(); stop(); dropTake(); });
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden){
+    pauseLetter();
     rehearsal?.pause();
     stop();
     dropTake();
     if(started){ active+=Date.now()-started;started=null; }
   } else if(item && root.querySelector(".steps,.recall"))started=Date.now();
 });
+root.addEventListener("input",e=>{
+  const el=e.target;
+  if(!el.matches(".pr-slide input"))return;
+  el.parentElement.style.setProperty("--split",el.value+"%");
+  el.setAttribute("aria-valuetext","1998 年佔 "+el.value+"%");
+});
+root.addEventListener("play",e=>{
+  if(e.target.matches(".pr-review audio"))stop();
+},true);
 root.addEventListener("change",e=>{
   if(e.target.id!=="slow")return;
   slower=e.target.checked;
@@ -645,6 +662,21 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.dataset.letter){
+    stop();
+    return letterAction(button.dataset.letter);
+  }
+  if(button.dataset.ending){
+    pauseLetter();
+    stop();
+    chooseFrame(button.dataset.ending);
+    const host=button.closest(".pr-end");
+    host.innerHTML=ending();
+    host.querySelector("[data-dawn]").focus({preventScroll:true});
+    host.scrollIntoView({block:"start"});
+    return;
+  }
+  if(button.dataset.film || button.hasAttribute("data-play"))pauseLetter();
   if(button.hasAttribute("data-light")){stop();switchLight(button);return}
   if(button.hasAttribute("data-dawn"))return playDawn(button);
   if(button.hasAttribute("data-card")){
@@ -657,7 +689,7 @@ root.addEventListener("click",e=>{
     rehearsal?.pause();
     const branch=root.querySelector("[data-script]")?.dataset.script;
     const selected=root.querySelector("[data-encore]")?.dataset.encore;
-    return openCityTape(item, {branch, selected, slow:slower, onComplete:enrolTalk,storyNote:(town,next,earned)=>storyNote(town,next,earned,true),
+    return openCityTape(item, {branch, selected, slow:slower, onComplete:enrolTalk,storyNote:(town,next,earned,path)=>{if(town.lesson==="prague")chooseFrame(path);return storyNote(town,next,earned,true);},
       artwork:illustration(item,cityOf(item.id))});
   }
   if(button.dataset.guide){

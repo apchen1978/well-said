@@ -402,6 +402,21 @@ export const encores = {
   "lanterns-color":[pair("W2/M","還沒收到書面回覆","She liked the darker blue. Is that enough?","她喜歡深一點的藍。這樣夠了嗎？","Let’s wait for her to confirm the range in writing.","等她書面確認範圍吧。")],
   "lanterns-six":[pair("M2/M","剩下的燈","Can we put a date on the other eighteen?","另外十八盞可以訂日期嗎？","Not yet. We need the inspection results first.","還不行，要先有檢查結果。")],
   "lanterns-time":[pair("M2/M","一句話重申","What exactly are we promising by noon?","我們答應中午前給什麼？","An update on inspection and transport. The delivery date is still open.","檢查和運輸的進度。到貨日還沒定。")],
+  prague:[
+    pair("M/W","確認方向","Is this the right side for the castle?","往城堡是這一邊嗎？","No, you want the other side.","不，得去對面。"),
+    pair("M/W","接受邀約","For you? I’ve got all morning.","妳約我？整個早上都行。","Good. I know just the place.","太好了。我知道一個好地方。"),
+  ],
+  twocoffees:[
+    pair("M/W","猜猜看","Did I write anything on the back?","我有在背面寫什麼嗎？","Just three words. See you soon.","只有三個字。回頭見。"),
+    pair("M/W","聊近況","Do you still go to the movies?","妳還看電影嗎？","Every day. One frame at a time.","每天看。一次看一格。"),
+  ],
+  stonebird:[
+    pair("M/W","指出改變","There are books where the posters used to be.","以前貼海報的地方現在放著書。","And the ticket window is gone.","售票口也沒了。"),
+    pair("M/W","不確定時","Are you sure it’s the same street?","妳確定是同一條街？","I think so. Look at the dome on the left.","應該是。看左邊那個圓頂。"),
+  ],
+  "lastframe-river":[pair("W/M","再等一下","Now?","現在嗎？","Almost. Just another second.","快了。再等一秒。")],
+  "lastframe-portrait":[pair("W/M","尊重意願","Can we keep this between us?","這張只留給我們看好嗎？","Of course. I won’t share it.","當然。我不會分享出去。")],
+  "lastframe-together":[pair("M2/M","請人幫忙","Would you like a vertical shot instead?","要不要改拍直的？","Thanks, but we’d prefer a horizontal one.","謝謝，我們比較想要橫的。")],
   marrakech:[
     pair("M/W2","誰來帶路","All right. Which way?","好吧，往哪走？","Whichever way smells like cinnamon.","哪邊有肉桂香就往哪走。"),
     pair("M/W2","茶要多甜","Would you like more sugar in your tea?","你的茶要再加糖嗎？","Just a little. I want to taste the mint.","一點就好。我想喝得到薄荷的味道。"),

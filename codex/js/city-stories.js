@@ -1,6 +1,19 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  prague: {
+    title:"那張沒有拍下的照片",subtitle:"The Photograph We Never Took",
+    panorama:"images/prague-dawn.webp",alt:"秋霧浮在伏爾塔瓦河上，查理大橋彼岸的布拉格城堡迎來第一道光。",
+    scenes:[
+      "1998 年秋天，Daniel 說下星期請 Elena 喝咖啡。隔天他提前回了台灣。二十八年後，五十二歲的他在布拉格搭錯了一班電車。",
+      "Elena 五十歲了，剪短了頭髮。Daniel 還記得她總把糖紙摺成小船，放在杯子旁邊。",
+      "信封上畫著一條路，從電車站到戲院，再到隔壁的咖啡館。戲院不見了。Elena 說，抬頭看。",
+      "二十八年前，他總是拿相機的人。走到查理大橋，Elena 忽然想起，那一年的相簿裡，連一張他的照片也沒有。"
+    ],
+    soundscape:{labels:["清晨的電車鈴","雨窗與咖啡杯","石板路的腳步","河面上的風"],image:"images/frame-together.webp",alt:"兩人在橋上相視而笑。"},
+    ending:"底片洗出來那天，信封裡還有一艘糖紙摺的小船。攤開來，裡面寫著一個問號。Coffee tomorrow?",
+    lastLine:"Well, we’re here now.",translation:"那麼，現在我們都在這裡了。"
+  },
   marrakech: {
     title:"家的顏色",subtitle:"The Color of Home",
     panorama:"images/atlas-dawn.webp",alt:"晨光灑在馬拉喀什赭紅色的屋頂上，庫圖比亞清真寺的宣禮塔從薄霧裡升起。右邊窗裡透出一抹紅。",

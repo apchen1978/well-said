@@ -1,5 +1,9 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  prague: "遇到老同學，問她去城堡是不是搭這班電車。",
+  twocoffees: "點兩杯咖啡，問老朋友現在還加不加糖。",
+  stonebird: "看著書店，確認這裡以前是不是戲院。",
+  lastframe: "只剩一格底片。請大家等船駛進亮處。",
   marrakech: "女兒想隨意走走。告訴她，你花了三週安排行程。",
   madder: "女兒把窗簾記成紅色。告訴她，那個顏色其實差一點。",
   woollight: "同一張毯換了光線。告訴織毯師，剛才在燈下看起來更暖。",
