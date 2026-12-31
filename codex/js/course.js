@@ -13,7 +13,8 @@ import { BUSINESS_SCENARIOS } from "./business-scenarios.js";
 import { MEETING_GROUPS } from "./meeting-kit.js";
 import { TONE_SCENARIOS } from "./tone-calibration.js";
 
-export const PROGRESS_KEY = "wellsaid.course.v1";
+import {PROGRESS_KEY} from "./course-progress.js";
+export {PROGRESS_KEY, loadProgress} from "./course-progress.js";
 
 const CAT_ZH = {
   "Family": "家人", "Food": "食物", "Time": "時間", "Weather": "天氣", "Shopping": "購物", "Home": "居家",
@@ -235,9 +236,7 @@ export function nextLesson(levels, lessonId) {
 }
 
 // Progress: { [lessonId]: { done: true, score: 0..1, at: ISO } } plus { last: { track, lesson } }.
-export function loadProgress(storage = globalThis.localStorage) {
-  try { return JSON.parse(storage?.getItem(PROGRESS_KEY) ?? "{}") ?? {}; } catch { return {}; }
-}
+
 export function saveProgress(progress, storage = globalThis.localStorage) {
   try { storage?.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch { /* private mode: progress is optional */ }
 }
