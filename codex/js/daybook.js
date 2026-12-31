@@ -1,3 +1,4 @@
+import {momentDoor,momentLetters,mountMoment} from "./moment.js";
 import {mountPathways,routeLink,myStrengths} from "./pathways.js";
 import {goalHtml} from "./course-goal.js";
 import {library} from "./diary-store.js";
@@ -27,6 +28,7 @@ export function tabBar() {
     '<a href="#'+id+'" data-space="'+id+'" aria-label="'+zh+' '+en+'"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg></span>'+zh+'</a>').join("")+'</nav>';
 }
 export function spaceId() {
+  if(location.hash==="#moment")return "moment";
   if(location.hash==="#paths")return "paths";
   if(location.hash==="#business-path")return "work";
   const hash=location.hash.split("/");
@@ -104,6 +106,7 @@ function me(model) {
 }
 
 const included = {
+  moment:".no-moment-content",
   paths:".no-path-content",
   explore:".life-shelf,#nav-course,#daily-path,.practice-pair,#toolkit-fold",
   speak:".home-speaking,.buyer-call-link",
@@ -117,7 +120,7 @@ export function mountDaybook(app, badge) {
   const routeEntry=document.createElement("div");
   routeEntry.className="pw-entry";
   function syncRoute(){
-    routeEntry.innerHTML=routeLink();
+    routeEntry.innerHTML=routeLink()+momentDoor();
     const picked=!!routeEntry.querySelector(".pw-shortcut");
     const copy=app.querySelector(".cover-copy");
     copy.classList.toggle("wk-active",picked);
@@ -242,7 +245,9 @@ export function mountDaybook(app, badge) {
     });
     page.hidden=id==="today";
     page.dataset.page=id;
-    if(id==="paths"){
+    if(id==="moment"){
+      releaseJourney=mountMoment(page);
+    }else if(id==="paths"){
       releaseJourney=mountPathways(page,leavePaths);
       page.querySelector("h1").focus({preventScroll:true});
     }else if(id==="today"){
@@ -251,7 +256,7 @@ export function mountDaybook(app, badge) {
       refreshSummary();
       refreshLetters();
       if(done>=3 && !strip.querySelector(".day-install"))strip.insertAdjacentHTML("beforeend",installInfo());
-    } else if(id==="explore")page.innerHTML=settings+explore(state);
+    } else if(id==="explore")page.innerHTML=momentDoor()+settings+explore(state);
     else if(id==="speak"){
       page.innerHTML=cover("VOICE STUDIO　 /　 MINI TAPE","先聽，再接一句","跟著今天的城市對話開口。錄音由你決定，回聽後可以再試一次。","home-studio",
         '<button data-say-today>聽今天這一句　▶</button>')+
@@ -261,7 +266,7 @@ export function mountDaybook(app, badge) {
     else {
       const model=journeyModel(state,loadDaily(),voiceDay(),lastRead(),new Date(),loadSrs());
       page.innerHTML=me(model);
-      page.querySelector(".j-mast").after(document.createRange().createContextualFragment(settings+myStrengths()));
+      page.querySelector(".j-mast").after(document.createRange().createContextualFragment(settings+momentLetters()+myStrengths()));
       releaseJourney=bindJourney(page,model);
       refreshLetters(model);
       if(journal){journal.open=false;page.querySelector(".day-goals").append(journal)}

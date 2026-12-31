@@ -1,3 +1,4 @@
+import {scenes,clip,clipSizes} from "./moment-scenes.js";
 // 離線聽力：把全部音檔存進獨立快取。快取名稱不含程式版本，所以網站更新後不會被清掉。
 export const MEDIA_CACHE = "toeic950-audio-offline";
 
@@ -9,6 +10,9 @@ function walk(value, visit) {
 
 export function audioEntries(manifest, lessons = []) {
   const map = new Map([["audio/taipei-first-reply.mp3", 11469]]);
+  for(const [group,rows] of Object.entries(scenes))rows.forEach((_,i)=>{
+    for(const side of [0,1])map.set(clip(group,i,side),clipSizes[group][2*i+side]);
+  });
   walk(manifest?.groups, (node) => {
     if (/\.mp3$/i.test(node.file)) map.set(node.file, Number(node.bytes) || 0);
   });
