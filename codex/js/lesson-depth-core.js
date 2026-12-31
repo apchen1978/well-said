@@ -498,7 +498,6 @@ export const CORE_DEPTH = {
   },
 
   "grammar.intermediate.2.1": {
-    fold: true,
     goal: "今天完成：給建議、說規定、說「不用做」，語氣拿捏得剛好。",
     recall: {
       ask: "同事明天要去拜訪客戶，還沒確認時間。給對方一個建議。",
