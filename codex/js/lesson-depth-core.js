@@ -1,5 +1,5 @@
-// lesson-depth-core.js: deeper teaching for eight lessons, a beginner and an intermediate one in each of
-// vocabulary, phrases, grammar and reading. Same shapes as lesson-depth.js, plus:
+// lesson-depth-core.js: deeper teaching for hand-picked lessons in vocabulary,
+// phrases, grammar and reading (at least a beginner and an intermediate one in each). Same shapes as lesson-depth.js, plus:
 //   cards   { term: { cue, tip, en, zh } }  think of the word first, then see it, then how it is used
 //   before  { task, steps }                 what to look for before reading (never the answers)
 //   rows    a fourth value "avoid" marks a line learners should not repeat: no recording
@@ -360,5 +360,223 @@ export const CORE_DEPTH = {
     next: "下一步：回信前先問自己：對方要什麼？還缺什麼資訊？我現在可以答應什麼？",
     promise: "從明天起，這堂課會排入「再說一次」，首頁會依序顯示，讓你每天練一點。",
     again: "Leo 要了布料樣品，Hana 說她明天會做什麼？",
+  },
+  // ---------- Second batch ----------
+  "vocab.intermediate.4.3": {
+    goal: "今天完成：說得清楚店家收什麼，也能有禮貌地說「不能」。",
+    recall: {
+      ask: "客人問 “Can I pay by credit card?”（可以刷卡嗎？）店裡只收現金。禮貌地回一句。",
+      hint: "先說不好意思，再說只收現金。",
+      en: "Sorry, we only accept cash.",
+      zh: "不好意思，我們只收現金。",
+      why: "店家收哪種付款方式，用 accept。平常說話也常用 take。",
+    },
+    cards: {
+      collect: { cue: "網路訂的東西到店了，去櫃台把它拿走。", tip: "店家的通知常寫 collect。平常說話多用 pick up。", en: "I’ll pick up my order after work.", zh: "我下班後去拿訂單。" },
+      calculate: { cue: "把商品價格和運費加起來，看總共多少錢。", tip: "比較正式。平常說話也可以用 work out。", en: "Could you work out the total, please?", zh: "可以請你算一下總共多少嗎？" },
+      submit: { cue: "表格填好了，正式交出去。", tip: "比 send 正式，常用在表格、申請和報告。交給誰，用 to。", en: "Please submit the form to the front desk.", zh: "請把表格交給櫃台。" },
+      accept: { cue: "店家願意收信用卡。", tip: "別和 except（除了）弄混，兩個字聽起來很像。", en: "Do you accept credit cards?", zh: "可以刷卡嗎？" },
+      refuse: { cue: "對方提出要求，店家明確說不行。", tip: "語氣很硬，多半用來描述事情。自己要拒絕客人時，說 we can’t 比較好。", en: "I’m sorry, we can’t accept this return.", zh: "很抱歉，這件商品我們無法接受退貨。" },
+    },
+    contrast: {
+      title: "同樣是「不行」，語氣差很多",
+      rows: [
+        ["對客人說 · 客氣", "I’m afraid we can’t accept returns without a receipt.", "不好意思，沒有收據，我們無法接受退貨。"],
+        ["說明規定 · 中性", "The store doesn’t accept returns after 30 days.", "超過 30 天，本店不接受退貨。"],
+        ["轉述事情", "The store refused the return.", "商店拒絕了這次退貨。說給別人聽時可以用。"],
+        ["當面說太硬", "We refuse your return.", "文法沒錯，但當面這樣說，聽起來像在吵架。", "avoid"],
+      ],
+      mistake: "說完「不行」，再補一句對方還能怎麼做，聽起來會親切許多。",
+      extra: {
+        title: "receive 還是 accept？",
+        rows: [
+          ["receive · 東西到了", "We received your return yesterday.", "我們昨天收到您的退貨。只表示東西到了。"],
+          ["accept · 同意了", "We’ve accepted your return.", "我們已接受您的退貨。這表示同意。"],
+        ],
+      },
+    },
+    change: {
+      ask: "換個情況：客人要退貨，但沒帶收據。假設你們可以換貨。先說不能退，再說可以怎麼做。",
+      hint: "用 I’m afraid 開頭，再接 but you can …。",
+      en: "I’m afraid we can’t accept this return without a receipt, but you can exchange it.",
+      zh: "不好意思，沒有收據，我們無法接受退貨，但您可以換貨。",
+      checks: ["沒有當面說 refuse", "說了原因", "說了對方還能怎麼做"],
+      write: true,
+    },
+    takeaway: "Do you accept credit cards?",
+    next: "下一步：下次出國結帳前，先問這一句。",
+  },
+
+  "phrase.beginner.2.1": {
+    goal: "今天學會：接待別人時，用幾個短句回應，聽起來也有禮貌。",
+    recall: {
+      ask: "同事問 “Can you help me?”（可以幫我嗎？）你願意，但手上的事還要一下子。先開口回一句。",
+      hint: "先答應，再請對方等一下。",
+      en: "Sure. Just a minute, please.",
+      zh: "好，請等我一下。",
+      why: "Wait a minute. 語氣比較直接。請別人稍等，說 Just a minute, please. 比較客氣。",
+    },
+    cards: {
+      "No problem.": { cue: "同事請你幫個小忙，你很樂意。", tip: "語氣輕鬆。對客人答應幫忙時，說 Of course 比較正式。", en: "Of course. I’d be happy to help.", zh: "當然，我很樂意幫忙。" },
+      "I don't know.": { cue: "別人問了一件你不清楚的事。", tip: "只說這句有點冷淡。再說你會去查，感覺就不一樣。", en: "I’m not sure, but I can find out.", zh: "我不確定，但我可以去查。" },
+      "Please sit down.": { cue: "請對方坐下來。", tip: "語氣比較直接。招呼客人時，常說 Please have a seat.。", en: "Please have a seat.", zh: "請坐。" },
+      "Come with me.": { cue: "你要帶同事去會議室。", tip: "替客人帶路時，說 This way, please. 比較客氣。", en: "This way, please.", zh: "這邊請。" },
+      "Wait a minute.": { cue: "請對方先別走，稍等一下。", tip: "對客人說 Just a moment, please. 比較客氣。", en: "Just a moment, please.", zh: "請稍等。" },
+    },
+    demo: {
+      title: "聽一小段：接待來訪的客人",
+      lines: [
+        ["客人", "Hi, I’m here to see Ms. Chen.", "您好，我來找陳小姐。"],
+        ["你", "Of course. Please have a seat.", "好的，請坐。"],
+        ["客人", "Thank you.", "謝謝。"],
+        ["你", "Ms. Chen is ready for you. This way, please.", "陳小姐準備好了，這邊請。"],
+      ],
+      note: "每句都很短。加上 please，語氣就客氣了。",
+    },
+    contrast: {
+      title: "同一個意思，對朋友和對客人說法不同",
+      rows: [
+        ["請人等 · 對朋友", "Hang on a second.", "等我一下。語氣很輕鬆。"],
+        ["請人等 · 對客人", "One moment, please.", "請稍等。"],
+        ["不知道 · 願意幫忙", "Let me check for you.", "我幫您確認一下。"],
+        ["聽起來像命令", "You wait here.", "少了 please，又用 You 開頭，語氣很重。改說 Please wait here. 就好。", "avoid"],
+      ],
+    },
+    change: {
+      ask: "換你接待：客人問 “Is Mr. Lee here?”（李先生在嗎？）你不確定。請對方稍等，說你去確認。",
+      hint: "先說不確定，再請對方等一下，最後說 Let me check.。",
+      en: "I’m not sure. One moment, please. Let me check.",
+      zh: "我不確定。請稍等，我確認一下。",
+      checks: ["不是只說不知道", "請對方稍等", "說了你會去確認"],
+      record: true,
+    },
+    takeaway: "Let me check for you.",
+    next: "下一步：下次有人問你不知道的事，先說這句，再去查。",
+  },
+
+  "grammar.intermediate.1.2": {
+    fold: true,
+    goal: "今天完成：說「做完了」時，分得清 I finished 和 I’ve finished。",
+    recall: {
+      ask: "主管問 “Is the report ready?”（報告好了嗎？）你剛寫完。先回一句。",
+      hint: "重點是現在已經好了。從 I’ve 開始。",
+      en: "Yes, I’ve just finished it.",
+      zh: "好了，我剛寫完。",
+      why: "I’ve 是 I have 的短說法。這裡的重點是現在的結果：報告可以看了。美式口語也常說 I just finished it.。",
+    },
+    contrast: {
+      title: "有沒有說時間，動詞就不一樣",
+      rows: [
+        ["說明是哪一天", "I sent the email yesterday.", "我昨天寄了信。有 yesterday，用過去式。"],
+        ["重點是現在的結果", "I’ve sent the email.", "信寄出去了，對方現在可以去看。"],
+        ["兩種混在一起", "I have sent the email yesterday.", "說了 yesterday，就改用 I sent。", "avoid"],
+        ["還沒做完", "I haven’t finished it yet.", "我還沒做完。yet 通常放在句尾。"],
+        ["從以前到現在", "I’ve worked here for three years.", "我在這裡工作三年了，現在還在。"],
+      ],
+      extra: {
+        title: "for 還是 since？",
+        rows: [
+          ["for 加多久", "We’ve known them for five years.", "我們認識他們五年了。"],
+          ["since 加從什麼時候", "We’ve worked with them since 2020.", "我們從 2020 年就和他們合作。"],
+        ],
+      },
+    },
+    change: {
+      ask: "換個情況：客戶問 “Did you get my order?”（收到我的訂單了嗎？）你收到了，但交貨日期還沒確認。用兩句回答。",
+      hint: "第一句說已經收到，第二句說還沒做的事，句尾加 yet。",
+      en: "Yes, we’ve received your order. We haven’t confirmed the delivery date yet.",
+      zh: "有，我們已收到您的訂單。交貨日期還沒確認。",
+      checks: ["「收到了」用 we’ve received 或 we received 都可以", "「還沒確認」用 haven’t … yet", "沒有先猜一個交貨日期"],
+      write: true,
+      record: true,
+    },
+    takeaway: "I haven’t finished it yet.",
+    memo: "說了 yesterday、last week 這類過去時間，用過去式。重點是現在的結果，常用 have 或 has 加過去分詞。",
+    next: "下一步：想一件你還沒做完的事，把 it 換成它，再說一次。",
+    promise: "從明天起，這堂課會排入「再說一次」，首頁會依序顯示，讓你每天練一點。",
+    again: "主管問報告好了沒，你剛寫完，怎麼回？",
+  },
+
+  "grammar.intermediate.2.1": {
+    fold: true,
+    goal: "今天完成：給建議、說規定、說「不用做」，語氣拿捏得剛好。",
+    recall: {
+      ask: "同事明天要去拜訪客戶，還沒確認時間。給對方一個建議。",
+      hint: "給建議用 You should 開頭。",
+      en: "You should confirm the time first.",
+      zh: "你應該先確認時間。",
+      why: "should 是建議，要不要做由對方決定。must 聽起來像規定或命令。",
+    },
+    contrast: {
+      title: "從建議到規定，語氣越來越重",
+      rows: [
+        ["委婉的建議", "You might want to call the client first.", "你可以考慮先打給客戶。對主管或客戶說比較合適。"],
+        ["一般的建議", "You should call the client first.", "你應該先打給客戶。"],
+        ["有必要做", "We have to submit the form by Friday.", "我們最晚星期五要交表格。"],
+        ["寫在規定裡", "All visitors must wear a badge.", "所有訪客都必須配戴識別證。"],
+        ["對客戶說太重", "You must reply today.", "聽起來像在下命令。請客戶幫忙，用 Could you 開頭。", "avoid"],
+      ],
+      mistake: "should 和 must 後面直接接動詞，不加 to。have to 本來就有 to。",
+      extra: {
+        title: "must not 和 don’t have to，意思差很多",
+        rows: [
+          ["must not · 不可以", "You must not share this file.", "你不可以分享這份檔案。"],
+          ["don’t have to · 不用", "You don’t have to print it.", "你不用印出來。想印也可以。"],
+        ],
+      },
+    },
+    change: {
+      ask: "換個情況：工廠明天要排生產計畫，你需要客戶今天確認。寫兩句：先請客戶確認，再說原因。",
+      hint: "第一句用 Could you。第二句說工廠必須做什麼，用 has to。",
+      en: "Could you confirm today? The factory has to plan production tomorrow.",
+      zh: "可以請您今天確認嗎？工廠明天必須排生產計畫。",
+      checks: ["沒有對客戶說 You must", "說了原因", "The factory 後面用 has to"],
+      write: true,
+      record: true,
+    },
+    takeaway: "You should confirm the time first.",
+    memo: "should 是建議，must 和 have to 表示有必要。don’t have to 是不用做，不是不可以做。",
+    next: "下一步：想一件你想提醒同事的事，用 You should 說一次。",
+    promise: "從明天起，這堂課會排入「再說一次」，首頁會依序顯示，讓你每天練一點。",
+    again: "同事要去拜訪客戶，還沒確認時間，你怎麼建議？",
+  },
+
+  "reading.g-trade-r07": {
+    fold: true,
+    goal: "今天完成：讀完兩封往返信，找出事情卡在哪裡，再幫忙往前推。",
+    before: {
+      task: "你是 Nina 的同事，等一下要幫她回信。邊讀邊找：事情卡在哪裡？Sam 在等她決定什麼？",
+      steps: ["先看每封信是誰寫給誰。", "把兩封信裡的日子排成一條時間線。", "找出信裡的問句，看對方在等什麼答案。"],
+    },
+    recall: {
+      ask: "不看信，用一句英文說：時間上有什麼問題？",
+      hint: "說兩個日子：新樣品哪天到，Nina 想在哪天以前決定。",
+      en: "The new sample should arrive on Monday, but Nina wants to decide by Friday.",
+      zh: "新樣品應該星期一會到，但 Nina 想在星期五以前決定。",
+      why: "should arrive 是「應該會到」。這是預計，不是保證。",
+    },
+    contrast: {
+      title: "已確定、推得出來、還不知道",
+      rows: [
+        ["信裡寫了", "The size and weight are right.", "尺寸和重量都對，問題只在顏色。"],
+        ["信裡寫了，但只是預計", "It should arrive on Monday.", "應該星期一會到。"],
+        ["合理推測", "The photo may look different from the real color.", "照片看起來可能和實際顏色不同。信裡沒有寫，所以用 may。"],
+        ["還不知道", "Will Nina decide from the photo?", "Nina 願意看照片就決定嗎？她還沒回覆。"],
+      ],
+      mistake: "收到樣品、測試過樣品，都不等於核准。Nina 還在等修正後的樣品。",
+      more: ["想請對方兩件事都做", "Could you send the photo first and the sample as planned?", "可以請您先傳照片，樣品也照原計畫寄出嗎？"],
+    },
+    change: {
+      ask: "換你幫 Nina 回信：請 Sam 先傳照片，再說清楚要看過實際樣品，才會做最後決定。",
+      hint: "先回答 Sam 的問題，再用 We’ll make our final decision after …。",
+      en: "Thank you, Sam. Please send the photo first. We’ll make our final decision after we check the actual sample.",
+      zh: "Sam，謝謝您。請先傳照片。我們看過實際樣品後，再做最後決定。",
+      checks: ["回答了 Sam 的問題", "沒有只看照片就核准", "說了什麼時候才會決定"],
+      write: true,
+    },
+    takeaway: "We’ll make our final decision after we check the actual sample.",
+    next: "下一步：下次收到樣品信，先分清楚「收到、看過、核准」走到哪一步。",
+    promise: "從明天起，這堂課會排入「再說一次」，首頁會依序顯示，讓你每天練一點。",
+    again: "Nina 想在星期五以前決定，新樣品來得及嗎？",
   },
 };

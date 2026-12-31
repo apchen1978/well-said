@@ -1,10 +1,13 @@
-// Run with a fresh Playwright page. Walks the eight deeper core lessons from the home page:
+// Run with a fresh Playwright page. Walks the deeper core lessons from the home page:
 // try first, hints, sound, wrong answers, retry, all correct, next lesson, leaving half way.
 export const LESSONS = [
   ["vocab", "beginner", "vocab.beginner.1.1"], ["vocab", "intermediate", "vocab.intermediate.3.2"],
   ["phrase", "beginner", "phrase.beginner.1.1"], ["phrase", "intermediate", "phrase.intermediate.1.2"],
   ["grammar", "beginner", "grammar.beginner.1.1"], ["grammar", "intermediate", "grammar.intermediate.1.1"],
   ["reading", "single", "reading.g-not-p7-12"], ["reading", "double", "reading.g-biz-d07"],
+  ["vocab", "intermediate", "vocab.intermediate.4.3"], ["phrase", "beginner", "phrase.beginner.2.1"],
+  ["grammar", "intermediate", "grammar.intermediate.1.2"], ["grammar", "intermediate", "grammar.intermediate.2.1"],
+  ["reading", "trade", "reading.g-trade-r07"],
 ];
 export default async function coreLessons(page, base, only = LESSONS, snapshot = async () => {}) {
   const home = base + "/codex/";

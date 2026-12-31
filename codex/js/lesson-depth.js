@@ -1,4 +1,4 @@
-// lesson-depth.js: deeper teaching for hand-picked lessons. The eight core lessons are in lesson-depth-core.js.
+// lesson-depth.js: deeper teaching for hand-picked lessons. The core course lessons are in lesson-depth-core.js.
 // Display only: nothing here is scored, stored or added to a review queue.
 // Recordings: scripts/generate-lesson-depth-audio.py (lesson-depth-audio.js maps a line to its file).
 // A lesson without an entry renders exactly as before.
