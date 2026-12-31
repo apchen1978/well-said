@@ -276,3 +276,16 @@ dialog blockquote{background:#f0f5f9;color:#153753;padding:15px 19px;margin:15px
   header .wrap .brand svg {display:none}
   header .wrap #settings {margin-left:0;padding-inline:4px}
 }
+
+/* Phones: keep the task in view and reach the buyer's line and the reply box sooner. */
+@media(max-width:800px){
+ .scenes{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .scenes button{padding:5px 3px;font-size:12.5px;line-height:1.3}
+ .profile{grid-template-columns:27% 1fr}
+ .id,.location{left:30%}
+ .profileBody{display:contents}
+ .profile .brief{display:block;grid-column:1/-1;margin:0 12px 12px;padding-top:9px}
+ .profile .brief h3{display:inline;font-size:13px;margin:0 6px 0 0}
+ .profile .brief p{display:inline;font-size:13px;line-height:1.6}
+ .profile .brief div{font-size:12px;margin-top:3px}
+}

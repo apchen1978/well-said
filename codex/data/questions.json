@@ -36015,7 +36015,7 @@
           },
           {
             "label": "Email 2 — Wednesday",
-            "text": "To: Nina Walsh\nFrom: Sam Ortega\nSubject: Re: Sample approval\n\nHi Nina,\nThanks for the feedback. We will dye a new batch tomorrow and send the new sample by express on Thursday. It should arrive on Monday, which is after your Friday date.\nIf it helps, I can send you a photo of the new colour next to the colour card on Wednesday evening. Would that be enough for you to decide, or would you prefer to wait for the physical sample?\nBest,\nSam"
+            "text": "To: Nina Walsh\nFrom: Sam Ortega\nSubject: Re: Sample approval\n\nHi Nina,\nThanks for the feedback. We will dye a new batch tomorrow and send the new sample by express on Thursday. It should arrive on Monday, which is after your Friday date.\nIf it helps, I can send you a photo of the new colour next to the colour card on Thursday evening. Would that be enough for you to decide, or would you prefer to wait for the physical sample?\nBest,\nSam"
           }
         ]
       },
@@ -36062,7 +36062,7 @@
             "Visiting the factory on Thursday"
           ],
           "answer": 0,
-          "explanation": "Sam offers to send a photo of the new colour next to the colour card on Wednesday evening.",
+          "explanation": "Sam offers to send a photo of the new colour next to the colour card on Thursday evening.",
           "ability": "R1",
           "questionType": "inference"
         }
