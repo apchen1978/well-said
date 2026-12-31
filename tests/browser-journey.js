@@ -29,6 +29,18 @@ export default async function journey(page,base){
     await close();
   }
   const menu=page.locator("[data-place-list]");
+  // Reopen within the same frame, then let the queued close event fire.
+  await menu.evaluate(async button=>{
+    button.click();
+    document.querySelector(".j-dialog").close();
+    button.click();
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  });
+  assert.equal(await page.locator(".j-dialog [data-prior]").count(),0);
+  await open('.j-dialog [data-place="shenzhen"]');
+  await open("[data-prior]");
+  assert.equal(await page.locator(".j-dialog .j-list button").count(),27);
+  await close();
   await menu.press("Enter");
   assert.equal(await page.locator(".j-dialog .j-list button").count(),27);
   await open('.j-dialog [data-place="shenzhen"]');
