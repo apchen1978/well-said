@@ -321,13 +321,14 @@ export function bindJourney(page,model){
   host.append(dialog);
   const stack=[];
   function show(view,back=false){
+    // A previous close event may arrive after a new modal is already open.
+    if(!dialog.open)stack.length=0;
     if(!back)stack.push(view);
     dialog.innerHTML=`<div class="j-tools">${stack.length>1?'<button data-prior>← 返回</button>':overline("WELL SAID　 /　 JOURNEY")}<button data-dismiss-journey>關閉　×</button></div><div class="j-detail">${view}</div>`;
     if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;
     dialog.querySelector("button").focus({preventScroll:true});
   }
-  dialog.onclose=()=>{stack.length=0;};
   host.onclick=e=>{
     const b=e.target.closest("button");
     if(!b)return;
