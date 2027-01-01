@@ -8,6 +8,18 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  bali:[
+    pair("M/W","挑水果","How can I tell if it’s ripe?","怎麼看它熟了沒？","I can help you pick a few.","我可以幫你挑幾顆。"),
+    pair("M/W","認人","Is that your father in the photo?","照片裡那位是妳爸爸嗎？","Yes, that’s him by the boat.","對，船旁邊就是他。")],
+  paddybridge:[
+    pair("M/W","確認方向","Do I turn before the tree?","在樹前面轉嗎？","No, just after it.","不，剛過樹再轉。"),
+    pair("M/W","辨認小徑","Is this path open to visitors?","遊客可以走這條路嗎？","Yes, but please stay on the path.","可以，但請走在小徑上。")],
+  boatphoto:[
+    pair("M/M2","換個角度","Can I photograph the boat from here?","我能從這裡拍船嗎？","Sure, give me a second to move.","好，等我移開一下。"),
+    pair("M/M2","聊船身","Who chose the color?","誰挑的顏色？","My daughter did.","我女兒挑的。")],
+  "oldprint-each":[pair("W/M","分兩張","Are the prints identical?","兩張一樣嗎？","Yes, one for each of you.","對，你們一人一張。")],
+  "oldprint-home":[pair("M2/M","保留信封","May I keep the envelope?","我可以留下信封嗎？","Of course. It’s yours.","當然，這是您的。")],
+  "oldprint-private":[pair("W/M","尊重意願","Can we keep it private?","可以不要公開嗎？","Absolutely. I won’t share it.","當然，我不會分享出去。")],
   cusco:[
     pair("M/M2","調整步調","Could we walk a little more slowly?","我們能再走慢一點嗎？","Sure. You set the pace.","可以，照妳的步調來。"),
     pair("M/M2","先看建築","Which building is the cathedral?","哪一棟是主教座堂？","The one with the two square towers over there.","那邊有兩座方塔的那一棟。")],

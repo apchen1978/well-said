@@ -1,6 +1,19 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  bali: {
+    title:"沒有門牌的信",subtitle:"The Undelivered Photo",
+    panorama:"images/bali-dawn.webp",alt:"稻田映著晨光，Jun 和 Ayu 站在烏布的山坡上。",
+    scenes:[
+      "媽媽的沖印店要收了。Jun 拆掉最後一排木格，掉出一封退件。信封正面有個小女孩畫的太陽，背面寫著一座市場的名字。",
+      "第二天，Ayu 帶他到稻田邊。她認得那顆太陽，因為小時候她畫的太陽都有八隻腳。走到小橋前，兩人停了下來。",
+      "當天下午，他們搭車來到沙努爾。Ayu 指著一艘紅白相間的船，說那就是照片裡的船。Jun 想替修船的人拍一張近照。",
+      "第三天清晨，工坊裡飄著茶香。Wayan 擦乾手，才從 Jun 手上接過照片。Ayu 靠近爸爸，等他先開口。"
+    ],
+    ending:"Wayan 終於想起拍照的那個人。「你媽媽也踮著腳，說這樣才拍得到雲。」",
+    soundscape:{labels:["早市人聲","橋下流水","修船聲","工坊外的潮聲"],image:"images/bali-jimbaran.webp",alt:"金巴蘭的懸崖露台與金色夕陽。"},
+    lastLine:"I’ll send them tonight.",translation:"今晚我就把照片傳出去。"
+  },
   cusco: {
     title:"雲霧散開以後",subtitle:"Above the Clouds",
     panorama:"images/cusco-sunrise.webp",alt:"清晨，第一道金光越過庫斯科的紅瓦屋頂。",

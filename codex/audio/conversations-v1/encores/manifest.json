@@ -39,6 +39,14 @@
     "audio": "65200ff7e4611279fd8fab6ea5ff24d3a129abd7671234aa9feb2e68d77bf3c0",
     "script": "6a348d3691ea5c115e9ccb91a335c458aa93e11f1510b6a97c2f7a9fee139951"
   },
+  "bali-0": {
+    "audio": "2a36c13db3cdd44b58aeb442c22a7d2470d8b5139e1dfcb928669473ecddc9a6",
+    "script": "cb6eff2bc24d201b94d3146d436c1a7c9e2c7cfd1ea661709d2859cec34e3e25"
+  },
+  "bali-1": {
+    "audio": "36e44fae8b9242a5c27eebf047e828b216786e40412e9e7c0b7010e61d5cbc65",
+    "script": "5f83a1e6f8cc78992e9fb8b3bd115cbb3f5f2b9b545720aa6c7a878283b870da"
+  },
   "barcelona-0": {
     "audio": "ca7dd2f972f5345456864bb9df1e9cce87049f65c0e76eedf29bdf9b0c4bebe0",
     "script": "a3ad993c9b23b4a2b4802cdbeeee4a7cdfa13927b3ce7ee3f27db85fe11163c5"
@@ -62,6 +70,14 @@
   "beijing-1": {
     "audio": "1c5feb4201f3516841135da2d365e08f92b5334de4bf1b027aa059eda7e7b937",
     "script": "3fb5335c5ee1e25352c9a3e6591daf5ca6b5e0a4d77c6f783f1c934b0d9acac4"
+  },
+  "boatphoto-0": {
+    "audio": "3df9b0378c05ac4f18950549ac564d2939127f050b15359cbff67a2bfe23146d",
+    "script": "04b11c04492a0a143588ffe464f35d4a93b24bc4a74d93e7e9980d847d204975"
+  },
+  "boatphoto-1": {
+    "audio": "933fe82617fa726dec855365d3a6465a367d47aeede85db1296ecb4bfd5caba2",
+    "script": "151fd511d804c6e17969cde8f0df9fe58341bdb0a4bd6ec96385230d61eecb64"
   },
   "bondi-0": {
     "audio": "2876729f7bebe7208addd9ae0112f9f8ea2f1e8941905f5a6d3f06e6ea1b379c",
@@ -711,6 +727,18 @@
     "audio": "4b25c0cc90d9f5d7fccbac2bdd5b5906695bb9855d6eed1d22b519d2f1d9eb50",
     "script": "a8837362429bf77c693b0b20e981fd65844e72032909433362f114bd204f7b5d"
   },
+  "oldprint-each-0": {
+    "audio": "05c00723254cb92505f5152558145f82b4c91a3c5465a0e2a2397ae187ad8dea",
+    "script": "a5760012163e61be6d4108e4208f26bd1cba9cce8f8b3fab5d655381c52f6c92"
+  },
+  "oldprint-home-0": {
+    "audio": "0bb94484838d7596738df713835d239d54f52e2aa259019545367f25fbff3d41",
+    "script": "724a3afdc5d1422321dd91b2daa523b5e7ab60fcee407d84be8bd241217ae8e2"
+  },
+  "oldprint-private-0": {
+    "audio": "6b50a6eb801ec751a6d4ffddb9a7facdd2a3110a20e1c14f846e30385678db64",
+    "script": "14b609fc0baef74f90ae7985dd532ba7c5ed517dc3267a6188a18aeec6dd12ea"
+  },
   "orsay-0": {
     "audio": "f07193f775ded9e83f470fe085a33b8ae0fea1c0359b1bd03560068f5c1911ed",
     "script": "8e6a36c6278b98a42d8f14193b093a304de53cdb7305e797d17cc60d198b2610"
@@ -718,6 +746,14 @@
   "orsay-1": {
     "audio": "e00dd81c81cfd4eafac0dddbfb12f71885b5148a3117399789d3a8346c20da60",
     "script": "e514a3bc317ad17e33b52aefec947600cf8bb7ab6bb8d475178992f0cdd5e545"
+  },
+  "paddybridge-0": {
+    "audio": "2919d14d08e08b879a639806bec390d43dce97733711792a738a23ed7bb0972f",
+    "script": "a8ddb6dc58c48d6e605d4cc2636352d620da4963745cbf150b9e529dfdef4ac2"
+  },
+  "paddybridge-1": {
+    "audio": "8602977aa7bd7aac60851fdb49285a3a4f304638b6fe394fef688a42fa86f026",
+    "script": "cfb29078a0a19a4a09b29eff4da8c3906291c39364b682003326fd864210c824"
   },
   "paperbird-0": {
     "audio": "9e8e7b48879018c6d56ba096377465a7e071f12083c98537504465d62d345103",
