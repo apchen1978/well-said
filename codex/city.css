@@ -963,3 +963,32 @@ body .story-note .mk-notes p.mk-mail{white-space:pre-wrap;font:1.08rem/1.55 Geor
 body .story-note .mk-check[data-matches=true] p[role=status]{color:var(--ws-accent)}
 .mk-check[data-matches=false] button[aria-pressed=true]{background:#7c3d2b;color:#fff4e9}
 .mk-notes button[data-table-again]{display:block;width:100%;font-weight:650;margin:10px 0}
+
+/* Cusco · indigo shadow, warm brass and the edge of a woven sash */
+.andes-view,.andes-pages,.andes-end{margin:16px 0;overflow:hidden;border-radius:16px;background:#123738;color:#fff8e9;text-align:left}
+.andes-pages summary{cursor:pointer;padding:16px 18px;border-left:6px solid #e8ad66;line-height:1.6;font-weight:650}
+.andes-pages figure,.andes-frame{margin:0;position:relative}
+.andes-frame{aspect-ratio:3/2;background:#afc4db}
+.andes-pages img,.andes-frame img{display:block;width:100%;height:auto}
+.andes-frame img+img{position:absolute;inset:0;opacity:var(--fog,1)}
+.andes-view figcaption,.andes-pages figcaption{padding:15px 18px 18px;color:inherit}
+.andes-view b,.film-opening[data-tour=cusco] small{font:700 .78rem/1.6 var(--ws-ui);letter-spacing:.14em;color:#ffda98}
+.andes-pages b,.andes-end b{display:block;font:italic 1.25rem/1.4 Georgia,serif;color:#fff7e5;margin:6px 0}
+.andes-pages p{color:inherit;margin:4px 0 10px}
+.andes-view label{display:block;margin-top:6px;font-size:1rem;color:inherit}
+.andes-view input{width:100%;display:block;height:44px;accent-color:#ffc17b;cursor:ew-resize;margin:0}
+.andes-view button,.andes-pages button,.andes-end button[data-future]{background:#ffe2a9;color:#193431;border:1px solid #fbd595;border-radius:24px;min-height:44px;padding:8px 14px;margin:4px 6px 4px 0;font-weight:700;cursor:pointer}
+.andes-view button[data-nt]{background:transparent;color:#ffe9c1}
+.andes-view small,.andes-pages small{display:block;color:#f8d796;line-height:1.6}
+.andes-end hr{margin:20px 0;border:0;border-top:1px solid #937f59}
+.andes-end [data-caption]{min-height:10em}
+.andes-end [data-future]{display:block;margin-top:18px}
+:is(.andes-view,.andes-pages,.andes-end) :focus-visible{outline:3px solid #ffbd7e;outline-offset:3px}
+@media(min-width:760px){.andes-pages figure{display:grid;grid-template-columns:1fr 1fr;align-items:center}.andes-pages img{height:100%;object-fit:cover}}
+.film-opening[data-tour=cusco] figcaption{display:grid;gap:4px;background:#123738;color:#fff4db;font:italic clamp(1.32rem,4vw,1.9rem)/1.25 Georgia,serif}
+.film-opening[data-tour=cusco] small{white-space:nowrap}
+#conversation .andes-pages summary,#conversation .andes-pages p,#conversation .andes-end p,#conversation .andes-end summary{color:#fff8e6}
+#conversation :is(.andes-end,.andes-pages) b[lang]{color:#fff3d7;font:italic 1.25rem/1.4 Georgia,serif}
+#conversation :is(.andes-end,.andes-pages,.andes-view) small{display:block;color:#ffda98;letter-spacing:.06em}
+#conversation :is(.andes-end,.andes-pages) button{display:block;background:#ffe2a9;color:#193431;border-radius:22px;font-weight:700;min-height:44px;padding:10px 16px;margin:10px 0 6px;cursor:pointer}
+@media(min-width:760px){.film-opening[data-tour=cusco] img{aspect-ratio:2;object-fit:cover;object-position:50% 44%}}

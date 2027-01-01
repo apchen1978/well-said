@@ -1,6 +1,19 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  cusco: {
+    title:"雲霧散開以後",subtitle:"Above the Clouds",
+    panorama:"images/cusco-sunrise.webp",alt:"清晨，第一道金光越過庫斯科的紅瓦屋頂。",
+    scenes:[
+      "第一天。Grace 出門前把行程印成兩張紙，每半小時一格。到了廣場，她把紙折了起來，指了指樹下的長椅。",
+      "第二天。市場裡，一條織帶讓她想起建築圖上的等高線。她差點習慣性地拿起手機，想了想，先問織工 Rosa。",
+      "第三天。列車沿著河谷轉彎。她從護照裡抽出另一張紙，摺痕已經白得透光。Mateo 湊近了一點。",
+      "第四天。石階盡頭，眼前一片白。Grace 把那張紙放回口袋。這一次，她想等一等。"
+    ],
+    ending:"傍晚回到山腳，Grace 翻過剪頁，在背面寫下今天的日期。Mateo 看著她手裡那張泛黃的紙。",
+    soundscape:{labels:["廣場的清晨","市場裡的人聲","河谷列車","山稜上的風"],image:"images/andes-sunset.webp",alt:"Grace 望著安地斯山間最後一道夕光。"},
+    lastLine:"Well, you’re here now.",translation:"嗯，妳現在到了。"
+  },
   makati: {
     title:"會議結束以後",subtitle:"After the Meeting",
     panorama:"images/makati-night.webp",alt:"馬卡蒂入夜，玻璃高樓映著金色燈火，雨後的 Ayala Avenue 沿著三角花園向遠處延伸。",

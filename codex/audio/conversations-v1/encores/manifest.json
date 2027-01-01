@@ -131,6 +131,14 @@
     "audio": "485e59c30cd42af1aad1cab31722d0ab22e11d319f55892063392208262c6fd3",
     "script": "f1d549a76430c26d3c5d2568dc4256658beeca277fe18916446e2808675b6901"
   },
+  "cloudridge-0": {
+    "audio": "e4fb836d9631678daa6d7c04548d5e62a9cda1bf98bbdaba6c48b5cac012d813",
+    "script": "81ceac207b90c30e4564bde66b56d3c29a019a984f97cab24078b3d15ce97f2f"
+  },
+  "cloudridge-1": {
+    "audio": "6d2a89bee8c212026cd8c19cd8f89884ef6df6cac373d0fd605b349c075e3fa7",
+    "script": "22ace1c2764fc7839bce1484678b4e398f736586208d2a402d4a7cdcc3dca453"
+  },
   "coffee-0": {
     "audio": "fcc44584f4af741d59b50a6edb59aa6b1c13ecc7533d177188592a1068c97d6a",
     "script": "b2e4f4441de0f12997c587f3bd107141068fd9243fa67cdccf1eb3b514c97a1d"
@@ -154,6 +162,14 @@
   "crissy-1": {
     "audio": "eeb0dd647f15bb628915ce48ec8838509b7c1872a1ecc538c7f92e95090508f4",
     "script": "ec648854312e8ac92af6231bb412f54319975260c1f455fb590bfef5ff6e333d"
+  },
+  "cusco-0": {
+    "audio": "566aa426f5a14c78bea542a4142bf0ef3ddc62ae1844e483593cfad55efb662b",
+    "script": "8c9c04f0b41ec848abcb6510458558e16709bca688700e6eb16ef5975f057b08"
+  },
+  "cusco-1": {
+    "audio": "cd221e8a8c22bd13f3e3cdf7a6d83f902065fa39582e36d6d3e8b4e6663786e8",
+    "script": "773c5173091e9bf25f24d90e6f0fa79569c2d9c3dd2d5e08e1562c665f175775"
   },
   "dahlia-0": {
     "audio": "0282afb6b00eefd41b7e3951a7b7a53d7585ab9822e6ae7864227166e02a9a6f",
@@ -855,6 +871,18 @@
     "audio": "f566148cdb219d682a51ae0636a9a145ab4e0b2fcb3794a4c36c3f2739db28d6",
     "script": "073fdd7b53c536b7e88807a0852bd13249d7b79ad427c23483cb0801ce0d99a7"
   },
+  "sanpedroweave-fiber-0": {
+    "audio": "9869faae95cd7c516c0804b395e0191047fcaefbe4ceda9efd9f619cfa0c42c8",
+    "script": "f65f381bbed4ccb2e9e5951462b87d3a5f8fea7462554d24b238671bb8a061fb"
+  },
+  "sanpedroweave-rights-0": {
+    "audio": "8ddb7cd872b2be2054a51aec4fbc605a46502d259d1101798662ee2864faf17a",
+    "script": "bedd30dd1fa05453c45b7a31351fa486bd17d213ae1c308ef0c39ea118bedc1f"
+  },
+  "sanpedroweave-size-0": {
+    "audio": "939b33849e7b8b720cf02ef75e929fa398e66c247deabdbe1504670552009274",
+    "script": "95b9aaab8512cd63bcf0bbb54eca4326895ded632d18f5a5bf3d5a145eca2a51"
+  },
   "saopaulo-0": {
     "audio": "0047ccb87dd681607481ecc6989896d82117b7d204d1d1d6ab6b3bf323e3d7cc",
     "script": "78b13c1a44c8ff0b0eba4f5a137426ece19fc13b321316057bc44e88d00f73ed"
@@ -1074,6 +1102,14 @@
   "twocoffees-1": {
     "audio": "bab90db430c8e055da2b0fc95e872aa045b50eb69093b2e6b8a3602f94b03578",
     "script": "656a50ca9ce81c60905047f96029ef6f11c432145529303e605e4541cd3747eb"
+  },
+  "valleytrain-0": {
+    "audio": "5e18e0770ebf5e7f2fede491e2140bbc2d1c11fbc9fa9eebc805090b6ed06e4a",
+    "script": "d1647e0cd713177f4efd05d826ee736e71f209cdae907f051d7f40092b118bae"
+  },
+  "valleytrain-1": {
+    "audio": "761b1228fbcfc3758da60c79d161049bad9007faeb19a487ea1cacc4ea606316",
+    "script": "cb9bd01e07d25a60900751ea75294a81a32d789e2262fb513abf9811424e08a9"
   },
   "vancouver-0": {
     "audio": "01624dcb5750b5484f4e453005a00976bfecb5b5f94a27539e485408f864d68a",

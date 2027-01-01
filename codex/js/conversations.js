@@ -184,6 +184,7 @@ export const cities = [
   {lesson:"newtaipei",slug:"new-taipei",locale:"en-US",name:"新北市",en:"New Taipei City",art:"life-newtaipei",topics:["linwindow","sanchong","jiufentape"],preview:"從板橋到三重，再到九份。父子用兩天時間，聽一座城市，也聽彼此。",alt:"板橋車站外，戴著耳機的錄音師阿澤和穿紅外套的爸爸笑著碰面。",intro:"明叔昨天退休。今天，換兒子帶他走一趟沒有時刻表的路。"},
   {lesson:"barcelona",slug:"barcelona",locale:"en-US",name:"巴塞隆納",en:"Barcelona",art:"life-barcelona",topics:["gothiclane","mosaicseat","rosebooks"],preview:"聖喬治節的一本繪本，牽起編輯 Ethan 與花藝師 Laia 的一天。最後一句，由你決定。",alt:"格拉西亞大道的書攤上，Laia 讀著帆船封面的繪本，Ethan 在紅玫瑰旁微笑。",intro:"四月二十三日，書和玫瑰的日子。書攤前有個人，讀完最後一頁，又翻回了第一頁。"},
   {lesson:"makati",slug:"makati",locale:"en-US",name:"馬卡蒂",en:"Makati · Metro Manila",art:"life-makati",topics:["greenbelt","makatimeeting","poblacion"],preview:"從 Ayala Avenue 的清晨，到 Poblacion 的雨後街燈。採購總監在意的，究竟是價格，還是另一件事？",alt:"大馬尼拉的馬卡蒂市，Daniel 與 Isabel 在林蔭與玻璃高樓間並肩走向會議室。",intro:"明明約好八點半，兩個人卻都提早到了。她先問起的，是一通還沒發生的電話。"},
+  {lesson:"cusco",slug:"cusco",locale:"en-US",name:"庫斯科與馬丘比丘",en:"Cusco & Machu Picchu",art:"life-cusco",topics:["sanpedroweave","valleytrain","cloudridge"],preview:"從庫斯科的晨鐘到聖谷火車，陪 Grace 走完一趟等了三十年的旅行。",alt:"庫斯科武器廣場的晨光中，Grace 帶著一張摺好的剪頁，和導覽員 Mateo 初次碰面。",intro:"二十二歲那年剪下的一頁風景，五十二歲這年，終於來到眼前。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1473,6 +1474,49 @@ lessons.push(
       ["Noon in Manila works. Just tell us what’s still uncertain.","馬尼拉時間中午可以。告訴我們哪些事還不確定就好。","W"]
     ],"只有在你確實能做到時，才提出回報時限。對方接受了更新時間，不代表已接受訂單、價格或交期。","即使工廠還沒確認，也答應在約定時間前提供進度。","I’ll update you by noon Manila time, even if I’m still waiting for the factory."),
   ],"買方想提早知道風險。先決定怎麼回應，別用沒有依據的交期保證換取信任。","區分客戶希望的到貨時間和工廠尚未確認的排程。","I understand your target date, but the production schedule is still unconfirmed."),
+);
+
+// Peru · the learner is Grace. Only the four parent stops own progress.
+const andesCast={M:"Grace · 台灣建築師",M2:"Mateo · 在地導覽員"};
+lessons.push(
+  {...localLesson("cusco","travel","DAY 1 · Plaza de Armas","先在廣場坐一會兒","你是 Grace，五十二歲的台灣建築師。第一次到庫斯科，在武器廣場見到導覽員 Mateo。你習慣照表走，今天卻想把步調放慢。",[
+    ["Would you mind if we sat down for a minute?","我們先坐一下，你介意嗎？","M"],
+    ["Not at all. There’s a bench in the shade.","當然不介意。樹蔭下有一張長椅。","M2"],
+    ["I’m a little out of breath. I’m not used to the altitude.","我有點喘，還不習慣這裡的海拔。","M"],
+    ["We can change the plan. What would you like to see from here?","我們可以改行程。從這裡，你想看什麼？","M2"]
+  ],"Would you mind if we sat…? 用過去式把請求說得委婉。Not at all 在這裡是「完全不介意」。說明自己的感受，再提出需要的協助。","想先休息，晚點再開始步行。請對方調整計畫。","Could we take a break and start our walk a little later?"),cast:andesCast},
+  discussion("sanpedroweave","DAY 2 · San Pedro Market","這個圖案，誰能決定？","聖佩德羅市場裡有麵包香和一排排水果。Mateo 介紹織工 Rosa 給你認識。你想為旅館設計案找一條掛毯，但還沒拿到採購授權。",{...andesCast,W2:"Rosa · 織工"},[
+    ["I made this piece with my sister. Are you looking for something for your home?","這件是我和妹妹一起織的。妳想找家裡用的東西嗎？","W2"],
+    ["Grace is an architect. She was asking about the pattern.","Grace 是建築師。她剛剛在問這個圖案。","M2"]
+  ],[
+    reply("sanpedroweave-fiber","先問纖維與織法",[
+      ["Is this pure alpaca, or is it a blend?","這件是純羊駝毛，還是混紡？","M"],
+      ["It’s a blend of alpaca and sheep’s wool. We weave it by hand.","是羊駝毛和綿羊毛混紡。我們手工織作。","W2"],
+      ["Would you like the fiber content in writing?","需要把纖維成分寫下來嗎？","M2"]
+    ],"a blend 表示混紡，不代表各半。客戶若有成分要求，要再取得比例與可核對的資料。","請對方提供兩種纖維的比例，別先對客戶宣稱是純羊駝毛。","Could you list the percentage of each fiber?"),
+    reply("sanpedroweave-size","客製尺寸與製作時間",[
+      ["Could you estimate the lead time for two pieces this size?","這種尺寸做兩件，大概要多久？","M"],
+      ["Do you mean weaving time or delivery to Taiwan?","妳指的是織作時間，還是送達台灣的時間？","M2"],
+      ["I can check our weaving schedule. Shipping would be separate.","我能先查織作排程。運送要另外估。","W2"]
+    ],"estimate 是估算。兩件是詢價數量，還需確認尺寸、排程起算點和運輸，沒有下單或保證到貨。","想先看一件樣品的費用和製作時間，還不開始做。","Could you quote for one sample and wait for my approval before starting?"),
+    reply("sanpedroweave-rights","圖案使用與合理報酬",[
+      ["Who should I ask for permission to use this pattern in a hotel project?","想在旅館專案裡用這個圖案，我該向誰徵求同意？","M"],
+      ["My sister and I need to discuss that with our weaving group first.","我和妹妹得先跟織作小組討論。","W2"],
+      ["We can write down how you’d like to use it and ask about a fair fee.","可以先寫下妳想怎麼用，再詢問合理的費用。","M2"]
+    ],"買下成品與取得圖案使用許可是兩件事。尊重創作者的決策方式，先說明用途、範圍和報酬，等對方確認再進行。","只想在內部提案展示照片，先詢問能否拍攝和使用。","May I photograph this piece and show the photo in a private presentation?"),
+  ],"先說明需求，讓織工決定能否合作。詢問材質、時程或使用許可，不等於對方已同意製作或授權。","提案還在評估，先問能否取得書面估價。","Could I get a written estimate while the project is still under review?"),
+  {...localLesson("valleytrain","travel","DAY 3 · Sacred Valley","口袋裡的三十年","從奧揚泰坦博搭車前往馬丘比丘鎮。烏魯班巴河在窗外轉彎，Grace 展開一張折了很多次的雜誌剪頁。",[
+    ["Can you tell what this used to be?","你看得出這原本是什麼嗎？","M"],
+    ["A page from a travel magazine? Look at those folds.","旅遊雜誌的一頁？你看那些摺痕。","M2"],
+    ["I cut it out when I was twenty-two. I almost came here three times.","我二十二歲時剪下來的。有三次差一點就來了。","M"],
+    ["What made this time different?","這次有什麼不同？","M2"]
+  ],"I almost came 表示差點成行，當時並沒有來。What made this time different? 讓對方自己決定想分享多少。","說出這次的不同：你先選好日期，才去安排其他事。","This time, I picked a date first and planned everything else around it."),cast:andesCast},
+  {...localLesson("cloudridge","friends","DAY 4 · Machu Picchu","等雲散開","隔天從山腳的小鎮轉乘接駁車，進入古城。霧中露出一小截石牆。Grace 第一次沒有拿出相機，也沒問下一站幾點出發。",[
+    ["Could we just stand here for a moment?","我們可以在這裡靜靜站一會兒嗎？","M"],
+    ["Of course. What do you notice first?","當然。妳最先注意到什麼？","M2"],
+    ["The terraces. How did they build them on such a steep slope?","那些梯田。他們怎麼在這麼陡的山坡上建起來的？","M"],
+    ["Look at how the walls follow the shape of the mountain.","妳看，那些牆是怎麼順著山勢延伸的。","M2"]
+  ],"What do you notice first? 可以從一個細節聊起。such a steep slope 用 such a 加形容詞和單數名詞，說出驚嘆的原因。","遠方的山峰正從霧裡出現，請朋友一起看。","Can you see the peak coming out of the mist?"),cast:andesCast},
 );
 
 export function cityOf(id) {
