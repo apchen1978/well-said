@@ -62,6 +62,9 @@ function lettering(name, frame) {
 
 const marks = {
   // Vancouver's white sails on the harbour, with the North Shore mountains beyond.
+  // Banqiao Station's two wings and curved entrance under a sound wave.
+  newtaipei: ["ticket",
+    line("M31 114H129M38 108V68L71 62V94M122 108V68L89 62V94M71 69H89M47 74V89M55 72V89M63 70V89M97 70V89M105 72V89M113 74V89M61 109V97Q80 89 99 97V109ZM70 108V99M80 108V97M90 108V99M49 55H63L68 47L74 59L80 39L86 57L92 49L96 55H111",3)],
   // A painted soup bowl, sea swells and rising steam.
   naha: ["rosette",
     line("M40 78Q80 88 120 78Q116 103 91 110L89 116H71L69 110Q44 103 40 78ZM40 78Q80 69 120 78M52 91q8-9 16 0t16 0t16 0q5-5 10-4M65 67c8-9-9-9 0-19M81 67c8-9-9-9 0-23M96 67c8-9-9-9 0-19",3)

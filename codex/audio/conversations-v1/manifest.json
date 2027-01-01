@@ -2149,5 +2149,77 @@
     ],
     "transcript": "6b45984455a86ecebb868eb7d506b29495939a36a3de016483e3dd3d2d716488",
     "audio": "42bd97cdd3fff271c92907a900667044532d71ee4b7aaceed1cdb477268c1a91"
+  },
+  "newtaipei": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "38d99d07114a0a9af596f521f661ece6836f637c8ab6f999f2c610bf8e82313f",
+    "audio": "47d034995fdca9361e9678fd43bd8f9664e91e5fbc724fec882a44b08d9f5f56"
+  },
+  "linwindow": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "4ad4423f0d51802b3a60b645669099d0eb1d4781c4b2fe724148896d6170483a",
+    "audio": "94abc9919f2e4cbbed6cddf47e2bcb5df72da7d90ff9ce9a1347371ae98db160"
+  },
+  "sanchong": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "ed9dcae623c567fa43ae214b2e48406b26e88f0ff3ff1ded0cb75ecb253d6809",
+    "audio": "442c02833adfdb276b13c623f53eb79c176690744ab0104f10a1e7b2ba13258d"
+  },
+  "jiufentape": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "2027dbfe064771bb8a4421f101acce2a7f092ef046f6734314a40ab366f491af",
+    "audio": "4bdaa7875ebfa3eff98b56455f71ee7264c653a9918da2d388f49247ad01c9fe"
+  },
+  "jiufentape-private": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6355c46f0dc88b10d77f0c1a6c8aa42a45b72527e879c53bf3c6d974e9ab4e61",
+    "audio": "a32adc30bdeda50b6a02fa687fe7fb36af3ce83f964f41ff95d2548032b52876"
+  },
+  "jiufentape-room": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "8118df3fee928adb3c928f3c0e6fcc90e6059e27a4046d0c2ae0041a0c371929",
+    "audio": "f45bb24096877f458d4db096231a52f53a814e0abb60cc9cae71a839579b11b0"
+  },
+  "jiufentape-cut": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "c9f1c2aefb6807359e0558631e52cdce9a327fa6c7403d4ff5e764f72bd77b9a",
+    "audio": "12cfe41c9cc85e127e2ff676fe1a2795351f14c2ba70b1d99b8dfb7e03e18f54"
   }
 }

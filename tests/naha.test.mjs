@@ -11,15 +11,15 @@ const city=cities[29],group=cityLessons(city);
 test("Naha follows Beijing and only distinct lessons earn the thirtieth stamp",()=>{
   assert.equal(cityHash(city),"#city-naha");
   assert.deepEqual(group.map(l=>l.id),["naha","tsuboya","naminoue","ninthbowl"]);
-  assert.deepEqual(lessons.slice(135),group);
+  assert.deepEqual(lessons.slice(135,139),group);
   const state={done:lessons.slice(0,135).map(l=>l.id),last:"inkedition"};
   assert.equal(nextLesson(state).id,"naha");
   state.done.push(...group.slice(0,3).map(l=>l.id),...group[3].branches.map(b=>b.id));
   assert.equal(cityRecord(city,state).earned,false);
   assert.equal(cityRecord(city,state).count,3);
   state.done.push(group[3].id);
-  assert.match(passport(state),/30 \/ 30 枚/);
-  assert.equal(nextLesson(state),undefined);
+  assert.match(passport(state),/30 \/ 31 枚/);
+  assert.equal(nextLesson(state).id,"newtaipei");
   assert.match(stamp(city),/NAHA/);
   assert.equal(captions.naha[0],stories.naha.lastLine);
 });

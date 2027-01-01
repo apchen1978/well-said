@@ -95,6 +95,112 @@ function rememberBranch(lesson,id){
   if(lesson.id==="lastframe")chooseFrame(id);
 }
 
+// The field recordings and dialogue are dramatizations. No learner audio is used here.
+const nightWords=[
+  ["The lights are reflected in the glass.","燈光映在玻璃上。"],
+  ["The bridge is lit up in blue and violet.","天橋亮起了藍紫色的燈。"],
+  ["From up here, the traffic looks like a river of light.","從這裡看下去，車流就像一條光河。"]
+];
+const lastStop=[
+  [0,"明叔","Is that thing off?","那台關了嗎？"],
+  [4.35,"阿澤","It’s off, Dad.","關了，爸。"],
+  [6.89,"明叔","You know, you always rode one stop past our house.","你知道嗎？你以前每次都坐過家門口那一站。"],
+  [11.76,"阿澤","I know. That was the only time I had you all to myself.","我知道。只有那段時間，爸爸才是我一個人的。"],
+  [17.26,"明叔","Next stop, home.","下一站，家。"],
+  [20.2,"阿澤","This time, we get off together.","這次，我們一起下車。"]
+];
+const soundWalk={
+  newtaipei:["行李輪滾過地磚","I can hear wheels rattling on the pavement.","我聽見輪子滾過地面的喀啦聲。"],
+  linwindow:["庭園的鳥鳴","I can hear birds somewhere nearby.","我聽得見附近有鳥叫。"],
+  sanchong:["風聲與遠方的車流","The wind is louder than the traffic.","風聲比車聲還大。"],
+  jiufentape:["茶席的水聲","It sounds like someone pouring tea.","聽起來像是有人在倒茶。"]
+};
+function soundNote(id){
+  if(!soundWalk[id])return "";
+  const [,en,zh]=soundWalk[id];
+  const notes={
+    newtaipei:"先聽，不看字幕。哪一種聲音能讓你在人群中認出家人？",
+    linwindow:"林家花園的「漏窗」把景物框在窗裡。留意竹節形的窗格，試著說出窗外聲音的方向。",
+    sanchong:"三重的堤坡化成彩色溜滑梯。先找出遠方的聲音，再用 louder than 比較遠近兩種聲音。",
+    jiufentape:"九份的石階通往不同茶樓。只聽聲音，試著用 It sounds like… 說出你的猜測。"
+  };
+  return `<details class="nt-field"><summary>聲音採集　／　先聽 8 秒，再用英文說</summary>
+    <p>${notes[id]}</p><button type="button" data-nt="${id}-air">▶　只聽現場音景</button>
+    <small role="status">合成音景 · 不開啟麥克風</small>
+    <details><summary>聽到了嗎？看一種說法</summary><p lang="en">${en}</p><p>${zh}</p></details>
+    </details>`;
+}
+function nightPanel(){
+  return `<div class="nt-night">
+    <div class="nt-switch" aria-label="板橋兩種夜色">
+      <button type="button" data-night="dusk" aria-pressed="false">藍調時刻</button>
+      <button type="button" data-night="lights" aria-pressed="true">耶誕光廊</button>
+      <button type="button" data-enlarge>放大看 ↗</button></div>
+    <details class="nt-field"><summary>板橋冬夜　·　選一句描述眼前的光</summary>
+    <p>靈感來自新北歡樂耶誕城歷年光廊。用水彩想像不同時刻的板橋，並非當年燈飾配置圖。</p>
+    ${nightWords.map(([en,zh],i)=>`<button type="button" data-nt="newtaipei-night${i}" lang="en">▶　${en}</button><small role="status"></small><p>${zh}</p>`).join("")}
+    </details></div>`;
+}
+function ntCaption(i){
+  const [,who,en,zh]=lastStop[i];
+  return `<small>${who}</small><p lang="en">${en}</p><p>${zh}</p>`;
+}
+function homeStop(){
+  return `<section class="bj-phone nt-stop"><small>DAY 2　／　九份 · 收音結束後</small>
+    <figure><img src="images/jiufen-laststop.webp" alt="父子坐在九份茶樓的露台，遠處的海灣燈火逐漸亮起。"></figure>
+    <div data-caption>${ntCaption(0)}</div>
+    <button type="button" data-nt="newtaipei-home">▶　聽父子最後一段話</button>
+    <small role="status">戲劇旁白 · 英文合成配音 · 約 25 秒</small>
+    <details><summary>讀完整對話</summary>${lastStop.map((_,i)=>ntCaption(i)).join("")}</details>
+    <p>明叔先站了起來。這回，他不用留在車上等所有人下車。阿澤把錄音機收進袋子，伸出手，等爸爸走完最後幾階。</p>
+    <a href="./#collection">記下一段想留住的聲音 →</a></section>`;
+}
+async function playField(button){
+  const repeat=playing?.button===button;
+  stop();if(repeat)return;
+  const name=button.dataset.nt,air=name.endsWith("-air"),end=name==="newtaipei-home";
+  const run=playing={button,original:button.innerHTML},status=button.nextElementSibling;
+  status.textContent=air?"合成音景":"英文合成配音";
+  button.textContent="■　停止播放";
+  let ok=false,line=-1;
+  try{
+    ok=await audio.playFile("audio/conversations-v1/"+name+".mp3",air?1:lessonRate(),time=>{
+      if(playing!==run||!end)return;
+      const i=lastStop.findLastIndex(c=>time>=c[0]);
+      if(i!==line&&i>=0){line=i;button.previousElementSibling.innerHTML=ntCaption(i)}
+    });
+  }catch{}
+  if(playing!==run)return;
+  playing=null;button.innerHTML=run.original;
+  if(end&&ok)button.previousElementSibling.innerHTML=ntCaption(lastStop.length-1);
+  status.textContent=ok?"播放完畢":"無法播放，請連網後再試。";
+}
+function nightView(button){
+  const frame=root.querySelector('[data-tour="newtaipei"] img');
+  if(!frame)return;
+  if(button.hasAttribute("data-enlarge")){
+    stop();
+    const panel=document.createElement("dialog");
+    panel.className="bj-wall nt-wall";
+    panel.setAttribute("aria-label","板橋夜景全景");
+    panel.innerHTML='<form method="dialog"><button>關閉 ×</button></form><section class="bj-scroll" tabindex="0" aria-label="放大後可左右捲動"></section><div><button data-zoom aria-pressed="false">＋ 放大細看</button></div>';
+    panel.querySelector("section").append(frame.cloneNode());
+    const zoom=panel.querySelector("[data-zoom]");
+    zoom.onclick=()=>{
+      const big=panel.classList.toggle("bj-wide");
+      zoom.setAttribute("aria-pressed",String(big));zoom.textContent=big?"－ 看全幅":"＋ 放大細看";
+      panel.querySelector("section").focus({preventScroll:true});
+    };
+    const leave=()=>panel.close();
+    panel.onclose=()=>{window.removeEventListener("hashchange",leave);panel.remove()};
+    document.body.append(panel);window.addEventListener("hashchange",leave);panel.showModal();return;
+  }
+  const dusk=button.dataset.night==="dusk";
+  frame.src=dusk?"images/banqiao-dusk.webp":"images/banqiao-lights.webp";
+  frame.alt=dusk?"暮色裡的板橋車站與高樓，天橋和路燈串起整座城市。":stories.newtaipei.alt;
+  for(const b of root.querySelectorAll("[data-night]"))b.setAttribute("aria-pressed",String(b===button));
+}
+
 const supperLines=[
   [0,"侑娜","Sit down. Your noodles are getting cold.","坐下來吧。你的麵都快涼了。"],
   [6.1,"阿凱","Wait. Is that the bowl from the shop?","等等。這是那天店裡的碗嗎？"],
@@ -260,7 +366,7 @@ function storyNote(city,next,earned,album=false) {
   const card = city.lesson==="prague" ? praguePostcard : city.lesson==="marrakech" ? marrakechPostcard : city.lesson==="venice" ? venicePostcard : null;
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
-    ${earned && city.lesson==="naha" ? (album?'<a href="#city-naha">回那霸聽打烊後的故事 →</a>':supperCard()) : earned && city.lesson==="beijing" ? (album?'<a href="#city-beijing">回北京聽母女的電話 →</a>':phoneCard()) : earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
+    ${earned && city.lesson==="newtaipei" ? (album?'<a href="#city-new-taipei">回新北市聽父子的報站詞 →</a>':homeStop()) : earned && city.lesson==="naha" ? (album?'<a href="#city-naha">回那霸聽打烊後的故事 →</a>':supperCard()) : earned && city.lesson==="beijing" ? (album?'<a href="#city-beijing">回北京聽母女的電話 →</a>':phoneCard()) : earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
       <figcaption lang="en">${story.lastLine}</figcaption></figure>`:""}
     ${encore?`<div class="curtain-call">
       <strong>散場後，再接一句</strong><p>${encore.prompt}</p>
@@ -288,8 +394,9 @@ function cityPage(city) {
   const phrase=city.lesson==="prague" ? group[2].lines[0] : group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
     ${story?.subtitle?`<figure class="film-opening" data-tour="${city.lesson}"><img src="${story.panorama}" alt="${story.alt}">
-      <figcaption lang="en">${city.lesson==="naha"?'<small>NAHA　·　CITY 30</small>':city.lesson==="beijing"?'<small>BEIJING　·　CITY 29</small>':city.lesson==="vancouver"?'<small>VANCOUVER　·　CITY 28</small>':city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
+      <figcaption lang="en">${city.lesson==="newtaipei"?'<small>NEW TAIPEI CITY　·　CITY 31</small>':city.lesson==="naha"?'<small>NAHA　·　CITY 30</small>':city.lesson==="beijing"?'<small>BEIJING　·　CITY 29</small>':city.lesson==="vancouver"?'<small>VANCOUVER　·　CITY 28</small>':city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
       :story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
+    ${city.lesson==="newtaipei"?nightPanel():""}
     ${city.lesson==="beijing"?'<button class="bj-insert" data-wall type="button">秋日長城　·　放大看全景 ↗</button>':""}
     <div class="town-intro">
       <div><i lang="en">${cityName(city)}</i><h1>${city.name}${story?.subtitle?"":"街頭會話"}</h1>
@@ -739,6 +846,7 @@ function showStep() {
     <div class="lesson-head"><div><b>${city ? city.name+" · 第 "+(cityLessons(city).indexOf(item)+1)+" 站 ／ 共 "+cityLessons(city).length+" 站" : chapter.title+"　/　"+number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${(city && step===0) || item.branches ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
+    ${step===0?soundNote(item.id):""}
     ${step===0?islandLesson(item.id):""}
     ${item.id==="paperbird"&&step===0?'<details class="bj-leaf"><summary>翻開紙邊的鉛筆字</summary><p lang="en">For the little bird who always finds her way home.</p><p>寫給那隻總能找到回家路的小鳥。</p></details>':""}
     ${warmup(item.id)}
@@ -887,6 +995,8 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.dataset.nt)return playField(button);
+  if(button.hasAttribute("data-enlarge")||button.dataset.night)return nightView(button);
   if(button.dataset.island)return islandAudio(button);
   if(button.dataset.glaze!==undefined){
     stop();

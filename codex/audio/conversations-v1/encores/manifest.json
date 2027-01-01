@@ -391,6 +391,18 @@
     "audio": "1001b64769d93dc086c997612323d1ec6ec60f75243368236ef7547e731a02f0",
     "script": "72f6f7ffc41246606c7f307da8982c5c4b7aa9f1db32079f89848c61e0c67d2e"
   },
+  "jiufentape-cut-0": {
+    "audio": "cefb52eb5e543847b4869e30de2708a08bf609f861bf7468559362ae35dbc0bc",
+    "script": "5e624e6fda1f24a2347f3c7688929dff08d80ec702690d8b20cdfb314985acf0"
+  },
+  "jiufentape-private-0": {
+    "audio": "0376fb526d77ba2f514274f07dd649374c1d60caca6989aada3b534e1cf89d88",
+    "script": "2d262d80e89c73cffa2d815a28e0abdb356375123a701e44a3901bd8ca0dd4db"
+  },
+  "jiufentape-room-0": {
+    "audio": "e75d97f6f79007d8e3658ce72438abe271b057b9a547e4de3cb3bb7ba9f91133",
+    "script": "486604c5aa6a327b5fe147d70cf97c233fe81f35f937bf958727a90b5c4ad592"
+  },
   "joochiat-0": {
     "audio": "e0c2bd2ccf2eb274f3d34b0074d7e3954f8697ff6be55304a25645854136e19d",
     "script": "1e3d22358f9090cc1a392217d8a6433a7ed3bd55fa30530452af447f7297c155"
@@ -466,6 +478,14 @@
   "linocut-1": {
     "audio": "998be2e8ab5a6d793f4eaa72aa4a6972e918343ec74f378bc3a96b3e290161ce",
     "script": "4b26ae554221ece4beaeb77ee89a9325e85757d51136493bbc42ab2f17eaf82d"
+  },
+  "linwindow-0": {
+    "audio": "acdbd172be2293267857a4a814db6d32bdaecfff55fab04c69faad86dafafea9",
+    "script": "5462c785c0405c86bc646159cd58ce66188538c90447e76fc00ae3c5d2470bfd"
+  },
+  "linwindow-1": {
+    "audio": "c8c00350e3a5e17e4b014630455c960dd96a8a201c4c63fe0d2f354d54d2fdf9",
+    "script": "5aa8ed861ae3ea12db2926f4c703a6cd2f7b5bd0a3636dbaba7efebf129c8176"
   },
   "lisbon-0": {
     "audio": "76e81b80eb2175db55aeed786980c562be1328fdb54a996d3f9e52a81a3401a1",
@@ -590,6 +610,14 @@
   "nata-1": {
     "audio": "632017c48dc0a299aecd0282149a22a3053bcd6dce20405d069843c5a3b716c5",
     "script": "64d28f0a05fcda6f5178a131380ca5a5ccfd45692af64e10adba17c9f6ae5c72"
+  },
+  "newtaipei-0": {
+    "audio": "7e1f447d9bf3cbb8d3085de458fd04453d2a23039cf2ce2417f3dc021deb6ead",
+    "script": "cc68073b0f793a146bb5133c176b69886110eb1d4a548e70748bcf8f3acf8578"
+  },
+  "newtaipei-1": {
+    "audio": "ce0bbf4363ed58d31c446b08c47aea5c619598d0d40bd7ac4fdfc36a1a52615d",
+    "script": "b0f9801c6b1074957d49eeed037e803135bd7d326b6881856a504004c23a5a21"
   },
   "ninthbowl-date-0": {
     "audio": "6fd5667a398555ba913c03f05958aeb57be5cf8267fb1ba91bc0487169e5325c",
@@ -746,6 +774,14 @@
   "salone-1": {
     "audio": "84443e55580e935a25e6892ad6262fed2d402aea0f6d29a90f6fde2f0b2f2b6b",
     "script": "1df849bd7dfb5ce0a483bcbdc63eb395df6dbb21e39380fd60bea41385557a9a"
+  },
+  "sanchong-0": {
+    "audio": "643f7f20dcc7558e0e1e337d3dbe5793eceac89925fea5b8707a3d73d1873494",
+    "script": "901b601c801b26ed02169cfc1ecc4c67a3c250b7506645d0f7fe048ae7d2e677"
+  },
+  "sanchong-1": {
+    "audio": "f566148cdb219d682a51ae0636a9a145ab4e0b2fcb3794a4c36c3f2739db28d6",
+    "script": "073fdd7b53c536b7e88807a0852bd13249d7b79ad427c23483cb0801ce0d99a7"
   },
   "saopaulo-0": {
     "audio": "0047ccb87dd681607481ecc6989896d82117b7d204d1d1d6ab6b3bf323e3d7cc",

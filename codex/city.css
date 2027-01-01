@@ -851,3 +851,26 @@ body .story-note .naha-supper [data-caption]{min-height:8em}
 /* Leave the foreground fish, glazes and surf visible at every width. */
 .conversations .city-scene:is([data-place=naha],[data-place=tsuboya],[data-place=naminoue],[data-place=ninthbowl]) img{width:100%;height:auto;max-height:none;aspect-ratio:3/2;object-fit:contain}
 .conversations .city-scene:is([data-place=naha],[data-place=tsuboya],[data-place=naminoue],[data-place=ninthbowl]) figcaption{position:static;border-radius:0;background:#124654;color:#fff2d4;padding:8px 14px;font-size:.96rem}
+
+/* New Taipei · sunset glass, winter light and a small field recorder. */
+.film-opening[data-tour=newtaipei]{background:#242b4e;border-radius:18px;margin-bottom:10px}
+.film-opening[data-tour=newtaipei] img{width:100%;height:auto;aspect-ratio:2.16;object-fit:cover;object-position:50% 53%}
+.film-opening[data-tour=newtaipei] figcaption{display:grid;gap:5px;background:#252d50;color:#fff2da;border-color:#ffb789;padding:13px 21px;font:italic 550 clamp(1.32rem,4vw,1.85rem)/1.26 Georgia,serif}
+.film-opening[data-tour=newtaipei] small{font:650 .77rem/1.55 var(--ws-ui);letter-spacing:.14em;color:#ffd19e}
+.nt-switch{display:flex;align-items:stretch;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.nt-switch button,.nt-field button,.nt-stop button[data-nt]{min-height:45px;border:1px solid var(--ws-rule);background:var(--ws-panel);color:var(--ws-ink);border-radius:12px;padding:10px 12px;font-weight:600;font-size:1rem}
+.nt-switch button{flex:1 1 86px;font-size:.95rem;padding:9px 5px}
+.nt-switch button[aria-pressed=true],.nt-field button[data-nt]{background:#24355b;color:#fff3e0;border-color:#24355b}
+.nt-field{margin:12px 0 14px;padding:2px 15px;border-left:4px solid #be6945;background:var(--ws-wash);border-radius:4px 14px 14px 4px;color:var(--ws-ink);text-align:left}
+.nt-field summary{cursor:pointer;padding:12px 0;min-height:48px;font-weight:600}
+.nt-field small{display:block;line-height:1.55;font-size:.89rem;margin:5px 0}
+.nt-field p{line-height:1.7;font-size:1rem;margin:8px 0 14px}
+.nt-field button[lang=en]{font:italic 1.12rem/1.5 Georgia,serif;width:100%;text-align:left}
+.nt-field :focus-visible,.nt-switch button:focus-visible{outline:3px solid #cc843b;outline-offset:2px}
+body .story-note .nt-stop{background:#1c2e4a}
+body .story-note .nt-stop button[data-nt]{color:#182748;background:#ffd29a;border:none;width:100%;margin:8px 0}
+body .story-note .nt-stop [data-caption]{min-height:9em}
+.conversations .city-scene:is([data-place=newtaipei],[data-place=linwindow],[data-place=sanchong],[data-place=jiufentape]) img{width:100%;height:auto;max-height:none;aspect-ratio:3/2;object-fit:contain}
+.conversations .city-scene:is([data-place=newtaipei],[data-place=linwindow],[data-place=sanchong],[data-place=jiufentape]) figcaption{position:static;border-radius:0;background:#233456;color:#fff3d9;padding:9px 14px;font-size:.94rem}
+@media(max-width:650px){.film-opening[data-tour=newtaipei] img{aspect-ratio:1.54}}
+@media(max-width:370px){.nt-switch button{font-size:.89rem;flex-basis:80px}.nt-field{padding-inline:11px}}
