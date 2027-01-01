@@ -95,6 +95,84 @@ function rememberBranch(lesson,id){
   if(lesson.id==="lastframe")chooseFrame(id);
 }
 
+const supperLines=[
+  [0,"侑娜","Sit down. Your noodles are getting cold.","坐下來吧。你的麵都快涼了。"],
+  [6.1,"阿凱","Wait. Is that the bowl from the shop?","等等。這是那天店裡的碗嗎？"],
+  [10.2,"侑娜","You always count the people at the counter. You never count yourself.","你每次都數吧檯前有幾個人，從來沒把自己算進去。"],
+  [16.8,"阿凱","I thought you were flying back tonight.","我以為妳今晚就要飛回去了。"],
+  [20.4,"侑娜","Tomorrow. Tonight, we eat together.","明天。今晚，我們一起吃。"]
+];
+const glazeWords=[
+  ["#194f80","鈷藍","The blue reminds me of the fish we saw this morning.","這抹藍讓我想到早上看到的那條魚。"],
+  ["#397664","海綠","I like the way the green runs into the blue.","我喜歡綠色暈進藍色的樣子。"],
+  ["#a24726","赤褐","The brown around the rim makes it feel warmer.","碗口的褐色讓它看起來更溫暖。"]
+];
+function whichBowl(i){
+  const [ink,,en,zh]=glazeWords[i];
+  const bands=[
+    '<path d="M34 65Q91 124 146 77Q177 55 200 67" stroke="#21557a" stroke-width="6" fill="none"/>',
+    '<path d="M45 76Q91 106 149 79Q180 63 210 63" stroke="#1e588b" stroke-width="9" fill="none" opacity=".9"/>',
+    '<path d="M76 94l-15-16m42 22-14-21m45 22-6-23m34 14 7-19" stroke="#613920" stroke-width="4" fill="none"/>'
+  ];
+  return `<svg viewBox="0 0 240 128" width="198" height="106" aria-hidden="true">
+  <ellipse cx="120" cy="116" rx="73" ry="7" fill="#413523" opacity=".14"/>
+  <path d="M90 93h60l-4 22q-24 6-52 0z" fill="#ab7654"/>
+  <path d="M13 33Q28 109 120 109Q210 107 227 33" fill="#ead6b2" stroke="#a77741" stroke-width="2"/>
+  <path d="M28 58q22 3 34 31m-6-25q25 0 38 36M83 66q31-2 41 37m-4-37q27 1 30 35m5-39q29-1 28 27m0-31q20-4 18 14" fill="none" stroke="${ink}" stroke-linecap="round" stroke-width="10"/>
+  ${bands[i]}<ellipse cx="120" cy="33" rx="107" ry="22" fill="#fff0d7" stroke="${ink}" stroke-width="4"/>
+  <path d="M42 42Q110 8 198 40Q108 23 42 42" fill="${ink}"/></svg>
+  <p lang="en">${en}</p><p>${zh}</p><button type="button" data-island="glaze${i}">▶　聽這一句</button><small role="status"></small>`;
+}
+function islandLesson(id){
+  if(id==="naha")return `<details class="naha-note"><summary>市場手記 · 青藍色的魚是真的嗎？</summary>
+    <p>在第一牧志公設市場，藍綠色的鸚哥魚類很搶眼。當地稱イラブチャー（irabuchā）。畫裡是水彩詮釋。</p>
+    <p lang="en">Is that fish really that blue?</p><p>第一個 that 指「那條魚」，第二個 that 是「那麼」。把 blue 換成 big，也能用來問尺寸。</p>
+    <a href="https://www.okinawastory.jp/news/tourism/4563" target="_blank" rel="noopener noreferrer">沖繩食文化 · 日文介紹 ↗</a></details>`;
+  if(id==="tsuboya")return `<details class="naha-note"><summary>壺屋小練習 · 挑一抹釉色，說說原因</summary>
+    <p>1682 年，琉球王國將製陶業集中到壺屋。從屋頂的紅瓦，到手裡的飯碗，陶土一直在日常生活裡。</p><p>glaze 是釉，rim 是碗口的邊緣。挑一抹顏色，試著說出你喜歡哪裡。</p>
+    <div class="naha-colors">${glazeWords.map(([ink,name],i)=>`<button type="button" data-glaze="${i}" aria-pressed="${i===0}" style="--glaze:${ink}">${name}</button>`).join("")}</div>
+    <div data-bowl aria-live="polite">${whichBowl(0)}</div><small>釉色示意 · 可自由切換，不影響進度。</small><a href="https://visitokinawajapan.com/travel-inspiration/visiting-tsuboya-yachimun-street/" target="_blank" rel="noopener noreferrer">壺屋與琉球陶器 · 英文介紹 ↗</a></details>`;
+  if(id==="naminoue")return `<div class="naha-note"><button data-island="sea" type="button">≈　閉上眼睛，聽 15 秒海風</button><small role="status">合成音景 · 再按一次停止</small></div>`;
+  return "";
+}
+function captionNaha(i){
+  const [,name,en,zh]=supperLines[i];
+  return `<small>${name}</small><p lang="en">${en}</p><p>${zh}</p>`;
+}
+function supperCard(){
+  return `<section class="bj-phone naha-supper"><small>AFTER HOURS　／　打烊以後</small>
+    <figure><img src="images/naha-counter.webp" alt="打烊後，侑娜把熱麵放到哥哥面前。"></figure>
+    <div data-caption>${captionNaha(0)}</div>
+    <button type="button" data-island="supper">▶　聽第九只碗的故事</button>
+    <small role="status">英文合成配音 · 約 25 秒</small>
+    <details><summary>讀完整對話</summary>${supperLines.map((_,i)=>captionNaha(i)).join("")}</details>
+    <p>這一次，侑娜沒有坐在凳子上等。她拿了兩雙筷子，繞到哥哥身邊坐下。兩碗麵都還冒著煙。</p>
+    <a href="./#collection">把想留住的那一句寫進作品集 →</a></section>`;
+}
+async function islandAudio(button){
+  const again=playing?.button===button;
+  stop();
+  if(again)return;
+  const end=button.dataset.island==="supper",sea=button.dataset.island==="sea";
+  const run=playing={button,original:button.innerHTML};
+  const status=button.nextElementSibling;
+  status.textContent=end?"合成配音 · 侑娜與阿凱":sea?"合成音景 · 波之上海灘":"英文合成配音";
+  button.textContent="■　停止播放";
+  let ok=false,current=-1;
+  try{
+    ok=await audio.playFile("audio/conversations-v1/naha-"+button.dataset.island+".mp3",sea?1:lessonRate(),t=>{
+      if(!end||playing!==run)return;
+      const i=supperLines.findLastIndex(line=>t>=line[0]);
+      if(i>=0&&i!==current){current=i;button.previousElementSibling.innerHTML=captionNaha(i)}
+    });
+  }catch{}
+  if(playing!==run)return;
+  playing=null;
+  if(ok&&end)button.previousElementSibling.innerHTML=captionNaha(4);
+  button.innerHTML=run.original;
+  status.textContent=ok?"播放完畢 · 可以再聽一次":"無法播放，請連網後再試。";
+}
+
 const phoneLines=[
   [0,"林禾","Mom? Why did you always ask for two pieces of paper?","媽，妳以前為什麼總要兩張紙？"],
   [6.1,"媽媽","One was for the mountains. The other was for your birds.","一張畫山，另一張，留給妳的鳥。"],
@@ -182,7 +260,7 @@ function storyNote(city,next,earned,album=false) {
   const card = city.lesson==="prague" ? praguePostcard : city.lesson==="marrakech" ? marrakechPostcard : city.lesson==="venice" ? venicePostcard : null;
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
-    ${earned && city.lesson==="beijing" ? (album?'<a href="#city-beijing">回北京聽母女的電話 →</a>':phoneCard()) : earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
+    ${earned && city.lesson==="naha" ? (album?'<a href="#city-naha">回那霸聽打烊後的故事 →</a>':supperCard()) : earned && city.lesson==="beijing" ? (album?'<a href="#city-beijing">回北京聽母女的電話 →</a>':phoneCard()) : earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
       <figcaption lang="en">${story.lastLine}</figcaption></figure>`:""}
     ${encore?`<div class="curtain-call">
       <strong>散場後，再接一句</strong><p>${encore.prompt}</p>
@@ -210,7 +288,7 @@ function cityPage(city) {
   const phrase=city.lesson==="prague" ? group[2].lines[0] : group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
     ${story?.subtitle?`<figure class="film-opening" data-tour="${city.lesson}"><img src="${story.panorama}" alt="${story.alt}">
-      <figcaption lang="en">${city.lesson==="beijing"?'<small>BEIJING　·　CITY 29</small>':city.lesson==="vancouver"?'<small>VANCOUVER　·　CITY 28</small>':city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
+      <figcaption lang="en">${city.lesson==="naha"?'<small>NAHA　·　CITY 30</small>':city.lesson==="beijing"?'<small>BEIJING　·　CITY 29</small>':city.lesson==="vancouver"?'<small>VANCOUVER　·　CITY 28</small>':city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
       :story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
     ${city.lesson==="beijing"?'<button class="bj-insert" data-wall type="button">秋日長城　·　放大看全景 ↗</button>':""}
     <div class="town-intro">
@@ -219,6 +297,7 @@ function cityPage(city) {
       ${stamp(city)}
     </div>
     ${record.next ? cityStart(group,record.next,state) : ""}
+    ${city.lesson==="naha"&&!record.earned?'<p class="naha-note">八個座位，為什麼要九只碗？在壺屋挑一抹釉色，到波之上聽海。完成四幕，聽打烊後的故事。</p>':""}
     ${city.lesson==="beijing" && !record.earned?'<p class="bj-leaf">四幕有聲故事　·　從自行車鈴聽到修復桌上的刷聲。完成四幕，聽一通打回台灣的電話。</p>':""}
     ${city.lesson==="prague" && !record.earned?'<p class="venice-invite">第三幕拖動街景，找出二十八年來的變化。第四幕選一張照片，完成四課就能聽三種尾聲，錄一段話給當年的自己。</p>':""}
     ${city.lesson==="marrakech" && !record.earned?'<p class="venice-invite">四幕電影英語 · 第三幕可以親手換光，第四幕由你選擇談判方向。完成四課，打開母女的信封。</p>':""}
@@ -660,6 +739,7 @@ function showStep() {
     <div class="lesson-head"><div><b>${city ? city.name+" · 第 "+(cityLessons(city).indexOf(item)+1)+" 站 ／ 共 "+cityLessons(city).length+" 站" : chapter.title+"　/　"+number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${(city && step===0) || item.branches ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
+    ${step===0?islandLesson(item.id):""}
     ${item.id==="paperbird"&&step===0?'<details class="bj-leaf"><summary>翻開紙邊的鉛筆字</summary><p lang="en">For the little bird who always finds her way home.</p><p>寫給那隻總能找到回家路的小鳥。</p></details>':""}
     ${warmup(item.id)}
     <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
@@ -807,6 +887,14 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.dataset.island)return islandAudio(button);
+  if(button.dataset.glaze!==undefined){
+    stop();
+    const area=button.closest(".naha-note");
+    for(const b of area.querySelectorAll("[data-glaze]"))b.setAttribute("aria-pressed",String(b===button));
+    area.querySelector("[data-bowl]").innerHTML=whichBowl(+button.dataset.glaze);
+    return;
+  }
   if(button.hasAttribute("data-wall"))return openWall();
   if(button.hasAttribute("data-phone"))return phone(button);
   if(button.dataset.letter){

@@ -8,6 +8,19 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  naha:[
+    pair("M/W","確認份量","Would one be enough for both of us?","一條夠我們兩個人吃嗎？","Let’s ask how big the portions are.","先問問看每份有多大。"),
+    pair("M/W","先問料理方式","Could we have it steamed?","我們能請人清蒸嗎？","Let’s check with the restaurant upstairs.","和樓上的餐廳確認一下吧。")],
+  tsuboya:[
+    pair("M/W","說出手感","It’s lighter than it looks, isn’t it?","比看起來輕，對吧？","It is. Try the one next to it.","是啊。試試旁邊那只。"),
+    pair("M/W","比較碗口","Which one has the wider rim?","哪只的碗口比較寬？","The one with the green brushstrokes.","有綠色筆觸的那只。")],
+  naminoue:[
+    pair("M/W","風聲太大","Could we move out of the wind?","我們可以到避風處嗎？","Sure. Let’s sit behind that wall.","好，坐到那面牆後面吧。"),
+    pair("M/W","多帶一只","Are you thinking of getting a spare?","妳是想多買一只備用嗎？","No, I have someone in mind.","不是。我有個人選了。")],
+  "ninthbowl-quote":[pair("W2/M","確認是否開工","Should I start making the bowls?","要開始做碗了嗎？","Not yet. We’re just requesting a quote.","還不用，我們只是在詢價。")],
+  "ninthbowl-glaze":[pair("W/M","確認差異","Do they all have to look exactly alike?","每一只都得完全一樣嗎？","No, but we should agree on the range first.","不必，但我們應該先談好差異範圍。")],
+  "ninthbowl-date":[pair("W2/M","確認急迫性","Do you have a firm deadline?","你有確定的期限嗎？","Not yet. We’re still planning the opening.","還沒有，開店時間還在安排。")],
+
   beijing:[
     pair("M/M2","再找一個線索","Was there a stone step by the gate?","門旁以前有石階嗎？","Yes, just one. It’s still there.","有，只有一階。它還在。"),
     pair("M/M2","請他帶路","Could you show me which way she used to walk?","能帶我走她以前常走的路嗎？","Sure. It’s just around the corner.","當然，就在前面轉角。")],

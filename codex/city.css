@@ -825,3 +825,29 @@ body .story-note .bj-phone a{display:block;color:#ffdfaa}
 body .story-note .bj-phone small[role=status],body .story-note .bj-phone summary{color:#ffdfaa}
 body .story-note .bj-phone [data-caption]{min-height:9em}
 @media(max-width:370px){body .story-note .bj-phone [data-caption]{min-height:13em}}
+
+/* Naha · cobalt slip, red tile and the changing light on the water. */
+.film-opening[data-tour=naha]{background:#123c47;border-radius:18px}
+.film-opening[data-tour=naha] img{aspect-ratio:2.23;object-fit:cover;object-position:center 52%}
+.film-opening[data-tour=naha] figcaption{display:grid;gap:5px;background:#124654;color:#fff8dc;border-color:#df8755;padding:14px 22px;font:italic 550 clamp(1.3rem,4vw,1.85rem)/1.25 Georgia,serif}
+.film-opening[data-tour=naha] small{font:650 .78rem/1.55 var(--ws-ui);letter-spacing:.14em;color:#ffd4a6}
+.naha-note{margin:15px 0 12px;padding:12px 16px;text-align:left;line-height:1.7;border-inline-start:4px solid #bc5f36;border-radius:4px 14px 14px 4px;background:var(--ws-wash);color:var(--ws-ink);font-size:1rem}
+.naha-note summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:44px}
+.naha-note p{margin:8px 0}
+.naha-note small{display:block;margin-top:6px;color:var(--ws-muted);font-size:.9rem}
+.naha-note p[lang=en]{font:italic 1.2rem/1.5 Georgia,serif}
+.naha-colors{display:flex;gap:7px;flex-wrap:wrap}
+.naha-colors button{flex:auto;padding:9px 11px;background:var(--ws-panel);border:1px solid var(--ws-rule);border-top:5px solid var(--glaze);border-radius:12px;color:inherit;font-size:1rem;min-height:45px}
+.naha-colors button[aria-pressed=true]{background:var(--glaze);color:white}
+.naha-note [data-bowl] svg{display:block;margin:6px auto;max-width:100%}
+.naha-note button[data-island],.naha-supper button[data-island]{background:#125664;color:white;padding:12px 15px;min-height:46px;border:0;border-radius:12px;font-size:1rem;width:100%}
+.naha-note button:focus-visible,.naha-note summary:focus-visible{outline:3px solid #d79530;outline-offset:3px}
+body .story-note .naha-supper{background:#103f49}
+body .story-note .naha-supper button[data-island]{background:#ffd1a3;color:#17394b;margin:8px 0;font-weight:650}
+body .story-note .naha-supper [data-caption]{min-height:8em}
+.city-scene[data-place=naha] img{object-position:center 22%}
+@media(max-width:600px){.film-opening[data-tour=naha] img{aspect-ratio:1.58}.naha-note{padding:8px 12px}.naha-note small{font-size:.88rem}}
+
+/* Leave the foreground fish, glazes and surf visible at every width. */
+.conversations .city-scene:is([data-place=naha],[data-place=tsuboya],[data-place=naminoue],[data-place=ninthbowl]) img{width:100%;height:auto;max-height:none;aspect-ratio:3/2;object-fit:contain}
+.conversations .city-scene:is([data-place=naha],[data-place=tsuboya],[data-place=naminoue],[data-place=ninthbowl]) figcaption{position:static;border-radius:0;background:#124654;color:#fff2d4;padding:8px 14px;font-size:.96rem}

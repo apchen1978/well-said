@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+63);
+  assert.equal(recordingScripts.length, lessons.length+66);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,8 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      ninthbowl:["W2","W","M"],"ninthbowl-quote":["M","W2","W","M"],
+      "ninthbowl-glaze":["M","W","W2","M"],"ninthbowl-date":["M","W2","W","M"],
       beijing:["M","M2","M","M2","M"],paperlight:["M","M2","M","M2","M"],paperbird:["M","M2","M","M2","M"],
       inkedition:["W2","M2","M"],"inkedition-permission":["M","W2","M2","M"],
       "inkedition-proof":["M","M2","W2","M"],"inkedition-date":["M","W2","M2","M"],

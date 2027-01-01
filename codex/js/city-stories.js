@@ -1,6 +1,20 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  naha: {
+    title:"第九只碗",subtitle:"The Ninth Bowl",
+    panorama:"images/naha-lane.webp",alt:"那霸壺屋陶街，陽光照進紅瓦與綠蔭間的石板路。",
+    scenes:[
+      "以前放學，侑娜總坐在哥哥打工的麵攤等他。麵一直是熱的，旁邊的凳子卻總空著。這次哥哥飛來那霸看她，第一件事還是逛市場。",
+      "從市場走到壺屋，妹妹在一只陶碗上找到了早上那條魚的顏色。哥哥拿起來，第一個念頭是：盛得下幾勺湯？",
+      "兩個人在波之上看浪。哥哥在台灣的小店只有八個座位，他已經在腦子裡把那八只碗擺過好幾遍。侑娜說，還少一只。",
+      "回到壺屋，美紀拿出那只帶著海色的碗。侑娜請她拿張紙包好。哥哥把計算機推過去，她搖頭說，這只我自己付。"
+    ],
+    ending:"幾週後，台灣。小店試營運的第一晚，最後一位客人走了。阿凱打算站著吃兩口剩下的麵，卻聽見吧檯另一頭，一只陶碗輕輕落在木頭上。",
+    soundscape:{labels:["牧志市場的碎冰","釉碗輕碰","波之上的海風","工坊的午後"],image:"images/naha-counter.webp",alt:"打烊後，侑娜把一碗熱麵放到終於坐下的哥哥面前。"},
+    lastLine:"Tonight, we eat together.",translation:"今晚，我們一起吃。",
+    curtainCall:{prompt:"如果是你，會怎麼請那個總是忙到最後的人坐下來一起吃？",answer:"Come sit with me. The dishes can wait.",reply:"All right. Just let me turn off the stove.",translation:"好啊。等我先把爐火關掉。"}
+  },
   beijing: {
     title:"給你留了一點地方",subtitle:"A Little Room for You",
     panorama:"images/beijing-wall.webp",alt:"深秋晨光裡，長城沿著金紅色的山脊向遠方延伸。",
