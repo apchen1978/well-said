@@ -29,12 +29,14 @@ export default async function seamless(page,base,snap=async()=>{}){
   await page.waitForSelector('[data-space=work][aria-current]');
   for(const [ep,id] of ["david","rahul","thandiwe","charlotte"].entries()){
     await click('.work-choices a[href*="ep='+(ep+1)+'"]');
+    await click('#practice-menu > summary');
     await page.waitForSelector('#nt-open small');
     assert.equal(await page.locator("#scenes button").nth(ep).getAttribute("aria-pressed"),"true");
     await click('.call-in');
     await page.waitForSelector('[data-do=answer]');
     assert.equal(new URL(page.url()).hash,"#"+id);
     await click('[data-return-studio]');
+    await click('#practice-menu > summary');
     await page.waitForSelector('#nt-open small');
     assert.equal(await page.locator("#scenes button").nth(ep).getAttribute("aria-pressed"),"true");
     await click(".brand");
@@ -43,6 +45,7 @@ export default async function seamless(page,base,snap=async()=>{}){
   }
   await snap("work");
   await page.goto(home+"negotiation.html?ep=4&from=quote");
+  await click("#practice-menu > summary");
   await page.waitForSelector("#nt-open small");
   await page.locator("#buyers button").nth(2).click();
   const buyer=await page.innerText("#name");
@@ -50,6 +53,7 @@ export default async function seamless(page,base,snap=async()=>{}){
   await page.waitForSelector("#draft");
   await click("#lang");
   await click("#more");
+  await click("#practice-menu > summary");
   await page.waitForSelector("#nt-open small");
   assert.equal(await page.innerText("#name"),buyer);
   await click(".brand");

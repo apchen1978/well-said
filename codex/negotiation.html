@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="voice-diary.css">
   <link rel="stylesheet" href="pathways.css">
   <script type="module" src="js/learning-prefs.js"></script>
+  <link rel="stylesheet" href="english-voice.css?v=301">
   <link rel="stylesheet" href="well-said.css">
   <script type="module" src="js/negotiation.js"></script>
 </head>
@@ -35,11 +36,15 @@
     <div class="scenes" id="scenes" role="group" aria-label="選擇情境"><button type="button" aria-pressed="true">01 · 降價一成</button><button type="button" aria-pressed="false">02 · 延誤與色差</button><button type="button" aria-pressed="false">03 · 索樣與驗貨</button><button type="button" aria-pressed="false">04 · 付款條件</button></div></div>
     <div class="progress"><small>聽買家 · 寫回覆</small><div class="split"><b id="stage"></b><span id="round"></span></div><div id="ticks"></div></div>
   </div>
+  <details id="practice-menu"><summary>換情境、買家或練習方式</summary>
+  <div class="practice-inside">
   <div class="nt-entries" role="group" aria-label="選擇練習方式">
     <button type="button" id="to-text"><b id="text-name"></b><small>文字 · 5 輪</small></button>
     <button type="button" id="nt-open" class="nt-open" aria-haspopup="dialog"></button>
     <a class="call-in" href="buyer-call.html"><b>接來電</b><small>選策略 · 不錄音</small></a>
   </div>
+  <div id="practice-choice"><p id="mobile-task"></p></div>
+  </div></details>
   <div class="desk">
     <section class="profile">
       <div class="portrait" id="photo">
@@ -55,6 +60,7 @@
     </section>
     <section class="conversation">
       <div class="split bar"><h2>Negotiation <small>談判桌</small></h2><div id="reaction" hidden><span id="reactionFace" aria-hidden="true"></span><b id="reactionLabel"></b></div><button id="restart">↺　重練</button></div>
+      <div id="quick-limit"></div>
       <div id="log" aria-live="polite" tabindex="0" aria-label="本場對話"></div>
       <div id="deal-check" role="status" hidden></div>
       <div id="funding" hidden>
@@ -77,9 +83,10 @@
         <small class="cash-note">另開案例，從頭談。這裡已談妥布廠延期，外站開場尚未談妥。</small>
       </div>
       <div class="chair" id="composer">
-        <div class="split"><label for="reply">你的回覆 <small>YOUR TURN</small></label><button id="pause" aria-haspopup="dialog"><i>Ⅱ</i> Time Out</button></div>
+        <div class="split"><label for="reply">你的回覆 <small>YOUR TURN</small></label><button id="pause" aria-haspopup="dialog">Time Out · 提示</button></div>
         <textarea lang="en" id="reply" maxlength="750" rows="4" placeholder="Type your reply in English…&#10;想不到怎麼說？先按 Time Out"></textarea>
-        <div class="split"><button id="example">＋　試填一句</button><button id="submit" class="accent">回覆買家　→</button></div>
+        <div class="split"><button id="example">試填待改句</button><button id="submit" class="accent">回覆買家　→</button></div>
+        <button type="button" id="say-better" aria-haspopup="dialog">Say It Better　·　換個說法 →</button>
         <div id="ask-back" role="group" aria-labelledby="ask-title" hidden>
           <p id="ask-lead"></p>
           <h3 id="ask-title" tabindex="-1">這句有答應價格、費用、交期、品質或付款條件嗎？</h3>
@@ -100,6 +107,7 @@
     </aside>
   </div>
   <a class="mia-link" href="mia.html?lang=zh">TradeRadar × Well Said　·　和 Mia 談首批折扣 →</a>
+  <div id="voice-slot"></div>
   <footer><span id="disclosure"></span><span>AI 示意肖像 · 模擬交易 · 文字練習，不評發音</span></footer>
 </main>
 <dialog id="modal" aria-labelledby="dialogTitle">

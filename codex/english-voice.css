@@ -1,0 +1,163 @@
+/* The first conversation and the private phrase shelf */
+.ev-practice,.ev-book,#practice-menu,.ev-three,.ev-model{--ev-teal:#0b605b;--ev-ink:#132e46;--ev-brass:#825727;--ev-paper:#fffdf8}
+.ev-practice{margin:10px 0 6px;color:var(--ev-ink)}
+.ev-paths{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ev-paths a,.ev-door{border:1px solid #d2d9cf;border-radius:13px;min-height:48px;padding:12px 16px;line-height:1.4;text-decoration:none;text-align:left;cursor:pointer}
+.ev-paths a{display:block;background:#e6f0e9;color:#064d49;font-size:16px;font-weight:650}
+.ev-paths a+a{background:#132f47;color:#fff6de;border-color:#132f47}
+.ev-paths small,.ev-tag,.ev-book article small{display:block;font:650 11px/1.6 system-ui;letter-spacing:.13em;color:#695028}
+.ev-paths a+a small{color:#f3d095}
+.ev-paths a span{float:right}
+.ev-door{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;margin:10px 0;background:#fff9ee;color:#19384a;border-color:#e2cfab}
+.ev-door strong{font:italic 600 21px Georgia,serif}
+.ev-door span{color:#805326;font-size:14px}
+.ev-mantra{font-size:13px;line-height:1.55;margin:13px 2px;color:#566976}
+.ev-mantra span{display:block;font:italic 17px/1.35 Georgia,serif;color:#7b5423;margin-bottom:4px}
+.ev-book summary{padding:10px 0;min-height:44px;cursor:pointer;font-weight:600;font-size:15px;color:#325660}
+.ev-paths a:hover,.ev-door:hover,.ev-book button:hover{box-shadow:0 0 0 2px #cb9857 inset}
+.ev-practice :focus-visible,.ev-door:focus-visible,.ev-book :focus-visible,#practice-menu :focus-visible,#say-better:focus-visible{outline:3px solid #b78842;outline-offset:2px}
+.ev-saved{display:block;color:#135c54;font-size:14px}
+dialog.ev-book{width:min(600px,94vw);max-height:88dvh;box-sizing:border-box;padding:0;border:none;margin:auto;background:#f5f1e7;color:var(--ev-ink);border-radius:21px;overflow:auto;overscroll-behavior:contain;box-shadow:0 22px 84px #0715224a;font:16px/1.55 system-ui;text-align:left}
+.ev-book::backdrop{background:#061e32ae;backdrop-filter:blur(5px)}
+.ev-head,.ev-three>div,.ev-acts,.ev-support,.ev-tabs,.ev-book .line-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev-head{position:sticky;top:0;justify-content:space-between;background:#132f47;color:#ffda99;padding:10px 20px;z-index:2}
+.ev-head strong{font:italic 600 23px Georgia}
+.ev-book button,.ev-book a,.ev-acts button,.ev-support button,.ev-tabs button,.ev-three button{background:#fffefa;color:#174c50;border:1px solid #bfd3cd;border-radius:9px;font:600 14px/1.35 system-ui;padding:10px 12px;min-height:44px;cursor:pointer;text-decoration:none}
+.ev-head button,.ev-book .voice-play,.ev-acts .accent,.ev-tabs [aria-pressed=true]{background:#0c5e58;color:white;border-color:transparent}
+.ev-head button{background:#ffffff12}
+.ev-content{padding:12px 19px 20px}
+.ev-book article,.ev-three>div{padding:15px 18px;margin-top:12px;background:#fffefa;border:1px solid #dfd6c6;border-radius:14px;overflow-wrap:anywhere}
+.ev-book article small{color:#845824}
+.ev-book article blockquote,.ev-model blockquote,.ev-three>div>p{font:21px/1.45 Georgia,serif;color:#16344b;margin:4px 0 14px;padding:0;border:0}
+.ev-info,.ev-message{margin:6px 0;color:#506271;font:14px/1.6 system-ui}
+.ev-book .ev-remove{color:#8b4435;margin-left:5px}
+.ev-book textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #abc3bf;border-radius:9px;background:white;color:#16344b;font-size:16px}
+.ev-book .ev-acts{margin-top:8px}
+.ev-book .ev-message:not(:empty){position:sticky;bottom:0;margin:0;background:#e1eee4;color:#164641;padding:12px 18px}
+.ev-book .voice-status:empty{display:none}
+#practice-menu{background:#14364c;border:1px solid #ffffff30;border-radius:12px;margin:0 0 14px;color:#fff}
+#practice-menu>summary{font:550 15px/1.4 system-ui;cursor:pointer;padding:12px 15px;min-height:44px;color:#ffe1b2}
+.practice-inside{padding:0 15px 12px;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px}
+.practice-inside .nt-entries{margin:0;align-self:center}
+#practice-choice #buyers{max-width:425px;margin:10px 0}
+#practice-choice #buyers button{min-height:44px;width:100%}
+#practice-choice #buyers .portrait{width:100%}
+#practice-choice #scenes{margin:0}
+.profileBody>.split:first-child{display:none}
+#quick-limit{color:#815322;background:#fbf2df;padding:7px 16px;font:14px/1.45 system-ui}
+#say-better{width:100%;background:#e4f1ec;border:1px solid #c4ded4;color:#0b544d;border-radius:9px;min-height:44px;margin:7px 0 0;font-size:15px}
+#voice-slot{max-width:560px;margin:20px auto}
+.ev-contrast{background:#f7efdf;border-left:3px solid #b99050;border-radius:0 12px 12px 0;padding:12px 14px;margin:10px 0 16px;color:#644522}
+.ev-contrast p{margin:5px 0;font-size:15px;line-height:1.5}
+.ev-tabs button,.ev-acts button{flex:1;padding-inline:6px}
+.ev-model,.ev-support{margin-top:14px}
+.ev-model blockquote{padding:14px 16px;background:#edf5f2;border-left:3px solid #0b635b}
+.ev-model .ev-acts,.ev-support{border-top:1px solid #dbd9cf;padding-top:12px}
+.ev-three{margin:14px 0 20px}
+.ev-three>div>p{font-size:19px;flex-basis:100%}
+.ev-three>div small{color:#815322}
+.ev-three .ev-door{margin-top:10px}
+#ev-context{padding-top:8px}
+main.wrap:has(#practice-menu) .intro{padding-block:20px 14px}
+main.wrap:has(#practice-menu) #log{flex-basis:232px}
+@media(max-width:800px){
+ .ev-paths a{font-size:15px;padding:9px 11px}
+ .ev-door{padding:10px 12px}.ev-door strong{font-size:19px}
+ .ev-head{padding:8px 13px}.ev-content{padding:8px 12px 16px}
+ .practice-inside{grid-template-columns:1fr;gap:10px;padding-inline:9px}
+ #practice-choice #buyers{gap:2px}
+ main.wrap:has(#practice-menu) .intro{padding-block:10px 6px}
+ #sceneTitle{font-size:26px;line-height:1.15}
+ #lead{font-size:13px;line-height:1.5;margin-top:5px;letter-spacing:0}
+ #practice-menu{margin-bottom:9px}
+ #practice-menu>summary{padding:10px 13px}
+ #practice-menu~.desk{gap:9px}
+ #practice-menu~.desk .profile{display:block;min-height:0;padding:0;margin:0}
+ #practice-menu~.desk .profileBody{display:none}
+ #photo{min-height:0;height:75px;padding:6px 13px}
+ #practice-menu~.desk .conversation .bar{min-height:44px;padding:5px 14px}
+ #practice-menu~.desk .conversation h2{font-size:19px}
+ #quick-limit{padding:6px 14px;font-size:13px}
+ main.wrap:has(#practice-menu) #log{flex:0 0 auto;min-height:0;height:auto;max-height:245px;padding:9px 14px 0}
+ #composer{padding:6px 14px 10px}
+ #reply{height:72px;min-height:0;padding:10px;font-size:16px}
+ #pause{white-space:nowrap;font-size:14px}
+ #example,#submit{font-size:14px;padding-inline:9px}
+ #composer label small{display:none}
+ #practice-menu~.desk .starter{display:none}
+ #practice-menu~.desk #log:has(.mine){max-height:295px}
+ #notice:empty{display:none}
+ .ev-support button{flex:1;padding-inline:5px}
+}
+@media(max-width:360px){
+ #practice-choice #buyers{grid-template-columns:repeat(3,46px);justify-content:center;gap:8px}
+ .ev-tabs{gap:3px}.ev-tabs button{font-size:13px}
+ .ev-paths a span{display:none}
+}
+
+
+#app .ev-practice .ev-door,.day-page .ev-door{border:1px solid #d6c49e;background:#fff9ec;color:#19384a;padding:9px 13px;border-radius:12px}
+#app .ev-mantra{font:14px/1.5 system-ui;color:#586775;text-align:center}
+#app .ev-mantra span{text-wrap:balance}
+#app .ev-practice .ev-door span{font-size:14px}
+#app .pw-entry:has(>.pw-invite){display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#app .pw-entry:has(>.pw-invite)>a{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;font-size:14px;padding:10px;gap:1px;margin:0;min-height:50px;border-radius:10px;background:transparent;color:#284958;border:1px solid #d1d8d4}
+#app .pw-entry:has(>.pw-invite)>a small{font-size:12px;color:#655533;letter-spacing:0}
+#app .pw-entry:has(>.pw-invite) .rl-door>span:last-child{display:none}
+#app .pw-entry:has(>.pw-invite) .rl-door b{display:block;font-size:14px}
+#mobile-task{display:none}
+#modal .ev-model .fine{margin:12px 0}
+#modal .ev-model+p.fine{margin-top:13px}
+#modal .ev-tag{font-size:13px;letter-spacing:.05em}
+#modal .ev-support{margin-top:16px}
+#modal .ev-tabs button{min-height:44px}
+#modal .ev-contrast{line-height:1.5}
+#modal .ev-contrast p:first-of-type:not(:last-child){font:italic 18px/1.45 Georgia;margin:8px 0}
+#modal #msg:not(:empty){position:static;background:#fcf4dc;padding:9px 12px;border-radius:9px;color:#67460e}
+.ev-book article blockquote{padding:12px 15px;background:#edf3ef;border-left:3px solid #17685a}
+.ev-book article a{display:inline-block}
+.ev-book .voice-slow{color:#0c544e}
+.ct-quick .ct-prompt .ev-saved:empty{display:none}
+#practice-menu #mobile-task{font-size:14px;line-height:1.45;color:#e6ebf2}
+@media(min-width:801px){
+ #sceneTitle{font-size:clamp(39px,4vw,58px)}
+ main.wrap:has(#practice-menu) .intro{padding-block:15px 10px}
+ #practice-menu~.desk .bar{min-height:56px}
+ #reply{min-height:84px;height:94px}
+ #practice-menu~.desk .chair{padding-block:10px}
+ #practice-menu~.desk .starter{display:none}
+ main.wrap:has(#practice-menu) #log{flex:1 0 196px;min-height:0;padding-block:12px}
+ #practice-menu~.desk .conversation{align-self:start}
+ #practice-menu~.desk #log:has(.mine){flex-basis:305px}
+}
+@media(max-width:800px){
+ #mobile-task{display:block;margin:0 0 9px}
+ #practice-menu~.desk .conversation .bar:not(:has(#reaction:not([hidden]))){position:absolute;top:0;right:0;border:none}
+ #practice-menu~.desk .conversation{position:relative}
+ #practice-menu~.desk .bar:has(#reaction[hidden]) h2{display:none}
+ #practice-menu~.desk .conversation:has(#reaction[hidden]) #quick-limit{min-height:46px;display:flex;align-items:center;padding-right:84px}
+ #practice-menu~.desk .conversation .bar:has(#reaction[hidden]){background:none;box-shadow:none;padding:0 8px}
+ #practice-menu~.desk .conversation .bar:has(#reaction[hidden]) #restart{margin:0;min-height:44px}
+ #practice-menu~.desk #log .message p{font-size:18px;line-height:1.36;padding:9px 11px}
+ #practice-menu~.desk #reply{margin-block:6px}
+ #practice-menu~.desk #photo{height:70px}
+ #practice-menu~.desk #say-better{margin-top:4px}
+}
+
+
+.ct-quick .ev-pair{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ct-quick .ev-pair button{min-height:44px;margin:0}
+#recap .ev-three{border-top:1px solid #c7d8d6;padding-top:18px}
+#recap .ev-three>div{padding:12px 15px;gap:7px}
+#recap .ev-three>div>p{margin:3px 0 7px}
+#recap .ev-three>div button{min-width:72px;min-height:44px;padding:8px 13px;flex:1}
+#recap .ev-three>div button:first-of-type{color:white;background:#115c55;border-color:#115c55}
+#recap .ev-three button.ev-door{padding:10px 12px;min-height:48px;display:flex}
+#recap .ev-door strong{font-size:17px}
+#recap .ev-door span{font-size:13px;white-space:nowrap}
+#recap .ev-door{flex-wrap:wrap}
+#modal .ev-original{margin-bottom:10px;overflow-wrap:anywhere}
+#modal .ev-original summary{cursor:pointer;min-height:44px;padding-top:9px}
+#modal .ev-original p{font:18px/1.5 Georgia,serif}
+@media(min-width:801px){main.wrap:has(#practice-menu) #log:not(:has(.mine)){flex-basis:218px}}
+@media(max-width:360px){#recap .ev-three button.ev-door{flex-wrap:wrap}}
