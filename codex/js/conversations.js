@@ -187,6 +187,7 @@ export const cities = [
   {lesson:"cusco",slug:"cusco",locale:"en-US",name:"庫斯科與馬丘比丘",en:"Cusco & Machu Picchu",art:"life-cusco",topics:["sanpedroweave","valleytrain","cloudridge"],preview:"從庫斯科的晨鐘到聖谷火車，陪 Grace 走完一趟等了三十年的旅行。",alt:"庫斯科武器廣場的晨光中，Grace 帶著一張摺好的剪頁，和導覽員 Mateo 初次碰面。",intro:"二十二歲那年剪下的一頁風景，五十二歲這年，終於來到眼前。"},
   {lesson:"bali",slug:"bali",locale:"en-US",name:"峇里島",en:"Bali",art:"life-bali",topics:["paddybridge","boatphoto","oldprint"],preview:"烏布的水果攤、稻田邊的小橋、沙努爾的一艘船。幫 Jun 把一封退件送到。",alt:"Jun 拿著老照片，水果攤後的 Ayu 認出了照片裡的人。",intro:"這封信沒有門牌，只有一個女孩的名字。"},
   {lesson:"kyoto",slug:"kyoto",locale:"en-US",name:"京都",en:"Kyoto",art:"life-kyoto",topics:["nishikiegg","plumrib","kamoreturn"],preview:"祇園薄雪、錦市場的玉子燒、一把送錯地方的白梅和傘。沿著鴨川，聽森師傅說最後一次修傘的故事。",alt:"祇園的雪晨，Mei 帶著包裹向旅宿主人問路。",intro:"師傅快退休了。最後一把送來修的傘，他一眼就認得。"},
+  {lesson:"rio",slug:"rio",locale:"en-US",name:"里約熱內盧",en:"Rio de Janeiro",art:"life-rio",topics:["bondinho","ipanemalive","sugarloaf"],preview:"在伊帕內瑪海灘接過麥克風，用英文轉播一球。日落以後，換你決定怎麼陪 Lucas 走下一步。",alt:"清晨的科帕卡巴納海濱，Sofia 拿著麥克風與 Ethan、Lucas 聊天。",intro:"退役以後，Lucas 第一次回到場邊。Sofia 替他留了一支麥克風。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1621,6 +1622,49 @@ lessons.push(
       ["Then I’ll pick it up at your place next month.","那我下個月去你家拿。","W2"]
     ],"at your place 在這裡指對方家裡。地點從工坊改成住家，月份說好了，還沒有約哪一天。","請對方等車票訂好再確認確切日期。","Could you confirm the date once you’ve booked your train?")
   ],"把進度更新、完工時間和實際交還分開說。沒把握的事，用 if 把條件講清楚。","請師傅明天上午十點前回報，不要求十點前修好。","Could you give her an update by ten tomorrow morning, even if it’s not ready?")
+);
+
+// Rio · Learner plays Lucas in the match and Ethan elsewhere. Only parent stops count for the passport.
+const rioCast={M:"Ethan · 台灣紀錄片工作者",W:"Sofia · 足球節目主持人",M2:"Lucas · 退役球員"};
+lessons.push(
+  {...localLesson("rio","friends","DAY 1 · Copacabana","麥克風先開，相機先收","你是 Ethan，三十八歲的台灣紀錄片工作者。清晨，視障主持人 Sofia 正在海濱錄足球節目。因傷退役的 Lucas 也來了。你們約好先打招呼。",[
+    ["Hi, Sofia. It’s Ethan. Is this a good time to join you?","嗨，Sofia，我是 Ethan。現在方便加入你們嗎？","M"],
+    ["Perfect timing. Lucas is here. Would you mind keeping the camera off for now?","來得正好，Lucas 也到了。可以先不要開相機嗎？","W"],
+    ["Of course. Should I introduce myself on the recording?","當然。需要我在錄音裡自我介紹嗎？","M"],
+    ["Yes, please. Tell us about the first game you ever saw.","好啊，請聊聊你第一次看的那場球。","W"]
+  ],"先報名字，再問現在方不方便。for now 指目前，不表示稍後就可以拍攝。節目錄音與入鏡要分開問。","你可以接受錄音，但今天不想入鏡。","I’m happy to be on the podcast, but I’d rather not be filmed today."),cast:rioCast},
+  {...localLesson("bondinho","travel","DAY 1 · Santa Teresa","電車在哪一邊？","午後，Sofia 帶你到聖特蕾莎街區採集聲音。她想剪一段電車進站的開場，請你把聽眾的位置說清楚。",[
+    ["Can you hear the bell? The tram’s coming around the corner.","聽見鈴聲了嗎？電車正從轉角駛過來。","M"],
+    ["Which way is it heading? Start from where we’re standing.","它往哪個方向開？從我們站的地方說起。","W"],
+    ["It’s on our left, going uphill past a blue house.","它在我們左側，正往坡上開，經過一棟藍房子。","M"],
+    ["That’s it. Now leave a little space for the bell.","就是這樣。接著留一點空白，讓大家聽見鈴聲。","W"]
+  ],"先說 on our left，再用 going uphill 和 past a blue house 補上方向與地標。說完停一下，讓環境音把故事接下去。","改成電車在右側，往坡下開，經過一間咖啡店。","It’s on our right, going downhill past a café."),cast:rioCast},
+  {...localLesson("ipanemalive","friends","DAY 2 · Ipanema","把這一球說給我聽","隔天的伊帕內瑪海灘，Sofia 把麥克風交給 Lucas。這一課換你演 Lucas，第一次試著播報。",[
+    ["What if I miss a pass? I’ve never called a game before.","我漏掉一次傳球怎麼辦？我從來沒轉播過。","M"],
+    ["Start with the ball. Where is it now?","從球開始。現在球在哪裡？","W"],
+    ["Down the left wing. He cuts inside, squares it… and it’s in!","沿著左路推進。他往中路切，橫傳……球進了！","M"],
+    ["You went quiet for a second. I could hear the whole beach cheering.","你剛才靜了一秒。我聽見整座海灘都在歡呼。","W"]
+  ],"call a game 指播報球賽，squares it 指把球橫傳給隊友。先交代球在哪裡，再說動作和結果。","換你轉播。左路帶球、傳給隊友，隊友起腳得分。","He’s running down the left wing. He passes to his teammate, who shoots and scores!"),cast:{M:rioCast.M2,W:rioCast.W}},
+  discussion("sugarloaf","DAY 2 · Sugarloaf","下一次，還要開麥嗎？","日落時，三人坐纜車上了烏爾卡山。Lucas 還沒決定要不要再播一場。Sofia 關掉錄音機，讓他自己選下一步。",rioCast,[
+    ["For a few seconds, I knew exactly where I belonged.","有那麼幾秒鐘，我很清楚自己屬於哪裡。","M2"],
+    ["I’d like to hear more, but we can leave the recorder off.","我還想多聽一點，不過我們可以不用錄音。","W"]
+  ],[
+    reply("sugarloaf-mic","問他想不想再試播一場",[
+      ["Would you be interested in doing another episode together?","你有興趣一起再做一集嗎？","M"],
+      ["I’d love to have you back. We could try one episode first.","很歡迎你再來。我們可以先試一集。","W"],
+      ["One episode sounds good. Let’s see how it goes.","一集聽起來不錯，先看看效果吧。","M2"]
+    ],"Would you be interested in…? 把決定留給對方。先試一集，日後是否固定合作還可以再談。","建議試播完再決定是否固定參與。","Could we try one episode before deciding whether to make it a regular thing?"),
+    reply("sugarloaf-coach","問他想不想帶一次練習",[
+      ["Would you like to show the kids how you read the game?","你想教孩子們怎麼判斷場上局勢嗎？","M"],
+      ["Maybe. I’d like to watch a practice first.","也許吧。我想先去看一次練習。","M2"],
+      ["I know the coach. I can ask if you can sit in.","我認識教練，可以先問他能不能讓你旁觀。","W"]
+    ],"sit in 是旁聽或觀摩。對方只說想先看看，別替他答應帶隊。","先詢問能否觀摩星期六的練習，不承諾任教。","Could I watch Saturday’s practice before I decide?"),
+    reply("sugarloaf-sand","今天先把麥克風收起來",[
+      ["How about we just sit here for a while?","不如我們先在這裡坐一會兒，好嗎？","M"],
+      ["I’ll put the recorder away. The rest is just for us.","我把錄音機收起來。剩下的就留給我們自己。","W"],
+      ["Thanks. It’s nice not to have an answer for once.","謝謝。偶爾可以不用想好答案，感覺真好。","M2"]
+    ],"How about we…? 可以提出一件現在一起做的小事。just for us 表明這段私人談話不拿去播。","邀朋友明天只去海邊走走，什麼也不錄。","How about a walk on the beach tomorrow, just the two of us, with no recording?")
+  ],"鼓勵朋友時先問意願，再讓他選擇下一步。私人談話要取得同意才能公開。","朋友還在猶豫。讓他知道今天不用決定。","You don’t have to decide today. We can talk when you’re ready.")
 );
 
 export const recordingScripts = lessons.flatMap(l=>[l,...(l.branches ?? [])]);

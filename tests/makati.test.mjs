@@ -18,9 +18,9 @@ test("Makati follows Barcelona; alternate replies do not count as additional les
   state.done.push(...group.slice(0,3).map(l=>l.id),...group[3].branches.map(b=>b.id));
   assert.equal(cityRecord(city,state).count,3);
   assert.equal(cityRecord(city,state).earned,false);
-  assert.match(passport(state),/32 \/ 36 枚/);
+  assert.match(passport(state),/32 \/ 37 枚/);
   state.done.push(group[3].id);
-  assert.match(passport(state),/33 \/ 36 枚/);
+  assert.match(passport(state),/33 \/ 37 枚/);
   assert.equal(nextLesson(state).id,"cusco");
   assert.match(stamp(city),/MAKATI/);
   assert.equal(captions.makati[0],stories.makati.lastLine);

@@ -87,6 +87,14 @@
     "audio": "445215601107defa8b6259e6ffc24f09188531ab930b0051653b386a1016682b",
     "script": "7cb14a94dd5df39271e302034dd9dc1eb166a7f9920954b77b421347f2a9c812"
   },
+  "bondinho-0": {
+    "audio": "70e62ee81c6fc05b9198e3a7fc1eabdc9565c065d68409fc926f65e69161c443",
+    "script": "f02ce2a39a8d480617e41676ca8f1929d084a5a15768f7a315f33ef6795af895"
+  },
+  "bondinho-1": {
+    "audio": "788785c4394734a19ca264a3b04beaa8954295e79d15a003a1a97f36f0482fa1",
+    "script": "72990560c59f5a4f201493f7bd1da2fd28769f89f1d9485d96978b7550c62281"
+  },
   "borough-0": {
     "audio": "d24292feb07e491a885ab9491ac8ac536e5bf74a17c25e65575af7b6e3b31310",
     "script": "17475a0946215571f7fd46aea1a7840b18e0f679070820d9472a393587ab9a7c"
@@ -438,6 +446,14 @@
   "inkedition-proof-0": {
     "audio": "05248b1231c2213c9a7dfe26c872890ff07ce155f55139906d26d0f564133b1a",
     "script": "ad0a6d8b1c9790a398162826ae905a5e48f2e18610d5c8459b3d57d1a8fa5032"
+  },
+  "ipanemalive-0": {
+    "audio": "20397ae7eec82738898967a80421031107f7126242542a67be6a341bf99d6ead",
+    "script": "2a432d8b4ccc82d8aff439ca7ec780eb534c06d4b38c5b44b967456c3699027d"
+  },
+  "ipanemalive-1": {
+    "audio": "1e10f827f7d253c6bd4fb9ca0a40e2d1da224ab11e08669a6d717f3ab55fc4ae",
+    "script": "0fa36c3e34e6481cc5fb685bd17f42897d885466dd6ef38d14e5c3d04f52f46b"
   },
   "istanbul-0": {
     "audio": "c47869ab068435a8efa69709b1a24b25281000c24d8077b71a8a6bad45e7fa4f",
@@ -867,6 +883,14 @@
     "audio": "5fc519b414484318cbaa963b6dfdb773eaa56d87935274db904d8c1ec28156f7",
     "script": "a0d8e630701a12200a2cdbef1da0cafc6b94f1dfaf553f819b24efa46721c536"
   },
+  "rio-0": {
+    "audio": "18bb002aeb760a0dda369b9a5702283f19cf9d0629cf9559de27833b790b6cb7",
+    "script": "0f45197fb1a386eebeea85eaa2bc934981051096706758dff30241710c658285"
+  },
+  "rio-1": {
+    "audio": "e26d4e9fce1e5c595eb70e39f02b83f95f88c952bee315143607354c4e9201e2",
+    "script": "a64dfe15a9fb048005e1b29ca3c0b4b375440de7d8ce311d4563934768ff9791"
+  },
   "robocafe-0": {
     "audio": "a308498337e08b3bcce6a8be87f41cfeda5bbf77b940b1451af9d1c2073e3242",
     "script": "fc3dd1ce54cc5bef907ea4aebec6075f5c386c811d2497a41a94bcb5ff2aee05"
@@ -1102,6 +1126,18 @@
   "studio-linen-0": {
     "audio": "e4e464a59b127a5a3244105055fc8daf8f2572dc3c4a4fdaee6518cbf6377382",
     "script": "79a3c4f3c6849ef7a9283a48520a89f9e32250ff480e3924d8a2ec1d6b77c123"
+  },
+  "sugarloaf-coach-0": {
+    "audio": "1aa0eb30492ae40c8b386a67a958855ac06f2dd01aae6db1d4bf4cdfeffdaedd",
+    "script": "fe4bf5c6eeaddda7dc993241dd22abd7ff21c95912c881a682b196c514e959bb"
+  },
+  "sugarloaf-mic-0": {
+    "audio": "78edddd7dbd24aedc3faf75179ca7c9221a005fa9b289c5c7f7adbd2d31292b8",
+    "script": "47bd3d3bb36d15838609d992e91282f987b2ddd424d9dccd623137500634c17e"
+  },
+  "sugarloaf-sand-0": {
+    "audio": "8fdf72f0fcccc7e79301907092896e9dfd03b99770c03583f9d10f55f87ffc05",
+    "script": "1ba85a380d0f13e2a67293f4ab006cebef4b514d826efcf9b2815a4afaa17c2a"
   },
   "sydney-0": {
     "audio": "54d11f057a533f974d1186d8bf59f99873e742356c8ed5af66ff25572beb75d3",

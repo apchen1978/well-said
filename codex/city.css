@@ -1028,3 +1028,62 @@ body .story-note .mk-check[data-matches=true] p[role=status]{color:var(--ws-acce
 .winter-note [data-winter-line] small{margin-bottom:4px}
 .winter-note [data-winter-line]::after{content:"";display:block;height:1px;background:#726655;margin:14px 0 4px}
 @media(min-width:760px){.film-opening[data-tour=kyoto] img{aspect-ratio:2.1;object-fit:cover;object-position:center 42%}}
+
+/* Rio · Ipanema beach radio */
+.film-opening[data-tour=rio] figcaption{display:grid;gap:5px;background:#073d48;color:#fff7e4;border-color:#ffbd65;font:italic clamp(1.3rem,4vw,1.85rem)/1.3 Georgia,serif}
+#conversation .city-scene:is([data-place=rio],[data-place=bondinho],[data-place=ipanemalive],[data-place=sugarloaf]) img{height:auto;max-height:none;aspect-ratio:3/2;object-fit:contain}
+#conversation .city-scene:is([data-place=rio],[data-place=bondinho],[data-place=ipanemalive],[data-place=sugarloaf]) figcaption{position:static;display:block;background:#073d48;color:#ffedc3;padding:8px 14px;border-radius:0}
+#conversation .rio-entry,#conversation .rio-end,.rio-radio{background:#07333e;color:#fff8ea;border:0;border-radius:18px;text-align:left;line-height:1.6;box-sizing:border-box}
+#conversation .rio-entry{display:grid;gap:5px;border-left:5px solid #ffb958;padding:15px 17px;margin:13px 0 20px;width:100%;cursor:pointer}
+#conversation .rio-entry strong{font-size:1.2rem;color:#fff8ea}
+#conversation .rio-entry span{font-size:.95rem;color:#d5eee9}
+.film-opening[data-tour=rio] small,#conversation :is(.rio-end,.rio-entry) small,.rio-radio small{display:block;font:700 .8rem/1.55 system-ui;letter-spacing:.09em;color:#ffcf86}
+#conversation .rio-end{padding:18px;margin:18px 0}
+#conversation .rio-end h3,.rio-radio h2{font:500 1.55rem/1.4 Georgia,serif;margin:6px 0 12px;color:#fff8ea}
+#conversation .rio-end img{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:14px -18px}
+#conversation .rio-end b,.rio-radio b{display:block;color:#fff0cb;font:italic 1.24rem/1.42 Georgia,serif;margin:5px 0}
+#conversation .rio-end p,.rio-radio p{font:400 1rem/1.65 var(--ws-ui);color:#fff9e9;margin:6px 0 12px}
+.rio-end [data-rio-line]{margin-top:14px}
+.rio-end [data-rio-ending],.rio-end hr{border:0;border-top:1px solid #568187;margin-top:18px;padding-top:16px}
+#conversation .rio-end summary,.rio-radio summary{color:#ffdd9a;cursor:pointer;min-height:44px;box-sizing:border-box;padding:10px 0}
+#conversation .rio-end button,.rio-radio button,.rio-radio a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;background:#ffda95;color:#092f38;border:0;cursor:pointer;padding:9px 15px;font:650 1rem/1.5 system-ui;border-radius:24px;margin:5px 0;text-decoration:none}
+#conversation .rio-end [data-rio-again],.rio-radio header button,.rio-radio .radio-tools button:not(:first-child),.rio-radio [data-r=cancel]{color:#fff4d5;background:transparent;border:1px solid #94bab7}
+.rio-radio{width:min(92vw,520px);max-width:100%;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 20px 75px #06192366;padding:14px 18px 18px;margin:auto}
+.rio-radio::backdrop{background:#031822c9}
+.rio-radio [hidden]{display:none!important}
+.rio-radio header{position:static;display:flex;align-items:center;justify-content:space-between;background:none;padding:0;gap:8px;border:0;height:auto}
+.rio-radio header button{margin:0;min-width:64px}
+.radio-field{position:relative;margin:0 -18px 10px;background:#061f2c;overflow:hidden}
+.radio-field img,.radio-cover{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.radio-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.radio-cover b{font-size:1.65rem;color:#ffd48a}
+.radio-cue{position:absolute;inset:auto 0 0;background:#041f2ded;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.radio-cue span{color:#ffdb99}
+.radio-tools{display:flex;gap:7px;flex-wrap:wrap}
+.rio-radio .radio-tools>*{flex:1 1 auto;padding-inline:10px;margin:3px 0}
+.radio-desk{border-top:1px solid #528084;padding-top:9px;display:grid;gap:5px}
+.rio-radio .radio-live{color:#41170e;background:#ffa585;gap:12px}
+.rio-radio button:disabled{opacity:.55;cursor:default}
+.rio-radio .radio-private{color:#c9e0de;font-size:.92rem;margin:8px 0 0}
+.radio-status{color:#ffda95}
+:is(.rio-radio,.rio-end) :focus-visible,#conversation .rio-entry:focus-visible{outline:3px solid #ffbd68;outline-offset:3px}
+@media(min-width:760px){.film-opening[data-tour=rio] img{aspect-ratio:2;object-fit:cover;object-position:center 55%}}
+
+.rio-radio .radio-status[role=status]{color:#ffdf9d;line-height:1.5;margin-top:6px}
+.rio-radio .radio-field{background:#062632}
+.rio-radio .radio-cue{position:static;min-height:44px;align-items:center;background:#021e2b}
+.rio-radio .radio-cover::before{content:"";display:block;height:36px;width:110px;margin-bottom:10px;background:repeating-linear-gradient(90deg,#6cc5b6 0 3px,transparent 3px 7px);clip-path:polygon(0 45%,12% 35%,20% 44%,29% 10%,40% 41%,50% 0,60% 37%,72% 18%,80% 40%,91% 31%,100% 46%,100% 54%,91% 69%,80% 60%,72% 82%,60% 63%,50% 100%,40% 59%,29% 90%,20% 56%,12% 65%,0 55%)}
+.rio-radio.is-busy :is(.radio-tools,.radio-tell,.radio-model,.radio-private){display:none}
+.rio-radio.is-busy .radio-desk{border:none;padding-top:0}
+.rio-radio.is-busy .radio-desk button{margin:1px 0}
+.rio-radio.has-take .radio-tell{display:none}
+.rio-radio.has-take .radio-desk{margin-top:10px}
+
+@media(max-width:380px),(max-height:710px){
+  .rio-radio{padding:10px 12px;max-height:96dvh;width:96vw}
+  .radio-field{margin:0 -12px 8px}
+  .radio-field img{max-height:38dvh;object-fit:contain}
+  .rio-radio h2{font-size:1.24rem;margin:0 0 5px}
+  .rio-radio header button{min-height:44px}
+  .radio-cue{font-size:.92rem}
+}
