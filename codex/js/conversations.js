@@ -183,6 +183,7 @@ export const cities = [
   {lesson:"naha",slug:"naha",locale:"en-US",name:"那霸",en:"Naha",art:"life-naha",topics:["tsuboya","naminoue","ninthbowl"],preview:"牧志市場的鸚哥魚、壺屋的陶碗和波之上的海風。開店只需要八只碗，侑娜為什麼數到了九？",alt:"沖繩那霸牧志市場，阿凱與妹妹侑娜看著冰上的青藍色鸚哥魚笑了起來。",intro:"八個位子，九只碗。妹妹說，多的那只，她自己帶回去。"},
   {lesson:"newtaipei",slug:"new-taipei",locale:"en-US",name:"新北市",en:"New Taipei City",art:"life-newtaipei",topics:["linwindow","sanchong","jiufentape"],preview:"從板橋到三重，再到九份。父子用兩天時間，聽一座城市，也聽彼此。",alt:"板橋車站外，戴著耳機的錄音師阿澤和穿紅外套的爸爸笑著碰面。",intro:"明叔昨天退休。今天，換兒子帶他走一趟沒有時刻表的路。"},
   {lesson:"barcelona",slug:"barcelona",locale:"en-US",name:"巴塞隆納",en:"Barcelona",art:"life-barcelona",topics:["gothiclane","mosaicseat","rosebooks"],preview:"聖喬治節的一本繪本，牽起編輯 Ethan 與花藝師 Laia 的一天。最後一句，由你決定。",alt:"格拉西亞大道的書攤上，Laia 讀著帆船封面的繪本，Ethan 在紅玫瑰旁微笑。",intro:"四月二十三日，書和玫瑰的日子。書攤前有個人，讀完最後一頁，又翻回了第一頁。"},
+  {lesson:"makati",slug:"makati",locale:"en-US",name:"馬卡蒂",en:"Makati · Metro Manila",art:"life-makati",topics:["greenbelt","makatimeeting","poblacion"],preview:"從 Ayala Avenue 的清晨，到 Poblacion 的雨後街燈。採購總監在意的，究竟是價格，還是另一件事？",alt:"大馬尼拉的馬卡蒂市，Daniel 與 Isabel 在林蔭與玻璃高樓間並肩走向會議室。",intro:"明明約好八點半，兩個人卻都提早到了。她先問起的，是一通還沒發生的電話。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1429,6 +1430,49 @@ lessons.push(
       ["Let’s see the terms in writing before anything ships.","先看書面條件，再談寄書。","W"]
     ],"would you consider 是探詢意願，subject to 保留核准前提。試銷數量、期間及交貨仍未敲定。","請店主先寄試銷條件，等你書面確認後再安排。","Could you send the trial terms and wait for written confirmation?"),
   ],"寄售提議不是買斷訂單。談清楚條件後仍要取得出版社授權，別先答應出貨。","你需要先審閱書面條件，才能確認數量。","Could we review the written terms before confirming the quantity?"),
+);
+
+// Makati · a fictional hotel refurbishment. Dates are requests, not confirmed terms.
+const makatiCast={M:"Daniel · 台灣業務主管",W:"Isabel · 採購總監"};
+lessons.push(
+  {...localLesson("makati","travel","08:10 · Ayala Avenue","如果時間變了，找誰？","你是台灣的家具業務主管 Daniel。你和採購總監 Isabel 通了三個月的信，今天第一次在馬卡蒂碰面。她比約定時間早到了二十分鐘。",[
+    ["Isabel? How did you beat me here?","Isabel？妳怎麼比我還早到？","M"],
+    ["I always leave a little extra time. How was the trip over?","我總會多留一點時間。過來還順利嗎？","W"],
+    ["Smooth, thanks. It’s good to finally meet in person.","很順利，謝謝。終於當面見到妳了。","M"],
+    ["Likewise. One quick question. If the schedule changes, who should I call?","我也是。先問一件事，如果時程變了，我該打給誰？","W"]
+  ],"beat me here 口語指比我先到，適合已有往來的對象。較正式可說 You’re here early. 問候後，留意對方最先問了什麼。","請對方先找你，並說明你會向工廠確認。","Please call me first. I’ll check with the factory."),cast:makatiCast},
+  {...localLesson("greenbelt","cafe","10:05 · Greenbelt","她在日期旁畫了兩條線","Greenbelt 花園旁的咖啡座。Isabel 收起飯店翻修時程表。你記得她剛才在九月十八日下面畫了兩條線。你想先弄清楚，這一天要發生什麼事。",[
+    ["When you say the eighteenth, do you mean shipment or delivery?","妳說十八日，是指出貨還是送達？","M"],
+    ["Delivery to the hotel. The installation crew starts the next morning.","送到飯店。安裝團隊隔天早上就要進場。","W"],
+    ["Which rooms need to be ready first?","哪些房間得先準備好？","M"],
+    ["The first twenty. The other sixty can wait a week.","先二十間。其他六十間可以晚一週。","W"]
+  ],"釐清日期時，把地點也說出來。delivery to the hotel 是這次買方的要求。二十間房不是二十件家具，仍需逐間核對品項與數量。","請客戶寄來首批二十間房的品項明細，先不答應到貨日。","Could you send the item list for the first twenty rooms?"),cast:makatiCast},
+  {...localLesson("makatimeeting","work","14:00 · The Boardroom","兩個條件，分開回答","玻璃窗外的雨雲壓了下來。Isabel 的預算比報價少 5%，財務希望延長帳期。她把降價和付款放在同一句話裡。",[
+    ["Could we look at the price and payment terms separately?","我們能把價格和付款條件分開看嗎？","M"],
+    ["We need five percent off and sixty days to pay.","我們需要降價百分之五，付款期限六十天。","W"],
+    ["When would those sixty days start? I’d need separate approval for each request.","六十天從哪一天起算？這兩項要求我得分別取得核准。","M"],
+    ["From acceptance at the hotel. What can you confirm today?","從飯店驗收後起算。今天你能確認什麼？","W"]
+  ],"先問驗收人、驗收標準與期限，再送審。到貨和驗收可能不同日。I’d need approval 表示需要核准，沒有說已送審。","只答應查核兩項要求，不暗示折扣或帳期已獲准。","I can review both requests with my team, but I can’t approve either one today."),cast:makatiCast},
+  discussion("poblacion","19:20 · Poblacion","散會後，她才說了實話","雨停了。Isabel 和營運主管 Carlo 邀你一起吃晚餐。鐵板上的 sisig 還在滋滋作響，她把酒紅色資料夾收了起來。", {...makatiCast,M2:"Carlo · 營運主管"},[
+    ["It was never really about the price. Last time, I had to send the whole crew home.","我真正擔心的從來就不是價格。上次我得叫整個團隊回家。","W"],
+    ["We found out the furniture was late when the truck didn’t show up.","貨車沒來，我們才知道家具會晚到。","M2"]
+  ],[
+    reply("poblacion-warning","先接住她的顧慮",[
+      ["That must have been hard. How much notice would your crew need to reschedule?","那一定很難受。你們的團隊需要提前多久知道，才來得及改期？","M"],
+      ["At least two working days, if possible.","可以的話，至少兩個工作天。","M2"],
+      ["Even a warning that the date might slip would help.","就算只是預警可能延誤，也會有幫助。","W"]
+    ],"先承認對方承受的壓力，再問預警需求。兩個工作天是對方的期望，還要確認風險通報機制是否做得到。","答應查核能否提前通知，別保證每次都能預知。","I’ll check how early we can flag a potential delay."),
+    reply("poblacion-split","先保住第一批房間",[
+      ["Would it help if we checked whether the first twenty rooms could be supplied separately?","如果我們先查能否把首批二十間的家具分開出貨，會有幫助嗎？","M"],
+      ["Yes, provided each room has everything it needs.","會，前提是每間房的東西都要齊。","W"],
+      ["A bed without the matching parts won’t solve the problem.","床到了，配件沒到，也解決不了問題。","M2"]
+    ],"先查分批可行性，核對完整配套、運費和收貨安排。不要把假設說成已排定的貨運計畫。","請對方先確認完整配套清單，別先保證交期。","Could we verify the full list for each room before confirming a date?"),
+    reply("poblacion-update","承諾回覆，不承諾到貨",[
+      ["Could I send you a status update by noon tomorrow, even if the date is still open?","明天中午前我先回報進度，即使日期還沒定，可以嗎？","M"],
+      ["Please copy me in so I can plan the crew’s time.","請也副本給我，我好安排團隊。","M2"],
+      ["Noon in Manila works. Just tell us what’s still uncertain.","馬尼拉時間中午可以。告訴我們哪些事還不確定就好。","W"]
+    ],"只有在你確實能做到時，才提出回報時限。對方接受了更新時間，不代表已接受訂單、價格或交期。","即使工廠還沒確認，也答應在約定時間前提供進度。","I’ll update you by noon Manila time, even if I’m still waiting for the factory."),
+  ],"買方想提早知道風險。先決定怎麼回應，別用沒有依據的交期保證換取信任。","區分客戶希望的到貨時間和工廠尚未確認的排程。","I understand your target date, but the production schedule is still unconfirmed."),
 );
 
 export function cityOf(id) {

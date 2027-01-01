@@ -2293,5 +2293,77 @@
     ],
     "transcript": "ef8f8612066ef34b64ae8fa1e62131b219492bf29dbdab0208b22cd9117e7628",
     "audio": "294af590e508d53223b9fba9e16757fa5254fe85e84aec612a0d19566c6e7baa"
+  },
+  "makati": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "dc30dd11383d366b36ac46d63aa30ae8829d21ebd7656189cafcaff73238dacf",
+    "audio": "8db6e306f1f5dcb5e2b5e5990db76de90fc2f51f151374b052bc64d428fa7cd7"
+  },
+  "greenbelt": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "4cb393fb9e61308412d199c0b26df2fffda5996a384dcf685f474865073935d1",
+    "audio": "3efb9428823333cb56b5df41c34a46fd12dc2ea0c4218f264e588ee9123351a2"
+  },
+  "makatimeeting": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "690b4bf2e2d08ea9bbae6f534f102fa7e5c0dac50ec9f108ab17c2c5a2a878b5",
+    "audio": "b9d62d3b306247caf26469079b7b5948610300e1b6d82b74ef80809349ee873f"
+  },
+  "poblacion": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "19c25f43938f46c12f27d9f9c3388ef671204df9bddcc95cb26bc71214b52da3",
+    "audio": "8b5feeea3b9609744be6fdbe995ea27210904b759da549e4a5fd23c085cd7f6a"
+  },
+  "poblacion-warning": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "93245e33e73a6f5b8a57f4333da66d4b520d733f0b239cf6ce47e96ae3a323eb",
+    "audio": "ee4d6bffadf7a11603f6033f5d35e137f689984c8051c367f516ba02843e9625"
+  },
+  "poblacion-split": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "35b7467477b1dffdd81a3725a4fb5dcc6981b6d26af9a321c53e3944751d6dcb",
+    "audio": "07a6eabcea7c777a052363c8def79de1b5a16012c970a30bb48a3a5975e1d131"
+  },
+  "poblacion-update": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "7177a81c0098d1ca59f8e6104956bac389a501a9e234d61e33483e721858353d",
+    "audio": "6bde68ef86f729c44c8cf31c70f918fef95dfb13a4d251a629a52441d2f4c436"
   }
 }

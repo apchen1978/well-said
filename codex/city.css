@@ -928,3 +928,38 @@ body .story-note .bcn-letter .bcn-ending p,body .story-note .bcn-letter .bcn-pap
 .bcn-print>small{display:none}
 .bcn-print>p{font-size:.97rem;line-height:1.6}
 @media(max-width:400px){.bcn-tabs button{font-size:.875rem;flex-basis:80px;padding-inline:4px}}
+
+/* Makati · warm glass, emerald shade, ink after rain */
+.film-opening[data-tour=makati]{background:#0f3748;border-radius:18px;margin-bottom:12px}
+.film-opening[data-tour=makati] img{width:100%;height:auto;aspect-ratio:1.89;object-fit:cover;object-position:center 26%}
+.film-opening[data-tour=makati] figcaption{display:grid;gap:5px;background:#102e42;color:#fff4df;border-color:#c99850;padding:14px 21px;font:italic 540 clamp(1.34rem,4vw,1.9rem)/1.26 Georgia,serif}
+.film-opening[data-tour=makati] small,.mk-notes small{display:block;font:650 .77rem/1.55 system-ui;letter-spacing:.1em;color:#ffce83}
+.mk-notes{padding:6px 16px;margin:14px 0;border-radius:14px;background:var(--ws-panel);color:var(--ws-ink);border:1px solid var(--ws-rule);line-height:1.65;text-align:left}
+.mk-notes summary,.mk-night summary{min-height:46px;padding:11px 0;cursor:pointer;font-weight:600}
+.mk-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.mk-buttons button{flex:1 1 86px}
+.mk-notes button,.mk-night button{min-height:46px;padding:10px;border-radius:11px;font:inherit;background:var(--ws-wash);color:var(--ws-ink);border:1px solid var(--ws-rule)}
+.mk-notes [aria-pressed=true],.mk-notes button[data-nt]{color:#fff8dc;background:#125951;border-color:#125951}
+.mk-notes button[data-nt]{width:100%}
+.mk-notes small{color:var(--ws-brass)}
+.mk-notes img{display:block;width:100%;height:auto;border-radius:11px}
+.mk-notes blockquote{font:italic 1.23rem/1.5 Georgia,serif;margin:12px 0}
+.mk-notes p{font-size:1rem;line-height:1.65;margin:10px 0}
+body .story-note .mk-night{background:#102d40}
+body .story-note .mk-night button{background:#fdd497;color:#112d3c;font-weight:bold;width:100%;margin:8px 0}
+body .story-note .mk-night [data-caption]{min-height:9.5em}
+body .story-note .mk-notes{padding:17px;border-top:4px solid #ba8850}
+body .story-note .mk-notes h3{font-size:1.32rem;color:inherit;line-height:1.45;margin:10px 0}
+.mk-check{margin-top:16px;border-top:1px solid var(--ws-rule);padding-top:13px}
+.mk-check button{display:block;font:italic 1.14rem/1.46 Georgia,serif;width:100%;text-align:left;margin:8px 0;padding-inline:14px}
+.mk-notes [role=status]:not(:empty){padding:8px 0;line-height:1.65}
+body .story-note .mk-notes p.mk-mail{white-space:pre-wrap;font:1.08rem/1.55 Georgia,serif;color:#233749;background:#fff6e4;padding:16px;border-radius:12px;overflow-wrap:anywhere}
+.mk-notes a{display:inline-block;min-height:44px;padding:10px 0}
+.mk-notes :focus-visible{outline:3px solid #c7873d;outline-offset:2px}
+.conversations .city-scene:is([data-place=makati],[data-place=greenbelt],[data-place=makatimeeting],[data-place=poblacion]) img{width:100%;height:auto;max-height:none;aspect-ratio:3/2;object-fit:contain}
+.conversations .city-scene:is([data-place=makati],[data-place=greenbelt],[data-place=makatimeeting],[data-place=poblacion]) figcaption{position:static;border-radius:0;background:#124853;color:#fff3d9;padding:9px 14px;font-size:.94rem}
+@media(max-width:650px){.film-opening[data-tour=makati] img{aspect-ratio:1.5}.mk-notes{padding-inline:12px}.mk-buttons button{font-size:.9rem;flex-basis:76px}}
+
+body .story-note .mk-check[data-matches=true] p[role=status]{color:var(--ws-accent)}
+.mk-check[data-matches=false] button[aria-pressed=true]{background:#7c3d2b;color:#fff4e9}
+.mk-notes button[data-table-again]{display:block;width:100%;font-weight:650;margin:10px 0}
