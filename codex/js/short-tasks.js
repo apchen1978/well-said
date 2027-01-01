@@ -1,5 +1,9 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  naha:"攤上有條青藍色的魚，問妹妹牠真的這麼藍嗎。",
+  tsuboya:"招牌有個陌生的詞，問妹妹那是什麼意思。",
+  naminoue:"海風太大，確認妹妹說八還是九。",
+  ninthbowl:"店用八只，妹妹另買一只。先確認報價、釉色或到貨日。",
   beijing:"問沈師傅，這是不是媽媽在畫背提過的紅門。",
   paperlight:"想看紙張的纖維，先問能不能舉起來透光看。",
   paperbird:"畫角有個小記號。請修復師先別動它。",
@@ -138,6 +142,7 @@ export const shortTasks = {
 
 // Name the communication skill, without implying the learner passed an assessment.
 export const speakingSkills = {
+  naha:"表達驚訝並詢問料理費",tsuboya:"詢問當地用語與器物用途",naminoue:"在風聲中核對數字",ninthbowl:"分開詢價與下單，確認手作差異",
   beijing:"憑線索禮貌求證",paperlight:"比較材質並索取樣片",paperbird:"說明希望保留的細節",inkedition:"分清修復、複製許可與交期",
   vancouver:"用明確地標約定避雨碰面位置",
   granvillemarket:"禮貌請店員將商品分開包裝",

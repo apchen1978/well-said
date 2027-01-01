@@ -567,6 +567,22 @@
     "audio": "aab12ece584d51aed57cea3f5392a4e3170fb1bc665f1c56ecb5391cb401fce8",
     "script": "95abc59cb28b48e78a37823c56e61a1d9a2d855c8676394e8aa03d8e1dcd23fc"
   },
+  "naha-0": {
+    "audio": "f757578d75b53e445b67c2bff9e8b9325b3abc214921986d42529806628ef9e2",
+    "script": "75ee07f91712e0c0c777bb68d519cfeeed91511338d3fd814ec835e4c04a7651"
+  },
+  "naha-1": {
+    "audio": "e928180b00f694d63e51981b5dd825fefecf34771dccb4679c00a9484ccb55e2",
+    "script": "a96825ed1904347fd896ff78c58894fd0d5d9816c29846fe893666c763c36531"
+  },
+  "naminoue-0": {
+    "audio": "f6612d5ff5612b1203676b93536e9c8aa357fbc42555677b46a178fe67ddde02",
+    "script": "d4555c8dcabbfe44ffe471f9464cba31ca7ce965ffdd86970a94c8127de1887f"
+  },
+  "naminoue-1": {
+    "audio": "028b4f717510cd7fef852e1f954bb46a672c6f72f5a6ee1b72a6238c103813db",
+    "script": "36c10e4ae11fb2aa51b47c83227894ca1e53deadb0da8f86518f1e9eb80cca85"
+  },
   "nata-0": {
     "audio": "4543e219bb067c23cb11fcf0824d3532ce0e537fc34a299e93dc3943a55c969f",
     "script": "76fd15bb89faa61711bc214291b529a882409c31c4cececce0b4af9331a492b5"
@@ -574,6 +590,18 @@
   "nata-1": {
     "audio": "632017c48dc0a299aecd0282149a22a3053bcd6dce20405d069843c5a3b716c5",
     "script": "64d28f0a05fcda6f5178a131380ca5a5ccfd45692af64e10adba17c9f6ae5c72"
+  },
+  "ninthbowl-date-0": {
+    "audio": "6fd5667a398555ba913c03f05958aeb57be5cf8267fb1ba91bc0487169e5325c",
+    "script": "0c979fa48905cd94426c641bc789465cf21925e37387bf965a08e37461690760"
+  },
+  "ninthbowl-glaze-0": {
+    "audio": "3b8e72d8346326c7fd4c10dcb672a4a467e67a210c85a8cb8280db647f2f131e",
+    "script": "94975b32593979ec880d8e30ebb2a3fd5921064c1e5d3cb40ea45e52572a84b1"
+  },
+  "ninthbowl-quote-0": {
+    "audio": "a3713992c90e2871c7ae273e1677bd401d2f28c9bb95bba597ef7001de6cc046",
+    "script": "5d50984f05eec2e30acb9dea73a3bc733e9d3b68586a479200fc373a19ca5d17"
   },
   "nola-0": {
     "audio": "49997b92a1f6adfd33466ee21b9a15d1ed9b438b9a424eaf2988d8569c4f88bd",
@@ -914,6 +942,14 @@
   "tokyo-1": {
     "audio": "a5b5d1eb2a696723bbde7137a0f342aa46a78a6fc2fdceac65c351cc7e6c3afa",
     "script": "d15ffa5fb7a96b3ff057b86a4cd6b67d3c2c2ec4b8fd27328d5fdb936ea82aac"
+  },
+  "tsuboya-0": {
+    "audio": "3983fc681227a3b43fdb29ae30851f6f78a32354eb95093f626ad937fb961564",
+    "script": "b3ebc75d3dde91d3fa645de4e12f126a6941d6594a29156dd8d62aa1c523ccec"
+  },
+  "tsuboya-1": {
+    "audio": "cd5c6e0376c2dd39880a900af62e1ebd271f583e270b9b18610a74d54a240e98",
+    "script": "8c29363b95ea6c4d66c0482132d9d612ddf97a7a6eefff301d9458687048bd04"
   },
   "tsukiji-0": {
     "audio": "55d3cf78849ff9b88dac0e1bf9c37b6d8f7b1ac991fbd8adb56acb8178dc35c7",

@@ -2077,5 +2077,77 @@
     ],
     "transcript": "81ffc188f8578152af23bf5f3dd242fd1bd0b905f7859e57da5a95fa6c31c998",
     "audio": "7b290a9ca9c9dc8f7857cf423f8a3161bedf7e172b8917ac375b765714bfe879"
+  },
+  "naha": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "7f8bd8ec57722c826854ac98217415356e089bc9e1bb2de2f67f7b72f012b18d",
+    "audio": "e9c19275fc021465e914a943606f50dabab0172440bc8adbdd3c68d672d96dc4"
+  },
+  "tsuboya": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "f0c41605b5f8d3d95b20f18a96ee97536ba0f32f819307d90e6dbaa7b46da2fd",
+    "audio": "8529077d136e68f1917e4ca399646f434c1374b89f03e728b74b6f7c842688dc"
+  },
+  "naminoue": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "594745984ee93c1e5f665951b6d16a3752d00a1d81cbbf6ac173e942cca75bed",
+    "audio": "91ce2abd2a8319e9fbf14fdbd7aedc12c38ccbac62c695e11d59b1881f784983"
+  },
+  "ninthbowl": {
+    "voices": [
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "37662b9a0256f9ffcdb45ff8f17cf1bda31edae4b2f38f65f52da86a2f03aabf",
+    "audio": "47edab0c3c38c47a171acd0856b60dcebabcdbaa2eba90d73eb5d17093d636ce"
+  },
+  "ninthbowl-quote": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "77685de67f3e56db98b30c46077f616bf575692e5d495ad0fd96070d7961662c",
+    "audio": "43c38ad613a53448b3eb45ba7bfbb4763ed93dbd597effa7e9df71132247ad01"
+  },
+  "ninthbowl-glaze": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "50d7dcaaa30ff47e71e5ea89a5697d969fd81ab626666234ef97e18a3068220d",
+    "audio": "42c0e69ffdec0af12c66007aaa771f16f0f9e6895ea66932220f69e3fd86fffb"
+  },
+  "ninthbowl-date": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "6b45984455a86ecebb868eb7d506b29495939a36a3de016483e3dd3d2d716488",
+    "audio": "42bd97cdd3fff271c92907a900667044532d71ee4b7aaceed1cdb477268c1a91"
   }
 }

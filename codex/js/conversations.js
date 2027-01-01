@@ -180,6 +180,7 @@ export const cities = [
   { lesson:"prague", slug:"prague", locale:"en-US", name:"布拉格", en:"Prague", art:"life-prague", topics:["twocoffees","stonebird","lastframe"], preview:"搭錯一班電車，遇見二十八年前的同學。底片只剩最後一格，你想拍什麼？",alt:"布拉格的紅白電車旁，Daniel 認出了朝他揮手的 Elena。",intro:"從一張舊照片找回一條街。拖動街景，比較兩個年代，再決定最後一格底片留給誰。" },
   { lesson:"vancouver", slug:"vancouver", locale:"en-US", name:"溫哥華", en:"Vancouver", art:"life-vancouver", topics:["granvillemarket","seawallwalk","gastowntrial"], preview:"從加拿大廣場的雨，到格蘭維爾島市集、史丹利公園海堤，再走進煤氣鎮選物店，學會在期待與承諾之間留一步。",alt:"溫哥華加拿大廣場的白帆前，Claire 撐傘和 Alex 一起避雨，Alex 把樣品袋抱在胸前。",intro:"雨愈下愈大，包裡還有兩塊布樣。先找到 Claire，再把今天的行程慢慢走完。" },
   {lesson:"beijing",slug:"beijing",locale:"en-US",name:"北京",en:"Beijing",art:"life-beijing",topics:["paperlight","paperbird","inkedition"],preview:"從秋日胡同的紅門，到琉璃廠的紙店。一幅舊畫，藏著一隻小鳥。",alt:"北京秋日胡同，林禾拿著舊畫，與沈師傅站在銀杏樹下望向紅門。",intro:"媽媽在畫背寫了五個字：銀杏下，紅門。沈師傅說，這條胡同有三扇紅門。"},
+  {lesson:"naha",slug:"naha",locale:"en-US",name:"那霸",en:"Naha",art:"life-naha",topics:["tsuboya","naminoue","ninthbowl"],preview:"牧志市場的鸚哥魚、壺屋的陶碗和波之上的海風。開店只需要八只碗，侑娜為什麼數到了九？",alt:"沖繩那霸牧志市場，阿凱與妹妹侑娜看著冰上的青藍色鸚哥魚笑了起來。",intro:"八個位子，九只碗。妹妹說，多的那只，她自己帶回去。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1297,6 +1298,49 @@ lessons.push(
       ["I’ll check when the original will be ready for review.","我會查原畫何時能供檢視。","M2"]
     ],"布展日是對方的需求，不是你答應的交期。修復進度也不能代替製作排程。","先問最後收件日，別把它說成已確認的交期。","What’s the latest date you could accept delivery?"),
   ],"修復、複製許可、打樣、正式訂單與交期是不同的決定。先確認其中一個前提。","你收到展覽邀請，但還未取得書面授權，請對方暫停印刷。","Please hold off on printing until we have written permission."),
+);
+
+// Naha · an eight-seat kitchen and a ninth bowl.
+const nahaCast={M:"阿凱 · 台灣廚師",W:"侑娜 · 潛水教練"};
+lessons.push(
+  {...localLesson("naha","cafe","09:10 · Makishi Market","這條魚真的這麼藍？","你是阿凱，準備在台灣開一間只有八個位子的麵店。妹妹侑娜在沖繩教潛水。兄妹倆好久沒一起逛市場了。",[
+    ["Is that fish really that blue?","這條魚真的這麼藍嗎？","M"],
+    ["It is! It’s a parrotfish. I see them when I dive.","真的！那是鸚哥魚。我潛水時會看到牠們。","W"],
+    ["Can we take it upstairs and have it cooked?","可以帶到樓上請人料理嗎？","M"],
+    ["Let’s ask how much they charge first.","我們先問問料理費怎麼算。","W"],
+  ],"that blue 的 that 是「那麼」。have it cooked 指請別人料理。牧志市場有樓上代客料理的選擇，先問店家是否承接，再確認費用。","你想跟攤商確認，這個價錢有沒有包含樓上的料理費。","Does that price include the cooking fee upstairs?"),cast:nahaCast},
+  {...localLesson("tsuboya","cafe","11:25 · Tsuboya Yachimun Street","碗邊的那一抹藍","壺屋陶街上，陽光從紅瓦屋簷下照進小店。侑娜低頭看著海綠色的淺碗，阿凱掂了掂手裡的深碗。碗邊那抹藍，像極了早上那條魚。",[
+    ["What does that word on the sign mean?","招牌上的那個詞是什麼意思？","M"],
+    ["It’s the Okinawan word for pottery.","那是沖繩話裡「陶器」的意思。","W"],
+    ["Would this bowl be deep enough for noodles?","這只碗拿來盛麵夠深嗎？","M"],
+    ["Try holding it with both hands. Now imagine it full of broth.","你用兩隻手捧捧看。再想想盛滿湯的重量。","W"],
+  ],"やちむん（yachimun）是沖繩話裡的陶器。壺屋的製陶傳統可以追溯到琉球王國時期。deep enough for… 用來衡量是否適用。","想買幾只陶碗，先確認疊放時能不能收進店裡的架子。","Would these fit on the shelf if we stacked them?"),cast:nahaCast},
+  {...localLesson("naminoue","friends","14:40 · Naminoue Beach","海風吹掉的那句話","波之上海灘，橋上有車經過。侑娜用手指在沙上畫了八個圈，又多點了一下。風把她的話吹散了。",[
+    ["Sorry, did you say eight or nine?","不好意思，妳說八還是九？","M"],
+    ["Nine. Eight for the counter, and one more.","九。吧檯八個，再多一個。","W"],
+    ["Who’s the extra one for?","多的那個是給誰的？","M"],
+    ["Someone who’s always the last to eat.","一個每次都最後才吃飯的人。","W"],
+  ],"did you say A or B? 在嘈雜的地方直接說出兩個可能，比只請對方重講更容易確認。extra 表示額外的。","海風太大，確認對方剛才說的是十五還是五十。","Did you say fifteen or fifty?"),cast:nahaCast},
+  discussion("ninthbowl","16:40 · Back at the Studio","八只報價，還有一只呢？","你們回到壺屋。架上多是展示品。陶藝師美紀拿出釉色樣片，指了指日曆上的日期。麵店要詢八只，妹妹想另買一只。先選一件最需要問清楚的事。",{...nahaCast,W2:"美紀 · 陶藝師"},[
+    ["I have one bowl here. The others would need to be made.","這裡可以直接買走的只有一只，其他的需要訂做。","W2"],
+    ["Could we keep this one separate from the restaurant order?","這只可以和店裡要訂的分開嗎？","W"],
+  ],[
+    reply("ninthbowl-quote","分開詢價，還不下單",[
+      ["Could you quote for eight bowls and list this one separately?","能否報八只碗的價格，這一只另列？","M"],
+      ["Of course. Would you like me to include shipping to Taiwan?","當然。要把寄往台灣的運費也列入嗎？","W2"],
+      ["Please leave my bowl off the shipping list. I’ll carry it.","我的碗不用寄。我自己帶。","W"],
+    ],"quote for eight 是詢價。把單價、包裝、運費和自取項目分開確認，沒有授權開工。","請對方把包裝費另列，先不要開始製作。","Could you list the packing cost separately and wait for our confirmation?"),
+    reply("ninthbowl-glaze","先確認手作差異",[
+      ["Could we see how much the blue varies from bowl to bowl?","可以看看每只碗的藍色會差多少嗎？","M"],
+      ["I like the one with a little green around the rim.","我喜歡碗邊帶一點綠的那只。","W"],
+      ["I can show you a range of samples, but I can’t promise an exact match.","我能拿幾件樣品給你們比較，但不能保證完全一樣。","W2"],
+    ],"from bowl to bowl 談的是個體差異。看過樣品不代表同意收下任何色差，先談可接受的範圍。","你想先看兩個釉色範例，再決定可接受的範圍。","Could we compare two glaze samples before agreeing on a range?"),
+    reply("ninthbowl-date","把出窯和到貨分開",[
+      ["Is that the day they come out of the kiln or the day they arrive?","那是出窯日，還是到貨日？","M"],
+      ["That’s my estimate for the next firing. I haven’t checked shipping yet.","那是我估計下一次燒製的時間。還沒查運送時程。","W2"],
+      ["Then let’s keep the opening date flexible.","那就先別把開店日期定死。","W"],
+    ],"燒製、出窯、檢查、包裝、出貨與到貨各有時間。預估的燒製日期不能當作已確認的到貨日。","請對方確認寄送所需的時間，再估算到貨日期。","Could you check the transit time before estimating the arrival date?"),
+  ],"這是分開詢問店用和自用的需求。店用八只仍待確認，不因妹妹要買現貨就變成正式訂單。","請對方先寄八只的書面報價，在收到確認前不要製作。","Could you send a written quote for eight and wait for our approval?"),
 );
 
 export function cityOf(id) {
