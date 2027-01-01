@@ -47,6 +47,14 @@
     "audio": "eb59fc9c02f16f77cae8ee0c8dbc2500915d9a62a0f44a85224121c28e9f0069",
     "script": "377cc73dba0acf6609acf3ff0127dd0f820ee1d67482786ba0bdcad91ed35e9e"
   },
+  "beijing-0": {
+    "audio": "b37bd7871cf9767f67557b022bd18571e57d6af8fa6ef29c345a08e31f7c21ae",
+    "script": "dd9431a97bfbf335c117d420e199aaf5ba97d3d633db2c05e75541644b29e560"
+  },
+  "beijing-1": {
+    "audio": "1c5feb4201f3516841135da2d365e08f92b5334de4bf1b027aa059eda7e7b937",
+    "script": "3fb5335c5ee1e25352c9a3e6591daf5ca6b5e0a4d77c6f783f1c934b0d9acac4"
+  },
   "bondi-0": {
     "audio": "2876729f7bebe7208addd9ae0112f9f8ea2f1e8941905f5a6d3f06e6ea1b379c",
     "script": "54f8002edc154a1649e2b6d8efe71df2349490f43a7f7280f991cf7cd0600e71"
@@ -363,6 +371,18 @@
     "audio": "7559eeff94597d4d247fca8a28195e422d5b6c77cf015172a897ea456d89b838",
     "script": "75e856ab0c914a0b7ee555ae808a545e7288c795bf571a7f15a1d6fdd6ffc607"
   },
+  "inkedition-date-0": {
+    "audio": "bc4952e560c73fc9fa3fd0263335f633d93f1f0532b8a0de0087d9cd8f99ef34",
+    "script": "ffabf1a880f29014030716adf0ff675b3886d9f765341dfc99230c58205c420a"
+  },
+  "inkedition-permission-0": {
+    "audio": "5a159e8ae6d880bcb764d374c2e397ee22a84ef1cae12808333888ebf1bd7f13",
+    "script": "c2f6387948ec690ae42d0ea0d4596c9f100e845a667ee866920db92fad570eb9"
+  },
+  "inkedition-proof-0": {
+    "audio": "05248b1231c2213c9a7dfe26c872890ff07ce155f55139906d26d0f564133b1a",
+    "script": "ad0a6d8b1c9790a398162826ae905a5e48f2e18610d5c8459b3d57d1a8fa5032"
+  },
   "istanbul-0": {
     "audio": "c47869ab068435a8efa69709b1a24b25281000c24d8077b71a8a6bad45e7fa4f",
     "script": "dcfac2968586e6818b0ca6e790155020f814424feb6b512b862002f70a606757"
@@ -578,6 +598,22 @@
   "orsay-1": {
     "audio": "e00dd81c81cfd4eafac0dddbfb12f71885b5148a3117399789d3a8346c20da60",
     "script": "e514a3bc317ad17e33b52aefec947600cf8bb7ab6bb8d475178992f0cdd5e545"
+  },
+  "paperbird-0": {
+    "audio": "9e8e7b48879018c6d56ba096377465a7e071f12083c98537504465d62d345103",
+    "script": "05a45eb59f38e0beaea993493e68388d7350d92b6d48bcc75127f265f4da7ed0"
+  },
+  "paperbird-1": {
+    "audio": "bdc76e426438909e773a9bcf0c5d99d9be25404e2d2ba0c7a8b00f7cff5bc7ae",
+    "script": "179b4160a0750e26b9fcf5863cfc21d62d4317d6c62f8de9c819a2326fd64236"
+  },
+  "paperlight-0": {
+    "audio": "ac826d2de30dabeea3f8590e400fd9755dcec7f695b620920c24e9742912027d",
+    "script": "aaefb85ea8e515ba684581092eace767fadc01b1b3b4388ab7a079ef4b74dc95"
+  },
+  "paperlight-1": {
+    "audio": "ca3e9dd8e8f61c1a6c404cbb9fb70074c9b42e4056fcd339d32a770cdfaf530c",
+    "script": "b2facbae34139b9a29f4041ab76223d1568300a30a0e91cbaf0680a96b02b298"
   },
   "paris-0": {
     "audio": "6108081dcf7cba11eb7cde215daa557c1fb5d2fe9010f983e21d035e4c35af67",

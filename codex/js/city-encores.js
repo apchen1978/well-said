@@ -8,6 +8,18 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  beijing:[
+    pair("M/M2","再找一個線索","Was there a stone step by the gate?","門旁以前有石階嗎？","Yes, just one. It’s still there.","有，只有一階。它還在。"),
+    pair("M/M2","請他帶路","Could you show me which way she used to walk?","能帶我走她以前常走的路嗎？","Sure. It’s just around the corner.","當然，就在前面轉角。")],
+  paperlight:[
+    pair("M/M2","問第二張的用途","What was the second piece for?","第二張是做什麼用的？","She kept it for someone back home.","她總要留給家裡的一個人。"),
+    pair("M/M2","確認紙張厚薄","Is this the thinner of the two?","這是兩張裡比較薄的那張嗎？","Yes. Try them side by side.","對。把它們並排比較看看。")],
+  paperbird:[
+    pair("M/M2","問可否拍照","Would it be all right if I took a photo for her?","我能拍張照給她嗎？","Yes. Just turn off the flash, please.","可以，請先關掉閃光燈。"),
+    pair("M/M2","說出發現","I thought it was just a spot of ink.","我以為那只是個墨點。","So did I, until I saw the tiny feet.","我也是，直到我看到那雙小腳。")],
+  "inkedition-permission":[pair("W2/M","先等回覆","Can we announce it today?","今天可以公布嗎？","Please wait until we have her written approval.","請等她書面同意後再公布。")],
+  "inkedition-proof":[pair("M2/M","釐清校樣","Does that include the whole run?","那包括整批嗎？","No, we’re only asking about the cost of one proof.","沒有，我們只在問一張校樣的費用。")],
+  "inkedition-date":[pair("W2/M","保留時程","Should I book the installation team?","我該預約布展團隊嗎？","Not on our account. We haven’t confirmed a date.","別為了我們先預約。我們還沒確認日期。")],
   vancouver:[
     pair("M/W","改約室內","Could we wait inside until the rain eases?","可以先在室內等雨小一點嗎？","Of course. We’ve got plenty of time.","當然。我們還有很多時間。"),
     pair("M/W","確認見面位置","Are you by the entrance facing the water?","你在面向水面的入口旁嗎？","Yes. I’m right next to the glass doors.","對。我就在玻璃門旁邊。"),

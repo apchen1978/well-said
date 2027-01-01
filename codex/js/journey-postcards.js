@@ -34,6 +34,7 @@ export const captions={
   venice:["Listen before the city wakes.","趁城市還沒醒，聽一聽。"],
   marrakech:["Some colors belong to people.","有些顏色，屬於某個人。"],
   prague:["Well, we’re here now.","那麼，現在我們都在這裡了。"],
+  beijing:["I left a little room for you.","我給你留了一點地方。"],
   vancouver:["No rush. Let’s get it right.","不急。我們先把事情做好。"]
 };
 

@@ -95,6 +95,84 @@ function rememberBranch(lesson,id){
   if(lesson.id==="lastframe")chooseFrame(id);
 }
 
+const phoneLines=[
+  [0,"林禾","Mom? Why did you always ask for two pieces of paper?","媽，妳以前為什麼總要兩張紙？"],
+  [6.1,"媽媽","One was for the mountains. The other was for your birds.","一張畫山，另一張，留給妳的鳥。"],
+  [10.9,"林禾","I thought you were drawing the Great Wall.","我還以為妳畫的是長城。"],
+  [14.2,"媽媽","I was. But every time I drew a mountain, I left a little room for you.","是啊。可是我每畫一座山，都會給妳留一點地方。"]
+];
+function phoneCard(){
+  return `<section class="bj-phone">
+    <small>18:10　／　北京 · 一通回家的電話</small>
+    <figure><img src="images/beijing-twilight.webp" alt="入夜，林禾在半扇紅門外打給母親。沈師傅在院子裡揮手。"></figure>
+    <div data-caption>${phoneCaption(0)}</div>
+    <button type="button" data-phone>▶　聽母女的最後一段話</button>
+    <small role="status">英文合成配音 · 約 23 秒</small>
+    <details><summary>讀完整對話</summary>${phoneLines.map((_,i)=>phoneCaption(i)).join("")}</details>
+    <p>沈師傅把手放在車鈴上，輕輕按了兩下。電話那頭傳來一聲笑。母親說：「原來他還騎那輛車。」</p>
+    <a href="./#collection">留一段自己的成長故事 →</a>
+  </section>`;
+}
+function phoneCaption(i){
+  const [,who,en,zh]=phoneLines[i];
+  return `<small>${who}</small><p lang="en">${en}</p><p>${zh}</p>`;
+}
+async function phone(button){
+  const again=playing?.button===button;
+  stop();
+  if(again)return;
+  const panel=button.closest(".bj-phone"),cue=panel.querySelector("[data-caption]"),status=panel.querySelector("[role=status]");
+  const run=playing={button,original:button.innerHTML};
+  button.textContent="■　停止播放";
+  status.textContent="英文合成配音 · 林禾與媽媽";
+  let ok=false,line=-1;
+  try{
+    ok=await audio.playFile("audio/conversations-v1/beijing-phone.mp3",lessonRate(),t=>{
+      const next=phoneLines.findLastIndex(row=>t>=row[0]);
+      if(playing===run&&next!==line&&next>=0){line=next;cue.innerHTML=phoneCaption(line)}
+    });
+  }catch{}
+  if(playing!==run)return;
+  playing=null;
+  if(ok)cue.innerHTML=phoneCaption(3);
+  status.textContent=ok?"聽完了，換你接一句。":"目前播不出來，請連網再試或讀下方對話。";
+  button.textContent="▶　再聽一次";
+}
+function openWall(){
+  stop();
+  const d=document.createElement("dialog");
+  d.className="bj-wall";d.setAttribute("aria-label","秋日長城全景");
+  d.innerHTML=`<form method="dialog"><button>關閉 ×</button></form>
+    <section class="bj-scroll" tabindex="0" aria-label="長城全景，放大後可左右捲動"><img src="images/beijing-wall.webp" alt="${stories.beijing.alt}"></section>
+    <div><small>BEIJING　·　秋日長城</small>
+    <p lang="en">I can follow the wall along the ridge until it disappears into the mist.</p>
+    <p>我的目光沿著山脊上的長城走，一直走到它消失在霧裡。</p>
+    <button type="button" data-zoom aria-pressed="false">＋ 放大細看</button>
+    <button type="button" data-ridge>▶ 聽這一句</button><small role="status"></small></div>`;
+  const zoom=d.querySelector("[data-zoom]"),ridge=d.querySelector("[data-ridge]");
+  zoom.onclick=()=>{
+    const wide=d.classList.toggle("bj-wide");
+    zoom.setAttribute("aria-pressed",String(wide));
+    zoom.textContent=wide?"－ 看全幅":"＋ 放大細看";
+    d.querySelector("section").focus({preventScroll:true});
+  };
+  ridge.onclick=async()=>{
+    const repeat=playing?.button===ridge;
+    stop();if(repeat)return;
+    const run=playing={button:ridge,original:ridge.innerHTML};
+    ridge.textContent="■ 停止";d.querySelector("[role=status]").textContent="";
+    const ok=await audio.playFile("audio/conversations-v1/beijing-ridge.mp3",lessonRate()).catch(()=>false);
+    if(playing!==run)return;
+    playing=null;ridge.innerHTML=run.original;
+    if(!ok)d.querySelector("[role=status]").textContent="目前無法播放，請連網再試。";
+  };
+  document.body.append(d);
+  const leave=()=>d.close();
+  d.onclose=()=>{if(playing?.button===ridge)stop();window.removeEventListener("hashchange",leave);d.remove()};
+  window.addEventListener("hashchange",leave);
+  d.showModal();
+}
+
 function storyNote(city,next,earned,album=false) {
   if(city.lesson==="prague" && earned)chooseFrame(chosen(cityLessons(city)[3])?.id);
   const story=stories[city.lesson];
@@ -104,7 +182,7 @@ function storyNote(city,next,earned,album=false) {
   const card = city.lesson==="prague" ? praguePostcard : city.lesson==="marrakech" ? marrakechPostcard : city.lesson==="venice" ? venicePostcard : null;
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
-    ${earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
+    ${earned && city.lesson==="beijing" ? (album?'<a href="#city-beijing">回北京聽母女的電話 →</a>':phoneCard()) : earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
       <figcaption lang="en">${story.lastLine}</figcaption></figure>`:""}
     ${encore?`<div class="curtain-call">
       <strong>散場後，再接一句</strong><p>${encore.prompt}</p>
@@ -132,14 +210,16 @@ function cityPage(city) {
   const phrase=city.lesson==="prague" ? group[2].lines[0] : group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
     ${story?.subtitle?`<figure class="film-opening" data-tour="${city.lesson}"><img src="${story.panorama}" alt="${story.alt}">
-      <figcaption lang="en">${city.lesson==="vancouver"?'<small>VANCOUVER　·　CITY 28</small>':city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
+      <figcaption lang="en">${city.lesson==="beijing"?'<small>BEIJING　·　CITY 29</small>':city.lesson==="vancouver"?'<small>VANCOUVER　·　CITY 28</small>':city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
       :story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
+    ${city.lesson==="beijing"?'<button class="bj-insert" data-wall type="button">秋日長城　·　放大看全景 ↗</button>':""}
     <div class="town-intro">
       <div><i lang="en">${cityName(city)}</i><h1>${city.name}${story?.subtitle?"":"街頭會話"}</h1>
         <span>${record.earned?"已集章 · ":""}已完成 ${record.count} / ${record.total} 課</span></div>
       ${stamp(city)}
     </div>
     ${record.next ? cityStart(group,record.next,state) : ""}
+    ${city.lesson==="beijing" && !record.earned?'<p class="bj-leaf">四幕有聲故事　·　從自行車鈴聽到修復桌上的刷聲。完成四幕，聽一通打回台灣的電話。</p>':""}
     ${city.lesson==="prague" && !record.earned?'<p class="venice-invite">第三幕拖動街景，找出二十八年來的變化。第四幕選一張照片，完成四課就能聽三種尾聲，錄一段話給當年的自己。</p>':""}
     ${city.lesson==="marrakech" && !record.earned?'<p class="venice-invite">四幕電影英語 · 第三幕可以親手換光，第四幕由你選擇談判方向。完成四課，打開母女的信封。</p>':""}
     ${city.lesson==="venice" && !record.earned?'<p class="venice-invite">四幕英語故事 · 可選電影音景或純對話。完成四課，聽尾聲、收藏第 25 城明信片。</p>':""}
@@ -580,6 +660,7 @@ function showStep() {
     <div class="lesson-head"><div><b>${city ? city.name+" · 第 "+(cityLessons(city).indexOf(item)+1)+" 站 ／ 共 "+cityLessons(city).length+" 站" : chapter.title+"　/　"+number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${(city && step===0) || item.branches ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
+    ${item.id==="paperbird"&&step===0?'<details class="bj-leaf"><summary>翻開紙邊的鉛筆字</summary><p lang="en">For the little bird who always finds her way home.</p><p>寫給那隻總能找到回家路的小鳥。</p></details>':""}
     ${warmup(item.id)}
     <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
     <div id="voice-status" role="status"></div>
@@ -726,6 +807,8 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.hasAttribute("data-wall"))return openWall();
+  if(button.hasAttribute("data-phone"))return phone(button);
   if(button.dataset.letter){
     stop();
     return letterAction(button.dataset.letter);

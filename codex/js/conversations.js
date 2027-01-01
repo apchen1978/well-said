@@ -179,6 +179,7 @@ export const cities = [
   { lesson:"marrakech", slug:"marrakech", locale:"en-US", name:"馬拉喀什", en:"Marrakech", art:"life-marrakech", topics:["madder","woollight","rugorder"], preview:"母女把地圖留在茶壺底下，走進巷子裡找一種只在記憶裡見過的紅。", alt:"馬拉喀什的橙樹庭院裡，穿米白亞麻的雅雯與短髮的以晴在薄荷茶旁相視而笑。", intro:"母女來替旅館選織毯。早餐還沒吃完，女兒已經把行程表收了起來。" },
   { lesson:"prague", slug:"prague", locale:"en-US", name:"布拉格", en:"Prague", art:"life-prague", topics:["twocoffees","stonebird","lastframe"], preview:"搭錯一班電車，遇見二十八年前的同學。底片只剩最後一格，你想拍什麼？",alt:"布拉格的紅白電車旁，Daniel 認出了朝他揮手的 Elena。",intro:"從一張舊照片找回一條街。拖動街景，比較兩個年代，再決定最後一格底片留給誰。" },
   { lesson:"vancouver", slug:"vancouver", locale:"en-US", name:"溫哥華", en:"Vancouver", art:"life-vancouver", topics:["granvillemarket","seawallwalk","gastowntrial"], preview:"從加拿大廣場的雨，到格蘭維爾島市集、史丹利公園海堤，再走進煤氣鎮選物店，學會在期待與承諾之間留一步。",alt:"溫哥華加拿大廣場的白帆前，Claire 撐傘和 Alex 一起避雨，Alex 把樣品袋抱在胸前。",intro:"雨愈下愈大，包裡還有兩塊布樣。先找到 Claire，再把今天的行程慢慢走完。" },
+  {lesson:"beijing",slug:"beijing",locale:"en-US",name:"北京",en:"Beijing",art:"life-beijing",topics:["paperlight","paperbird","inkedition"],preview:"從秋日胡同的紅門，到琉璃廠的紙店。一幅舊畫，藏著一隻小鳥。",alt:"北京秋日胡同，林禾拿著舊畫，與沈師傅站在銀杏樹下望向紅門。",intro:"媽媽在畫背寫了五個字：銀杏下，紅門。沈師傅說，這條胡同有三扇紅門。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1253,6 +1254,49 @@ lessons.push(
       ["Please send us an update once the schedule is confirmed.","排程確認後，再請回覆我們最新資訊。","W"],
     ],"I’d rather have A than B 表示寧可選 A。once the schedule is confirmed 設定了下一個回覆條件，並不是已經承諾交期。","客戶問下個月是否可以補貨，你先確認原料供應，不立即承諾日期。","Could I check material availability before I confirm a restock date?"),
   ],"對方有試單意願，不等於訂單成立。選一種你最需要查清楚的條件，練習回應並留下下一步。","客人問是否本月底能出貨。不要直接答應，要求先確認生產排程。","Could I confirm the production schedule before I commit to a shipping date?"),
+);
+
+// Beijing • A printmaker brings her mother's drawing back to an old courtyard.
+const inkCast={M:"林禾 · 台灣版畫師",M2:"沈師傅 · 紙本文物修復師"};
+lessons.push(
+  {...localLesson("beijing","travel","08:20 · A Red Gate","銀杏樹下的紅門","你是版畫師林禾。媽媽三十年前在北京畫過一張山水，背面只寫著「銀杏下，紅門」。今天沈師傅帶你找她當年借住的院子。",[
+    ["Could this be the gate my mother wrote about?","這會是我媽媽寫的那扇門嗎？","M"],
+    ["The color’s right. But there are three red gates in this alley.","顏色對了。可這條胡同有三扇紅門。","M2"],
+    ["She said she could hear a bicycle bell from her window.","她說從窗邊聽得見自行車鈴。","M"],
+    ["That was me. I used to deliver paper to her every Friday.","那是我。以前每個星期五都是我給她送紙。","M2"]
+  ],"Could this be…? 帶著線索求證，保留猜錯的空間。used to + 原形動詞講過去常做的事。","你找到一家舊書店，問是否就是對方提過的那一家。","Could this be the bookshop you told me about?"),cast:inkCast},
+  {...localLesson("paperlight","cafe","11:10 · Liulichang","琉璃廠，迎著光看紙","琉璃廠的紙店裡，沈師傅拿出兩張顏色相近的宣紙。你想試印一張自己的版畫，不想在母親的畫上試。",[
+    ["Could I hold this sheet up to the light?","我可以把這張紙舉起來透著光看嗎？","M"],
+    ["Go ahead. See those long fibers near the edge?","當然。看到邊上那些長纖維了嗎？","M2"],
+    ["I do. Could I try a small piece before I buy a whole sheet?","看到了。買整張以前，可以先試一小片嗎？","M"],
+    ["Here’s an offcut. Your mother always asked for two.","這是一張邊料。你媽媽以前總是要兩張。","M2"]
+  ],"hold it up to the light 是把東西舉到光前看。an offcut 是裁切後剩下的一小塊材料。","想先比較兩種紙，請店家各給一小片試用。","Could I try a small piece of each before I decide?"),cast:inkCast},
+  {...localLesson("paperbird","friends","14:35 · The Little Bird","折痕裡的小鳥","工作桌上，畫角有一道裂口。旁邊那個像墨點的小東西，讓沈師傅停了手。",[
+    ["Could we leave that little mark alone?","那個小記號，可以先別動它嗎？","M"],
+    ["Look closer. Can you make out a beak?","靠近看。看得出鳥嘴嗎？","M2"],
+    ["A bird! I used to draw them on every letter I sent her.","是鳥！以前我每次寫信給她，都會畫一隻。","M"],
+    ["She’d trace one onto a scrap of paper and tuck it into her sketchbook.","她會在小紙片上描一隻，夾在速寫本裡。","M2"]
+  ],"leave it alone 是先別動它。make out 在這裡指費力辨認一個不太清楚的形狀。","請對方只修補裂口，保留旁邊的鉛筆線。","Could you mend the tear but leave the pencil line as it is?"),cast:inkCast},
+  discussion("inkedition","17:20 · Twelve Prints","十二張，還不是訂單","策展人周寧想在展覽裡展出十二張複製畫。原畫是母親的作品，林禾只是帶來詢問修復。你要選擇先釐清哪件事。",{...inkCast,W2:"周寧 · 策展人"},[
+    ["We’d love twelve prints for our exhibition. Could we open with them next month?","我們想為展覽做十二張複製畫。下個月開展時能用上嗎？","W2"],
+    ["So far, we’ve only discussed repairing the original.","目前我們只談過修復原畫。","M2"]
+  ],[
+    reply("inkedition-permission","先問母親是否同意",[
+      ["May I check with my mother before we discuss reproductions?","談複製之前，我可以先問問我媽媽嗎？","M"],
+      ["Of course. I’ll send a written request explaining how we’d use the image.","當然。我會寄一份書面申請，說明圖像用途。","W2"],
+      ["I’ll keep the original here for now.","原畫我先保管在這裡。","M2"]
+    ],"詢問意願不等於取得授權。先確認權利人、使用範圍和書面許可，再談製作。","對方還想把圖放上網站。請他把這項用途另列在申請中。","Could you list online use separately in the request?"),
+    reply("inkedition-proof","先釐清打樣範圍",[
+      ["If we get permission, could we review one proof before discussing the full run?","如果取得許可，能不能先看一張校樣，再談整批印製？","M"],
+      ["We could compare it with the original in daylight.","到時可以在日光下和原畫比對。","M2"],
+      ["I’ll ask about the cost of a single proof first.","我先問一張校樣的費用。","W2"]
+    ],"If we get permission 保留前提。一張校樣的詢價不等於授權打樣，也不包含整批印製。","只詢問一張校樣的費用，請對方先不要開印。","Could you quote for one proof without starting production?"),
+    reply("inkedition-date","把開展日和交期分開",[
+      ["What’s the installation date? I can’t confirm delivery until we have permission and a production schedule.","哪一天布展？取得授權和製作排程前，我無法確認交期。","M"],
+      ["We install on the tenth. I’ll plan a backup in case the prints aren’t ready.","十號布展。我會準備備案，以防複製畫來不及。","W2"],
+      ["I’ll check when the original will be ready for review.","我會查原畫何時能供檢視。","M2"]
+    ],"布展日是對方的需求，不是你答應的交期。修復進度也不能代替製作排程。","先問最後收件日，別把它說成已確認的交期。","What’s the latest date you could accept delivery?"),
+  ],"修復、複製許可、打樣、正式訂單與交期是不同的決定。先確認其中一個前提。","你收到展覽邀請，但還未取得書面授權，請對方暫停印刷。","Please hold off on printing until we have written permission."),
 );
 
 export function cityOf(id) {

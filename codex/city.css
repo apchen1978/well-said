@@ -788,3 +788,40 @@ html:has(.city-forward) {scroll-padding-bottom:calc(84px + env(safe-area-inset-b
 .conversations .j-earned {display:block;width:fit-content;max-width:100%;margin:10px auto;padding:11px 16px;border:1px solid #b68b4e;border-radius:14px;color:#634416;background:#ffe9bb;font-weight:650}
 
 .conversations .branch-note {padding:12px 16px;border-inline-start:3px solid #bd9150;line-height:1.65;color:var(--ink-life)}
+
+/* Beijing · cinnabar, warm paper and late autumn light */
+.film-opening[data-tour=beijing]{background:#39291e;border-radius:18px;margin-bottom:0}
+.film-opening[data-tour=beijing] img{aspect-ratio:2.32;object-fit:cover;object-position:center 48%}
+.film-opening[data-tour=beijing] figcaption{display:grid;gap:5px;line-height:1.2;background:#602b22;color:#fff3d5;border-color:#e5b864;padding:14px 20px;font-size:clamp(1.21rem,4vw,1.8rem)}
+.film-opening[data-tour=beijing] small,.bj-phone small,.bj-wall small{font:650 .78rem/1.55 var(--ws-ui);letter-spacing:.12em;color:#ffd690}
+button.bj-insert{margin:5px 0 10px;padding:10px 4px;border:0;background:transparent;color:inherit;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.bj-leaf{font-size:1rem;line-height:1.75;text-align:left;padding:10px 16px;margin:12px 0;border-left:3px solid #c98a3c}
+.bj-leaf summary,.bj-phone summary{cursor:pointer;padding:10px 0;min-height:46px}
+.bj-wall{max-height:96dvh;max-width:min(96vw,1320px);padding:0;border:0;border-radius:16px;overflow:auto;background:#142c3b;color:#fff9eb}
+.bj-wall::backdrop{background:#0b1723de}
+.bj-wall form{text-align:right;padding:3px 10px}
+.bj-wall button{background:transparent;color:#fff;border:0;min-height:44px}
+.bj-wall img,.bj-phone img{width:100%;display:block;height:auto}
+.bj-wall div{padding:16px 22px}
+.bj-wall p,.bj-phone p{color:inherit;line-height:1.65;margin:6px 0;font-size:1rem}
+.bj-wall p[lang],.bj-phone p[lang]{font:italic 1.2rem/1.5 Georgia,serif}
+.bj-phone{background:#142d3e;color:#fff8e6;padding:20px 18px;border-radius:15px;margin:18px 0;text-align:left;overflow:hidden}
+.bj-phone figure{margin:14px -18px}
+.bj-phone [data-caption]{min-height:12em}
+.bj-phone button[data-phone]{padding:12px 15px;min-height:48px;width:100%;background:#ffda94;color:#233847;border:0;border-radius:12px;margin:12px 0}
+.bj-phone a{color:#ffdeaa;display:inline-block;padding:12px 0}
+.bj-phone details{margin-block:10px;border-block:1px solid #b19660}
+.bj-phone small[role=status]{letter-spacing:.03em}
+@media(max-width:560px){.film-opening[data-tour=beijing] img{aspect-ratio:1.65}.bj-wall{width:96vw}}
+
+body dialog.bj-wall p[lang=en],body .story-note .bj-phone p[lang=en]{color:#ffdfaa;font:italic 1.22rem/1.48 Georgia,serif}
+body .story-note .bj-phone p:not([lang]){color:#fff9eb}
+body .story-note .bj-phone a{display:block;color:#ffdfaa}
+.bj-wall .bj-scroll{margin:0;overflow:auto;max-height:57dvh}
+.bj-wall.bj-wide .bj-scroll img{width:max(860px,165%);max-width:none}
+.bj-wall button[data-zoom],.bj-wall button[data-ridge]{border:1px solid #b5c4cb;border-radius:10px;padding:9px 16px;margin:6px 6px 0 0;font-size:1rem}
+.bj-wall :focus-visible,.bj-phone :focus-visible{outline:3px solid #ffda94;outline-offset:-3px}
+
+body .story-note .bj-phone small[role=status],body .story-note .bj-phone summary{color:#ffdfaa}
+body .story-note .bj-phone [data-caption]{min-height:9em}
+@media(max-width:370px){body .story-note .bj-phone [data-caption]{min-height:13em}}
