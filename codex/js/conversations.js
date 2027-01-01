@@ -182,6 +182,7 @@ export const cities = [
   {lesson:"beijing",slug:"beijing",locale:"en-US",name:"北京",en:"Beijing",art:"life-beijing",topics:["paperlight","paperbird","inkedition"],preview:"從秋日胡同的紅門，到琉璃廠的紙店。一幅舊畫，藏著一隻小鳥。",alt:"北京秋日胡同，林禾拿著舊畫，與沈師傅站在銀杏樹下望向紅門。",intro:"媽媽在畫背寫了五個字：銀杏下，紅門。沈師傅說，這條胡同有三扇紅門。"},
   {lesson:"naha",slug:"naha",locale:"en-US",name:"那霸",en:"Naha",art:"life-naha",topics:["tsuboya","naminoue","ninthbowl"],preview:"牧志市場的鸚哥魚、壺屋的陶碗和波之上的海風。開店只需要八只碗，侑娜為什麼數到了九？",alt:"沖繩那霸牧志市場，阿凱與妹妹侑娜看著冰上的青藍色鸚哥魚笑了起來。",intro:"八個位子，九只碗。妹妹說，多的那只，她自己帶回去。"},
   {lesson:"newtaipei",slug:"new-taipei",locale:"en-US",name:"新北市",en:"New Taipei City",art:"life-newtaipei",topics:["linwindow","sanchong","jiufentape"],preview:"從板橋到三重，再到九份。父子用兩天時間，聽一座城市，也聽彼此。",alt:"板橋車站外，戴著耳機的錄音師阿澤和穿紅外套的爸爸笑著碰面。",intro:"明叔昨天退休。今天，換兒子帶他走一趟沒有時刻表的路。"},
+  {lesson:"barcelona",slug:"barcelona",locale:"en-US",name:"巴塞隆納",en:"Barcelona",art:"life-barcelona",topics:["gothiclane","mosaicseat","rosebooks"],preview:"聖喬治節的一本繪本，牽起編輯 Ethan 與花藝師 Laia 的一天。最後一句，由你決定。",alt:"格拉西亞大道的書攤上，Laia 讀著帆船封面的繪本，Ethan 在紅玫瑰旁微笑。",intro:"四月二十三日，書和玫瑰的日子。書攤前有個人，讀完最後一頁，又翻回了第一頁。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1385,6 +1386,49 @@ lessons.push(
       ["I’ll wait for your decision before using anything.","我會等您決定之後再談使用。","W"]
     ],"just for you to hear 限定用途。這裡只取得錄一小段供本人試聽的同意，不能直接交件或公開。","說明錄音只供本人試聽，沒有同意就不會傳給別人。","This is just for you. I won’t share it without your permission."),
   ],"先問當事人能否錄音。試聽、展場使用和上網是不同的選擇；不要替爸爸同意。","先請製作人說明聲音會在哪裡播放，以及會用多久。","Could you tell us where the recording would be played and for how long?"),
+);
+
+// Barcelona · the chair on the last page
+const roseCast={M:"Ethan · 台灣繪本編輯",W:"Laia · 花藝設計師"};
+lessons.push(
+  {...localLesson("barcelona","cafe","23 APR · 09:20 · Passeig de Gràcia","玫瑰要送給誰？","你是台灣獨立出版社的編輯 Ethan。聖喬治節這天，你在格拉西亞大道的書攤幫忙。一位花藝師把同一頁看了好久。",[
+    ["Is the book for you or for someone else?","這本書是你自己要看，還是送人的？","M"],
+    ["For me. But I’m still deciding who gets the rose.","給我自己。至於玫瑰要給誰，我還在想。","W"],
+    ["What made you stop on that page?","是什麼讓你停在那一頁？","M"],
+    ["There’s an empty chair facing the sea. I know a place just like that.","有張空椅子朝著海。我知道一個一模一樣的地方。","W"]
+  ],"What made you…? 用來問一個選擇背後的原因。先問對方看見了什麼，再談你想推薦的書。","有人拿起一本攝影集，問是哪張照片吸引了他。","Which photo caught your eye?"),cast:roseCast},
+  {...localLesson("gothiclane","travel","11:10 · Gothic Quarter","穿過石橋下的巷子","書攤換班後，Laia 帶你穿過哥德區，找一家她記得的舊書店。巷子盡頭有一道架在兩棟建築之間的橋。",[
+    ["Do we turn left before the bridge or after it?","是在橋之前左轉，還是過了橋再轉？","M"],
+    ["Walk under it first. Then look for a little green door on the left.","先從橋下走過去。然後找左手邊一扇綠色小門。","W"],
+    ["The one with the brass handle?","有黃銅把手的那扇嗎？","M"],
+    ["That’s it. Oh, it’s a bakery now.","就是那扇。啊，現在變成麵包店了。","W"]
+  ],"walk under 是從下方走過，walk across 是走到另一邊。The one with…? 可以用一個醒目的細節確認地點。","你怕走錯，問是不是那家藍色遮陽棚的小店。","Do you mean the shop with the blue awning?"),cast:roseCast},
+  {...localLesson("mosaicseat","friends","15:30 · Park Güell","留一張空椅子","午休時，Laia 曾帶你到花店看她為第一次個展準備的花。現在你們坐在奎爾公園的彩色長椅上，她忽然問起書裡那張椅子。",[
+    ["What would you put in the middle of your first show?","你的第一次展覽，正中央想放什麼？","M"],
+    ["I had a huge arrangement in mind. Now I’m thinking of leaving a chair there.","本來想放一大座花藝作品。現在我想在那裡留一張椅子。","W"],
+    ["So people could sit down and take it all in?","這樣人們就能坐下來，慢慢感受整個展覽？","M"],
+    ["Exactly. I want someone to stay a little longer.","對。我希望有人願意多留一會兒。","W"]
+  ],"I had… in mind 回顧原先構想。So…? 把你聽見的意思換句話說，讓對方有機會補充。","朋友想開一間安靜的咖啡店。試著確認他是不是想讓人放慢腳步。","So you want to give people a place to slow down?"),cast:roseCast},
+  discussion("rosebooks","18:15 · By the Sea","五十本，算成交了嗎？","Laia 認識海邊一家小書店的店主 Marc。窗邊真有一張面海的椅子。Marc 想寄售你的繪本，你還不能替出版社答應。",{...roseCast,M2:"Marc · 書店主人"},[
+    ["I’d love to carry your book. Could we start with fifty copies on consignment?","我很想在店裡賣你的書。我們可以先寄售五十本嗎？","M2"],
+    ["Do you mean you’d pay the publisher as the books sell?","你的意思是，書賣出去才付錢給出版社嗎？","W"]
+  ],[
+    reply("rosebooks-split","先談分潤與結算",[
+      ["What percentage would the shop keep, and when would we get paid?","店裡會留多少比例？我們何時收到款項？","M"],
+      ["We usually keep thirty percent of the selling price and settle monthly.","通常我們留實售價的三成，每月結算。","M2"],
+      ["Would the statement show any discounts?","對帳單會列出折扣嗎？","W"]
+    ],"店主說的是慣例。要再確認分潤基準、折扣授權、稅費、對帳和付款日，不能把每月結算當成已約定的到帳日。","請對方把計算基準和確切付款日寫進提案。","Could you specify the calculation basis and the payment date in your proposal?"),
+    reply("rosebooks-returns","釐清退貨與損耗",[
+      ["Who would cover return shipping for unsold copies?","沒賣完的書，退回運費由誰負擔？","M"],
+      ["And what if a copy gets damaged on display?","展示時有書損壞怎麼辦？","W"],
+      ["I’ll check our policy on both and send it over.","兩件事我都查過店裡的規定再寄給你。","M2"]
+    ],"cover 指負擔費用。店主同意查詢，還沒有承擔運費或損耗。寄書前要確認盤點方式、退回期限和責任。","先問退回期限，以及誰負責清點未售書籍。","When would returns be due, and who would count the unsold copies?"),
+    reply("rosebooks-trial","提議先試銷十本",[
+      ["Would you consider a trial with ten copies, subject to our publisher’s approval?","如果出版社核准，你願意考慮先試銷十本嗎？","M"],
+      ["Ten could work. Could we review sales after a month?","十本也許可以。一個月後一起看銷售狀況呢？","M2"],
+      ["Let’s see the terms in writing before anything ships.","先看書面條件，再談寄書。","W"]
+    ],"would you consider 是探詢意願，subject to 保留核准前提。試銷數量、期間及交貨仍未敲定。","請店主先寄試銷條件，等你書面確認後再安排。","Could you send the trial terms and wait for written confirmation?"),
+  ],"寄售提議不是買斷訂單。談清楚條件後仍要取得出版社授權，別先答應出貨。","你需要先審閱書面條件，才能確認數量。","Could we review the written terms before confirming the quantity?"),
 );
 
 export function cityOf(id) {

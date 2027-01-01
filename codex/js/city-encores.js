@@ -8,6 +8,19 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  barcelona:[
+    pair("M/W","猜猜她的選擇","Have you picked a rose yet?","你挑好玫瑰了嗎？","Yes, but that part’s a surprise.","挑好了，不過那是個驚喜。"),
+    pair("M/W","聊聊圖畫","Does the picture remind you of someone?","這幅畫讓你想起誰嗎？","Actually, it reminds me of a place.","其實它讓我想起一個地方。")],
+  gothiclane:[
+    pair("M/W","找附近另一家","Is there another bookshop nearby?","附近還有別家書店嗎？","There’s one by the sea. I know the owner.","海邊有一家。我認識店主。"),
+    pair("M/W","臨時改計畫","Should we get something to eat while we’re here?","既然來了，要買點吃的嗎？","Only if you let me pick the pastries.","好啊，但甜點得讓我挑。")],
+  mosaicseat:[
+    pair("M/W","表示想出席","Would it be all right if I came to the opening?","我可以來看開幕嗎？","I was hoping you’d ask.","我正希望你會問呢。"),
+    pair("M/W","延伸她的想法","What would you want them to notice first?","你最希望他們先注意到什麼？","The scent, before they even see the flowers.","香味。還沒看到花就先聞到。")],
+  "rosebooks-split":[pair("M2/M","折扣權限","Could we offer a discount on opening night?","開幕當晚可以打折嗎？","I’d need to check with the publisher first.","我得先問出版社。")],
+  "rosebooks-returns":[pair("W/M","退回方式","Should we send the books back by mail?","要用郵寄退書嗎？","Let’s check the cost before we decide.","先查費用再決定。")],
+  "rosebooks-trial":[pair("M2/M","出貨界線","Can you ship the ten copies tomorrow?","明天可以寄出那十本嗎？","I can’t confirm shipment until the trial is approved.","試銷核准以前，我還不能確認出貨。")],
+
   newtaipei:[
     pair("M/M2","換個碰面點","Could we meet by the main entrance instead?","改約在正門好嗎？","Sure. I’ll walk over now.","好，我現在走過去。"),
     pair("M/M2","認出彼此","How did you know it was me?","你怎麼知道是我？","I know the way you walk.","我認得你走路的聲音。")],

@@ -16,7 +16,7 @@ export default async function journey(page,base){
   assert.equal(await page.getAttribute(".j-go","href"),"conversation.html#taipei");
   assert.ok(await fit());
   const cityIDs=await page.locator(".j-pins button").evaluateAll(es=>es.flatMap(el=>el.dataset.place.split(",")));
-  assert.equal(new Set(cityIDs).size,31);
+  assert.equal(new Set(cityIDs).size,32);
   for(const id of cityIDs){
     const pin=page.locator('.j-pins [data-place*="'+id+'"]').filter({visible:true});
     // Identify by a complete token, not a substring such as kl in another key.
@@ -39,13 +39,13 @@ export default async function journey(page,base){
   assert.equal(await page.locator(".j-dialog [data-prior]").count(),0);
   await open('.j-dialog [data-place="shenzhen"]');
   await open("[data-prior]");
-  assert.equal(await page.locator(".j-dialog .j-list button").count(),31);
+  assert.equal(await page.locator(".j-dialog .j-list button").count(),32);
   await close();
   await menu.press("Enter");
-  assert.equal(await page.locator(".j-dialog .j-list button").count(),31);
+  assert.equal(await page.locator(".j-dialog .j-list button").count(),32);
   await open('.j-dialog [data-place="shenzhen"]');
   await open("[data-prior]");
-  assert.equal(await page.locator(".j-dialog .j-list button").count(),31);
+  assert.equal(await page.locator(".j-dialog .j-list button").count(),32);
   await close();
   assert.ok(await menu.evaluate(el=>el===document.activeElement));
   for(const badge of await page.locator(".j-badge").all()){
@@ -73,7 +73,7 @@ export default async function journey(page,base){
   assert.equal(await page.locator('[data-badge=stamp].is-gold').count(),1);
   assert.equal(await page.locator(".j-index .j-collected").count(),1);
   await open("[data-passport]");
-  assert.match(await page.innerText(".passport-tally"),/1 \/ 31/);
+  assert.match(await page.innerText(".passport-tally"),/1 \/ 32/);
   await open('.stamp-slot[href$="#city-taipei"]');
   await page.waitForSelector(".town-places");
   assert.equal(await page.locator("[data-up-next]").count(),0);

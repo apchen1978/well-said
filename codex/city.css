@@ -874,3 +874,57 @@ body .story-note .nt-stop [data-caption]{min-height:9em}
 .conversations .city-scene:is([data-place=newtaipei],[data-place=linwindow],[data-place=sanchong],[data-place=jiufentape]) figcaption{position:static;border-radius:0;background:#233456;color:#fff3d9;padding:9px 14px;font-size:.94rem}
 @media(max-width:650px){.film-opening[data-tour=newtaipei] img{aspect-ratio:1.54}}
 @media(max-width:370px){.nt-switch button{font-size:.89rem;flex-basis:80px}.nt-field{padding-inline:11px}}
+
+/* Sant Jordi · wine red ink on warm paper */
+.film-opening[data-tour=barcelona]{border-radius:18px;background:#5d2634;margin-bottom:10px}
+.film-opening[data-tour=barcelona] img{width:100%;height:auto;object-fit:cover;aspect-ratio:2.18;object-position:center 26%}
+.film-opening[data-tour=barcelona] figcaption{display:grid;gap:5px;background:#632439;color:#fff6df;border-color:#e2ad75;padding:15px 22px;font:italic 560 clamp(1.32rem,4vw,2rem)/1.28 Georgia,serif}
+.film-opening[data-tour=barcelona] small,.bcn-print small,.bcn-letter small,.bcn-studio small{font:650 .75rem/1.55 system-ui;letter-spacing:.11em;color:#ffcb91}
+.bcn-print,.bcn-letter,.bcn-studio{--wine:#742d40;--sea:#114f51;text-align:left;line-height:1.6;overflow-wrap:anywhere}
+.bcn-print{background:var(--ws-wash);border-radius:14px;padding:14px 16px;margin:14px 0 21px}
+.bcn-print p{margin:4px 0 9px}
+.bcn-print small{color:var(--ws-muted)}
+.bcn-print figure,.bcn-letter figure{margin:12px 0;overflow:hidden;border-radius:12px}
+.bcn-print figure img,.bcn-letter figure img{display:block;width:100%;height:auto}
+.bcn-print figcaption{padding:8px 15px;background:#174349;color:#ffedbd;font:italic 1.15rem Georgia,serif}
+.bcn-tabs,.bcn-actions{display:flex;gap:7px;flex-wrap:wrap}
+.bcn-letter [hidden],.bcn-print [hidden]{display:none}
+.bcn-letter button,.bcn-print button,.bcn-studio button,.bcn-letter textarea{font:inherit;color:#193d48;border:1px solid #c6ae94;background:#fffbf2;padding:11px 12px;min-height:46px;border-radius:11px;width:100%;cursor:pointer;margin:5px 0;line-height:1.48}
+.bcn-tabs button,.bcn-actions button{flex:1 1 100px;width:auto;padding-inline:6px;font-weight:600}
+.bcn-print button[aria-pressed=true],.bcn-letter button[aria-pressed=true],.bcn-letter [data-rose=finish],.bcn-letter [data-rose=save],.bcn-studio button[data-v=record],.bcn-studio button[data-v=finish]{color:#fff9eb;background:var(--wine);border-color:var(--wine)}
+.bcn-letter button[data-nt],.bcn-letter button[data-rose=voice],.bcn-print button[data-nt]{color:#fff8dc;background:var(--sea);border-color:var(--sea)}
+.bcn-print blockquote,.story-note .bcn-letter blockquote{font:italic 1.26rem/1.48 Georgia,serif;margin:12px 0;text-align:left;white-space:pre-wrap}
+.bcn-letter{background:var(--ws-panel);border-radius:16px;padding:14px;border:1px solid var(--ws-rule);margin:18px 0}
+.bcn-letter figure{margin:0}
+.bcn-letter .bcn-paper,.bcn-ending{background:#fff5df;color:#562436;border:1px solid #d8bc92;border-radius:12px;padding:18px 16px;margin:12px 0}
+.bcn-letter .bcn-paper small,.bcn-ending small,.bcn-letter small[role=status],.bcn-studio small{color:#864028}
+.bcn-letter .bcn-paper summary{cursor:pointer;font-weight:600;padding:10px 0;color:#6c2841;min-height:44px}
+.bcn-letter button[data-line]{text-align:left;padding:13px 16px}
+.bcn-letter button i{display:block;font:italic 1.13rem/1.52 Georgia,serif;margin-top:4px}
+.bcn-letter label,.bcn-letter a{display:block;padding:14px 0 0;font-weight:650}
+.bcn-letter textarea{cursor:text;font:1.13rem/1.5 Georgia,serif;resize:vertical;box-sizing:border-box}
+body .story-note .bcn-letter .bcn-note{font-size:.93rem;color:var(--ws-muted)}
+body .story-note .bcn-ending p{color:#482532}
+.bcn-letter [role=status]:not(:empty){display:block;padding:8px 0;font-weight:bold}
+.bcn-studio{width:min(92vw,475px);box-sizing:border-box;border:0;border-radius:18px;background:#fff9ed;color:#163b45;padding:24px}
+.bcn-studio::backdrop{background:#0f1d29bd}
+.bcn-studio [role=status]{font-weight:bold;padding:9px 0}
+:is(.bcn-print,.bcn-letter,.bcn-studio) :focus-visible{outline:3px solid #cc843b;outline-offset:2px}
+.conversations .city-scene:is([data-place=barcelona],[data-place=gothiclane],[data-place=mosaicseat],[data-place=rosebooks]) img{width:100%;height:auto;max-height:none;aspect-ratio:3/2;object-fit:contain}
+.conversations .city-scene:is([data-place=barcelona],[data-place=gothiclane],[data-place=mosaicseat],[data-place=rosebooks]) figcaption{position:static;border-radius:0;background:#67293b;color:#fff3d9;padding:9px 14px;font-size:.94rem}
+@media(max-width:650px){.film-opening[data-tour=barcelona] img{aspect-ratio:1.55}.bcn-tabs button{font-size:.9rem;flex-basis:85px}.bcn-print{padding:12px}}
+@media(min-width:750px){.bcn-print figure img{max-height:70vh;object-fit:contain;background:#183541}.bcn-letter{padding:22px}.bcn-letter figure img{max-height:480px;object-fit:cover}}
+
+body .story-note .bcn-letter button[data-line]{display:block;text-align:left;white-space:normal}
+body .story-note .bcn-letter button[data-line] b{display:block;line-height:1.6}
+body .story-note .bcn-letter button[data-line] i{display:block;line-height:1.42;white-space:normal;color:inherit}
+body .story-note .bcn-letter .bcn-ending p,body .story-note .bcn-letter .bcn-paper summary{color:#67283b}
+.bcn-tabs button,.bcn-actions button,.bcn-studio button{justify-content:center;text-align:center}
+.bcn-letter button[data-line][aria-pressed=true]::before{content:"✓";float:right}
+.bcn-letter .bcn-paper blockquote,.bcn-letter .bcn-ending blockquote{overflow-wrap:anywhere}
+.conversations .bcn-letter small[role=status]{color:var(--ws-muted)}
+.conversations .bcn-paper small[role=status]{color:#71384b}
+.bcn-print{padding:10px 14px;margin:12px 0}
+.bcn-print>small{display:none}
+.bcn-print>p{font-size:.97rem;line-height:1.6}
+@media(max-width:400px){.bcn-tabs button{font-size:.875rem;flex-basis:80px;padding-inline:4px}}
