@@ -17,9 +17,9 @@ test("New Taipei follows Naha, with four stamps' stops independent of Taipei",()
   state.done.push(...group.slice(0,3).map(l=>l.id),...group[3].branches.map(b=>b.id));
   assert.equal(cityRecord(city,state).earned,false);
   assert.equal(cityRecord(city,state).count,3);
-  assert.match(passport(state),/30 \/ 32 枚/);
+  assert.match(passport(state),/30 \/ 33 枚/);
   state.done.push(group[3].id);
-  assert.match(passport(state),/31 \/ 32 枚/);
+  assert.match(passport(state),/31 \/ 33 枚/);
   assert.equal(nextLesson(state).id,"barcelona");
   assert.match(stamp(city),/NEW TAIPEI CITY/);
   assert.equal(captions.newtaipei[0],stories.newtaipei.lastLine);

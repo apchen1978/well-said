@@ -1,6 +1,19 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  makati: {
+    title:"會議結束以後",subtitle:"After the Meeting",
+    panorama:"images/makati-night.webp",alt:"馬卡蒂入夜，玻璃高樓映著金色燈火，雨後的 Ayala Avenue 沿著三角花園向遠處延伸。",
+    scenes:[
+      "Daniel 從台灣帶了三塊布樣、兩套報價，還有一份練了整晚的簡報。走在 Ayala Avenue 上，Isabel 第一個問題，卻是出了狀況該打給誰。",
+      "Greenbelt 的樹影落在桌上。Isabel 一口咖啡也沒喝。她翻過價格那一頁，把筆尖停在一個日期旁。",
+      "窗外下起午後雷雨。Daniel 想起那兩條線。他在會議紀錄裡寫下三個問題：折扣、付款、到貨。每一項都還空著。",
+      "散會時，雙方沒有簽約。晚餐在 Poblacion，Carlo 也來了。他說上次有些師傅天還沒亮就出門了。Isabel 終於放下資料夾。"
+    ],
+    ending:"車快到了。雨棚還在滴水，Isabel 突然問了一句。Daniel 原以為她又要問交期，卻聽見她說起那些師傅帶來的午餐。",
+    soundscape:{labels:["大道上的引擎聲","花園咖啡座","會議室的紙聲","雨後的餐桌"],image:"images/makati-taxi.webp",alt:"雨後街燈映在路面，Daniel 和 Isabel 在騎樓下等車。"},
+    lastLine:"I can plan around bad news. I can’t plan around silence.",translation:"壞消息，我還能想辦法安排。沒有消息，我就什麼都安排不了。"
+  },
   barcelona: {
     title:"藏在書頁裡的玫瑰",subtitle:"A Rose Between the Pages",
     panorama:"images/life-barcelona.webp",alt:"聖喬治節的書攤前，花藝師 Laia 正讀著 Ethan 從台灣帶來的繪本。",

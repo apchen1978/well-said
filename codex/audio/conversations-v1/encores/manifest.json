@@ -307,6 +307,14 @@
     "audio": "1debfe255036744db27da4ea9a94b557620ed505cafe8e3d015e01d401ee2fd9",
     "script": "b87f77d707d536215bb97616e67a2ae95afc350504d51e313e1e0ee501a69014"
   },
+  "greenbelt-0": {
+    "audio": "361ed32e50f8e3f9d0031da96be2cdde21178ced15e86e9905e7bc7559d2b102",
+    "script": "b154e64196c2d506a94643e1414868baf879e98525d327ac7622005abed94ffa"
+  },
+  "greenbelt-1": {
+    "audio": "bbc9fc639688de6cdfb92ac671b26d65cd8340c969b668b2785236287821f3f4",
+    "script": "46dd880e2d45d7bb9749451d52da9333d278386a1e6cc225d9c8e08a8b683194"
+  },
   "greensauce-0": {
     "audio": "601e83d1e47e6ade7ec99c6334b6b28167ba499e578583572c542dbe4638cfe3",
     "script": "15c8e80c413375f565b48db369f6406e70ebc9115a9dcc6c09f4145078322e58"
@@ -539,6 +547,22 @@
     "audio": "22f076bb04d89c21fe5e982c0987123c6b580875af8553e2e988c747b22beb6d",
     "script": "98e483579759dd6bae40dcb9e4d7aaff92d1d74be8a47d7b8c3db39290738f92"
   },
+  "makati-0": {
+    "audio": "f472c69c3362f4ef100d757a1898e50fc6643c546b24c66269d9df9b7e49dec0",
+    "script": "24d571bc21c0cbd3ef99652e0a6082a25866ee0b2d24ee62e934b0f710d19643"
+  },
+  "makati-1": {
+    "audio": "27bcee707f9e208fe036bedac721b8b6e9b1d7f733de7c091fd8defc77eba263",
+    "script": "63a75b6a2ed5b8c07a9cb80386faffc91d83ab5e422c4d72b703b691ff8ef83a"
+  },
+  "makatimeeting-0": {
+    "audio": "bc8ec32f7fc55560a9339ffc0d3ee24651125fd1e949e71906dfb05c2ab99a51",
+    "script": "c2bbf5e82a80b6ad95a6f4a6a26bf9b1c25e60d58bfa2751354fa3d50c9bd92c"
+  },
+  "makatimeeting-1": {
+    "audio": "5661d81428c02f97abb7140a6ef1e92c5914ca7d3c047f06ad277ae648141a9e",
+    "script": "84b2b853ec35eeca4bea8d252272eb9602acdc14a3f77c85dbd8e1445f36d4a2"
+  },
   "manggis-0": {
     "audio": "228addb31bc5cbc24fb05a89b58e9a99075142fb772d3485a703c2e667919471",
     "script": "9589abd57aefffd73545d22623669f067b08eb2df19a68e5972e9a2a0b586277"
@@ -714,6 +738,18 @@
   "pilotorder-time-0": {
     "audio": "aa2103f2acf55e4063e3ac212aba02a1936f7dfbbe279f1a9656f59600b27bf4",
     "script": "746532f5bcc4fec768bc042b8811495f0c08ea96415a2bbb62cce6c7c660f9d0"
+  },
+  "poblacion-split-0": {
+    "audio": "aec2254274a4bcaa7be1abce914dbc0f93a16766519ed30a4a57d6d96abc0b99",
+    "script": "167f47ce5c404ef26df321f7e9820aa452de17da38e6afc02af5f00d4be60ef1"
+  },
+  "poblacion-update-0": {
+    "audio": "2b62b153cfd60a0c4c9186ac468365698f32596c625c78db83d7020e3542db20",
+    "script": "cb5da5f6a09792c4d394ac837481b0448c3cd9d9fd2974acd9230f17ae1de727"
+  },
+  "poblacion-warning-0": {
+    "audio": "e885bac91ff234763715f417f6e3d216a22dd1543647d853d9c4afdf8797b420",
+    "script": "fb72623f52b146ac0d638267ecdcfbdee98d993f93567f0caa530e7a9b5dc404"
   },
   "prague-0": {
     "audio": "415ea3de92353fe2b3b3661b1bdd1dd435b253d490749d52439a1b47174b606c",

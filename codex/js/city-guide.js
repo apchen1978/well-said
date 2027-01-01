@@ -2,7 +2,7 @@ import { cities, cityHash, cityLessons } from "./conversations.js";
 import { cityStamp } from "./city-stamps.js";
 
 const inks = {
-  barcelona:"#993347", newtaipei:"#833e50", naha:"#116b70", beijing:"#973f2d", vancouver:"#28666b", prague:"#854333", marrakech:"#9e412d", venice:"#674569", cdmx:"#9f3c40", nola:"#63375e",
+  makati:"#14615d", barcelona:"#993347", newtaipei:"#833e50", naha:"#116b70", beijing:"#973f2d", vancouver:"#28666b", prague:"#854333", marrakech:"#9e412d", venice:"#674569", cdmx:"#9f3c40", nola:"#63375e",
   istanbul:"#00656c",
   lisbon:"#264d9a",
   baires:"#882948",

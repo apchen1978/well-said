@@ -8,6 +8,19 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  makati:[
+    pair("M/W","留下窗口","Would you like my direct number?","需要我的直撥電話嗎？","Yes, that would be helpful.","好，那就太好了。"),
+    pair("M/W","確認備援","Should I also give you a backup contact?","要不要也給妳一位備援聯絡人？","Please do. We work across several sites.","麻煩你。我們有好幾個工地。")],
+  greenbelt:[
+    pair("M/W","收貨時段","Is there a specific delivery window?","有指定收貨時段嗎？","Only in the morning, before the lobby gets busy.","只有早上，大廳還不忙的時候。"),
+    pair("M/W","提早送達","Could the hotel store anything in advance?","飯店有辦法提前存放貨物嗎？","No, we have very little storage space.","不行，我們存放空間很小。")],
+  makatimeeting:[
+    pair("M/W","誰負責驗收","Who signs off on acceptance?","誰簽字確認驗收？","Our site manager does.","我們的現場經理。"),
+    pair("M/W","釐清預算","Does your budget include installation?","預算包含安裝嗎？","No, we handle that separately.","沒有，安裝另外處理。")],
+  "poblacion-warning":[pair("W/M","避免過度承諾","Can you guarantee two days’ notice?","能保證提前兩天通知嗎？","I can’t guarantee that. Let’s agree on when to raise the alarm.","我不能保證。我們先談好什麼時候要發出預警。")],
+  "poblacion-split":[pair("M2/M","確認運費","Would the second shipment cost extra?","第二批需要加運費嗎？","I’ll need to check the freight cost for each shipment.","我需要分別確認兩批的運費。")],
+  "poblacion-update":[pair("W/M","核對日期","So the eighteenth is confirmed?","所以十八日確認了嗎？","No. I’m confirming the update, not the delivery date.","還沒有。我確認的是回報時間，到貨日還沒定。")],
+
   barcelona:[
     pair("M/W","猜猜她的選擇","Have you picked a rose yet?","你挑好玫瑰了嗎？","Yes, but that part’s a surprise.","挑好了，不過那是個驚喜。"),
     pair("M/W","聊聊圖畫","Does the picture remind you of someone?","這幅畫讓你想起誰嗎？","Actually, it reminds me of a place.","其實它讓我想起一個地方。")],

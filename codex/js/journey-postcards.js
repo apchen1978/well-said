@@ -34,6 +34,7 @@ export const captions={
   venice:["Listen before the city wakes.","趁城市還沒醒，聽一聽。"],
   marrakech:["Some colors belong to people.","有些顏色，屬於某個人。"],
   prague:["Well, we’re here now.","那麼，現在我們都在這裡了。"],
+  makati:["I can plan around bad news. I can’t plan around silence.","壞消息，我還能想辦法安排。沒有消息，我就什麼都安排不了。"],
   barcelona:["What did you notice the second time?","你第二次讀時，注意到了什麼？"],
   newtaipei:["This time, we get off together.","這一次，我們一起下車。"],
   naha:["Tonight, we eat together.","今晚，我們一起吃。"],
