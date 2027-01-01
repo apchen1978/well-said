@@ -1,3 +1,4 @@
+import {receiveStudy,studyPanel,studyAnswer} from './table-session.js'
 import {caseNote,mobileGuide,metricLabel} from './deal-guide.js'
 import {coachEvidence} from './coach-evidence.js'
 import {progress as dealProgress} from './deal-progress.js'
@@ -20,6 +21,8 @@ const $=id=>document.getElementById(id)
 const txt=(id,value)=>{$(id).textContent=value}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const sourceParams=new URLSearchParams(location.search)
+const fromStudy=sourceParams.get('table')==='1'
+let study=null
 const episode=sourceParams.get("ep")
 const originalBuyer=sourceParams.get("person")
 const sourceLesson=sourceParams.get("from")
@@ -31,7 +34,7 @@ const finance=market==='au'?fundingDesk(radar,t):orderDesk(radar,t,()=>name)
 const london=market==='uk'
 const freshLab=()=>({focus:'C',art:7,overlap:4})
 let lab=freshLab(),used=null,brief=null
-const samplePlans=!london&&!window.opener?example(market):null
+const samplePlans=!fromStudy&&!london&&!window.opener?example(market):null
 const context=()=>brief?.room??(!brief?samplePlans:null)
 const expanded=()=>!london&&!!context()
 const notesFor=(t,data,state)=>london?handNotes(t,data,state):caseC(data,state,t)
@@ -46,6 +49,7 @@ let name=team()?.buyer||'Mia Lawson'
 let opening=team()?.opening||miaOpening
 function answer(items,msg){
   const response=team()?reply(market,items,msg):miaAnswer(items,msg)
+  if(study)return studyAnswer(market,items,msg,response,study.current())
   if(expanded())return judge(market,items,msg,response)
   return london?londonReply(items,msg,response):response
 }
@@ -68,7 +72,7 @@ const examples=[
   'Let’s keep the original price open while procurement reviews the remaining points.'
 ]
 const hotel=()=>market==='ae'&&context()
-const choice=()=>turns.length===0&&rule().question?rule().question:expanded()?practice(market,Math.min(turns.length,4)):london&&context()&&!turns.length?planLine(context().primary,context()[context().primary]):(team()?.suggest||examples)[Math.min(4,turns.length)]
+const choice=()=>study?study.line():turns.length===0&&rule().question?rule().question:expanded()?practice(market,Math.min(turns.length,4)):london&&context()&&!turns.length?planLine(context().primary,context()[context().primary]):(team()?.suggest||examples)[Math.min(4,turns.length)]
 const openingTip=()=>hotel()?t('先查同批卷號與送審資料。','Check lot numbers and submittals.'):team()?.notes[2]||t('先問清楚誰付錢，再決定讓不讓價。','Find out who pays before offering a discount.')
 const toggle=(id,show)=>$(id).hidden=!show
 function drawStatus(){
@@ -149,7 +153,8 @@ function drawTalk(){
   toggle('end',done)
   if(done){
     $('end').innerHTML=`<h3>${t('五回合結束，哪些還沒談妥？','Five rounds. What remains open?')}</h3><button class="primary" id="review">${t('復盤與修訂準則','Review and revise my rule')} →</button>`
-    $('review').onclick=recap
+    if(study)$('review').textContent=t('復盤與比較提案','Review and compare')
+    $('review').onclick=study?study.compare:recap
   }
 }
 const updateHint=mobileGuide(()=>{
@@ -161,6 +166,7 @@ const updateHint=mobileGuide(()=>{
       typed?t('查看回覆選項','Review your reply'):t('到回覆區試填一句','Find a sample reply')}
 })
 function coach(){
+  if(study)return study.summary()
   const last=turns.at(-1),r=rule()
   const business=last?t(...last.commercial):expanded()?t(...caseC(context(),lab,t).c.owner):london&&context()?t('先問今天能不能簽傘樣。若設計師不在，按 Time Out 試試分開簽。','Ask whether the umbrella can be approved today. If design is away, test a split approval in Time Out.'):openingTip()
   const c=team()
@@ -223,7 +229,7 @@ $('back').onclick=e=>{
 }
 $('lang').onclick=()=>{
   zh=!zh
-  history.replaceState(null,'','?lang='+t('zh','en')+(team()?'&buyer='+market:'')+(backQuery?'&'+backQuery:''))
+  history.replaceState(null,'','?lang='+t('zh','en')+(team()?'&buyer='+market:'')+(backQuery?'&'+backQuery:'')+(fromStudy?'&table=1':''))
   render()
 }
 function insert(text){
@@ -238,6 +244,7 @@ $('suggest').onclick=()=>insert(choice())
 $('draft').oninput=()=>txt('notice','')
 $('reset').onclick=()=>{
   if((turns.length||$('draft').value||review)&&!confirm(t('清除本次對話與草稿？手冊原文會保留。','Clear this rehearsal and drafts? Saved rules will stay intact.')))return
+  study?.reset()
   finance?.stop()
   turns.length=0;review=null;translated=false;lab=freshLab();used=null;scenario=initialScenario()
   $('draft').value='';txt('notice','');render()
@@ -270,6 +277,7 @@ function ruleCue(proposal){
     :t('已提到準則中的關鍵詞，仍需對方書面確認。','You mentioned these points. Written confirmation is still needed.')
 }
 function timeout(){
+  if(study)return study.compare()
   if(context())return explore()
   return strategy()
 }
@@ -432,7 +440,7 @@ function external(text){
   const publicCase=team()?buyer((_,english)=>english):null
   // The product card keeps the demo price. External requests omit prices.
   if(market==='tools-us')publicCase.opening={...publicCase.opening,en:'Can you quote DDP for 500 sets of 42-piece CR-V sockets from Taiwan and split the duty 50/50?'}
-  const prompt=publicPrompt(turns,text,publicCase)
+  const prompt=publicPrompt(turns,text,study?{buyer:name,product:market==='au'?'Insulated bottles':publicCase.product,persona:'Discuss only the public question. Ask who can confirm the next step.',opening:study.current().ask}:publicCase)
   if(!prompt){txt('notice',t('這段對話可能含報價、聯絡資訊或敏感資料，暫停外送。請移除或改用本機練習。','Potential price, contact or sensitive details. Remove them or switch to guided mode.'));return}
   show('AI　 /　 '+modes()[mode],t('先確認，再交給 AI 買家','Review before sharing'),`
     <p>${t('只分享示範背景和對話。請自行確認沒有把私人資料寫進回覆。教練留在本機。','Review the sample brief and transcript for private details. Coaching stays local.')}</p>
@@ -570,7 +578,22 @@ function state(next){
   txt('back','← TradeRadar')
   drawStatus();syncReturn()
 }
-connect((entry,channel)=>{
+if(fromStudy){
+  status='waiting'
+  receiveStudy(market,radar,entry=>{
+    status='demo'
+    study=studyPanel(entry,{t,show,insert,turns,$,esc})
+    opening=study.current().ask
+    render()
+  },()=>{
+    document.querySelector('main')?.setAttribute('hidden','')
+    document.body.replaceChildren()
+    const link=document.createElement('a')
+    link.href=radar+'/?lang='+t('zh','en')+'#signature-story'
+    link.textContent=t('未收到有效條件，請回物件誌重新開啟。','No current trial received. Return to the collection.')
+    document.body.append(link)
+  })
+}else connect((entry,channel)=>{
   brief=entry;port=channel;status='active';scenario=initialScenario();opening=team()?.opening||miaOpening;render()
 },state)
 window.addEventListener('pagehide',()=>{
@@ -579,5 +602,5 @@ window.addEventListener('pagehide',()=>{
   controller?.abort()
   if($('key'))$('key').value=''
 })
-render()
+if(!fromStudy||$('studioFile'))render()
 }
