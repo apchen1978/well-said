@@ -8,7 +8,7 @@ import {archive} from "./diary-backup.js";
 
 const q=s=>document.querySelector(s);
 const deck=q("#vd-studio"),shelf=q("#vd-library"),modal=q("#vd-modal"),status=q("#vd-state");
-const kind={city:"城市會話",business:"商務談判",call:"來電練習"};
+const kind={city:"城市會話",business:"商務談判",call:"來電練習",rehearsal:"活動彩排"};
 const date=(t,full=false)=>new Date(t).toLocaleString("zh-TW",{year:"numeric",month:"2-digit",day:"2-digit",...(full?{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}:{})});
 const pad=n=>String(n).padStart(2,"0");
 const seconds=n=>Math.floor(n/60)+":"+pad(Math.floor(n%60));
@@ -270,7 +270,7 @@ function startPractice(){
     else box.innerHTML=(prev?`<audio aria-label="試聽新版本" controls src="${prev.url}"></audio>`+button("keep","確認收藏新版本","vd-main"):"")+
       button("mic",prev?"重新試錄":"● 開始錄音",prev?"":"vd-main");
     modal.querySelector("[role=status]").textContent=take.message;
-  },current.kind==="business"?30:20);
+  },current.kind==="rehearsal"?60:current.kind==="business"?30:20);
   take.source=current;
   take.update();
 }

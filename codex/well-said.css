@@ -1163,3 +1163,6 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
 
 #app .day-rail .exam-resume-hint {display:inline-block;margin-left:4px;color:var(--ws-brass);font-size:.84rem}
 #app .cx-lesson:focus-visible {outline:3px solid var(--ws-focus);outline-offset:-3px}
+
+/* Keep the restored atlas position stable while the cover decodes. */
+@media(min-width:761px){#app .day-cover img{contain:size}}

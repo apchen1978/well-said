@@ -16,7 +16,7 @@ export function reunionPlan(cards,now=Date.now()){
   const groups=new Map();
   const eligible=cards.filter(c=>c.time<=+now).sort((a,b)=>a.time-b.time);
   for(const card of eligible){
-    const key=JSON.stringify([card.kind,card.slot,card.prompt,card.model]);
+    const key=JSON.stringify([card.kind,card.slot,card.prompt,card.model,card.script??1,card.role??"M"]);
     if(!groups.has(key))groups.set(key,{first:card});
     groups.get(key).latest=card;
   }

@@ -1,11 +1,11 @@
 // 有網路時，程式殼與題庫走網路優先，題庫更新會生效。
 // 安裝只預先快取程式殼與資料。圖片與音檔在第一次成功載入後改為 cache-first，
 // 已看過的圖、已聽過的音檔可離線再使用。手機音檔的 Range 要求會從完整快取切出 206。
-const CACHE = "toeic950-codex-v295";
+const CACHE = "toeic950-codex-v296";
 // 音檔放在獨立快取：網站更新（版本號變動）不會清掉已下載的離線音檔。
 const MEDIA_CACHE = "toeic950-audio-offline";
 const SHELL = [
-  "js/moment.js", "js/moment-plan.js", "js/moment-scenes.js", "js/moment-tape.js", "moment.css",
+  "js/collection.js", "js/yearbook.js", "collection.css", "js/moment.js", "js/moment-plan.js", "js/moment-scenes.js", "js/moment-tape.js", "moment.css",
   "js/adaptive.js", "js/adaptive-ui.js", "js/course-progress.js", "js/pathways.js", "js/learning-prefs.js", "pathways.css",
   "js/reunion.js", "js/journey-months.js", "js/journey-postcards.js",
   "voice-diary.html", "voice-diary.css", "js/diary-store.js", "js/diary-keep.js", "js/voice-diary.js", "js/diary-backup.js",
@@ -131,12 +131,16 @@ async function ranged(response, request) {
 }
 
 async function cacheFirstMedia(request) {
-  let full = await caches.match(request, { ignoreSearch: true });
+  // Refresh only the revised Vancouver illustrations, not saved offline audio.
+  const url = new URL(request.url);
+  const changed = /\/(?:life-vancouver(?:-480)?|city-(?:granvillemarket|seawallwalk|gastowntrial))\.webp$/.test(url.pathname);
+  if(changed)url.search="?art=296";
+  let full = changed ? await caches.match(url.href) : await caches.match(request, { ignoreSearch: true });
   if (!full) {
-    const response = await fetch(request.url);
+    const response = await fetch(url.href);
     if (!response.ok || response.status !== 200) return response;
     const cache = await caches.open(MEDIA_CACHE);
-    await cache.put(request.url, response.clone());
+    await cache.put(url.href, response.clone());
     full = response;
   }
   return ranged(full, request);

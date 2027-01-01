@@ -28,6 +28,7 @@ export function tabBar() {
     '<a href="#'+id+'" data-space="'+id+'" aria-label="'+zh+' '+en+'"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg></span>'+zh+'</a>').join("")+'</nav>';
 }
 export function spaceId() {
+  if(location.hash==="#collection")return "collection";
   if(location.hash==="#moment")return "moment";
   if(location.hash==="#paths")return "paths";
   if(location.hash==="#business-path")return "work";
@@ -106,6 +107,7 @@ function me(model) {
 }
 
 const included = {
+  collection:".no-collection-content",
   moment:".no-moment-content",
   paths:".no-path-content",
   explore:".life-shelf,#nav-course,#daily-path,.practice-pair,#toolkit-fold",
@@ -245,7 +247,14 @@ export function mountDaybook(app, badge) {
     });
     page.hidden=id==="today";
     page.dataset.page=id;
-    if(id==="moment"){
+    if(id==="collection"){
+      let cancelled=false,dispose;
+      releaseJourney=()=>{cancelled=true;dispose?.()};
+      page.innerHTML='<p role="status">翻開作品集…</p>';
+      import("./collection.js").then(({mount})=>{
+        if(!cancelled&&page.isConnected)dispose=mount(page);
+      }).catch(()=>{if(!cancelled)page.innerHTML='<p>作品集無法開啟。請重新整理，或先回到<a href="#me">我的</a>。</p>'});
+    }else if(id==="moment"){
       releaseJourney=mountMoment(page);
     }else if(id==="paths"){
       releaseJourney=mountPathways(page,leavePaths);
@@ -266,7 +275,7 @@ export function mountDaybook(app, badge) {
     else {
       const model=journeyModel(state,loadDaily(),voiceDay(),lastRead(),new Date(),loadSrs());
       page.innerHTML=me(model);
-      page.querySelector(".j-mast").after(document.createRange().createContextualFragment(settings+momentLetters()+myStrengths()));
+      page.querySelector(".j-mast").after(document.createRange().createContextualFragment('<a class="folio-door" href="#collection"><small>MY ENGLISH PORTFOLIO</small><b>我的英文作品集　→</b><span>聽前後的自己，收進私人紀念冊</span></a>'+settings+momentLetters()+myStrengths()));
       releaseJourney=bindJourney(page,model);
       refreshLetters(model);
       if(journal){journal.open=false;page.querySelector(".day-goals").append(journal)}

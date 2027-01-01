@@ -1,7 +1,9 @@
 import {MiniTape,canRecordTape,canMixTape} from "./mini-tape.js";
+import {chooseVoice} from "./diary-keep.js";
+import {events} from "./moment-plan.js";
 import {scenes,clip} from "./moment-scenes.js";
 
-export function rehearsal(group,indices,rate,onClose){
+export function rehearsal(group,indices,rate,onClose,plan){
   const dialog=document.createElement("dialog");
   dialog.className="rl rl-tape";
   dialog.setAttribute("aria-label","Mini Tape 最後彩排");
@@ -48,8 +50,9 @@ export function rehearsal(group,indices,rate,onClose){
       <small>${album?"SESSION PLAYBACK":"TAKE　0"+(position+1)+" / 0"+indices.length}　·　已錄 ${tape.takes.size} 句</small>
       <h2>${album?"回聽這次彩排":row[0]}</h2>
       ${player&&player.src===tape.wavUrl?`<span data-head>全段回聽</span><progress value="0" max="${tape.timeline.at(-1).end}" aria-label="全段回聽進度"></progress>`:""}</div>
-    <p class="rl-note">固定情境題組 · 合成配音，不辨識或評分。每段最長 ${tape.maxSeconds} 秒，錄音只留在本次彩排，離開前請下載。</p>
+    <p class="rl-note">固定情境題組 · 合成配音，不辨識或評分。每段最長 ${tape.maxSeconds} 秒，未收藏的錄音只留在這次彩排，離開前請收藏或下載。</p>
     <div role="status" class="rl-status">${active?'● 錄音中　<span data-clock>0 秒</span>':tape.phase==="asking"?"等候麥克風權限…":tape.phase==="finishing"?"檢查錄音中…":tape.message}</div>
+    ${!busy&&tape.takes.size?control("keep","＋ 收藏一句到聲音日記"):""}
     ${player?control("pause","■ 停止播放"):""}
     ${busy?(active?control("finish","停止並保留這一句","rl-main"):"")+control("cancel","取消這次操作"):album?
       `<div class="rl-row">${control("back","回題組")}${ready()&&canMixTape()?control("mix","▶ 全段回聽","rl-main"):""}</div>
@@ -77,7 +80,7 @@ export function rehearsal(group,indices,rate,onClose){
   function close(force=false){
     if(closed)return;
     hide();
-    if(!force&&tape.takes.size&&!confirm("結束後會清除本次錄音。已下載的 WAV 不受影響。確定結束？"))return;
+    if(!force&&tape.takes.size&&!confirm("結束後會清除暫存錄音。已收藏或下載的聲音不受影響。確定結束？"))return;
     closed=true;
     tape.clear();dialog.close();dialog.remove();
     document.removeEventListener("visibilitychange",visibility);
@@ -95,6 +98,15 @@ export function rehearsal(group,indices,rate,onClose){
     if(key==="finish")return tape.finish();
     if(tape.busy)return;
     tape.message="";
+    if(key==="keep"){
+      render();
+      return chooseVoice(indices.filter(k=>tape.takes.has(k)).map(k=>{
+        const [topic,prompt,,model]=scenes[group][k];
+        return {kind:"rehearsal",slot:group+":"+k,script:1,role:group+":"+plan.role,
+          eventId:plan.eventId,version:events[plan.type].roles[plan.role],title:events[plan.type].title+" · "+topic,
+          art:events[plan.type].art+"-480",prompt,model,label:topic,take:tape.takes.get(k)};
+      }));
+    }
     if(key==="record")return tape.record(i);
     if(key==="prompt"||key==="model")return play(clip(group,i,key==="model"?1:0),true);
     if(key==="mine")return play(tape.takes.get(i).url);

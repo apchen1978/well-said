@@ -178,7 +178,7 @@ export const cities = [
   { lesson:"venice", slug:"venice", locale:"en-US", name:"威尼斯", en:"Venice", art:"life-venice", topics:["cicchetti","squero","soundrights"], preview:"跟著林映秋的錄音機，聽一座城市從清晨醒來。", alt:"晨霧裡，戴著耳機的林映秋轉過頭，Matteo 看著她手裡的錄音機。遠處是大運河與安康聖母教堂。", intro:"清晨五點四十七分。你按下錄音鍵，想收下威尼斯最安靜的一分鐘。" },
   { lesson:"marrakech", slug:"marrakech", locale:"en-US", name:"馬拉喀什", en:"Marrakech", art:"life-marrakech", topics:["madder","woollight","rugorder"], preview:"母女把地圖留在茶壺底下，走進巷子裡找一種只在記憶裡見過的紅。", alt:"馬拉喀什的橙樹庭院裡，穿米白亞麻的雅雯與短髮的以晴在薄荷茶旁相視而笑。", intro:"母女來替旅館選織毯。早餐還沒吃完，女兒已經把行程表收了起來。" },
   { lesson:"prague", slug:"prague", locale:"en-US", name:"布拉格", en:"Prague", art:"life-prague", topics:["twocoffees","stonebird","lastframe"], preview:"搭錯一班電車，遇見二十八年前的同學。底片只剩最後一格，你想拍什麼？",alt:"布拉格的紅白電車旁，Daniel 認出了朝他揮手的 Elena。",intro:"從一張舊照片找回一條街。拖動街景，比較兩個年代，再決定最後一格底片留給誰。" },
-  { lesson:"vancouver", slug:"vancouver", locale:"en-US", name:"溫哥華", en:"Vancouver", art:"life-vancouver", topics:["granvillemarket","seawallwalk","gastowntrial"], preview:"從加拿大廣場的雨，到格蘭維爾島市集、史丹利公園海堤，再走進煤氣鎮選物店，學會在期待與承諾之間留一步。",alt:"加拿大廣場的白帆與雨後港灣旁，台灣織品設計師 Alex 和溫哥華友人 Claire 在遮雨棚下握手。",intro:"雨愈下愈大，包裡還有兩塊布樣。先找到 Claire，再把今天的行程慢慢走完。" },
+  { lesson:"vancouver", slug:"vancouver", locale:"en-US", name:"溫哥華", en:"Vancouver", art:"life-vancouver", topics:["granvillemarket","seawallwalk","gastowntrial"], preview:"從加拿大廣場的雨，到格蘭維爾島市集、史丹利公園海堤，再走進煤氣鎮選物店，學會在期待與承諾之間留一步。",alt:"溫哥華加拿大廣場的白帆前，Claire 撐傘和 Alex 一起避雨，Alex 把樣品袋抱在胸前。",intro:"雨愈下愈大，包裡還有兩塊布樣。先找到 Claire，再把今天的行程慢慢走完。" },
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
