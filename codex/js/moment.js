@@ -201,11 +201,12 @@ export function mountMoment(host){
       readForm();
       if(data.plan&&(!draft.edit||groupOf(draft)!==groupOf(data.plan))&&!confirm("要替換目前計畫？原計畫的進度與草稿將移除，隨身卡和七日路線會保留。"))return;
       if(draft.edit&&groupOf(draft)!==groupOf(data.plan))Object.assign(draft,{done:[],day:null,used:0,mail:null});
+      if(!draft.eventId||draft.role!==data.plan?.role||draft.city!==data.plan?.city)draft.eventId=crypto.randomUUID();
       delete draft.edit;
       if(save({plan:draft})){view="plan";draw()}
     }else if(view==="journal"){
       const f=new FormData(e.target),{mail,...record}=data.plan;
-      const entry={...record,recorded:dayKey(),result:+f.get("result"),note:f.get("note").trim()};
+      const entry={...record,eventId:record.eventId||crypto.randomUUID(),recorded:dayKey(),result:+f.get("result"),note:f.get("note").trim()};
       if(save({plan:null,journal:[entry,...data.journal]}))location.hash="me";
     }
   }
@@ -275,10 +276,15 @@ export function mountMoment(host){
       if(save({plan:{...p,mail:q("textarea").value}})){view="plan";draw("已儲存本機草稿，沒有寄信。")}return;
     }
     if(action==="tape"){
+      if(!p.eventId){
+        const plan={...p,eventId:crypto.randomUUID()};
+        if(!save({plan}))return;
+        p.eventId=plan.eventId;
+      }
       modal=rehearsal(groupOf(p),itinerary(p,historyData()).rehearsal,practiceRate(),finished=>{
         modal=null;
         if(finished)status("已走完五題。回想一下，哪一句最想再練？");
-      });
+      },p);
       return;
     }
     if(action==="remove"){

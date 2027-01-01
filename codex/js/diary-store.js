@@ -3,10 +3,10 @@ import {mixTape} from "./mini-tape.js";
 // One database per origin. Static lessons and browser caches never hold learner audio.
 const DB="wellsaid.voice-diary.v1";
 const takes=new WeakMap();
-const kinds=["city","call","business"];
+const kinds=["city","call","business","rehearsal"];
 
 export function samePrompt(a,b){
-  return ["kind","slot","prompt","model"].every(k=>a[k]===b[k]);
+  return ["kind","slot","prompt","model"].every(k=>a[k]===b[k]) && (a.script??1)===(b.script??1) && (a.role??"M")===(b.role??"M");
 }
 export function validEntry(entry){
   return entry && kinds.includes(entry.kind) && typeof entry.id==="string" && /^[a-f0-9-]{36}$/.test(entry.id)
@@ -62,10 +62,18 @@ export async function readClip(id){
   if(!(blob instanceof Blob) || blob.type!=="audio/wav" || blob.size<45)throw new DOMException("Missing clip","DataError");
   return blob;
 }
-export function erase(ids){
-  return transaction(both,"readwrite",tx=>{
+function notify(){
+  try{
+    const channel=new BroadcastChannel("wellsaid.diary.changed");
+    channel.postMessage("refresh");
+    channel.close();
+  }catch{ /* Readers also check on return when cross-tab messaging is unavailable. */ }
+}
+export async function erase(ids){
+  await transaction(both,"readwrite",tx=>{
     for(const id of ids)for(const name of both)tx.objectStore(name).delete(id);
   });
+  notify();
 }
 // Mark the original card only. Deleting it also removes its review history.
 export function markReunion(id,day,heard){
@@ -96,12 +104,13 @@ export async function saveClip(info,take){
   catch{throw new DOMException("Decode","DataError")}
   const {kind,slot,title,prompt,model,art,version}=info;
   const peaks=Array.from(timeline[0].peaks,n=>Math.min(1,n));
-  const card={id,kind,slot,title,prompt,model,art,version,starred:false,time:take.recordedAt??Date.now(),
+  const card={id,kind,slot,title,prompt,model,art,version,script:info.script??1,role:info.role??"M",eventId:info.eventId??null,starred:false,time:take.recordedAt??Date.now(),
     seconds:timeline[0].end,bytes:wav.size,peaks};
   if(!validEntry(card)||card.seconds<.08||!peaks.some(p=>p>.00001))throw new DOMException("Unusable","DataError");
   await transaction(both,"readwrite",tx=>{
     tx.objectStore("cards").add(card);
     tx.objectStore("audio").add(wav,id);
   });
+  notify();
   return card;
 }

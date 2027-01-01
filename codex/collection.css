@@ -1,0 +1,77 @@
+/* The private edition */
+#app .folio-door{display:grid;gap:4px;color:#fff9e8;background:#164050 url("images/life-vancouver-480.webp") right 38%/42% auto no-repeat;background-image:linear-gradient(90deg,#15394c 45%,transparent 95%),url("images/life-vancouver-480.webp");background-size:cover,55% auto;background-position:center,right 42%;border-radius:18px;padding:22px 16px;text-decoration:none;margin:16px 0}
+#app .folio-door b{font:600 1.45rem/1.4 Georgia,serif}
+#app .folio-door small{letter-spacing:.12em;color:#ffdc97}
+#app .folio-door span{font-size:.93rem;max-width:63%}
+#app .fp{max-width:1000px;margin:auto;padding-bottom:70px;line-height:1.6;color:var(--ws-ink);text-align:left;overflow-wrap:anywhere}
+#app .fp *{box-sizing:border-box;min-width:0}
+#app .fp :is(h1,h2,h3,h4,blockquote){font-family:Georgia,"Noto Serif TC",serif;line-height:1.35;color:inherit;text-align:left;margin:14px 0 9px}
+#app .fp h2{font-size:1.55rem}
+#app .fp h3{font-size:1.25rem}
+#app .fp h4{font-size:1rem;color:var(--ws-accent)}
+#app .fp :is(p,blockquote){white-space:pre-wrap;margin:9px 0 14px;line-height:1.7;font-size:1rem;color:inherit}
+#app .fp blockquote{border-left:3px solid #d8a964;padding-left:14px;font-style:italic;font-size:1.2rem}
+#app .fp .fp-quiet{color:var(--ws-muted);font-size:.95rem}
+#app .fp :is(button,input,textarea,select){font:inherit;color:inherit;border:1px solid var(--ws-rule);background:var(--ws-panel);border-radius:12px;min-height:45px;max-width:100%;padding:9px 12px;margin:4px 0}
+#app .fp :is(input,textarea,select){display:block;width:100%;font-weight:400}
+#app .fp label{display:block;margin:10px 0;font-weight:600}
+#app .fp .fp-check{display:flex;align-items:center;font-weight:400;gap:12px;min-height:44px;margin:5px 0}
+#app .fp input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:#12625b}
+#app .fp :is(a,summary,button){cursor:pointer;font-weight:600}
+#app .fp :is(a,summary){min-height:44px;padding:10px 0;color:var(--ws-accent)}
+#app .fp a{display:inline-block}
+#app .fp :is(button,a,select,input,summary,textarea):focus-visible,#app .folio-door:focus-visible{outline:3px solid #cf9037;outline-offset:2px}
+#app .fp button:hover{border-color:#c39d63}
+#app .fp .fp-primary{background:#115e58;color:#fff;border-color:transparent}
+#app .fp small{display:block;letter-spacing:.1em;font:650 .77rem/1.55 system-ui;color:var(--ws-brass)}
+#app .fp-bar,#app .fp-actions,#app .fp nav{display:flex;align-items:center;gap:7px 12px;justify-content:space-between;flex-wrap:wrap}
+#app .fp nav{gap:4px;padding:4px 0 14px;justify-content:start}
+#app .fp nav button{border:none;background:transparent;padding:7px 11px;font-size:.95rem;flex:auto;margin:0}
+#app .fp nav button[aria-current]{background:#14384a;color:#fff5de}
+#app .fp-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:#12354a;color:#fff7e4;padding:clamp(22px,5vw,56px)}
+#app .fp-cover img{position:absolute;z-index:-1;inset:0 0 0 auto;width:78%;height:100%;object-fit:cover;object-position:50% 40%;mask-image:linear-gradient(90deg,transparent,#0006 26%,black 66%)}
+#app .fp-cover small,#app .fp-track small{color:#ffdb97}
+#app .fp .fp-cover h1{font:italic bold clamp(2.1rem,6vw,4.5rem)/1.04 Georgia,serif;color:#fff8e8;margin:26px 0 16px;text-shadow:0 1px 4px #0d273577}
+#app .fp-cover span{font-weight:bold;letter-spacing:.12em}
+#app .fp-count{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border-block:1px solid var(--ws-rule);padding:12px 0}
+#app .fp-count button{background:transparent;font-size:.93rem;border:none;padding:4px}
+#app .fp-count em{display:block;font:italic bold 1.8rem Georgia;color:var(--ws-accent);margin-bottom:4px}
+#app .fp-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin:14px 0}
+#app .fp-paper{border:1px solid var(--ws-rule);background:var(--ws-panel);border-radius:18px;padding:clamp(16px,2.6vw,28px);margin:12px 0}
+#app .fp-cols>.fp-paper{margin:0}
+#app .fp-track{background:#16394d;color:#fff9e9;padding:18px 16px 10px;border-radius:15px;margin:12px 0}
+#app .fp-track b{display:block;margin:10px 0 0;font:600 1.16rem/1.4 Georgia,serif}
+#app .fp-track button{background:#ffdfa2;color:#15374b;border:none}
+#app .fp-track a{color:#fff9e9;text-decoration:none}
+#app .fp-cols>.fp-track:nth-child(2){background:#19534f}
+.fp-wave{width:100%;height:56px;display:block;fill:#f3d8a6;margin:12px auto}
+#app .fp-feedback{position:sticky;top:0;z-index:4;background:var(--ws-panel);color:var(--ws-accent);border-radius:10px}
+#app .fp-feedback:has(.fp-status:not(:empty)){padding:8px 12px;margin-bottom:10px}
+#app .fp-feedback [hidden]{display:none}
+.fp iframe{width:100%;height:65vh;border:1px solid #c6b995;border-radius:16px}
+.fp-atlas{position:relative;aspect-ratio:2.1;background:radial-gradient(#a1aaa777 1px,transparent 1px) 0 0/7px 7px,#f7f1e4;border:1px solid #d4c4ac;border-radius:16px;margin:20px 0}
+.fp-atlas i{position:absolute;width:8px;height:8px;border-radius:50%;background:#9ba8ab;transform:translate(-50%,-50%)}
+.fp-atlas .learned{background:#12665d;width:11px;height:11px}
+.fp-atlas .real{outline:3px solid #aa4934;outline-offset:2px}
+@media(max-width:690px){#app .fp-cols{grid-template-columns:1fr}#app .fp .fp-cover small{max-width:63%}#app .fp-count button{font-size:.88rem}#app .fp nav button{padding:5px 7px}#app .fp-bar details[open]{width:100%}}
+@media(max-width:360px){#app .fp-count{grid-template-columns:1fr 1fr}}
+
+#app .fp-atlas{background:#143c51;aspect-ratio:2.4;overflow:hidden}
+.fp-atlas img{width:100%;height:100%;display:block}
+.fp-atlas i{background:#c7d7d6}
+.fp-atlas .learned{background:#35ddbd}
+.fp-atlas .real{outline-color:#ff916f}
+
+#app .fp .fp-switch{border-block:1px solid var(--ws-rule)}
+#app .fp-switch summary{font-weight:500}
+#app .fp .fp-switch+blockquote{margin:12px 0}
+#app .fp .fp-cols>.fp-track{margin:0}
+#app .fp .fp-cols>.fp-track .fp-wave{height:40px;margin:8px auto}
+#app .fp-cols:has(>.fp-track){gap:10px}
+#app .fp .fp-primary[data-folio=both]{width:100%}
+#app .fp nav button{font-weight:550}
+#app .fp .fp-issue{padding:0;overflow:hidden}
+#app .fp-issue>img{width:100%;height:clamp(118px,19vh,186px);object-fit:cover}
+#app .fp-issue>div{padding:14px 20px}
+#app .fp-issue>div>.fp-track{margin-bottom:0}
+@media(max-width:500px){#app .fp .fp-cover small{max-width:90%;font-size:.68rem}#app .fp-cover img{object-position:42% center}#app .fp-cover{padding:19px 14px}}

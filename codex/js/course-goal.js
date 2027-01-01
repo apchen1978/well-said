@@ -21,8 +21,16 @@ export function loadDaily(storage = globalThis.localStorage) {
   } catch { /* unreadable: start fresh */ }
   return { goal: DEFAULT_GOAL, days: {} };
 }
+export const DAY_ARCHIVE="wellsaid.journey.days.v1";
 export function saveDaily(daily, storage = globalThis.localStorage) {
-  try { storage?.setItem(DAILY_KEY, JSON.stringify(daily)); } catch { /* storage full or blocked */ }
+  try {
+    storage?.setItem(DAILY_KEY,JSON.stringify(daily));
+    const days=Object.keys(daily.days).filter(k=>daily.days[k]>0&&/^\d{4}-\d\d-\d\d$/.test(k));
+    if(days.length){
+      const old=JSON.parse(storage.getItem(DAY_ARCHIVE)||"[]");
+      storage.setItem(DAY_ARCHIVE,JSON.stringify([...new Set([...(Array.isArray(old)?old:[]),...days])]));
+    }
+  }catch{ /* storage full or blocked */ }
 }
 
 // Elapsed lesson time in minutes: at most twice the lesson's estimate (and never more than 30).

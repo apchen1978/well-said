@@ -11,7 +11,9 @@ export default async function daybookFlow(page, base) {
   check(await page.locator(".day-tabs a").count() === 5, "five tabs");
   check(await page.locator(".day-today .day-install").count() === 0, "no first visit prompt");
   await tab("explore");
-  check(await page.locator(".day-atlas a").count() === 27, "complete atlas");
+  const {cities,cityHash}=await import("../codex/js/conversations.js");
+  const atlas=await page.locator(".day-atlas a").evaluateAll(list=>list.map(a=>a.getAttribute("href")));
+  check(atlas.length===cities.length && cities.every(c=>atlas.includes("conversation.html"+cityHash(c))), "complete atlas");
   await page.evaluate(()=>scrollTo(0,630));
   await tab("speak");
   await page.click("[data-say-today]");
