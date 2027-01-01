@@ -1,6 +1,19 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  barcelona: {
+    title:"藏在書頁裡的玫瑰",subtitle:"A Rose Between the Pages",
+    panorama:"images/life-barcelona.webp",alt:"聖喬治節的書攤前，花藝師 Laia 正讀著 Ethan 從台灣帶來的繪本。",
+    scenes:[
+      "四月二十三日，巴塞隆納。Ethan 為這本繪本改過十七次封底文案。面對第一個讀者，他卻連第一句都想不起來。",
+      "Laia 問，能不能把試閱本借她一天？她記得附近有間老書店，說不定願意收幾本。Ethan 跟她拐進窄巷。",
+      "午休時，Laia 讓 Ethan 在花店門口等她。她從抽屜拿出一朵早已壓乾的玫瑰，悄悄夾進了書裡。下午，他們在奎爾公園坐下。",
+      "海邊書店裡，店主 Marc 把書翻到最後一頁。窗邊有把一模一樣的椅子。Ethan 第一次看見 Laia 放下花束，坐了下來。"
+    ],
+    ending:"分開前，Laia 把試閱本還給了 Ethan。回飯店整理行李，他翻到最後一頁。一朵壓乾的玫瑰，夾著一張沒有署名的小卡片。",
+    soundscape:{labels:["書頁與花束","石巷的腳步","長椅上的風","海邊書店"],image:"images/barcelona-letter.webp",alt:"地中海的夕光映進房間，繪本裡有朵乾燥玫瑰，手機還沒亮起。"},
+    lastLine:"What did you notice the second time?",translation:"你第二次讀時，注意到了什麼？"
+  },
   newtaipei: {
     title:"多坐一站",subtitle:"One Stop Further",
     panorama:"images/banqiao-lights.webp",alt:"新板特區的冬夜，藍紫拱廊掛著彩色球燈，路旁樹梢亮著暖金色的光。",

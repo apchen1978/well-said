@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+69);
+  assert.equal(recordingScripts.length, lessons.length+72);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,8 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      rosebooks:["M2","W","M"],"rosebooks-split":["M","M2","W","M"],
+      "rosebooks-returns":["M","W","M2","M"],"rosebooks-trial":["M","M2","W","M"],
       newtaipei:["M","M2","M","M2","M"],linwindow:["M","M2","M","M2","M"],sanchong:["M","M2","M","M2","M"],
       jiufentape:["W","M2","M"],"jiufentape-private":["M","M2","W","M"],
       "jiufentape-room":["M","W","M2","M"],"jiufentape-cut":["M","M2","W","M"],

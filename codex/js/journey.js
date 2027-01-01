@@ -15,7 +15,7 @@ export const locations={
   paris:[2.35,48.86,"歐洲"],nyc:[-74,40.71,"北美洲"],rovaniemi:[25.73,66.5,"歐洲"],
   kl:[101.69,3.14,"亞洲"],baires:[-58.38,-34.6,"南美洲"],lisbon:[-9.14,38.72,"歐洲"],
   istanbul:[28.98,41.01,"歐洲"],nola:[-90.07,29.95,"北美洲"],cdmx:[-99.13,19.43,"北美洲"],
-  venice:[12.32,45.44,"歐洲"],marrakech:[-8,31.63,"非洲"],prague:[14.44,50.08,"歐洲"],vancouver:[-123.12,49.28,"北美洲"],beijing:[116.4,39.91,"亞洲"],naha:[127.68,26.21,"亞洲"],newtaipei:[121.46,25.01,"亞洲"]
+  venice:[12.32,45.44,"歐洲"],marrakech:[-8,31.63,"非洲"],prague:[14.44,50.08,"歐洲"],vancouver:[-123.12,49.28,"北美洲"],beijing:[116.4,39.91,"亞洲"],naha:[127.68,26.21,"亞洲"],newtaipei:[121.46,25.01,"亞洲"],barcelona:[2.17,41.39,"歐洲"]
 };
 
 // Each engraved mark is earned from explicit completed lessons, never a score.

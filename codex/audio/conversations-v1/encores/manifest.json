@@ -39,6 +39,14 @@
     "audio": "65200ff7e4611279fd8fab6ea5ff24d3a129abd7671234aa9feb2e68d77bf3c0",
     "script": "6a348d3691ea5c115e9ccb91a335c458aa93e11f1510b6a97c2f7a9fee139951"
   },
+  "barcelona-0": {
+    "audio": "ca7dd2f972f5345456864bb9df1e9cce87049f65c0e76eedf29bdf9b0c4bebe0",
+    "script": "a3ad993c9b23b4a2b4802cdbeeee4a7cdfa13927b3ce7ee3f27db85fe11163c5"
+  },
+  "barcelona-1": {
+    "audio": "2ee96b733697659e70d23762bc386373c285e0f7dc8390234ec985fe1d8c3ba9",
+    "script": "b6b4e4d748109cfe404415a29dd75e4f5dd1d3313369e4e63de8484da4910103"
+  },
   "beignets-0": {
     "audio": "36f929a7db725066aa660cf1892b263d34078a9c15bb1dae3b2b7587d0d2edbd",
     "script": "ab22982651eb4a139e717dbf7350a6d79462fdf14b2f6cb2a5b3b3685391f21d"
@@ -282,6 +290,14 @@
   "ginza-keep-0": {
     "audio": "5f18e02c6bbf734508b022ed43ae3e3ebe93f7a3021860e9d5b550c65af13ca3",
     "script": "4499f68da4e9f7bcaf284e0cb3c72156ef35ae6bdd389d754baab307ce8ff465"
+  },
+  "gothiclane-0": {
+    "audio": "cd2069d0c1c11fed5fd675170da1e97c14535cf9bbf9d5e1f007a0c8a9b82e4b",
+    "script": "a66ec5e07f0a296e84d4fb906941a89d5acddd2978842120086afc52692126f8"
+  },
+  "gothiclane-1": {
+    "audio": "a5d0bae87480e0c757a1526b0eac7b13b8d1b1ef8b0a5f5984f148da0fb02dd0",
+    "script": "b4d7227b5cbf5cb14ff194e7ea2763e220ef8f72fbc1a7e10a29fa289c521644"
   },
   "granvillemarket-0": {
     "audio": "f009e3358d1b4d7a3f0b3a438074799a4ff480c0d6d72470674626d5f5fd5404",
@@ -587,6 +603,14 @@
     "audio": "aab12ece584d51aed57cea3f5392a4e3170fb1bc665f1c56ecb5391cb401fce8",
     "script": "95abc59cb28b48e78a37823c56e61a1d9a2d855c8676394e8aa03d8e1dcd23fc"
   },
+  "mosaicseat-0": {
+    "audio": "1826b2c004414e5f169e26b8d3bdd4154c0a7f1f736780c58e9cfa4b01dc1ac1",
+    "script": "a807561dada06ec6aecaa125c113fc3ca8ccbf32267393b72c87c64990e5fe55"
+  },
+  "mosaicseat-1": {
+    "audio": "259a978ed97a041a7aa43ca279c7d215953775001f73d171347261bb9d252ce3",
+    "script": "3b90e8e17f4e27c1febaf36ba59ff485b0a2207ed0b3da9efa802f5dcbe93e99"
+  },
   "naha-0": {
     "audio": "f757578d75b53e445b67c2bff9e8b9325b3abc214921986d42529806628ef9e2",
     "script": "75ee07f91712e0c0c777bb68d519cfeeed91511338d3fd814ec835e4c04a7651"
@@ -746,6 +770,18 @@
   "romerberg-1": {
     "audio": "fdf42ecc44d53806eb98be2140b81db0d85a4164292e422fcb156368acd72e62",
     "script": "5d1784716346deab7198cbaf7503f29e2efc23f812d525cdfd52cd91950d5da3"
+  },
+  "rosebooks-returns-0": {
+    "audio": "19fb162d5f3b75b29fc8b2113319ce7e777eb7db1077ec70ec3ae234785c4126",
+    "script": "b85f84171b5d8ff02eb2af908b0eaf919524a33c0e98152a186e93b30bb6a229"
+  },
+  "rosebooks-split-0": {
+    "audio": "a52836f58244a0c31952cd983b802580f0bc914a92d7247006a267c370650e86",
+    "script": "edfbc09f0bb1c4169ee5fc8b671b546dcebc7b3a99e6706fe47e6f9bab7ca1a4"
+  },
+  "rosebooks-trial-0": {
+    "audio": "754b9eddf0bb024713b3d974b351d3eae892567a8f4ef0e18c769d8b7c25ee75",
+    "script": "123d672fb07e2a726dbf8140a470879f05a1cfe4fa9d2a1e6e264f985c433865"
   },
   "rovaniemi-0": {
     "audio": "c7bc5e92e6602590974b6504d506c6b912d708da5e3d6f5ccdd0d0b99241a760",

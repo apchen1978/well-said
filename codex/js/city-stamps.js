@@ -62,6 +62,10 @@ function lettering(name, frame) {
 
 const marks = {
   // Vancouver's white sails on the harbour, with the North Shore mountains beyond.
+  // A rose grows out of the spine of an open book.
+  barcelona: ["rosette",
+    line("M80 94Q62 82 37 86V112Q62 107 80 120Q101 107 123 112V86Q98 82 80 94V120M30 91V118Q56 113 77 125H83Q104 113 130 118V91M80 96V72M81 84Q84 70 102 71Q92 85 81 84M78 82Q66 68 53 72Q59 82 78 82",3)
+    +ink("M80 71Q57 68 60 49Q69 50 74 56Q66 41 81 41Q99 41 86 56Q94 48 101 49Q101 67 80 71Z")],
   // Banqiao Station's two wings and curved entrance under a sound wave.
   newtaipei: ["ticket",
     line("M31 114H129M38 108V68L71 62V94M122 108V68L89 62V94M71 69H89M47 74V89M55 72V89M63 70V89M97 70V89M105 72V89M113 74V89M61 109V97Q80 89 99 97V109ZM70 108V99M80 108V97M90 108V99M49 55H63L68 47L74 59L80 39L86 57L92 49L96 55H111",3)],

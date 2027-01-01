@@ -18,7 +18,7 @@ test("Beijing is city 29; branches and the wall plate never add a stamp",()=>{
   assert.equal(cityRecord(city,state).earned,false);
   assert.equal(cityRecord(city,state).count,3);
   state.done.push(group[3].id);
-  assert.match(passport(state),/29 \/ 31 枚/);
+  assert.match(passport(state),/29 \/ 32 枚/);
   assert.equal(nextLesson(state).id,"naha");
   assert.match(stamp(city),/BEIJING/);
   assert.equal(captions.beijing[0],stories.beijing.lastLine);
