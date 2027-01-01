@@ -18,9 +18,9 @@ test("Barcelona follows New Taipei, the reply and exhibition plates never earn e
   state.done.push(...group.slice(0,3).map(l=>l.id),...group[3].branches.map(b=>b.id));
   assert.equal(cityRecord(city,state).earned,false);
   assert.equal(cityRecord(city,state).count,3);
-  assert.match(passport(state),/31 \/ 35 枚/);
+  assert.match(passport(state),/31 \/ 36 枚/);
   state.done.push(group[3].id);
-  assert.match(passport(state),/32 \/ 35 枚/);
+  assert.match(passport(state),/32 \/ 36 枚/);
   assert.equal(nextLesson(state).id,"makati");
   assert.match(stamp(city),/BARCELONA/);
   assert.equal(captions.barcelona[0],stories.barcelona.lastLine);

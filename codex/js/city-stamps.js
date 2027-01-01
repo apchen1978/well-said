@@ -63,6 +63,7 @@ function lettering(name, frame) {
 const marks = {
   // Vancouver's white sails on the harbour, with the North Shore mountains beyond.
   // Makati · a curved tower over the avenue.
+  kyoto: ["ticket",line("M80 41v7M33 80Q80 17 127 80Q80 91 33 80ZM80 48L57 83M80 48l23 35M80 48v69M112 95v12m-6-6h12",3)+disk(50,53,4)],
   bali: ["ticket",line("M38 94q42 11 84-2l-14 14H54ZM78 93V42L48 85l30-3M85 52l26 33-26-3ZM33 115q11-6 22 0t22 0t22 0t22 0",3)+disk(108,55,8)],
   cusco: ["ticket",line("M32 102l24-32 11 12 21-39 37 59M39 110h82M53 102h19v-8h15v-8h13M80 59l9 8 7-9M63 117h36",3)+disk(52,52,7)],
   makati: ["ticket",

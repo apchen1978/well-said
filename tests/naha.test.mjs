@@ -18,7 +18,7 @@ test("Naha follows Beijing and only distinct lessons earn the thirtieth stamp",(
   assert.equal(cityRecord(city,state).earned,false);
   assert.equal(cityRecord(city,state).count,3);
   state.done.push(group[3].id);
-  assert.match(passport(state),/30 \/ 35 枚/);
+  assert.match(passport(state),/30 \/ 36 枚/);
   assert.equal(nextLesson(state).id,"newtaipei");
   assert.match(stamp(city),/NAHA/);
   assert.equal(captions.naha[0],stories.naha.lastLine);
