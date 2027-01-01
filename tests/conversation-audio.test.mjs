@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+78);
+  assert.equal(recordingScripts.length, lessons.length+81);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,7 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      boatphoto:["M","M2","M","M2","M"],oldprint:["W","M2","M"],"oldprint-each":["M","W","M2","M"],"oldprint-home":["M","M2","W","M"],"oldprint-private":["M","W","M2","M"],
       cusco:["M","M2","M","M2","M"],valleytrain:["M","M2","M","M2","M"],cloudridge:["M","M2","M","M2","M"],
       sanpedroweave:["W2","M2","M"],"sanpedroweave-fiber":["M","W2","M2","M"],"sanpedroweave-size":["M","M2","W2","M"],"sanpedroweave-rights":["M","W2","M2","M"],
       poblacion:["W","M2","M"],"poblacion-warning":["M","M2","W","M"],

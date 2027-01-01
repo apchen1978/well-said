@@ -992,3 +992,17 @@ body .story-note .mk-check[data-matches=true] p[role=status]{color:var(--ws-acce
 #conversation :is(.andes-end,.andes-pages,.andes-view) small{display:block;color:#ffda98;letter-spacing:.06em}
 #conversation :is(.andes-end,.andes-pages) button{display:block;background:#ffe2a9;color:#193431;border-radius:22px;font-weight:700;min-height:44px;padding:10px 16px;margin:10px 0 6px;cursor:pointer}
 @media(min-width:760px){.film-opening[data-tour=cusco] img{aspect-ratio:2;object-fit:cover;object-position:50% 44%}}
+
+/* Bali · warm paper, deep water and the last light at Jimbaran */
+.film-opening[data-tour=bali] figcaption{display:grid;gap:5px;color:#fff5e0;background:#123c44;border-color:#e2a264;font:italic 1.45rem/1.35 Georgia,serif}
+.film-opening[data-tour=bali] small,#conversation .bali-print small{display:block;color:#ffcf93;font:650 .8rem/1.6 var(--ws-ui);letter-spacing:.07em}
+#conversation .bali-print{background:#123c44;border-radius:16px;color:#fff9ee;padding:16px;margin:18px 0;text-align:left;overflow:hidden}
+#conversation .bali-print img{display:block;width:calc(100% + 32px);max-width:none;height:auto;margin:14px -16px}
+#conversation .bali-print summary{padding:11px 0;color:#ffe6ba;cursor:pointer;min-height:46px}
+#conversation .bali-print p{font-size:1rem;line-height:1.8;margin:8px 0 14px;color:#fff9ee}
+#conversation .bali-print h3{font-size:1.4rem;color:#fff4db;margin:12px 0}
+#conversation .bali-print b{display:block;color:#ffe6bc;font:italic 1.26rem/1.42 Georgia,serif;margin:6px 0}
+#conversation .bali-print button{min-height:46px;background:#ffdcaa;color:#10343a;padding:10px 18px;margin:10px 0 6px;border-radius:28px;cursor:pointer;font-weight:700}
+.bali-print :focus-visible{outline:3px solid #ffd088;outline-offset:3px}
+.bali-print hr{margin:20px 0;border:0;border-top:1px solid #ad986c}
+@media(min-width:760px){.film-opening[data-tour=bali] img{aspect-ratio:2;object-fit:cover;object-position:50% 32%}}

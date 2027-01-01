@@ -185,6 +185,7 @@ export const cities = [
   {lesson:"barcelona",slug:"barcelona",locale:"en-US",name:"巴塞隆納",en:"Barcelona",art:"life-barcelona",topics:["gothiclane","mosaicseat","rosebooks"],preview:"聖喬治節的一本繪本，牽起編輯 Ethan 與花藝師 Laia 的一天。最後一句，由你決定。",alt:"格拉西亞大道的書攤上，Laia 讀著帆船封面的繪本，Ethan 在紅玫瑰旁微笑。",intro:"四月二十三日，書和玫瑰的日子。書攤前有個人，讀完最後一頁，又翻回了第一頁。"},
   {lesson:"makati",slug:"makati",locale:"en-US",name:"馬卡蒂",en:"Makati · Metro Manila",art:"life-makati",topics:["greenbelt","makatimeeting","poblacion"],preview:"從 Ayala Avenue 的清晨，到 Poblacion 的雨後街燈。採購總監在意的，究竟是價格，還是另一件事？",alt:"大馬尼拉的馬卡蒂市，Daniel 與 Isabel 在林蔭與玻璃高樓間並肩走向會議室。",intro:"明明約好八點半，兩個人卻都提早到了。她先問起的，是一通還沒發生的電話。"},
   {lesson:"cusco",slug:"cusco",locale:"en-US",name:"庫斯科與馬丘比丘",en:"Cusco & Machu Picchu",art:"life-cusco",topics:["sanpedroweave","valleytrain","cloudridge"],preview:"從庫斯科的晨鐘到聖谷火車，陪 Grace 走完一趟等了三十年的旅行。",alt:"庫斯科武器廣場的晨光中，Grace 帶著一張摺好的剪頁，和導覽員 Mateo 初次碰面。",intro:"二十二歲那年剪下的一頁風景，五十二歲這年，終於來到眼前。"},
+  {lesson:"bali",slug:"bali",locale:"en-US",name:"峇里島",en:"Bali",art:"life-bali",topics:["paddybridge","boatphoto","oldprint"],preview:"烏布的水果攤、稻田邊的小橋、沙努爾的一艘船。幫 Jun 把一封退件送到。",alt:"Jun 拿著老照片，水果攤後的 Ayu 認出了照片裡的人。",intro:"這封信沒有門牌，只有一個女孩的名字。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1535,6 +1536,49 @@ function discussion(id, place, title, setting, cast, lines, branches, tip, cue, 
 function reply(id, label, lines, tip, cue, example) {
   return { id, label, lines, tip, cue, example, speakFirst:true };
 }
+// Bali · Jun follows a print from his mother's photo shop back to its owners.
+const baliCast={M:"Jun · 台灣沖印店店員",W:"Ayu · 水果攤主",M2:"Wayan · 修船師傅"};
+lessons.push(
+  {...localLesson("bali","cafe","DAY 1 · Ubud Market","紅毛丹旁的老照片","你是 Jun。整理媽媽的沖印店時，你找到一封寄不出去的信。信封背面只有「烏布市場，Ayu 家的水果攤」。",[
+    ["Could I try one of these?","我可以試吃一顆這個嗎？","M"],
+    ["Sure. Just twist the skin open. Have you had rambutan before?","可以，輕輕扭開果皮就好。你以前吃過紅毛丹嗎？","W"],
+    ["Once, in Taiwan. By the way, do you recognize anyone in this photo?","在台灣吃過一次。對了，妳認得這張照片裡的人嗎？","M"],
+    ["That’s my dad! And the little girl on his shoulders is me.","那是我爸！坐在他肩膀上的小女孩就是我。","W"]
+  ],"Could I try one? 先問能否試吃。換話題前用 By the way，接著問對方認不認得照片裡的人。","你想買半公斤紅毛丹，順便問攤主明天是否也在。","Could I get half a kilo of rambutan? By the way, will you be here tomorrow?"),cast:baliCast},
+  {...localLesson("paddybridge","travel","DAY 2 · Ubud","小橋兩邊的路","隔天一早，Ayu 帶你走一段稻田邊的小路。你們停在木橋前，農人在另一頭工作。下午約好搭車去沙努爾找她爸爸。",[
+    ["Do we cross the bridge here or stay on this side?","我們在這裡過橋，還是沿著這一側走？","M"],
+    ["Stay on this side. The bridge leads to someone’s field.","走這邊。那座橋通往別人的田。","W"],
+    ["So we follow the water and turn left at the big tree?","所以我們沿著水走，到大樹那裡左轉？","M"],
+    ["Exactly. You’ll see the road just past the tree.","對，過了那棵樹就看得到大馬路了。","W"]
+  ],"用 or 把岔路說清楚。at the tree 是在樹那裡，just past the tree 是剛過那棵樹。","換成過了小店再右轉，用問句複述路線。","So we turn right just past the shop?"),cast:baliCast},
+  {...localLesson("boatphoto","friends","DAY 2 · Sanur Beach","先把相機放下","海邊，Wayan 正在修一艘紅白相間的船。Ayu 先去拿茶。你把相機留在胸前，走近打聲招呼。",[
+    ["Hi, I’m Jun, Ayu’s friend. Would you mind if I took a picture of you working?","您好，我是 Ayu 的朋友 Jun。您介意我拍一張您工作的照片嗎？","M"],
+    ["I’d rather you didn’t. You can take one of the boat, though.","我不太想被拍。不過你可以拍船。","M2"],
+    ["Of course. I’ll keep you out of the shot.","當然，我會避開您。","M"],
+    ["Thanks. See that red stripe? My daughter painted it.","謝謝。看到那道紅條紋了嗎？那是我女兒漆的。","M2"]
+  ],"I’d rather you didn’t 是婉拒。對方只同意拍船，取景時就要避開本人。這也沒有談到公開分享。","對方只讓你拍作品。先道謝，再確認不會拍到人。","Thanks. I’ll just photograph the boat and leave you out of the frame."),cast:baliCast},
+  discussion("oldprint","DAY 3 · Sanur","照片交給誰？","隔天清早，Ayu 把茶放上工坊的桌子。你說媽媽多年前拍完這張照片，答應寄給他們。地址寫得不夠詳細，信又退回了沖印店。你從信封裡拿出兩張相同的相片。",baliCast,[
+    ["I remember that day. I was trying to touch the clouds.","我還記得那天。我想伸手去摸雲。","W"],
+    ["You kept telling me to stand on my toes.","妳一直叫我踮腳。","M2"]
+  ],[
+    reply("oldprint-each","父女各留一張",[
+      ["Would you each like a copy?","你們想一人留一張嗎？","M"],
+      ["I’d love one for the stall.","我想放一張在攤子上。","W"],
+      ["I’ll keep mine here in the workshop.","我的就放在這間工坊。","M2"]
+    ],"each 把『每個人』說清楚。兩人都有回應，再把照片分給他們。","請他們各挑一個放照片的地方。","Where would each of you like to put your photo?"),
+    reply("oldprint-home","請他們決定怎麼保存",[
+      ["Would you like to take both prints home?","你們想把兩張都帶回家嗎？","M"],
+      ["Let’s put one in the family album.","我們放一張進家庭相簿吧。","M2"],
+      ["And we can keep the other in its envelope.","另一張就留在信封裡。","W"]
+    ],"print 指洗出來的實體相片，album 在這裡是相簿。先問他們的偏好。","確認要不要連舊信封一起留下來。","Would you like to keep the old envelope, too?"),
+    reply("oldprint-private","確認能否放在店裡",[
+      ["Could we display one at our shop in Taiwan, or would you prefer to keep both?","可以在台灣的店裡展示一張嗎？還是你們想兩張都留下？","M"],
+      ["I’d prefer to keep this in the family.","我想只留給家人看。","W"],
+      ["Me too. Both prints can stay with us.","我也是。兩張都留在我們這裡吧。","M2"]
+    ],"keep this in the family 是只留給家人。對方婉拒展示，就不再爭取，也不改成上網分享。","接受決定，明說不展示也不上傳。","Of course. We won’t display it or post it online.")
+  ],"交付紙本、在店裡展示、放上網是三件事。讓照片裡的兩個人都能說出自己的偏好。","照片交給父女，請他們決定要放在哪裡。","These are yours. Where would you like to keep them?")
+);
+
 export const recordingScripts = lessons.flatMap(l=>[l,...(l.branches ?? [])]);
 
 // The learner is M. Group discussions can give each line an explicit voice.
