@@ -63,6 +63,7 @@ function lettering(name, frame) {
 const marks = {
   // Vancouver's white sails on the harbour, with the North Shore mountains beyond.
   // Makati · a curved tower over the avenue.
+  cusco: ["ticket",line("M32 102l24-32 11 12 21-39 37 59M39 110h82M53 102h19v-8h15v-8h13M80 59l9 8 7-9M63 117h36",3)+disk(52,52,7)],
   makati: ["ticket",
     line("M32 111h96M39 108V76l18-6v38M62 109V52q14-9 30 0v56M63 61q14-8 28 0M63 71q14-8 28 0M63 81q14-8 28 0M63 91q14-8 28 0M75 49v59M99 108V67h17v41m-9-42V52M43 117h28m16 0h25",3)
     +disk(49,52,6)],
@@ -280,7 +281,7 @@ const globe = ring(80, 88, 31, 4)
 
 export function cityStamp(city) {
   const [frame, engraving] = Object.hasOwn(marks, city.lesson) ? marks[city.lesson] : ["ticket", globe];
-  const name = city.lesson === "makati" ? "MAKATI" : city.lesson === "sf" ? "SAN FRANCISCO" : city.lesson === "hk" ? "HONG KONG" : city.en.toUpperCase();
+  const name = city.lesson === "cusco" ? "CUSCO" : city.lesson === "makati" ? "MAKATI" : city.lesson === "sf" ? "SAN FRANCISCO" : city.lesson === "hk" ? "HONG KONG" : city.en.toUpperCase();
   const foot = frame === "round" || frame === "rosette"
     ? star(80, 135, 0.95) + disk(65, 133, 2.5) + disk(95, 133, 2.5)
     : star(80, 134, 0.85) + line("M42 134h26m24 0h26", 2.5);

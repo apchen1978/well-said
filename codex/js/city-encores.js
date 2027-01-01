@@ -8,6 +8,19 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  cusco:[
+    pair("M/M2","調整步調","Could we walk a little more slowly?","我們能再走慢一點嗎？","Sure. You set the pace.","可以，照妳的步調來。"),
+    pair("M/M2","先看建築","Which building is the cathedral?","哪一棟是主教座堂？","The one with the two square towers over there.","那邊有兩座方塔的那一棟。")],
+  "sanpedroweave-fiber":[pair("W2/M","回覆材質需求","Do you need a particular blend?","妳需要特定的混紡比例嗎？","I’ll check the specifications with my client.","我會和客戶核對規格。")],
+  "sanpedroweave-size":[pair("M2/M","說明詢價階段","Are you ready to place an order?","妳準備好下單了嗎？","Not yet. I’m gathering estimates.","還沒有，我正在蒐集估價。")],
+  "sanpedroweave-rights":[pair("W2/M","說明用途","Would the design appear in advertising?","圖案會出現在廣告裡嗎？","We’d ask separately before using it in any advertising.","用於任何廣告前，我們都會另外徵求同意。")],
+  valleytrain:[
+    pair("M/M2","談起遺憾","Do you ever wish you’d done something sooner?","你有沒有希望自己早點做某件事的時候？","Yes. I wish I’d written down my grandfather’s stories.","有。我希望自己早點把祖父的故事寫下來。"),
+    pair("M/M2","確認下一站","Does the train go all the way to the ruins?","火車會直接到遺址嗎？","No, it stops in the town below.","不會，火車停在山腳的小鎮。")],
+  cloudridge:[
+    pair("M/M2","請教歷史","What were these terraces used for?","這些梯田以前是做什麼用的？","Some were used to grow crops.","有些用來種植作物。"),
+    pair("M/M2","說出感受","Have you ever seen the light change so quickly?","你見過光線變化這麼快嗎？","Every morning is different up here.","這裡的每個清晨都不一樣。")],
+
   makati:[
     pair("M/W","留下窗口","Would you like my direct number?","需要我的直撥電話嗎？","Yes, that would be helpful.","好，那就太好了。"),
     pair("M/W","確認備援","Should I also give you a backup contact?","要不要也給妳一位備援聯絡人？","Please do. We work across several sites.","麻煩你。我們有好幾個工地。")],

@@ -33,9 +33,9 @@ test("Badges have traceable, distinct evidence; world traveller needs two contin
   assert.equal(snapshot(europe).badges.find(b=>b.id==="globe").earned,false);
   const all=cities.flatMap(c=>ids(c.lesson));
   const complete=snapshot(all,{last:"lastframe"});
-  assert.equal(complete.total,132);
-  assert.equal(complete.cityDone,132);
-  assert.equal(complete.earned.length,33);
+  assert.equal(complete.total,136);
+  assert.equal(complete.cityDone,136);
+  assert.equal(complete.earned.length,34);
   assert.equal(complete.regions.size,6);
   assert.equal(complete.badges.length,8);
   for(const b of complete.badges){
@@ -59,13 +59,13 @@ test("Recent pages require real timestamps on finished scenes and leave storage 
   assert.ok(!journeyHtml(snapshot(["coffee"])).includes("2027.01.02"));
 });
 
-test("World atlas covers all 33 destinations once with non-overlapping finger targets",()=>{
+test("World atlas covers all 34 destinations once with non-overlapping finger targets",()=>{
   const {places}=snapshot();
   assert.deepEqual(Object.keys(locations).sort(),cities.map(c=>c.lesson).sort());
   for(const [w,h] of [[267,145],[342,191],[494,291],[720,403]]){
     const pins=atlasPins(places,w,h);
-    assert.equal(new Set(pins.flatMap(p=>p.items)).size,33);
-    assert.equal(pins.flatMap(p=>p.items).length,33);
+    assert.equal(new Set(pins.flatMap(p=>p.items)).size,34);
+    assert.equal(pins.flatMap(p=>p.items).length,34);
     for(const a of pins){
       assert.ok(a.x>=22 && a.x<=w-22 && a.y>=22 && a.y<=h-22);
       for(const b of pins)if(a!==b)assert.ok(Math.abs(a.x-b.x)>=44 || Math.abs(a.y-b.y)>=44);

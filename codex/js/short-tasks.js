@@ -1,5 +1,7 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  cusco:"高原上走得有點喘，問能不能先坐一會兒。",sanpedroweave:"看上一條織帶，向織工問清楚材質、訂製或圖案使用。",
+  valleytrain:"拿出一張老剪報，聊聊這次為什麼終於成行。",cloudridge:"霧慢慢散開，邀朋友看看剛露出的山峰。",
   makati:"你提早到了，客戶卻比你還早。用輕鬆的口吻打個招呼。",
   greenbelt:"買方畫下十八日，先釐清指的是出貨還是送達。",
   makatimeeting:"折扣和付款條件一起來，先問能否分開討論。",
@@ -154,6 +156,7 @@ export const shortTasks = {
 
 // Name the communication skill, without implying the learner passed an assessment.
 export const speakingSkills = {
+  cusco:"委婉提出休息的需要",sanpedroweave:"向創作者釐清訂製條件",valleytrain:"分享差點成行的經歷",cloudridge:"從眼前的細節開啟話題",
   makati:"與已聯繫過的客戶初次見面",greenbelt:"核對到貨日與優先需求",makatimeeting:"區分折扣與帳期核准",poblacion:"回應交期疑慮並約定下一步",
   barcelona:"從挑書自然開啟對話",gothiclane:"用相對位置核對方向",mosaicseat:"換句話確認創作想法",rosebooks:"釐清寄售條件與決定權",
   newtaipei:"用地標和聲音確認位置",linwindow:"描述聲音的遠近與方位",sanchong:"從日常觀察延續話題",jiufentape:"確認錄音意願與使用範圍",

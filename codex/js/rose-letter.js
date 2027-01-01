@@ -112,10 +112,10 @@ export function plate(button){
     <blockquote lang="en">${en}</blockquote><p>${text}</p>${hear("page"+(3+i),"聽這一句")}`;
 }
 
-export function speakEnding(){
+export function speakEnding({heading="留一句話給她",city="BARCELONA",title="巴塞隆納 · 我的最後一句",prompt=dedication,slot="barcelona:letter",art="life-barcelona-480",label="給 Laia 的回答"}={}){
   const dialog=document.createElement("dialog");
   dialog.className="bcn-studio";
-  dialog.setAttribute("aria-label","錄下我的最後一句");
+  dialog.setAttribute("aria-label",heading);
   document.body.append(dialog);
   const tape=new MiniTape(render,30);
   let player,closed=false;
@@ -125,7 +125,7 @@ export function speakEnding(){
     const active=tape.phase==="recording",timer=dialog.querySelector("[data-seconds]");
     if(active&&timer){timer.textContent=tape.elapsed+" 秒";return}
     const saved=tape.takes.has(0);
-    dialog.innerHTML=`<small>MY LAST LINE　/　BARCELONA</small><h2>留一句話給她</h2>
+    dialog.innerHTML=`<small>MY LAST LINE　/　${city}</small><h2>${heading}</h2>${city==="CUSCO"?`<p lang="en">${prompt}</p>`:""}
     <p>自由回答 · 最長 30 秒，不分析語意。只有按下確認收藏，才會保留你的聲音。</p>
     <div role="status">${active?'<b data-seconds>0 秒</b>':tape.phase==="asking"?"等候麥克風權限…":tape.phase==="finishing"?"檢查中…":tape.message}</div>
     ${tape.busy?(active?'<button data-v="finish">停止錄音</button>':"")+'<button data-v="cancel">取消錄音</button>':
@@ -161,7 +161,7 @@ export function speakEnding(){
       player=new Audio(take.url);
       player.play().catch(()=>{if(!closed)dialog.querySelector("[role=status]").textContent="暫時無法播放，請重試。"});
     }
-    if(action==="keep"&&take)chooseVoice([{take,kind:"city",title:"巴塞隆納 · 我的最後一句",prompt:dedication,model:"",version:"",slot:"barcelona:letter",art:"life-barcelona-480",label:"給 Laia 的回答"}]);
+    if(action==="keep"&&take)chooseVoice([{take,kind:"city",title,prompt,model:"",version:"",slot,art,label}]);
   };
   render();dialog.showModal();
 }

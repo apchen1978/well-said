@@ -1,4 +1,5 @@
 import {gallery,plate,roseLetter,setupLetter,speakEnding} from "./rose-letter.js";
+import {question,andesGallery,reveal,liftMist,andesCue,andesEnding} from "./andes.js";
 import {fieldBook,closing,noteAction,taxiCue} from "./makati.js";
 import {rating} from "./adaptive-ui.js";
 import {warmup,postcard,recordStop,observe} from "./pathways.js";
@@ -167,6 +168,7 @@ async function playField(button){
   let ok=false,line=-1;
   try{
     ok=await audio.playFile("audio/conversations-v1/"+name+".mp3",air?1:lessonRate(),time=>{
+      if(playing===run&&name==="cusco-now")andesCue(button,time);
       if(playing===run&&name==="makati-taxi")taxiCue(button,time);
       if(playing!==run||!end)return;
       const i=lastStop.findLastIndex(c=>time>=c[0]);
@@ -175,6 +177,7 @@ async function playField(button){
   }catch{}
   if(playing!==run)return;
   playing=null;button.innerHTML=run.original;
+  if(name==="cusco-now"&&ok)andesCue(button,Infinity);
   if(name==="makati-taxi"&&ok)taxiCue(button,Infinity);
   if(end&&ok)button.previousElementSibling.innerHTML=ntCaption(lastStop.length-1);
   status.textContent=ok?"播放完畢":"無法播放，請連網後再試。";
@@ -370,7 +373,7 @@ function storyNote(city,next,earned,album=false) {
   const card = city.lesson==="prague" ? praguePostcard : city.lesson==="marrakech" ? marrakechPostcard : city.lesson==="venice" ? venicePostcard : null;
   return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
-    ${earned && city.lesson==="makati" ? (album?'<a href="#city-makati">回馬卡蒂聽散會後的對話 →</a>':closing(chosen(cityLessons(city)[3])?.id)) : earned && city.lesson==="barcelona" ? (album?'<a href="#city-barcelona">回巴塞隆納決定最後一句 →</a>':roseLetter()) : earned && city.lesson==="newtaipei" ? (album?'<a href="#city-new-taipei">回新北市聽父子的報站詞 →</a>':homeStop()) : earned && city.lesson==="naha" ? (album?'<a href="#city-naha">回那霸聽打烊後的故事 →</a>':supperCard()) : earned && city.lesson==="beijing" ? (album?'<a href="#city-beijing">回北京聽母女的電話 →</a>':phoneCard()) : earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
+    ${earned && city.lesson==="cusco" ? (album?'<a href="#city-cusco">回庫斯科聽尾聲 →</a>':andesEnding()) : earned && city.lesson==="makati" ? (album?'<a href="#city-makati">回馬卡蒂聽散會後的對話 →</a>':closing(chosen(cityLessons(city)[3])?.id)) : earned && city.lesson==="barcelona" ? (album?'<a href="#city-barcelona">回巴塞隆納決定最後一句 →</a>':roseLetter()) : earned && city.lesson==="newtaipei" ? (album?'<a href="#city-new-taipei">回新北市聽父子的報站詞 →</a>':homeStop()) : earned && city.lesson==="naha" ? (album?'<a href="#city-naha">回那霸聽打烊後的故事 →</a>':supperCard()) : earned && city.lesson==="beijing" ? (album?'<a href="#city-beijing">回北京聽母女的電話 →</a>':phoneCard()) : earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
       <figcaption lang="en">${story.lastLine}</figcaption></figure>`:""}
     ${encore?`<div class="curtain-call">
       <strong>散場後，再接一句</strong><p>${encore.prompt}</p>
@@ -398,7 +401,7 @@ function cityPage(city) {
   const phrase=city.lesson==="prague" ? group[2].lines[0] : group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
     ${story?.subtitle?`<figure class="film-opening" data-tour="${city.lesson}"><img src="${story.panorama}" alt="${story.alt}">
-      <figcaption lang="en">${city.lesson==="makati"?'<small>MAKATI　·　METRO MANILA　/　33</small>':city.lesson==="barcelona"?'<small>BARCELONA　·　CITY 32　/　V300</small>':city.lesson==="newtaipei"?'<small>NEW TAIPEI CITY　·　CITY 31</small>':city.lesson==="naha"?'<small>NAHA　·　CITY 30</small>':city.lesson==="beijing"?'<small>BEIJING　·　CITY 29</small>':city.lesson==="vancouver"?'<small>VANCOUVER　·　CITY 28</small>':city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
+      <figcaption lang="en">${city.lesson==="cusco"?'<small>CUSCO　·　PERU　/　34</small>':city.lesson==="makati"?'<small>MAKATI　·　METRO MANILA　/　33</small>':city.lesson==="barcelona"?'<small>BARCELONA　·　CITY 32　/　V300</small>':city.lesson==="newtaipei"?'<small>NEW TAIPEI CITY　·　CITY 31</small>':city.lesson==="naha"?'<small>NAHA　·　CITY 30</small>':city.lesson==="beijing"?'<small>BEIJING　·　CITY 29</small>':city.lesson==="vancouver"?'<small>VANCOUVER　·　CITY 28</small>':city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
       :story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
     ${city.lesson==="makati"?fieldBook():""}
     ${city.lesson==="barcelona"?gallery():""}
@@ -410,6 +413,7 @@ function cityPage(city) {
       ${stamp(city)}
     </div>
     ${record.next ? cityStart(group,record.next,state) : ""}
+    ${city.lesson==="cusco"?andesGallery():""}
     ${city.lesson==="naha"&&!record.earned?'<p class="naha-note">八個座位，為什麼要九只碗？在壺屋挑一抹釉色，到波之上聽海。完成四幕，聽打烊後的故事。</p>':""}
     ${city.lesson==="beijing" && !record.earned?'<p class="bj-leaf">四幕有聲故事　·　從自行車鈴聽到修復桌上的刷聲。完成四幕，聽一通打回台灣的電話。</p>':""}
     ${city.lesson==="prague" && !record.earned?'<p class="venice-invite">第三幕拖動街景，找出二十八年來的變化。第四幕選一張照片，完成四課就能聽三種尾聲，錄一段話給當年的自己。</p>':""}
@@ -848,7 +852,7 @@ function showStep() {
   const state=progress();
   const saved=remember({...state,current:item.id,step});
   root.innerHTML=`${cityBack(city)}
-    ${city && step===0 ? `<figure data-place="${item.id}" class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.landmark || city.en}</figcaption></figure>` : ""}
+    ${city && step===0 ? item.id==="cloudridge"?reveal():`<figure data-place="${item.id}" class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.landmark || city.en}</figcaption></figure>` : ""}
     <div class="lesson-head"><div><b>${city ? city.name+" · 第 "+(cityLessons(city).indexOf(item)+1)+" 站 ／ 共 "+cityLessons(city).length+" 站" : chapter.title+"　/　"+number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${(city && step===0) || item.branches ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
@@ -987,6 +991,7 @@ document.addEventListener("visibilitychange",()=>{
 });
 root.addEventListener("input",e=>{
   const el=e.target;
+  if(el.matches(".andes-view input"))return liftMist(el);
   if(!el.matches(".pr-slide input"))return;
   el.parentElement.style.setProperty("--split",el.value+"%");
   el.setAttribute("aria-valuetext","1998 年佔 "+el.value+"%");
@@ -1004,6 +1009,8 @@ root.addEventListener("click",e=>{
   if(!button)return;
   if(button.dataset.line!==undefined||button.dataset.rose)stop();
   if(button.dataset.plate!==undefined){stop();return plate(button)}
+  if(button.hasAttribute("data-mist"))return liftMist(button);
+  if(button.hasAttribute("data-future")){stop();return speakEnding({heading:"錄給未來的自己",city:"CUSCO",title:"庫斯科 · 給未來的自己",prompt:question,slot:"cusco:future",art:"life-cusco-480",label:"給未來的回答"})}
   if(button.dataset.rose==="voice"){stop();return speakEnding()}
   if(button.hasAttribute("data-table-again")){
     if(location.hash==="#poblacion")route();else location.hash="poblacion";

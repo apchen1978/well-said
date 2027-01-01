@@ -2365,5 +2365,77 @@
     ],
     "transcript": "7177a81c0098d1ca59f8e6104956bac389a501a9e234d61e33483e721858353d",
     "audio": "6bde68ef86f729c44c8cf31c70f918fef95dfb13a4d251a629a52441d2f4c436"
+  },
+  "cusco": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "fc31463014b81889f857140b120ae90ef15f6ab750b776d6feefc19bf11b4fde",
+    "audio": "5df7fa565ec7ae9996e72c8b04200a750ecb1847082d9508ea45395bf1618455"
+  },
+  "sanpedroweave": {
+    "voices": [
+      "en-US-JennyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "e4b8cf5fa0e69bdf84dbeecbae635f605d1d7fcf280f4e264999e27b32d02071",
+    "audio": "dbf55425d2e4e29e5d4517bda3402017bab69aad555956578de826f244bff620"
+  },
+  "sanpedroweave-fiber": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "95d125ea26e48b484432c5fecc93d3d50dc92f7fab5052576a5590ba6e66d97a",
+    "audio": "786f69dfb924936374e38cadbec02a0b2ccfbe412cd11ed7d229ec25a0b902f7"
+  },
+  "sanpedroweave-size": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "0863838feb62476bdeeff27accfc8675e85a513a84ccd30b993053a031d6c278",
+    "audio": "dd9bde814df0fb70ca7bc99277feef55ae173ee36dbd74eceb58037be4e458ea"
+  },
+  "sanpedroweave-rights": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "1ffaef29149a3a3f7d4e91e358d33ab2230db1ec66f5da452fbd9156c690d46f",
+    "audio": "5478caafdc95fa1dda40c3917b92116a6223d89b883f0a49099bd87dad9f578c"
+  },
+  "valleytrain": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "ecf9ab624e973ca59b1908885ef8b940329fac67d6c526c5f59066670e612646",
+    "audio": "3457c6e26f99c7818f73836338dc816cf6e00a27e6cdc5b828ae4689e62da56c"
+  },
+  "cloudridge": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "87dabb405e7e83fded7a5445c6c09eb14dfcb01a951a4fc69bccdd91cadb510f",
+    "audio": "c1b7f2742614c8f1d8d4185ccc693b87af2f2c6925af3966e582ad0b13ce99e1"
   }
 }
