@@ -51,6 +51,7 @@ export default async function practiceFlow(page,base,width,snapshot=async()=>{})
   for(const [i,target] of [1,4,"order",2,3,"meeting"].entries()){
     await cards.nth(i).click();
     if(typeof target==="number"){
+      await at('#practice-menu > summary').click();
       await at('#scenes button[aria-pressed=true]').first().waitFor();
       await page.waitForFunction(n=>document.querySelectorAll("#scenes button")[n-1]?.getAttribute("aria-pressed")==="true",target);
       check(await at("#reply").count()===1,"missing practice field");

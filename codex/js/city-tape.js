@@ -1,3 +1,4 @@
+import {keepLine} from "./english-voice.js";
 import {preferences,practiceRate,translation} from "./learning-prefs.js";
 import {chooseVoice,keepButton} from "./diary-keep.js";
 import {shortTasks,speakingSkills} from "./short-tasks.js";
@@ -193,7 +194,7 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
       const guest=lines[0];
       const today=voiceDay();
       const recall=today.again[lesson.id]<=today.day || preferences().translation==="english";
-      const reply=`<p lang="en">${line.en}</p>${translation(line.zh)}${lesson.id==="taipei"?button("length",extended?"先練短句":"＋ 加長一句","ct-link"):""}`;
+      const reply=`<p lang="en">${line.en}</p>${translation(line.zh)}<div class="ev-pair">${button("shelf","＋ 收藏這句","ct-link")}${lesson.id==="taipei"?button("length",extended?"先練短句":"＋ 加長一句","ct-link"):""}</div><span class="ev-saved" role="status"></span>`;
       q(".ct-main").innerHTML=`<div class="ct-cue"><div class="ct-pair-head"><b>${cast(guest.role)}</b>${button("hear","▶ "+words.hear,"ct-link",0)}</div>
         <p lang="en">${guest.en}</p>${translation(guest.zh)}</div>
         <div class="ct-prompt"><div class="ct-pair-head"><b>換你說 · 參考回答</b>${button("hear","▶ 聽示範","ct-link",1)}</div>
@@ -532,6 +533,9 @@ export function openCityTape(lesson, {branch, selected, slow, artwork, quick=fal
     const key=b.dataset.ct;
     const index=Number(b.dataset.index);
     switch (key) {
+      case "shelf":
+        q(".ev-saved").textContent=keepLine(lines[1].en,city.name+" · "+lesson.title);
+        return;
       case "compare": cursor=1; return listen(1,"compare");
       case "length":
         stop();

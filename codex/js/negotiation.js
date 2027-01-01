@@ -1,3 +1,5 @@
+import {expressions,levels,watchFor} from "./say-better.js";
+import {keepLine,shelfDoor,shelfLabel} from "./english-voice.js";
 import {BUYER_CALLS} from "./buyer-call.js";
 import { buyerRole, stopVoice, voiceControls } from "./studio-voice.js";
 import { tapeEntry, openNegotiationTape, sceneBuyer } from "./negotiation-tape.js";
@@ -50,6 +52,13 @@ function studioLinks(){
   callLink.querySelector("small").textContent="選策略 · 不錄音";
   document.querySelector(".mia-link").href="mia.html?lang=zh&ep="+episode+"&person="+index+suffix;
 }
+const menu=$("practice-menu");
+const choices=$("practice-choice");
+choices.append($("scenes"),$("buyers"),document.querySelector(".studio-help"));
+$("voice-slot").append(shelfDoor());
+window.addEventListener("english-voice",()=>{
+  for(const el of document.querySelectorAll(".ev-door span"))el.textContent=shelfLabel()+"　→";
+});
 const room=()=>sessions[scene][index],turn=()=>room().turns.length;
 const agent=()=>sc().buyers[index];
 const addButton=(parent,text,fn,cls="")=>{const b=node("button",cls,text);b.onclick=fn;parent.append(b);return b};
@@ -82,17 +91,24 @@ window.addEventListener("pagehide",stopVoice);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopVoice()});
 $("to-text").onclick=()=>{
   const target=turn()===5?$("recap").querySelector("select"):$("reply");
+  menu.open=false;
   target.focus({preventScroll:true});
   target.scrollIntoView({block:"center"});
 };
 function drawScene(){
   studioLinks();
-  say("text-name",turn()===5?"看回顧":"寫回覆");
+  say("text-name",turn()===5?"看回顧":"打字練習");
   $("to-text").setAttribute("aria-label",$("text-name").textContent+" · 文字談判 · "+agent()[0]+" · 五輪");
   $("nt-open").innerHTML=tapeEntry(sceneBuyer(scene+1));
-  $("nt-open").setAttribute("aria-label","Mini Tape · "+$("nt-open").querySelector("small").textContent);
+  $("nt-open").querySelector("b").textContent="開口練習";
+  $("nt-open").setAttribute("aria-label","開口練習 · Mini Tape · "+$("nt-open").querySelector("small").textContent);
   showFunding();
   const t=sc().intro;
+  say("quick-limit",(mode?options[mode]:"預寫練習")+" · "+t.limit);
+  say("mobile-task",agent()[3]+" "+t.brief);
+  say("example",turn()?"試填一句":"試填待改句");
+  $("example").title=turn()?"先看一種回覆":"這句故意留了錯誤，請先修改";
+  say("say-better","Say It Better · "+expressions(scene,Math.min(turn(),4),index).title+" →");
   say("kicker",t.kicker);$("sceneTitle").innerHTML=t.title;say("lead",t.lead);say("briefText",t.brief);say("briefLimit",t.limit);
   [...document.querySelectorAll("#scenes button")].forEach((b,n)=>b.setAttribute("aria-pressed",String(n===scene)));
 }
@@ -101,6 +117,7 @@ document.querySelectorAll("#scenes button").forEach((b,n)=>b.onclick=()=>{
   picks[scene]=index;scene=n;index=picks[n];shown=null;
   history.replaceState(null,"","?ep="+(n+1)+suffix);
   draw();
+  $("scenes").children[n].focus({preventScroll:true});
 });
 let shown=null;
 function showCoach(){
@@ -198,7 +215,24 @@ function showRecap(){
   });
   box.append(feedback);
   const more=node("details","","");
-  more.append(node("summary","","帶走三句英文"));
+  more.append(node("summary","","再看本場完整示範句"));
+  const takeaway=node("div","ev-three","");
+  takeaway.append(node("h3","","My English Voice · 這次帶走三句"));
+  const status=node("p","fine","");status.setAttribute("role","status");
+  for(const i of [0,2,4]){
+    const {title,lines}=expressions(scene,i,index);
+    const card=node("div","","");
+    card.append(node("small","",title),node("p","",lines[1]));
+    const save=addButton(card,"收藏",()=>{
+      const result=keepLine(lines[1],title,scene+1);
+      if(result.startsWith("已"))save.textContent="已收藏 ✓";
+      status.textContent=result;
+    });
+    addButton(card,"再練這句",()=>sayBetter(i,true));
+    takeaway.append(card);
+  }
+  takeaway.append(status,shelfDoor());
+  box.append(takeaway);
   for(const i of [0,2,4])more.append(node("p","",sc().samples[i]));
   box.append(more,node("p","fine","仍需確認 · "+sc().intro.limit));
 }
@@ -215,7 +249,7 @@ function showReaction(k){
 }
 function starter(){
   const d=node("div","starter","");
-  d.append(node("b","","輪到你了　·　"+sc().phases[0]),node("p","","不知道怎麼開口？按 Time Out 看提示，或按「試填一句」看示範。"));
+  d.append(node("b","","輪到你了　·　"+sc().phases[0]),node("p","","不知道怎麼開口？按 Time Out 看提示，或試試 Say It Better。"));
   return d;
 }
 function draw(){
@@ -319,7 +353,7 @@ $("save").onclick=()=>{
   a.download="Well-Said-Review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 function abort(){call?.abort();call=null;if($("key"))$("key").value=""}
-function close(){abort();$("modal").close();$("content").replaceChildren()}
+function close(){stopVoice();abort();$("modal").close();$("content").replaceChildren()}
 function dialog(name){
   stopVoice();
   abort();say("dialogTitle",name);say("msg","");
@@ -332,11 +366,11 @@ $("settings").onclick=()=>aiGuide($("settings"),{
   dark:true,
   title:"讓海外買家接著你的英文追問，再看兩位教練的建議。",
   manual:{
-    steps:["輸入英文或按「試填一句」，再按「預覽指令」。","複製指令，貼到 AI 聊天室送出。","把五行回覆貼回來，核對後按「確認加入本回合」。"],
+    steps:["寫一句英文，或從 Say It Better 選一句放入草稿，再按「預覽指令」。","複製指令，貼到 AI 聊天室送出。","把五行回覆貼回來，核對後按「確認加入本回合」。"],
     cta:"切換到複製貼回"
   },
   gemini:{
-    steps:["輸入英文或按「試填一句」，再按「預覽指令」。","檢查本場對話，輸入金鑰後按「確認送至 Gemini」。","先看買家追問和教練建議，再決定是否加入本回合。"],
+    steps:["寫一句英文，或從 Say It Better 選一句放入草稿，再按「預覽指令」。","檢查本場對話，輸入金鑰後按「確認送至 Gemini」。","先看買家追問和教練建議，再決定是否加入本回合。"],
     cta:"切換到 Gemini"
   },
   note:"僅送出預覽文字，不含其他課程或錄音。請移除個資與機密，每次送出後清空金鑰。",
@@ -357,15 +391,75 @@ function insert(text){
   room().draft=text;$("reply").value=text;close();$("reply").focus();
   say("notice","已放入草稿，尚未回覆。");
 }
+function sayBetter(k,replay=false){
+  const box=dialog("Say It Better");
+  const set=expressions(scene,k,index);
+  const draft=room().draft;
+  box.append(node("small","ev-tag","ROUND 0"+(k+1)+"　 /　"+set.title));
+  const contrast=node("div","ev-contrast","");
+  contrast.append(node("b","",k?"先想一句，再對照":"常見失誤 · 待改句，請勿照抄"));
+  if(!k)contrast.append(node("p","",sc().firstDraft));
+  contrast.append(node("p","",k?set.why:watchFor[scene]));
+  box.append(contrast);
+  const current=replay?room().turns[k].input:draft;
+  if(current){
+    const original=node("details","ev-original","");
+    original.append(node("summary","",replay?"對照我的原句":"看我的草稿"),node("p","",current));
+    box.append(original);
+  }
+  const tabs=node("div","ev-tabs",""),card=node("div","ev-model","");
+  box.append(tabs,card);
+  function pick(i){
+    stopVoice();say("msg","");
+    for(const [n,b] of [...tabs.children].entries())b.setAttribute("aria-pressed",String(n===i));
+    const text=set.lines[i],line=node("blockquote","",text);
+    line.lang="en";
+    const audio=node("div","line-controls","");
+    voiceControls(audio,text,"coach");
+    const use=["先開口，不必一次說完。","適合日常往返，留空間讓買家接話。","把條件、範圍或核准權交代得更明確。"][i];
+    card.replaceChildren(line,audio,node("p","fine",k?use:set.why));
+    const actions=node("div","ev-acts","");
+    const keep=addButton(actions,"收藏這句",()=>{
+      const result=keepLine(text,set.title,scene+1);
+      if(result.startsWith("已"))keep.textContent="已收藏 ✓";
+      say("msg",result);
+      if(!result.startsWith("已"))$("msg").scrollIntoView({block:"nearest"});
+    });
+    if(!replay)addButton(actions,draft?"替換草稿":"放入草稿",()=>{
+      if(draft&&draft!==text&&!confirm("用這句取代目前草稿？"))return;
+      insert(text);
+    },"accent");
+    card.append(actions);
+  }
+  levels.forEach((title,i)=>addButton(tabs,title,()=>pick(i)));
+  pick(1);
+  box.append(node("p","fine","練習句不代表核准。"+sc().intro.limit+"。"));
+}
+$("say-better").onclick=()=>sayBetter(turn());
 $("pause").onclick=()=>{
   const box=dialog("Time Out");
+  const original=room().draft;
   box.innerHTML=`<p class="fine">第 ${turn()+1} 回合暫停中 · 試幾種說法，買家不會看到。</p>
     <div class="tabs" id="tips"></div><div id="help"></div>`;
   const choices=["給我方向","中文轉英文","委婉一點","堅定一點"];
-  const original=room().draft;
+  const support=node("div","ev-support","");
+  addButton(support,"聽不懂買家",()=>{
+    const last=room().turns.at(-1);
+    const pair=last?last.next:agent().slice(4,6);
+    const info=$("ev-context");info.replaceChildren(node("p","",pair[0]),node("p","",pair[1]));
+    const audio=node("div","line-controls","");voiceControls(audio,pair[0],buyerRole(scene,index),!!last?.mode);info.append(audio);
+  });
+  addButton(support,"我能答應嗎？",()=>{
+    stopVoice();
+    $("ev-context").textContent=sc().intro.limit+"。"+sc().hints[turn()]+" 先說明還要確認什麼，不替公司批准。";
+  });
+  addButton(support,"換個說法",()=>sayBetter(turn()));
+  const context=node("div","fine","");context.id="ev-context";
+  box.append(support,context);
   let intent="";
   function pick(j){
     [...$("tips").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===j)));
+    stopVoice();$("ev-context").replaceChildren();
     const help=$("help");help.replaceChildren();
     if(j===1){
       help.append(node("p","fine",mode?"輸入你想表達的意思，再預覽翻譯指令。":"本機依關鍵字提供對應句型，非逐字翻譯。請輸入本場想練的重點。"));
@@ -388,6 +482,7 @@ $("pause").onclick=()=>{
     }
     function offer(value){
       $("suggestion")?.remove();
+      stopVoice();
       const panel=node("div","","");panel.id="suggestion";panel.append(node("blockquote","",value));
       addButton(panel,original?"替換草稿":"放入草稿",()=>insert(value),"accent");help.append(panel);
     }

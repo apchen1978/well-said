@@ -31,6 +31,7 @@ export default async function negotiationTape(page,baseURL,id,width,mode,shot=as
   });
   await page.goto(baseURL+"/codex/negotiation.html");
   const scene=await page.evaluate(async id=>(await import("./js/buyer-call.js")).BUYER_CALLS[id].scene,id);
+  await page.click("#practice-menu > summary");
   await page.locator("#scenes button").nth(scene-1).click();
   await page.fill("#reply","Can we check the details?");
   await page.click("#nt-open");

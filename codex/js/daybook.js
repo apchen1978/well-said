@@ -2,6 +2,7 @@ import {momentDoor,momentLetters,mountMoment} from "./moment.js";
 import {mountPathways,routeLink,myStrengths} from "./pathways.js";
 import {goalHtml} from "./course-goal.js";
 import {library} from "./diary-store.js";
+import {shelfDoor,shelfLabel} from "./english-voice.js";
 import {travelMonths} from "./journey-months.js";
 import {reunionPlan,monthOf} from "./reunion.js";
 import {mountPostcards} from "./journey-postcards.js";
@@ -121,6 +122,24 @@ export function mountDaybook(app, badge) {
   let active="today";
   const routeEntry=document.createElement("div");
   routeEntry.className="pw-entry";
+  const practice=document.createElement("div");
+  practice.className="ev-practice";
+  practice.innerHTML=`<div class="ev-paths"><a href="#work"><small>WORK</small>工作上怎麼說<span> →</span></a><a href="negotiation.html"><small>NEGOTIATION</small>挑戰海外買家<span> →</span></a></div>`;
+  practice.querySelector('a').onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    nav.querySelector('[data-space="work"]').click();
+  };
+  practice.append(shelfDoor());
+  function updateShelf(){
+    for(const el of app.querySelectorAll(".ev-door span"))el.textContent=shelfLabel()+"　→";
+  }
+  const mantra=document.createElement("p");
+  mantra.className="ev-mantra";
+  mantra.innerHTML="<span lang='en'>Start with one sentence. Find your voice. Speak with confidence.</span>從一句話開始，找到自己的表達方式，慢慢說出自信。";
+  practice.append(mantra);
+  app.querySelector("#cover-lesson").after(practice);
+  app.querySelector('.cover-page').addEventListener("practice-changed",updateShelf);
   function syncRoute(){
     routeEntry.innerHTML=routeLink()+momentDoor();
     const picked=!!routeEntry.querySelector(".pw-shortcut");
@@ -221,6 +240,7 @@ export function mountDaybook(app, badge) {
   }
   nav.refreshSummary=()=>{
     refreshSummary();
+    updateShelf();
     if(dayKey()!==lastDay && active==="me")select("me");
     else if(active==="today"){
       if(dayKey()!==lastDay)syncRoute();
@@ -236,6 +256,7 @@ export function mountDaybook(app, badge) {
     const state=progress();
     const done=state.done.length+Object.values(loadProgress()).filter(r=>r?.done).length;
     active=id;
+    updateShelf();
     setExpanded(expanded || location.hash==="#business");
     for(const el of app.children){
       el.classList.toggle("day-off",id!=="today" && el!==nav && el!==page && !el.matches(included[id]));
@@ -276,6 +297,7 @@ export function mountDaybook(app, badge) {
       const model=journeyModel(state,loadDaily(),voiceDay(),lastRead(),new Date(),loadSrs());
       page.innerHTML=me(model);
       page.querySelector(".j-mast").after(document.createRange().createContextualFragment('<a class="folio-door" href="#collection"><small>MY ENGLISH PORTFOLIO</small><b>我的英文作品集　→</b><span>聽前後的自己，收進私人紀念冊</span></a>'+settings+momentLetters()+myStrengths()));
+      page.querySelector(".j-mast").after(shelfDoor());
       releaseJourney=bindJourney(page,model);
       refreshLetters(model);
       if(journal){journal.open=false;page.querySelector(".day-goals").append(journal)}
