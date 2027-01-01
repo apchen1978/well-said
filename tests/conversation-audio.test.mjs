@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+60);
+  assert.equal(recordingScripts.length, lessons.length+63);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,9 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      beijing:["M","M2","M","M2","M"],paperlight:["M","M2","M","M2","M"],paperbird:["M","M2","M","M2","M"],
+      inkedition:["W2","M2","M"],"inkedition-permission":["M","W2","M2","M"],
+      "inkedition-proof":["M","M2","W2","M"],"inkedition-date":["M","W2","M2","M"],
       gastowntrial:["M2","W","M"], "gastowntrial-pack":["M","M2","W","M"],
       "gastowntrial-quote":["M","M2","W","M"], "gastowntrial-restock":["M","M2","W","M"],
       lastframe:["M2","W","M"], "lastframe-river":["M","M2","W","M"],
@@ -72,7 +75,7 @@ test("every conversation take matches its text, speaker order and accent", () =>
       mockroom:["M2","W","M","M2","W","M","M2","M","M2","M"],
     }[item.id] ?? [first,other,first,other,"M"];
     const guests = {W2:"en-US-JennyNeural", M2:"en-US-ChristopherNeural"};
-    if(["istanbul","lokum","mosaic","lanterns","venice","cicchetti","squero","soundrights","marrakech","madder","woollight","rugorder"].includes(item.id.split("-")[0]))guests.M="en-US-AriaNeural";
+    if(["beijing","paperlight","paperbird","inkedition","istanbul","lokum","mosaic","lanterns","venice","cicchetti","squero","soundrights","marrakech","madder","woollight","rugorder"].includes(item.id.split("-")[0]))guests.M="en-US-AriaNeural";
     assert.deepEqual(voices, roles.map(role=>guests[role] ??
       dialog.voices.find(v=>v.role===role).voice
     ));

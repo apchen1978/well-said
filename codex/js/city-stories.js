@@ -1,6 +1,20 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  beijing: {
+    title:"給你留了一點地方",subtitle:"A Little Room for You",
+    panorama:"images/beijing-wall.webp",alt:"深秋晨光裡，長城沿著金紅色的山脊向遠方延伸。",
+    scenes:[
+      "三十年前，母親來北京學畫，把五歲的林禾留在台灣跟外婆住。林禾記得她寄回來的山，卻一直不知道，自己寄出去的那些鳥飛到了哪裡。",
+      "沈師傅以前騎車送紙。每到院門口，他只按兩下鈴，樓上的窗戶就會打開。今天他帶林禾來到琉璃廠，拿出母親常用的紙。",
+      "當年林禾一個字也寫不好，信封裡總塞著一張畫。每隻鳥都只有三筆。沈師傅把燈移近，請她看山腳下的那道折痕。",
+      "策展人周寧問起畫角的小鳥，林禾笑了。要不要讓大家看到這張畫，她得先打電話問問另一個畫畫的人。"
+    ],
+    ending:"入夜，沈師傅在紅門裡朝她揮手。電話接通，林禾聽見母親把電視的聲音調小了。她原本想談展覽，開口卻問起了那兩張紙。",
+    soundscape:{labels:["胡同裡的車鈴","紙店裡的窸窣聲","刷過紙面的聲音","暮色裡的院門"],image:"images/beijing-twilight.webp",alt:"林禾在半開的紅門外打電話，沈師傅在院子裡向她道別。"},
+    lastLine:"I left a little room for you.",translation:"我給你留了一點地方。",
+    curtainCall:{prompt:"換你回電話。你想請媽媽留一張空白的紙，下次一起畫。",answer:"Could you save a sheet for me? I’d like us to draw something together.",reply:"I’ve got one right here.",translation:"我手邊就有一張。"}
+  },
   vancouver: {
     title:"雨後的第一道光", subtitle:"The Light After the Rain",
     panorama:"images/vancouver-harbour.webp", alt:"秋雨後的溫哥華港灣，城市白帆和遠山映在水上，兩個人沿著濕潤的海堤慢慢走。",

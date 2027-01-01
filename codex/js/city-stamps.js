@@ -62,6 +62,10 @@ function lettering(name, frame) {
 
 const marks = {
   // Vancouver's white sails on the harbour, with the North Shore mountains beyond.
+  // A watchtower between autumn ridges.
+  beijing: ["ticket",
+    line("M25 98L47 76l13 9m40 0 12-12 23 22M30 104l18-12 13 4m38-1 15-6 17 13M28 113h104M54 115l10-39h32l10 39M61 76V58h8v6h7v-6h8v6h7v-6h8v18ZM61 82h38M71 113V99a9 9 0 0118 0v14",3)
+    +disk(48,61,6)+gull(113,56,.8)],
   vancouver: ["ticket",
     line("M26 91l24-29 10 10 17-18 20 25 10-11 26 24M28 109h104M31 103h98",3)
     + ink("M35 101V91h90v10ZM41 90V70l15 20ZM59 90V65l15 25ZM77 90V65l15 25ZM95 90V70l15 20Z")
