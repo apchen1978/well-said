@@ -2509,5 +2509,77 @@
     ],
     "transcript": "64f626b6590515baeb33ce13d0f63d8ee6425e5021985200fc12f94ef22c0d42",
     "audio": "a0acc62f7c53db6786ce51e0769ae3b96284dcb7e1064340c5ab255749e8f582"
+  },
+  "kyoto": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "380f65ee1981bba75c66572e803abcd499d84d80e9d72af835acce675ee5a9fb",
+    "audio": "09e887628ab7590dcbc775571be4b488754703aab7ee72be2bc36d69944a34f1"
+  },
+  "nishikiegg": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "ae528670d0084e736a0ac98ecffd0358f96da2e5faa22c0de9a42489d0109645",
+    "audio": "675de071725cde4fae3d7b8179f5be718445bd1688fcc886d22c0aa70a4000d5"
+  },
+  "plumrib": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "56aafda212cf390e0447c30fff1e351955502334cf9324e7fa8d49c9f5ffca03",
+    "audio": "a8a32a2d7aae6a40d67614c9030c3c3594d464ce72d85904e01b2f1ed56dcc34"
+  },
+  "kamoreturn": {
+    "voices": [
+      "en-US-JennyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "fd6b72805eeb22b14876ac67eaa0a347d4568053fc24e2aec888f65532429f7e",
+    "audio": "1145780868d5a8d3b86cd1a3f08beddfd8559fcc00518ee5fba712d412b301f7"
+  },
+  "kamoreturn-shop": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "a82bacb794fe93d24c4b162954b6d8df58a59518a1459569c8daf11cb2250ff9",
+    "audio": "c4abe6968a625e9228baf10a75735788c2020608ed48419a9aa72a545fcfd5ca"
+  },
+  "kamoreturn-bridge": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "7ef8f71292bfebc55abae481b0671beb94999cf79d52d5d971a84c6401063d81",
+    "audio": "01b19814283cfc2f39ed248635ff51fbd28a414061139df9d85b0496ad6b71ac"
+  },
+  "kamoreturn-later": {
+    "voices": [
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-JennyNeural",
+      "en-US-AriaNeural"
+    ],
+    "transcript": "a0ce3977d62c7c2903d328c8eccd86fdafe3256e404abfaa3d45d04eb417023c",
+    "audio": "f999fa4980b4f84a84b8d78ddbb16316606fc2cd650814bd5f25608615f51932"
   }
 }

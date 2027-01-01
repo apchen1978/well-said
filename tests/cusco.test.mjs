@@ -18,9 +18,9 @@ test("Cusco follows Makati. Three approaches at the market still earn one stop",
   state.done.push(...group.slice(0,3).map(l=>l.id),...group[1].branches.map(b=>b.id));
   assert.equal(cityRecord(city,state).count,3);
   assert.equal(cityRecord(city,state).earned,false);
-  assert.match(passport(state),/33 \/ 35 枚/);
+  assert.match(passport(state),/33 \/ 36 枚/);
   state.done.push(group[3].id);
-  assert.match(passport(state),/34 \/ 35 枚/);
+  assert.match(passport(state),/34 \/ 36 枚/);
   assert.match(stamp(city),/CUSCO/);
   assert.equal(captions.cusco[0],stories.cusco.lastLine);
   assert.equal(exchange.at(-1)[2],stories.cusco.lastLine);

@@ -186,6 +186,7 @@ export const cities = [
   {lesson:"makati",slug:"makati",locale:"en-US",name:"馬卡蒂",en:"Makati · Metro Manila",art:"life-makati",topics:["greenbelt","makatimeeting","poblacion"],preview:"從 Ayala Avenue 的清晨，到 Poblacion 的雨後街燈。採購總監在意的，究竟是價格，還是另一件事？",alt:"大馬尼拉的馬卡蒂市，Daniel 與 Isabel 在林蔭與玻璃高樓間並肩走向會議室。",intro:"明明約好八點半，兩個人卻都提早到了。她先問起的，是一通還沒發生的電話。"},
   {lesson:"cusco",slug:"cusco",locale:"en-US",name:"庫斯科與馬丘比丘",en:"Cusco & Machu Picchu",art:"life-cusco",topics:["sanpedroweave","valleytrain","cloudridge"],preview:"從庫斯科的晨鐘到聖谷火車，陪 Grace 走完一趟等了三十年的旅行。",alt:"庫斯科武器廣場的晨光中，Grace 帶著一張摺好的剪頁，和導覽員 Mateo 初次碰面。",intro:"二十二歲那年剪下的一頁風景，五十二歲這年，終於來到眼前。"},
   {lesson:"bali",slug:"bali",locale:"en-US",name:"峇里島",en:"Bali",art:"life-bali",topics:["paddybridge","boatphoto","oldprint"],preview:"烏布的水果攤、稻田邊的小橋、沙努爾的一艘船。幫 Jun 把一封退件送到。",alt:"Jun 拿著老照片，水果攤後的 Ayu 認出了照片裡的人。",intro:"這封信沒有門牌，只有一個女孩的名字。"},
+  {lesson:"kyoto",slug:"kyoto",locale:"en-US",name:"京都",en:"Kyoto",art:"life-kyoto",topics:["nishikiegg","plumrib","kamoreturn"],preview:"祇園薄雪、錦市場的玉子燒、一把送錯地方的白梅和傘。沿著鴨川，聽森師傅說最後一次修傘的故事。",alt:"祇園的雪晨，Mei 帶著包裹向旅宿主人問路。",intro:"師傅快退休了。最後一把送來修的傘，他一眼就認得。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1577,6 +1578,49 @@ lessons.push(
       ["Me too. Both prints can stay with us.","我也是。兩張都留在我們這裡吧。","M2"]
     ],"keep this in the family 是只留給家人。對方婉拒展示，就不再爭取，也不改成上網分享。","接受決定，明說不展示也不上傳。","Of course. We won’t display it or post it online.")
   ],"交付紙本、在店裡展示、放上網是三件事。讓照片裡的兩個人都能說出自己的偏好。","照片交給父女，請他們決定要放在哪裡。","These are yours. Where would you like to keep them?")
+);
+
+// Kyoto · one parcel, four stops. The owner chooses how to collect the repaired umbrella.
+const kyotoCast={M:"Mei · 台灣插畫家",M2:"森師傅 · 和傘職人",W2:"Hana · 師傅的女兒"};
+lessons.push(
+  {...localLesson("kyoto","travel","朝 · Gion","巷子裡的兩家店","你是四十歲的台灣插畫家 Mei。今天要畫一間快歇業的修傘工坊。旅宿收到一件錯送的長包裹，店主和森師傅通過電話，請你順路帶去。",[
+    ["Excuse me, is the umbrella workshop on this street?","不好意思，修傘工坊在這條街上嗎？","M"],
+    ["Not quite. Cross the little bridge and take the second left.","還要再走一點。過小橋後，在第二個路口左轉。","W2"],
+    ["The second left, not the first one by the tea shop?","第二個路口，不是茶店旁的第一個，對嗎？","M"],
+    ["That’s right. Look for a blue curtain with a white plum blossom.","沒錯，找一幅有白梅花的藍色門簾。","W2"]
+  ],"take the second left 是遇到第二個可以左轉的路口再轉。複述時帶上地標，對方就能幫你確認。","改成過橋後第一個路口右轉，確認是不是麵包店旁邊。","So I take the first right after the bridge, by the bakery?"),cast:{M:kyotoCast.M,W2:"旅宿主人"}},
+  {...localLesson("nishikiegg","cafe","昼 · Nishiki Market","一份熱騰騰的玉子燒","早上把包裹交給師傅後，你把畫具留在工坊。午休時到錦市場，攤主剛把厚厚的玉子燒切開。",[
+    ["Is this rolled omelet sweet or savory?","這種玉子燒是甜的還是鹹的？","M"],
+    ["This one’s savory. We make it with fish stock.","這款是鹹的，我們用魚高湯做。","W2"],
+    ["Could I have one serving here and another to go?","可以一份在這裡吃，另一份外帶嗎？","M"],
+    ["Of course. I’ll wrap the second one separately.","當然，第二份我會另外包起來。","W2"]
+  ],"one serving 是一份。here 和 to go 放在各自的數量後面，就能一次說清楚怎麼分。攤主只說明這一款的材料。","朋友也想坐下吃，另外再帶一份給師傅。","Could we have two servings here and one to go?"),cast:{M:kyotoCast.M,W2:"玉子燒攤主"}},
+  {...localLesson("plumrib","work","午後 · Machiya","請留住那枝白梅","吃過午飯，師傅把包裹裡的和傘擱上木檯。委託單上寫著更換傘面，標籤上的編號卻跟傘套不同。你看見他停下手來。",[
+    ["Could there have been a mix-up? This ticket says to replace the paper.","是不是弄混了？這張單子寫的是要換傘面。","M"],
+    ["That ticket is for a different umbrella. My daughter sent me this one.","那是另一把傘的單子。這把是我女兒寄來的。","M2"],
+    ["So you’re replacing just the broken rib and keeping the original paper?","所以您只換斷掉的傘骨，保留原來的傘面嗎？","M"],
+    ["If I can. I’ll check with her before I change anything.","如果能做到的話。動手之前我會先跟她確認。","M2"]
+  ],"Could there have been a mix-up? 能提醒對方核對，先不歸咎任何人。If I can 留下可行性的空間，還沒答應一定修得好。","如果需要改做法，請先告訴客人費用再等她同意。","If the repair changes, could you check the cost with her and wait for her approval?"),cast:kyotoCast},
+  discussion("kamoreturn","夕 · Kamo River","修好後，在哪裡見？","傍晚，Hana 在鴨川邊會合。她希望只換斷骨、保留傘面。師傅答應先試，若要換紙會停手再問。你幫父女把取傘安排說清楚。",kyotoCast,[
+    ["I leave Kyoto tomorrow afternoon. Could I get it back before then?","我明天下午離開京都。能在那之前拿回來嗎？","W2"],
+    ["I’ll know more in the morning. I don’t want to rush it.","明早我才會更清楚。我不想趕工。","M2"]
+  ],[
+    reply("kamoreturn-shop","明早先聯絡，再到店裡拿",[
+      ["Could you call Hana before she comes to the shop?","可以在 Hana 來店裡之前先打給她嗎？","M"],
+      ["I’ll call at nine, even if it’s not ready.","九點我會打電話，就算還沒修好也會打。","M2"],
+      ["Thanks. I’ll wait for your call before I head over.","謝謝，我等你打來再過去。","W2"]
+    ],"call at nine 是九點聯絡。就算進度落後，仍然照約定更新。","確認九點是回報進度，還沒約定取件。","Just to be clear, nine is for the call, not the pickup, right?"),
+    reply("kamoreturn-bridge","修好才約橋邊交還",[
+      ["If it’s ready by noon, could you meet here by the bridge?","如果中午前修好了，你們可以在這座橋旁碰面嗎？","M"],
+      ["That works for me, as long as I hear from Dad first.","我可以，只要爸爸先通知我。","W2"],
+      ["I’ll message you in the morning. Let’s set a time then.","早上我傳訊息給妳，到時再約時間。","M2"]
+    ],"by noon 表示最晚中午，by the bridge 表示在橋邊。這是有條件的提議，還要確認時間。","如果還沒修好，請她先別出門。","If it’s not ready, could you let her know before she leaves?"),
+    reply("kamoreturn-later","等下次回京都再拿",[
+      ["Could you keep it at the shop until Hana gets back?","能先放在工坊，等 Hana 回來嗎？","M"],
+      ["I’m retiring soon, but I can keep it at home.","我快退休了，不過可以放在家裡。","M2"],
+      ["Then I’ll pick it up at your place next month.","那我下個月去你家拿。","W2"]
+    ],"at your place 在這裡指對方家裡。地點從工坊改成住家，月份說好了，還沒有約哪一天。","請對方等車票訂好再確認確切日期。","Could you confirm the date once you’ve booked your train?")
+  ],"把進度更新、完工時間和實際交還分開說。沒把握的事，用 if 把條件講清楚。","請師傅明天上午十點前回報，不要求十點前修好。","Could you give her an update by ten tomorrow morning, even if it’s not ready?")
 );
 
 export const recordingScripts = lessons.flatMap(l=>[l,...(l.branches ?? [])]);

@@ -8,6 +8,18 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  kyoto:[
+    pair("M/W2","看門簾","Is that the shop with the blue curtain?","是那間有藍門簾的店嗎？","Yes, just past the tea shop.","對，就在過了茶店的地方。"),
+    pair("M/W2","問步行時間","How far is it on foot?","走路還要多遠？","About five minutes from here.","從這裡大約走五分鐘。")],
+  nishikiegg:[
+    pair("M/W2","分開包","Could you wrap these separately?","這些可以分開包嗎？","Sure, I’ll use two boxes.","可以，我會裝兩盒。"),
+    pair("M/W2","問配料","What’s in the stock?","高湯裡有什麼？","We use dried bonito and kelp.","我們用柴魚和昆布。")],
+  plumrib:[
+    pair("M/M2","核對編號","Do the numbers match?","編號對得上嗎？","No, this is the wrong ticket.","沒有，這張單子拿錯了。"),
+    pair("M/M2","保留傘面","Can you save the paper?","可以保留傘面嗎？","I’ll have to take a closer look.","我要仔細看過才知道。")],
+  "kamoreturn-shop":[pair("W2/M","等電話","Should I head over at nine?","我九點過去嗎？","Wait for his call first.","先等他打電話。")],
+  "kamoreturn-bridge":[pair("W2/M","確認碰面","Have we set a time yet?","我們約好幾點了嗎？","Not yet. He’ll message you in the morning.","還沒，他早上會傳訊息。")],
+  "kamoreturn-later":[pair("M2/M","確認地點","Where will she pick it up?","她會去哪裡拿？","At your place next month.","下個月去您家拿。")],
   bali:[
     pair("M/W","挑水果","How can I tell if it’s ripe?","怎麼看它熟了沒？","I can help you pick a few.","我可以幫你挑幾顆。"),
     pair("M/W","認人","Is that your father in the photo?","照片裡那位是妳爸爸嗎？","Yes, that’s him by the boat.","對，船旁邊就是他。")],

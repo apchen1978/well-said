@@ -467,6 +467,18 @@
     "audio": "9c5971b1590350ec70fe8c4f1d8972d3f713acaee9c5f8e1ad56a4d0d9324e14",
     "script": "cfa5d83a658455115a7cbe2d99dc39b4e644113087f84eca020edeb56457f3c1"
   },
+  "kamoreturn-bridge-0": {
+    "audio": "e79fa09c39d7b57acd8e2e182cae76a0664341e453891e35d2224ef75dfc8bfd",
+    "script": "5f571fd7d69b8a14001ad1ba5c2c7f3f46dd5742f7d8c28cc74349855bbb8010"
+  },
+  "kamoreturn-later-0": {
+    "audio": "d1feb3005ca4b7d01e318640890add598f45a52aa5ced4c7308315f2ae166aaf",
+    "script": "e1b138ce95e15c071c816a035b9c79cd749c8e1d1b264ebd76a33dce6260cf4a"
+  },
+  "kamoreturn-shop-0": {
+    "audio": "ebdb72d70f56bffa34bea04b1ff3ef7bfe76dfa01160b3b4b4dcd51eefabbf06",
+    "script": "692b0b36c0bddea2c3adad9b7511a7cd873f9ed796fe8d41c68c60a749cc5258"
+  },
   "kl-0": {
     "audio": "5c3eb4b47e39d8cd1f546263a29d134d704f5b84c12f6696885d28f64d1428bb",
     "script": "1f76ca2fae626d8861f16f051b90d42a7dfaa203e24a0a206395f8b8e6fb2458"
@@ -502,6 +514,14 @@
   "kowloon-split-0": {
     "audio": "060073775fa80b519c562be34c73d4d7db0111fcdd83c664769482a90b7e7687",
     "script": "b7ca790f84341c4abb5b56f4f44dae6969f1500c4bdb363e20ae1fd1d67b4150"
+  },
+  "kyoto-0": {
+    "audio": "dcb3ac96968b672ab655a80628323228c6da9cf02d3f291085dd0083a1c5ab0b",
+    "script": "ec4e9fd260c8642c1570fa6481ea718cdbafda457fe18341ae9ff70d81ee1ec6"
+  },
+  "kyoto-1": {
+    "audio": "bbf6fd33e9a6bffd19ff3ca253fa9b1213256520270e2cbcaabd2f229524dc43",
+    "script": "12f5ef5bbcdbca9e757080562b95a063fcea6bbff41c75b5b6307f61bc5d5038"
   },
   "lanterns-color-0": {
     "audio": "d91d88425b84cd4b97c1fecd6cfe00bbdb8fecdf319c0504facb8d45730f47f0",
@@ -711,6 +731,14 @@
     "audio": "a3713992c90e2871c7ae273e1677bd401d2f28c9bb95bba597ef7001de6cc046",
     "script": "5d50984f05eec2e30acb9dea73a3bc733e9d3b68586a479200fc373a19ca5d17"
   },
+  "nishikiegg-0": {
+    "audio": "a0c6180f203b82d6d944aa9be17ff89ac7fc1fcb80ab1371e9c491190bb39389",
+    "script": "9e1afb27bbcff5b749937f7a3658af94470f703f19a26a69d1d590e6469ce513"
+  },
+  "nishikiegg-1": {
+    "audio": "3d312c52785d45b3904fd3d4d4e3e7ed9d0513b7fd88b5281e875142daae9405",
+    "script": "dbcdda43f30b85a0f8fb5af3034755749c9d5ec9d6551c4f99c50bbb8b5c8718"
+  },
   "nola-0": {
     "audio": "49997b92a1f6adfd33466ee21b9a15d1ed9b438b9a424eaf2988d8569c4f88bd",
     "script": "00b73905ffb9aba5dda78cdbbd6f64255afaa3d2b6d396380f7d0af487400e44"
@@ -790,6 +818,14 @@
   "pilotorder-time-0": {
     "audio": "aa2103f2acf55e4063e3ac212aba02a1936f7dfbbe279f1a9656f59600b27bf4",
     "script": "746532f5bcc4fec768bc042b8811495f0c08ea96415a2bbb62cce6c7c660f9d0"
+  },
+  "plumrib-0": {
+    "audio": "1e1acebd97196d23c6818bff1b025a4c9809f5b535591e5523365cc25de817f3",
+    "script": "462ec826189d7bc66b4785463916e6ca0f6c000d998db64a6e4fe1513db8fc78"
+  },
+  "plumrib-1": {
+    "audio": "123a578ab78b7f415e1b704a8d4e1ae677c6d078fd1ad66d860488b02d2ecb2f",
+    "script": "dd7829ef2cb8d64c6f11a8d55ed01d746acc14c1334e0ec5472b49af46054708"
   },
   "poblacion-split-0": {
     "audio": "aec2254274a4bcaa7be1abce914dbc0f93a16766519ed30a4a57d6d96abc0b99",

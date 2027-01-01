@@ -1006,3 +1006,25 @@ body .story-note .mk-check[data-matches=true] p[role=status]{color:var(--ws-acce
 .bali-print :focus-visible{outline:3px solid #ffd088;outline-offset:3px}
 .bali-print hr{margin:20px 0;border:0;border-top:1px solid #ad986c}
 @media(min-width:760px){.film-opening[data-tour=bali] img{aspect-ratio:2;object-fit:cover;object-position:50% 32%}}
+
+/* Kyoto · lamplight and deep indigo */
+.film-opening[data-tour=kyoto] figcaption{display:grid;gap:4px;color:#fff6de;background:#252c40;border-color:#ddaa68;font:italic clamp(1.25rem,4vw,1.85rem)/1.35 Georgia,serif}
+.film-opening[data-tour=kyoto] small,#conversation .winter-note small{display:block;color:#ffda9f;font:650 .79rem/1.6 var(--ws-ui);letter-spacing:.08em}
+#conversation .winter-note{--paper:#fff6e6;background:#212c42;color:var(--paper);text-align:left;border-radius:16px;overflow:hidden;margin:18px 0;padding:15px 18px;border-top:3px solid #bd6655}
+#conversation .winter-note summary{min-height:46px;cursor:pointer;padding:11px 0;color:#ffe0b1;line-height:1.55}
+#conversation .winter-note img:not([hidden]){display:block;width:100%;height:auto}
+.winter-note figure{margin:14px -18px;aspect-ratio:3/2}
+.winter-note img[hidden]{display:none}
+#conversation .winter-note h3{font:normal 1.55rem/1.45 Georgia,"Noto Serif TC",serif;color:var(--paper);margin:6px 0}
+#conversation .winter-note b{display:block;color:#fff2ce;font:italic 1.25rem/1.38 Georgia,serif;margin:5px 0}
+#conversation .winter-note p{color:var(--paper);font-size:1rem;line-height:1.7;margin:6px 0 12px}
+#conversation .winter-note button{background:#ffdcab;color:#29263b;font-weight:700;cursor:pointer;padding:11px 17px;border-radius:24px;min-height:46px;margin:6px 0}
+.winter-note :focus-visible{outline:3px solid #ffbe80;outline-offset:3px}
+.winter-note hr{border:0;border-top:1px solid #947863;margin:20px 0}
+
+#conversation .city-scene:is([data-place=kyoto],[data-place=nishikiegg],[data-place=plumrib],[data-place=kamoreturn]) img{display:block;height:auto;max-height:none;aspect-ratio:3/2;object-fit:contain}
+#conversation .city-scene:is([data-place=kyoto],[data-place=nishikiegg],[data-place=plumrib],[data-place=kamoreturn]) figcaption{position:static;display:block;background:#252c40;color:#ffe5be;padding:8px 14px;border-radius:0}
+.winter-note [data-winter-line]{min-height:0;margin-top:14px}
+.winter-note [data-winter-line] small{margin-bottom:4px}
+.winter-note [data-winter-line]::after{content:"";display:block;height:1px;background:#726655;margin:14px 0 4px}
+@media(min-width:760px){.film-opening[data-tour=kyoto] img{aspect-ratio:2.1;object-fit:cover;object-position:center 42%}}

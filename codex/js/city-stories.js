@@ -1,6 +1,19 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  kyoto: {
+    title:"那把送錯的傘",subtitle:"The Umbrella We Shared",
+    panorama:"images/kyoto-snow.webp",alt:"雪落在京都的屋瓦上，清晨的石板路映出木屋裡的燈光。",
+    scenes:[
+      "Mei 來京都畫一間快歇業的修傘工坊。清早，旅宿主人攔住她，手上是快遞送錯的長包裹。「真巧，你今天要去的就是這家。」",
+      "師傅收下包裹，把它挪到黃銅燈下。中午，他說自己不餓。Mei 到錦市場看見剛起鍋的玉子燒，還是多點了一份。",
+      "下午，外帶的盒子空了。森師傅攤開兩張修理單，手指停在一枝白梅旁邊。「這把傘，我閉著眼也認得。」",
+      "傍晚，Mei 陪師傅到鴨川邊見女兒。橋上的燈一盞盞亮起。Hana 明天就要走了，偏偏這把傘急不得。"
+    ],
+    ending:"那晚，Mei 跟著森師傅回到工坊。她畫好窗框、工具和燈，發現桌前還有一張空凳子。她正要把它擦掉，師傅輕聲說：「那張也畫進去吧。」",
+    soundscape:{labels:["雪晨石板路","玉子燒煎鍋","工坊木門","鴨川流水"],image:"images/kyoto-stools.webp",alt:"暖燈下，森師傅身邊留著一張空凳子。"},
+    lastLine:"Some things are worth fixing, even when buying a new one would be easier.",translation:"有些東西值得修好，即使買一個新的更容易。"
+  },
   bali: {
     title:"沒有門牌的信",subtitle:"The Undelivered Photo",
     panorama:"images/bali-dawn.webp",alt:"稻田映著晨光，Jun 和 Ayu 站在烏布的山坡上。",
