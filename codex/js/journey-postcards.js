@@ -33,7 +33,8 @@ export const captions={
   cdmx:["A whole city in a single flower.","一朵花裡，藏著一整座城。"],
   venice:["Listen before the city wakes.","趁城市還沒醒，聽一聽。"],
   marrakech:["Some colors belong to people.","有些顏色，屬於某個人。"],
-  prague:["Well, we’re here now.","那麼，現在我們都在這裡了。"]
+  prague:["Well, we’re here now.","那麼，現在我們都在這裡了。"],
+  vancouver:["No rush. Let’s get it right.","不急。我們先把事情做好。"]
 };
 
 function image(src){
