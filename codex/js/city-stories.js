@@ -1,6 +1,20 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  newtaipei: {
+    title:"多坐一站",subtitle:"One Stop Further",
+    panorama:"images/banqiao-lights.webp",alt:"新板特區的冬夜，藍紫拱廊掛著彩色球燈，路旁樹梢亮著暖金色的光。",
+    scenes:[
+      "十二月，板橋。明叔退休第一天，還是準時五點起床。兒子阿澤約他八點一刻見。他提早到了四十分鐘，站在車站外，看別人發車。",
+      "爸爸問，為什麼花園裡也要戴耳機？阿澤說，先試試。從小到大，這是爸爸第一次聽見兒子上班時聽到的世界。",
+      "下午，他們來到三重。阿澤收起錄音機，等一隻風箏飛過高架橋。天黑以後，兩個人還要回板橋看燈。",
+      "第二天，九份。製作人若晴想用明叔的報站聲收尾。明叔看看窗外，又看看兒子。以前，他每次報到家門口那站，後照鏡裡總有個孩子不下車。"
+    ],
+    ending:"若晴走後，他們坐到露台上。阿澤關了錄音機，讓爸爸看見螢幕暗了下來。遠處一盞盞漁火亮起。爸爸問了一件擱在心裡二十多年的事。",
+    soundscape:{labels:["板橋站前的行李輪","花園裡的鳥鳴","三重河濱的風","九份茶席"],image:"images/jiufen-laststop.webp",alt:"九份茶樓外，父子肩並肩望向海灣，阿澤手裡的錄音機已經關了。"},
+    lastLine:"This time, we get off together.",translation:"這一次，我們一起下車。",
+    curtainCall:{prompt:"如果是你，會怎麼約爸爸再多坐一站？",answer:"Could we stay on for one more stop? I’m not quite ready to go home.",reply:"Sure. We can walk back together.",translation:"好啊，我們可以一起走回去。"}
+  },
   naha: {
     title:"第九只碗",subtitle:"The Ninth Bowl",
     panorama:"images/naha-lane.webp",alt:"那霸壺屋陶街，陽光照進紅瓦與綠蔭間的石板路。",

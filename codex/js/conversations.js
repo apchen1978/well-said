@@ -181,6 +181,7 @@ export const cities = [
   { lesson:"vancouver", slug:"vancouver", locale:"en-US", name:"溫哥華", en:"Vancouver", art:"life-vancouver", topics:["granvillemarket","seawallwalk","gastowntrial"], preview:"從加拿大廣場的雨，到格蘭維爾島市集、史丹利公園海堤，再走進煤氣鎮選物店，學會在期待與承諾之間留一步。",alt:"溫哥華加拿大廣場的白帆前，Claire 撐傘和 Alex 一起避雨，Alex 把樣品袋抱在胸前。",intro:"雨愈下愈大，包裡還有兩塊布樣。先找到 Claire，再把今天的行程慢慢走完。" },
   {lesson:"beijing",slug:"beijing",locale:"en-US",name:"北京",en:"Beijing",art:"life-beijing",topics:["paperlight","paperbird","inkedition"],preview:"從秋日胡同的紅門，到琉璃廠的紙店。一幅舊畫，藏著一隻小鳥。",alt:"北京秋日胡同，林禾拿著舊畫，與沈師傅站在銀杏樹下望向紅門。",intro:"媽媽在畫背寫了五個字：銀杏下，紅門。沈師傅說，這條胡同有三扇紅門。"},
   {lesson:"naha",slug:"naha",locale:"en-US",name:"那霸",en:"Naha",art:"life-naha",topics:["tsuboya","naminoue","ninthbowl"],preview:"牧志市場的鸚哥魚、壺屋的陶碗和波之上的海風。開店只需要八只碗，侑娜為什麼數到了九？",alt:"沖繩那霸牧志市場，阿凱與妹妹侑娜看著冰上的青藍色鸚哥魚笑了起來。",intro:"八個位子，九只碗。妹妹說，多的那只，她自己帶回去。"},
+  {lesson:"newtaipei",slug:"new-taipei",locale:"en-US",name:"新北市",en:"New Taipei City",art:"life-newtaipei",topics:["linwindow","sanchong","jiufentape"],preview:"從板橋到三重，再到九份。父子用兩天時間，聽一座城市，也聽彼此。",alt:"板橋車站外，戴著耳機的錄音師阿澤和穿紅外套的爸爸笑著碰面。",intro:"明叔昨天退休。今天，換兒子帶他走一趟沒有時刻表的路。"},
 ];
 
 export const cityHash = city => "#city-" + (city.slug ?? city.en.toLowerCase());
@@ -1341,6 +1342,49 @@ lessons.push(
       ["Then let’s keep the opening date flexible.","那就先別把開店日期定死。","W"],
     ],"燒製、出窯、檢查、包裝、出貨與到貨各有時間。預估的燒製日期不能當作已確認的到貨日。","請對方確認寄送所需的時間，再估算到貨日期。","Could you check the transit time before estimating the arrival date?"),
   ],"這是分開詢問店用和自用的需求。店用八只仍待確認，不因妹妹要買現貨就變成正式訂單。","請對方先寄八只的書面報價，在收到確認前不要製作。","Could you send a written quote for eight and wait for our approval?"),
+);
+
+// New Taipei City · two days of listening, from Banqiao to Jiufen.
+const taipeiCast={M:"阿澤 · 錄音師",M2:"明叔 · 阿澤的爸爸"};
+lessons.push(
+  {...localLesson("newtaipei","travel","DAY 1 · 08:15 · Banqiao Station","等我聽見你","爸爸明叔開了三十多年公車，昨天剛退休。你是錄音師阿澤，想和爸爸一起為城市聲音展找素材。約在板橋車站，卻各自走到不同的出口。",[
+    ["Dad, can you see the row of yellow taxis?","爸，你看得到那排黃色計程車嗎？","M"],
+    ["I can hear your suitcase. That wheel still rattles.","我聽到你的行李箱了。那個輪子還是會喀啦響。","M2"],
+    ["You can tell it’s mine from the sound?","光聽聲音就知道是我的？","M"],
+    ["Turn around. I’m right behind you.","轉過來。我就在你後面。","M2"]
+  ],"a row of 是排成一列的東西。tell 在這裡是「辨認出來」。from the sound 表示用什麼線索辨認。","朋友在另一個出口，請他在排班計程車旁等你。","Could you wait for me by the taxi stand?"),cast:taipeiCast},
+  {...localLesson("linwindow","friends","DAY 1 · 10:30 · The Lin Family Garden","窗裡有水聲","林家花園裡，阿澤把耳機遞給爸爸。竹節形的漏窗把庭園框成一幅畫。爸爸不看窗，只閉上眼睛聽。",[
+    ["What can you hear through that window?","從那扇窗，你聽到什麼？","M"],
+    ["Water, mostly. And a bird somewhere behind us.","大多是水聲。還有一隻鳥，在我們後面某個地方。","M2"],
+    ["I used to come here when I needed quiet.","以前我想靜一靜就會來這裡。","M"],
+    ["Funny. It’s only quiet until you start listening.","真有意思。你仔細聽，才發現這裡一點也不安靜。","M2"]
+  ],"mostly 表示主要聽見的聲音；somewhere behind us 表示知道方向，還不確定位置。through the window 強調聲音從窗的另一邊傳來。","你聽到主街上有車聲，還有附近的鳥叫。試著分出遠近。","I can hear traffic in the distance and a bird close by."),cast:taipeiCast},
+  {...localLesson("sanchong","friends","DAY 1 · 15:50 · New Taipei Metropolitan Park","風箏線鬆開的時候","三重新北大都會公園，堤坡上的彩色溜滑梯旁有風箏升起。阿澤想錄風，爸爸卻說那座橋他以前每天都開車經過。",[
+    ["Could you hold this for a second?","可以幫我拿一下這個嗎？","M"],
+    ["Sure. I used to drive across that bridge every day.","好啊。我以前天天開車過那座橋。","M2"],
+    ["Did you ever get to stop and watch the kites?","那你有機會停下來看風箏嗎？","M"],
+    ["Today’s the first time.","今天是第一次。","M2"]
+  ],"get to do something 有「有機會做某件事」的意思。Did you ever get to…? 常能問出一段故事。","問爸爸以前有沒有機會帶你來這裡騎車。","Did you ever get to bring me here for a bike ride?"),cast:taipeiCast},
+  discussion("jiufentape","DAY 2 · 16:55 · Jiufen","先問爸爸，再按錄音","第二天下午，父子來到九份的茶樓。製作人若晴想把明叔的報站聲放進展覽。你的錄音機還關著。今天要先問他願不願意。",{...taipeiCast,W:"若晴 · 聲音展製作人"},[
+    ["Could we use your dad’s voice in the exhibition?","我們可以在展覽裡用你爸爸的聲音嗎？","W"],
+    ["Would people be able to hear it online, too?","網路上也聽得到嗎？","M2"]
+  ],[
+    reply("jiufentape-private","先留給家人",[
+      ["Dad, would you rather keep this just between us?","爸，你會想讓這段話只留在我們之間嗎？","M"],
+      ["Yes. I’d like to keep it in the family.","會。我希望只留給家人。","M2"],
+      ["Of course. We can use the sound of the street instead.","當然。展覽可以改用街上的環境聲。","W"]
+    ],"would you rather…? 讓對方說出偏好。只留給家人時，不把這段人聲交給展方。","告訴對方這段是私人錄音，請從展覽中拿掉。","This is a private recording. Please leave it out of the exhibition."),
+    reply("jiufentape-room","分開談現場和網路",[
+      ["Could you put the venue, dates and proposed use in writing first?","能不能先把場地、日期和打算怎麼使用寫下來？","M"],
+      ["Yes. I’ll leave online use out of the proposal.","可以。提案裡不會包含網路使用。","W"],
+      ["I’d like to read it before I decide.","我想先看過再決定。","M2"]
+    ],"要求書面提案不代表同意。現場播放與網路發布分開談，決定權留給說話的人。","請對方等爸爸看過條件再決定，先不要發布。","Please don’t publish anything until my dad has reviewed the terms and agreed."),
+    reply("jiufentape-cut","只錄一段試聽",[
+      ["Dad, may I record a short sample just for you to hear?","爸，我可以錄一小段，只放給你聽嗎？","M"],
+      ["All right. I want to hear it before anyone else does.","好。我想在其他人聽到之前先聽一遍。","M2"],
+      ["I’ll wait for your decision before using anything.","我會等您決定之後再談使用。","W"]
+    ],"just for you to hear 限定用途。這裡只取得錄一小段供本人試聽的同意，不能直接交件或公開。","說明錄音只供本人試聽，沒有同意就不會傳給別人。","This is just for you. I won’t share it without your permission."),
+  ],"先問當事人能否錄音。試聽、展場使用和上網是不同的選擇；不要替爸爸同意。","先請製作人說明聲音會在哪裡播放，以及會用多久。","Could you tell us where the recording would be played and for how long?"),
 );
 
 export function cityOf(id) {

@@ -8,6 +8,19 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  newtaipei:[
+    pair("M/M2","換個碰面點","Could we meet by the main entrance instead?","改約在正門好嗎？","Sure. I’ll walk over now.","好，我現在走過去。"),
+    pair("M/M2","認出彼此","How did you know it was me?","你怎麼知道是我？","I know the way you walk.","我認得你走路的聲音。")],
+  linwindow:[
+    pair("M/M2","再聽一次","Could you listen for that bird again?","你可以再留意一下那隻鳥的叫聲嗎？","There it is, just above the wall.","聽到了，就在牆的上方。"),
+    pair("M/M2","借一點安靜","Could we stay here a little longer?","我們能在這裡多待一會兒嗎？","We’ve got all morning.","整個早上都有空。")],
+  sanchong:[
+    pair("M/M2","看風向","Which way is the wind blowing?","風往哪裡吹？","Look at the grass by the path.","看看步道旁的草。"),
+    pair("M/M2","放慢腳步","Do we need to hurry?","我們要趕時間嗎？","Not anymore. Let’s take the long way.","現在不用了。我們繞遠路吧。")],
+  "jiufentape-private":[pair("W/M","確認替代素材","Can we use the sound of the teacups?","我們能用茶杯的聲音嗎？","Let me check with the owner first.","我先問過店主。")],
+  "jiufentape-room":[pair("W/M","拒絕擴大用途","Could we include it in a podcast later?","以後可以放在播客裡嗎？","That would need separate permission.","那需要另外取得同意。")],
+  "jiufentape-cut":[pair("M2/M","尊重撤回","What if I don’t like it?","如果我不喜歡呢？","I’ll delete the sample if you want me to.","你希望的話，我會把試錄檔刪除。")],
+
   naha:[
     pair("M/W","確認份量","Would one be enough for both of us?","一條夠我們兩個人吃嗎？","Let’s ask how big the portions are.","先問問看每份有多大。"),
     pair("M/W","先問料理方式","Could we have it steamed?","我們能請人清蒸嗎？","Let’s check with the restaurant upstairs.","和樓上的餐廳確認一下吧。")],
