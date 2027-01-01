@@ -34,6 +34,7 @@ export const captions={
   venice:["Listen before the city wakes.","趁城市還沒醒，聽一聽。"],
   marrakech:["Some colors belong to people.","有些顏色，屬於某個人。"],
   prague:["Well, we’re here now.","那麼，現在我們都在這裡了。"],
+  rio:["For a minute, I was back on the field.","有那麼一分鐘，我又回到了球場上。"],
   kyoto:["Some things are worth fixing, even when buying a new one would be easier.","有些東西值得修好，即使買一個新的更容易。"],
   bali:["I’ll send them tonight.","今晚我就把照片傳出去。"],
   cusco:["Well, you’re here now.","嗯，妳現在到了。"],

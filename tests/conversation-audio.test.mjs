@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("audio/conversations-v1/manifest.json"));
 const bank = JSON.parse(read("audio/manifest.json"));
 
 test("every conversation take matches its text, speaker order and accent", () => {
-  assert.equal(recordingScripts.length, lessons.length+84);
+  assert.equal(recordingScripts.length, lessons.length+87);
   assert.equal(Object.keys(manifest).length, recordingScripts.length);
   for (const item of recordingScripts) {
     const uk = cityOf(item.id)?.en === "London";
@@ -24,6 +24,7 @@ test("every conversation take matches its text, speaker order and accent", () =>
     const first = item.speakFirst ? "M" : "W";
     const other = first === "M" ? "W" : "M";
     const roles = {
+      sugarloaf:["M2","W","M"],"sugarloaf-mic":["M","W","M2","M"],"sugarloaf-coach":["M","M2","W","M"],"sugarloaf-sand":["M","W","M2","M"],
       kyoto:["M","W2","M","W2","M"],nishikiegg:["M","W2","M","W2","M"],plumrib:["M","M2","M","M2","M"],
       kamoreturn:["W2","M2","M"],"kamoreturn-shop":["M","M2","W2","M"],"kamoreturn-bridge":["M","W2","M2","M"],"kamoreturn-later":["M","M2","W2","M"],
       boatphoto:["M","M2","M","M2","M"],oldprint:["W","M2","M"],"oldprint-each":["M","W","M2","M"],"oldprint-home":["M","M2","W","M"],"oldprint-private":["M","W","M2","M"],
@@ -89,6 +90,7 @@ test("every conversation take matches its text, speaker order and accent", () =>
       mockroom:["M2","W","M","M2","W","M","M2","M","M2","M"],
     }[item.id] ?? [first,other,first,other,"M"];
     const guests = {W2:"en-US-JennyNeural", M2:"en-US-ChristopherNeural"};
+    if(item.id==="ipanemalive")guests.M="en-US-ChristopherNeural";
     if(["kyoto","nishikiegg","plumrib","kamoreturn","cusco","sanpedroweave","valleytrain","cloudridge","beijing","paperlight","paperbird","inkedition","istanbul","lokum","mosaic","lanterns","venice","cicchetti","squero","soundrights","marrakech","madder","woollight","rugorder"].includes(item.id.split("-")[0]))guests.M="en-US-AriaNeural";
     assert.deepEqual(voices, roles.map(role=>guests[role] ??
       dialog.voices.find(v=>v.role===role).voice

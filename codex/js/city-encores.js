@@ -8,6 +8,18 @@ function pair(roles, label, en, zh, answer, translation) {
 export const encoreRecording = (id, index) => `audio/conversations-v1/encores/${id}-${index}.mp3`;
 
 export const encores = {
+  rio:[
+    pair("M/W","先徵求同意","Is it okay if I record our conversation?","我可以錄下我們的談話嗎？","Only the introduction, please.","請只錄開場。"),
+    pair("M/W","介紹自己","What should I tell your listeners?","我該跟聽眾說些什麼？","Start with your name and what you do.","先說名字和工作。")],
+  bondinho:[
+    pair("M/W","補一個地標","What’s just past the bend?","轉彎過去有什麼？","There’s a little bakery on the right.","右手邊有間小麵包店。"),
+    pair("M/W","留白","Should I keep talking?","要繼續說嗎？","Let’s listen to the tram for a moment.","我們先聽一會兒電車聲。")],
+  ipanemalive:[
+    pair("M/W","慢半拍","What if I lose track of the ball?","跟丟球怎麼辦？","Take a breath and tell me who has it now.","先喘口氣，再說現在誰控球。"),
+    pair("M/W","先報位置","What should I say first?","第一句該說什麼？","Tell me where the ball is.","告訴我球在哪裡。")],
+  "sugarloaf-mic":[pair("W/M","試播一集","Should I book a whole season?","要訂下一整季嗎？","Let’s start with one episode.","先從一集開始吧。")],
+  "sugarloaf-coach":[pair("M2/M","觀摩練習","Could you come with me?","你能陪我去嗎？","Of course. Let’s ask the coach first.","當然，先問過教練吧。")],
+  "sugarloaf-sand":[pair("W/M","關掉錄音","Do we need to record this?","這段需要錄嗎？","No, let’s keep it between us.","不用，留給我們自己就好。")],
   kyoto:[
     pair("M/W2","看門簾","Is that the shop with the blue curtain?","是那間有藍門簾的店嗎？","Yes, just past the tea shop.","對，就在過了茶店的地方。"),
     pair("M/W2","問步行時間","How far is it on foot?","走路還要多遠？","About five minutes from here.","從這裡大約走五分鐘。")],

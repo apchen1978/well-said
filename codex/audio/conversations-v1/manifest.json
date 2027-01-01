@@ -2581,5 +2581,77 @@
     ],
     "transcript": "a0ce3977d62c7c2903d328c8eccd86fdafe3256e404abfaa3d45d04eb417023c",
     "audio": "f999fa4980b4f84a84b8d78ddbb16316606fc2cd650814bd5f25608615f51932"
+  },
+  "rio": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "dd964e0f1cc1b68ef8bab8c832d8aa6142ced2c7a7e04c167ab8daec731cb2e3",
+    "audio": "15bf3efec812ba9e2dc3164af97c7c94f34193017b98015a2bfde516b8cf686b"
+  },
+  "bondinho": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "2d9cee30dd8ecba01d76b136ec379f5564f9f134d23a0402c8b9eb044c03f5aa",
+    "audio": "4476064061c1b80ebc10259ab5af464fb6b8039464e4a06e6ade286078360b11"
+  },
+  "ipanemalive": {
+    "voices": [
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural"
+    ],
+    "transcript": "9e08f6633420a54a2fcc3936d74765e1fb319688ba0e7c322fee541fa358d991",
+    "audio": "b13b8cf7c1ad4262841af92bcbd4233ebf3bec71c5d16b5898b26eff74ffb826"
+  },
+  "sugarloaf": {
+    "voices": [
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "5ecbc8356b35844bd087cab54ed765a435ae6913a000c92036d23cd3d2604330",
+    "audio": "fcc42d6d2f163c156825073a04cd4537201be9079d463cca0ee7126f7038945e"
+  },
+  "sugarloaf-mic": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "d09900ca5cd7a0b3da0577ebd46c3522228a0bbc89f5e990a8589a9f2c36192b",
+    "audio": "0830dc44c0f021ac32dcc6e3b011a7d4b34eec0f6a6782b82ed4eddee25153f7"
+  },
+  "sugarloaf-coach": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-ChristopherNeural",
+      "en-US-AriaNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "e554af37b727b98ba8bfb30edefadef78dde70abe9aec62916fb0ce0daffbbf1",
+    "audio": "3c41b0f3f6a1c4b3f82d922d241fa8cba13a3b8f30d0b7405090050964ba59d5"
+  },
+  "sugarloaf-sand": {
+    "voices": [
+      "en-US-GuyNeural",
+      "en-US-AriaNeural",
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural"
+    ],
+    "transcript": "295a86dc90840362a1421570db1c789567878e5c87982dd4d8628c832490ed1e",
+    "audio": "e1b1ab782dc9b61b1def1cd511d958ad6f6b2bc0347ca1ab21364ac509765f7d"
   }
 }

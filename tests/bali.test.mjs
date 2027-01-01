@@ -18,9 +18,9 @@ test("Bali follows Cusco. The prints have three endings but count as one stop",(
   state.done.push(...group.slice(0,3).map(l=>l.id),...group[3].branches.map(b=>b.id));
   assert.equal(cityRecord(city,state).count,3);
   assert.equal(cityRecord(city,state).earned,false);
-  assert.match(passport(state),/34 \/ 36 枚/);
+  assert.match(passport(state),/34 \/ 37 枚/);
   state.done.push(group[3].id);
-  assert.match(passport(state),/35 \/ 36 枚/);
+  assert.match(passport(state),/35 \/ 37 枚/);
   assert.match(stamp(city),/BALI/);
   assert.equal(captions.bali[0],stories.bali.lastLine);
   assert.deepEqual(group[3].branches.map(b=>b.id),Object.keys(returns));

@@ -1,6 +1,19 @@
 // Four independent scenes. The next line follows the learner's actual stop,
 // even on a detour. Only four distinct completed lessons unlock the ending.
 export const stories = {
+  rio: {
+    title:"那場你看不見的球賽",subtitle:"The Match You Couldn’t See",
+    panorama:"images/rio-dawn.webp",alt:"晨光沿著里約的弧形海岸灑下，遠方山巒還帶著薄霧。",
+    scenes:[
+      "Ethan 想拍一部關於退役球員的短片。Sofia 答應讓他跟兩天節目，見面第一件事卻是請他把相機收起來。",
+      "Sofia 從小就看不見。做足球節目時，她常把來賓帶來這個彎道。今天她給 Ethan 一個任務：讓聽眾聽出電車正往哪裡去。",
+      "Lucas 因傷離開球隊後，就沒再坐過離邊線這麼近的位置。Sofia 給了他一支麥克風。「先別看我，看球。」",
+      "到了山上，Sofia 關掉錄音機。剛剛那個進球，Lucas 已經講了三遍，每一次都下意識地把身子往前傾。"
+    ],
+    ending:"纜車滑過頭頂。Ethan 把相機留在袋裡。Sofia 等車廂過去了，才問 Lucas 一個沒有寫在訪綱上的問題。",
+    soundscape:{labels:["清晨的海風","電車鈴聲","沙灘球賽","山頂晚風"],image:"images/city-sugarloaf.webp",alt:"三人在傍晚的海灣上方談心。"},
+    lastLine:"For a minute, I was back on the field.",translation:"有那麼一分鐘，我又回到了球場上。"
+  },
   kyoto: {
     title:"那把送錯的傘",subtitle:"The Umbrella We Shared",
     panorama:"images/kyoto-snow.webp",alt:"雪落在京都的屋瓦上，清晨的石板路映出木屋裡的燈光。",

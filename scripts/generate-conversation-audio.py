@@ -68,6 +68,8 @@ RELAXED = {
 }
 
 def voice_role(name, role):
+    if role == "M" and name.split("-")[0] == "ipanemalive":
+        return "M2"  # The learner steps into Lucas’s role for this match.
     # The learner slot stays M for Claire, Evelyn and Vivian, all voiced by Aria.
     if role == "M" and name.split("-")[0] in {"kyoto", "nishikiegg", "plumrib", "kamoreturn", "cusco", "sanpedroweave", "valleytrain", "cloudridge", "beijing", "paperlight", "paperbird", "inkedition", "istanbul", "lokum", "mosaic", "lanterns", "venice", "cicchetti", "squero", "soundrights", "marrakech", "madder", "woollight", "rugorder"}:
         return "W"

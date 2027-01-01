@@ -1,5 +1,6 @@
 // Give a clipped exchange its missing context without changing the lesson or audio.
 export const shortTasks = {
+  rio:"向主持人打招呼，問清楚錄音與拍攝的界線。",bondinho:"以你站的位置描述電車的方向與地標。",ipanemalive:"把左路、傳球和射門串成一段英文轉播。",sugarloaf:"朋友還沒準備好，先問他希望你怎麼陪他。",
   kyoto:"過了小橋，確認要在第幾個路口轉彎。",nishikiegg:"問玉子燒的口味，再點一份內用、一份外帶。",plumrib:"修理單可能弄錯了，先核對要換哪個部位。",kamoreturn:"修好時間還不確定，幫父女約好下一步。",
   bali:"想試吃紅毛丹，再問攤主是否認得照片裡的人。",paddybridge:"走到小橋前，用兩個選項確認方向。",boatphoto:"先問能不能拍照，對方婉拒時尊重他的選擇。",oldprint:"把老照片交還父女，問他們想怎麼保留。",
   cusco:"高原上走得有點喘，問能不能先坐一會兒。",sanpedroweave:"看上一條織帶，向織工問清楚材質、訂製或圖案使用。",
@@ -158,6 +159,7 @@ export const shortTasks = {
 
 // Name the communication skill, without implying the learner passed an assessment.
 export const speakingSkills = {
+  rio:"介紹自己並確認拍攝意願",bondinho:"從聽眾的位置說明方向",ipanemalive:"用現在式轉播場上的動作",sugarloaf:"邀請朋友並尊重他的步調",
   kyoto:"用路口和地標確認方向",nishikiegg:"分清內用與外帶的份數",plumrib:"委婉指出差錯並確認範圍",kamoreturn:"協調取件與進度回報",
   bali:"試吃與自然轉換話題",paddybridge:"用地標複述路線",boatphoto:"徵求拍照同意與接受婉拒",oldprint:"區分交付與公開展示意願",
   cusco:"委婉提出休息的需要",sanpedroweave:"向創作者釐清訂製條件",valleytrain:"分享差點成行的經歷",cloudridge:"從眼前的細節開啟話題",
