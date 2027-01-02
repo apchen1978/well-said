@@ -80,15 +80,15 @@ function explore(state) {
   const stop=place && cityLessons(place).indexOf(resume)+1;
   const resuming=state.current===resume?.id;
   const action=resuming?"繼續上次":resume===recent?"練完整會話":
-    cityOf(state.last)===place?"接著練第 "+stop+" 站":"出發去"+place?.name;
+    cityOf(state.last)===place?"接著練第 "+stop+" 幕":"出發去"+place?.name;
   const city=cities.find(c=>c.lesson==="prague");
   const head=place ? cover(
-    "CITY TOURS　 /　 "+cityName(place).toUpperCase()+"　·　"+cityRecord(place,state).count+" / 4 課",
+    "City Journeys｜城市旅程 · "+cityRecord(place,state).count+"/4 課",
     place.name+" · "+resume.title,
-    resuming ? "第 "+stop+" 站　·　"+["聽對話","換你接話","換個情境"][state.step]+"，從上次的步驟繼續。" : resume.setting,
+    resuming ? "第 "+stop+" 幕　·　"+["聽對話","換你接話","換個情境"][state.step]+"，從上次的步驟繼續。" : resume.setting,
     resume.id===place.lesson?place.art:"city-"+resume.id,
     '<a href="conversation.html#'+resume.id+'">'+action+'　→</a>'
-  ) : cover("CITY STORIES　 /　 27　·　PRAGUE","布拉格 · 那張沒有拍下的照片","二十八年後，兩個老同學在電車站重逢。最後一格底片，你想留給誰？","life-prague",
+  ) : cover("City Journeys｜城市旅程 · Prague","布拉格 · 那張沒有拍下的照片","二十八年後，兩個老同學在電車站重逢。最後一格底片，你想留給誰？","life-prague",
     '<a href="conversation.html'+cityHash(city)+'">走進布拉格　→</a>');
   return head+'<div class="day-heading"><h2>'+cities.length+' 座城市</h2>'+passportButton()+'</div><div class="day-atlas">'+cities.map(c=>{
     const r=cityRecord(c,state);

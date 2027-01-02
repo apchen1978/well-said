@@ -31,7 +31,7 @@ root.addEventListener("error",event=>{
   const image=event.target;
   if(!image.matches?.(".town-places img,.city-scene img,.town-keepsake img"))return;
   const city=cityOf(image.closest("a")?.hash.slice(1) || location.hash.slice(1));
-  if(city)image.outerHTML=`<div class="city-art-fallback">${stamp(city)}</div>`;
+  if(city)(image.closest(".journey-art") || image).outerHTML=`<div class="city-art-fallback">${stamp(city)}</div>`;
 },true);
 const number = item => String(lessons.indexOf(item) + 1).padStart(2, "0");
 const isGroup = l => l.cast && Object.keys(l.cast).length>2;
@@ -190,26 +190,50 @@ async function playField(button){
   if(end&&ok)button.previousElementSibling.innerHTML=ntCaption(lastStop.length-1);
   status.textContent=ok?"播放完畢":"無法播放，請連網後再試。";
 }
+// Keep the original image in place so scene changes, captions and fallbacks still work.
+function enableArtwork(){
+  for(const img of root.querySelectorAll(".city-scene img, .story-note img, .andes-pages img, .winter-note img, .bali-print img, [data-leaf] img, .film-envelope img, .swallow-wall img")){
+    if(img.closest("a,button,summary,dialog") || img.hidden)continue;
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="journey-art";
+    button.setAttribute("aria-haspopup","dialog");
+    button.setAttribute("aria-label","看大圖 · "+(img.alt || item?.title || "城市插畫"));
+    img.replaceWith(button);
+    button.append(img);
+    if(button.parentElement.matches(".winter-note figure")){
+      button.append(...button.parentElement.querySelectorAll(":scope > img"));
+      button.setAttribute("aria-label","看大圖 · 白梅和傘的故事");
+    }
+  }
+}
+
+function viewArt(frame,label,style="journey-view"){
+  const image=frame.cloneNode();
+  image.removeAttribute("width");
+  image.removeAttribute("height");
+  image.removeAttribute("sizes");
+  stop();
+  const panel=document.createElement("dialog");
+  panel.className="bj-wall "+style;
+  panel.setAttribute("aria-label",label);
+  panel.innerHTML='<form method="dialog"><button>關閉 ×</button></form><section class="bj-scroll" tabindex="0" aria-label="放大後可左右捲動"></section><div><button data-zoom aria-pressed="false">＋ 放大細看</button></div>';
+  panel.querySelector("section").append(image);
+  const zoom=panel.querySelector("[data-zoom]");
+  zoom.onclick=()=>{
+    const big=panel.classList.toggle("bj-wide");
+    zoom.setAttribute("aria-pressed",String(big));zoom.textContent=big?"－ 看全幅":"＋ 放大細看";
+    panel.querySelector("section").focus({preventScroll:true});
+  };
+  const leave=()=>panel.close();
+  panel.onclose=()=>{window.removeEventListener("hashchange",leave);panel.remove()};
+  document.body.append(panel);window.addEventListener("hashchange",leave);panel.showModal();
+}
+
 function nightView(button){
   const frame=root.querySelector('[data-tour="newtaipei"] img');
   if(!frame)return;
-  if(button.hasAttribute("data-enlarge")){
-    stop();
-    const panel=document.createElement("dialog");
-    panel.className="bj-wall nt-wall";
-    panel.setAttribute("aria-label","板橋夜景全景");
-    panel.innerHTML='<form method="dialog"><button>關閉 ×</button></form><section class="bj-scroll" tabindex="0" aria-label="放大後可左右捲動"></section><div><button data-zoom aria-pressed="false">＋ 放大細看</button></div>';
-    panel.querySelector("section").append(frame.cloneNode());
-    const zoom=panel.querySelector("[data-zoom]");
-    zoom.onclick=()=>{
-      const big=panel.classList.toggle("bj-wide");
-      zoom.setAttribute("aria-pressed",String(big));zoom.textContent=big?"－ 看全幅":"＋ 放大細看";
-      panel.querySelector("section").focus({preventScroll:true});
-    };
-    const leave=()=>panel.close();
-    panel.onclose=()=>{window.removeEventListener("hashchange",leave);panel.remove()};
-    document.body.append(panel);window.addEventListener("hashchange",leave);panel.showModal();return;
-  }
+  if(button.hasAttribute("data-enlarge"))return viewArt(frame,"板橋夜景全景","nt-wall");
   const dusk=button.dataset.night==="dusk";
   frame.src=dusk?"images/banqiao-dusk.webp":"images/banqiao-lights.webp";
   frame.alt=dusk?"暮色裡的板橋車站與高樓，天橋和路燈串起整座城市。":stories.newtaipei.alt;
@@ -379,7 +403,7 @@ function storyNote(city,next,earned,album=false) {
   if(!story || (!earned && index<0))return "";
   const encore=earned && story.curtainCall;
   const card = city.lesson==="prague" ? praguePostcard : city.lesson==="marrakech" ? marrakechPostcard : city.lesson==="venice" ? venicePostcard : null;
-  return `<div class="story-note"><div><span>${earned?"尾聲":"第"+"一二三四"[index]+"幕"}</span>
+  return `<div class="story-note"><div>${earned?"<span>尾聲</span>":album?`<span>第${"一二三四"[index]}幕</span>`:`<a class="story-stop" href="#${next.id}">第${"一二三四"[index]}幕 →</a>`}
     <strong>${story.title}</strong></div><p>${earned?story.ending:story.scenes[index]}</p>
     ${earned && city.lesson==="rio" ? (album?'<a href="#city-rio">回里約聽你的結局 →</a>':rioEnding(chosen(cityLessons(city)[3])?.id)) : earned && city.lesson==="kyoto" ? (album?'<a href="#city-kyoto">回京都聽白梅傘的故事 →</a>':kyotoEnding(chosen(cityLessons(city)[3])?.id)) : earned && city.lesson==="bali" ? (album?'<a href="#city-bali">回峇里島看金巴蘭夕陽 →</a>':sunset(chosen(cityLessons(city)[3])?.id)) : earned && city.lesson==="cusco" ? (album?'<a href="#city-cusco">回庫斯科聽尾聲 →</a>':andesEnding()) : earned && city.lesson==="makati" ? (album?'<a href="#city-makati">回馬卡蒂聽散會後的對話 →</a>':closing(chosen(cityLessons(city)[3])?.id)) : earned && city.lesson==="barcelona" ? (album?'<a href="#city-barcelona">回巴塞隆納決定最後一句 →</a>':roseLetter()) : earned && city.lesson==="newtaipei" ? (album?'<a href="#city-new-taipei">回新北市聽父子的報站詞 →</a>':homeStop()) : earned && city.lesson==="naha" ? (album?'<a href="#city-naha">回那霸聽打烊後的故事 →</a>':supperCard()) : earned && city.lesson==="beijing" ? (album?'<a href="#city-beijing">回北京聽母女的電話 →</a>':phoneCard()) : earned && card ? (album ? `<p>已解鎖${city.name}尾聲與紀念明信片。請先下載想保留的錄音，再打開尾聲。</p>` : card(story)) : earned && story.soundscape?`<figure class="night-crossing"><img src="${story.soundscape.image}" alt="${story.soundscape.alt}">
       <figcaption lang="en">${story.lastLine}</figcaption></figure>`:""}
@@ -397,20 +421,62 @@ function cityStart(group,next,state){
   const current=next.id===state.current;
   const label=current?"繼續 · "+steps[state.step]:group.some(l=>state.done.includes(l.id))?"接著練":"開始練習";
   return `<a class="city-start" href="#${next.id}">
-    <span><small>${label}　/　第 ${group.indexOf(next)+1} 站</small><strong>${next.title}</strong></span>
+    <span><small>${label}　/　第 ${group.indexOf(next)+1} 幕</small><strong>${next.title}</strong></span>
     <span aria-hidden="true">→</span></a>`;
+}
+
+function cityStops(group,state,next){
+  return `<nav class="city-stops" aria-label="選擇幕次">${group.map((lesson,i)=>{
+    const done=state.done.includes(lesson.id);
+    const label="第 "+(i+1)+" 幕";
+    const status=done?"已完成":lesson===next?"接著練":"";
+    return `<a href="#${lesson.id}" ${lesson===next?"data-next-stop":""} aria-label="${label} · ${lesson.title}${status?" · "+status:""}">
+      ${done?'<span aria-hidden="true">✓</span>':""}${label}</a>`;
+  }).join("")}</nav>`;
+}
+
+function lessonSteps(city){
+  return `<ol class="steps${city?" city-steps":""}" aria-label="練習步驟">${steps.map((label,i)=>{
+    const current=step===i?'aria-current="step"':"";
+    return city
+      ? `<li><button type="button" data-step="${i}" ${current}><span>${i+1}</span> ${label}</button></li>`
+      : `<li ${current}>${i+1}　${label}</li>`;
+  }).join("")}</ol>`;
+}
+
+function jumpToStep(target){
+  // The branch picker is a required part of these stories, even on a direct jump.
+  const needsReply=target===2 && item.branches && (step===1 ? !root.querySelector("[data-script]") : !chosen(item));
+  const to=needsReply?1:target;
+  if(step!==to){
+    step=to;
+    showStep();
+  }
+  if(needsReply){
+    const title=root.querySelector(".reply-picker h2");
+    title.textContent="先選一句回應，再進入第 3 步";
+    title.focus({preventScroll:true});
+    title.scrollIntoView({block:"center"});
+    return;
+  }
+  const tab=root.querySelector(".city-steps [aria-current]");
+  tab.focus({preventScroll:true});
+  tab.scrollIntoView({block:"center"});
 }
 
 function cityPage(city) {
   const state=progress();
   const group=cityLessons(city);
   const record=cityRecord(city,state);
+  const entry=record.next ?? group[0];
   const story=stories[city.lesson];
   const phrase=city.lesson==="prague" ? group[2].lines[0] : group[0].lines.filter((_,i)=>conversationRole(group[0],i)==="M").at(-1);
   root.innerHTML=`<div class="town-top">${directory}${cityNav(city)}</div>
+    ${story?.panorama?`<a class="city-opening" href="#${entry.id}" aria-label="進入第 ${group.indexOf(entry)+1} 幕 · ${entry.title}">`:""}
     ${story?.subtitle?`<figure class="film-opening" data-tour="${city.lesson}"><img src="${story.panorama}" alt="${story.alt}">
       <figcaption lang="en">${city.lesson==="rio"?'<small>RIO DE JANEIRO　·　37</small>':city.lesson==="kyoto"?'<small>KYOTO　·　JAPAN　/　36</small>':city.lesson==="bali"?'<small>BALI　·　INDONESIA　/　35</small>':city.lesson==="cusco"?'<small>CUSCO　·　PERU　/　34</small>':city.lesson==="makati"?'<small>MAKATI　·　METRO MANILA　/　33</small>':city.lesson==="barcelona"?'<small>BARCELONA　·　CITY 32　/　V300</small>':city.lesson==="newtaipei"?'<small>NEW TAIPEI CITY　·　CITY 31</small>':city.lesson==="naha"?'<small>NAHA　·　CITY 30</small>':city.lesson==="beijing"?'<small>BEIJING　·　CITY 29</small>':city.lesson==="vancouver"?'<small>VANCOUVER　·　CITY 28</small>':city.lesson==="prague"?'<small>PRAGUE　·　CITY 27</small>':city.lesson==="marrakech"?'<small>MARRAKECH　·　CITY 26</small>':city.lesson==="venice"?'<small>VENICE　·　CITY 25</small>':""}${story.subtitle}</figcaption></figure>`
       :story?.panorama?`<img class="tour-panorama" src="${story.panorama}" alt="${story.alt}">`:""}
+    ${story?.panorama?`<span>${record.next?"進入":"重看"}第 ${group.indexOf(entry)+1} 幕 →</span></a>`:""}
     ${city.lesson==="makati"?fieldBook():""}
     ${city.lesson==="barcelona"?gallery():""}
     ${city.lesson==="newtaipei"?nightPanel():""}
@@ -421,6 +487,7 @@ function cityPage(city) {
       ${stamp(city)}
     </div>
     ${record.next ? cityStart(group,record.next,state) : ""}
+    ${cityStops(group,state,record.next)}
     ${city.lesson==="rio"?radioEntry():city.lesson==="kyoto"?winterNote():city.lesson==="bali"?beach():city.lesson==="cusco"?andesGallery():""}
     ${city.lesson==="naha"&&!record.earned?'<p class="naha-note">八個座位，為什麼要九只碗？在壺屋挑一抹釉色，到波之上聽海。完成四幕，聽打烊後的故事。</p>':""}
     ${city.lesson==="beijing" && !record.earned?'<p class="bj-leaf">四幕有聲故事　·　從自行車鈴聽到修復桌上的刷聲。完成四幕，聽一通打回台灣的電話。</p>':""}
@@ -861,7 +928,7 @@ function showStep() {
   const saved=remember({...state,current:item.id,step});
   root.innerHTML=`${cityBack(city)}
     ${city && step===0 ? item.id==="cloudridge"?reveal():`<figure data-place="${item.id}" class="city-scene ${item.place?"local-view":""}">${illustration(item,city)}<figcaption>${city.name} · ${item.place || city.landmark || city.en}</figcaption></figure>` : ""}
-    <div class="lesson-head"><div><b>${city ? city.name+" · 第 "+(cityLessons(city).indexOf(item)+1)+" 站 ／ 共 "+cityLessons(city).length+" 站" : chapter.title+"　/　"+number(item)}</b>
+    <div class="lesson-head"><div><b>${city ? city.name+" · 第 "+(cityLessons(city).indexOf(item)+1)+" 幕 ／ 共 "+cityLessons(city).length+" 幕" : chapter.title+"　/　"+number(item)}</b>
     <h1>${item.title}</h1><p>${item.setting}</p></div>
     ${(city && step===0) || item.branches ? "" : `<span class="scene scene-${chapters.indexOf(chapter)}"></span>`}</div>
     ${item.id==="ipanemalive"&&step===0?radioEntry():""}
@@ -869,7 +936,7 @@ function showStep() {
     ${step===0?islandLesson(item.id):""}
     ${item.id==="paperbird"&&step===0?'<details class="bj-leaf"><summary>翻開紙邊的鉛筆字</summary><p lang="en">For the little bird who always finds her way home.</p><p>寫給那隻總能找到回家路的小鳥。</p></details>':""}
     ${warmup(item.id)}
-    <ol class="steps">${steps.map((label,i)=>`<li ${step===i?'aria-current="step"':""}>${i+1}　${label}</li>`).join("")}</ol>
+    ${lessonSteps(city)}
     <div id="voice-status" role="status"></div>
     ${voiceTools(step===0,step===1 && isGroup(item) && !item.speakFirst)}
     ${city && step<2 ? cityTapeButton : ""}
@@ -920,7 +987,7 @@ function finish() {
   const collected=saved && record?.earned;
   const next=nextLesson(state);
   const destination=cityOf(next?.id);
-  const prefix=city && destination===city ? "第 "+(cityLessons(city).indexOf(next)+1)+" 站" :
+  const prefix=city && destination===city ? "第 "+(cityLessons(city).indexOf(next)+1)+" 幕" :
     destination && city ? "下一城 · "+destination.name : "下一課";
   if(saved)recordStop(item.id);
   const card=saved?postcard(item.id,true):"";
@@ -930,14 +997,14 @@ function finish() {
   const controls=`<div class="actions"><button data-do="again">重練本課</button>${onward}</div>`;
   root.innerHTML=`${cityBack(city)}<section class="celebrate">${card}
     ${collected ? `<div class="stamp-award">${stamp(city)}${guideButton("passport",city.name+"已集章 · 看護照")}</div>` : preview || card ? "" : city ? `<div class="town-keepsake">${illustration(item,city)}</div>` : `<span class="scene scene-${chapters.indexOf(chapterOf(item))}"></span>`}
-    <b ${card&&!city?"hidden":""}>${!saved?"這次的進度無法儲存":city?city.name+" · 已完成 "+record.count+" / "+record.total+" 站":"已完成 "+state.done.length+" / "+lessons.length+" 課"}</b>
+    <b ${card&&!city?"hidden":""}>${!saved?"這次的進度無法儲存":city?city.name+" · 已完成 "+record.count+" / "+record.total+" 幕":"已完成 "+state.done.length+" / "+lessons.length+" 課"}</b>
     ${awards.length?`<a class="j-earned" href="./#me">新徽章　·　${awards.map(a=>a.title).join("、")}　看手帳 →</a>`:""}
     <h1>${next||card?"今天帶走這一句":"四個主題都練過了"}</h1>
     ${card?"":`<p class="take-home-line" lang="en">${item.example}</p>`}<p class="note">先跟著說一次，再把這句換成自己的說法。</p>${voiceTools()}${listen("example","再聽一次")}<div id="voice-status" role="status"></div>
     ${reflection}
     ${preview?`<section class="next-print" aria-label="下一站預告">
-      ${illustration(next,city)}
-      <div><small>UP NEXT　·　${city.name} 第 ${cityLessons(city).indexOf(next)+1} 站</small>
+      <a class="next-art" href="#${next.id}" aria-label="前往${next.title}" tabindex="-1">${illustration(next,city)}</a>
+      <div><small>UP NEXT　·　${city.name} 第 ${cityLessons(city).indexOf(next)+1} 幕</small>
         <h2>${next.title}</h2>
         <p>${stories[city.lesson]?.scenes[cityLessons(city).indexOf(next)] || next.setting}</p>
         <div class="actions"><a href="./#explore" aria-label="留到下次，回探索頁">留到下次</a>${lessonLink(next,"繼續練習")}</div>
@@ -955,6 +1022,7 @@ function finish() {
   focusTitle();
 }
 function focusTitle(){
+  enableArtwork();
   setupLetter(root);
   document.title=root.querySelector("h1").textContent+" · Well Said";
   root.querySelector("h1").tabIndex=-1;
@@ -1016,9 +1084,15 @@ root.addEventListener("change",e=>{
 root.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
+  if(button.matches(".journey-art")){
+    const img=button.querySelector("img:not([hidden])");
+    if(img)return viewArt(img,button.getAttribute("aria-label"));
+    return;
+  }
+  if(button.hasAttribute("data-step"))return jumpToStep(Number(button.dataset.step));
   if(button.dataset.line!==undefined||button.dataset.rose)stop();
   if(button.dataset.plate!==undefined){stop();return plate(button)}
-  if(button.hasAttribute("data-mist"))return liftMist(button);
+  if(button.matches("[data-mist],.andes-frame"))return liftMist(button);
   if(button.hasAttribute("data-radio")){stop();return openRadio()}
   if(button.hasAttribute("data-rio-again")){
     if(location.hash==="#sugarloaf")route();else location.hash="sugarloaf";
@@ -1034,7 +1108,7 @@ root.addEventListener("click",e=>{
     if(location.hash==="#"+destination)route();else location.hash=destination;
     return;
   }
-  if(button.dataset.mkNote!==undefined||button.dataset.mkCheck!==undefined){stop();return noteAction(button)}
+  if(button.dataset.mkNote!==undefined||button.dataset.mkCheck!==undefined){stop();noteAction(button);enableArtwork();return}
   if(button.dataset.nt)return playField(button);
   if(button.hasAttribute("data-enlarge")||button.dataset.night)return nightView(button);
   if(button.dataset.island)return islandAudio(button);

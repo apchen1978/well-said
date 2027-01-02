@@ -769,7 +769,8 @@ html:has(.city-forward) {scroll-padding-bottom:calc(84px + env(safe-area-inset-b
 
 /* One short practice and a glimpse of the next stop. */
 .conversations .next-print {text-align:left;background:#15374b;border-radius:18px;overflow:hidden;margin:18px 0 12px;color:#fffaf1}
-.next-print>img {display:block;width:100%;height:clamp(106px,17vh,170px);object-fit:cover;object-position:center 31%}
+.conversations .next-print .next-art {display:block}
+.next-print .next-art img {display:block;width:100%;height:clamp(106px,17vh,170px);object-fit:cover;object-position:center 31%}
 .next-print>div {padding:18px 20px}
 .next-print small {font:650 .86rem/1.5 system-ui;color:#f6d497;letter-spacing:.08em}
 .conversations .next-print h2 {font:700 1.35rem/1.4 var(--book);margin:5px 0;color:inherit}
@@ -968,7 +969,8 @@ body .story-note .mk-check[data-matches=true] p[role=status]{color:var(--ws-acce
 .andes-view,.andes-pages,.andes-end{margin:16px 0;overflow:hidden;border-radius:16px;background:#123738;color:#fff8e9;text-align:left}
 .andes-pages summary{cursor:pointer;padding:16px 18px;border-left:6px solid #e8ad66;line-height:1.6;font-weight:650}
 .andes-pages figure,.andes-frame{margin:0;position:relative}
-.andes-frame{aspect-ratio:3/2;background:#afc4db}
+.conversations .andes-view .andes-frame{display:block;width:100%;border:0;border-radius:0;margin:0;padding:0;aspect-ratio:3/2;background:#afc4db}
+.conversations .andes-view .andes-frame:focus-visible{outline-offset:-4px}
 .andes-pages img,.andes-frame img{display:block;width:100%;height:auto}
 .andes-frame img+img{position:absolute;inset:0;opacity:var(--fog,1)}
 .andes-view figcaption,.andes-pages figcaption{padding:15px 18px 18px;color:inherit}
@@ -1086,4 +1088,36 @@ body .story-note .mk-check[data-matches=true] p[role=status]{color:var(--ws-acce
   .rio-radio h2{font-size:1.24rem;margin:0 0 5px}
   .rio-radio header button{min-height:44px}
   .radio-cue{font-size:.92rem}
+}
+
+/* City Journeys: native links for stops, buttons for steps in the same lesson. */
+.conversations .city-opening {display:block;position:relative;border-radius:14px;color:inherit}
+.city-opening>span,.journey-art::after {position:absolute;top:10px;right:10px;padding:5px 10px;border-radius:18px;background:#112f43ed;color:#fff2d5;font:650 .86rem/1.45 var(--ws-ui);pointer-events:none}
+.city-opening:hover>span,.journey-art:hover::after {background:#0b625e}
+.city-stops {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 16px}
+.conversations .city-stops a,.conversations .city-steps button,.conversations .story-stop {
+  box-sizing:border-box;justify-content:center;gap:4px;min-height:46px;
+  border:1px solid var(--rule);border-radius:12px;color:var(--sea);
+  font:650 clamp(.875rem,3.7vw,1rem)/1.4 system-ui,sans-serif;
+}
+.city-stops a[data-next-stop] {border-color:var(--sea);background:color-mix(in srgb,var(--sea) 9%,transparent)}
+.conversations .story-stop {padding:0 12px;color:var(--russet)}
+.conversations .city-steps li {border:none;min-width:0;padding:0;display:flex}
+.conversations .city-steps button {width:100%;padding:6px 1px;color:var(--ink-life)}
+.city-steps button span {display:grid;place-items:center;min-width:1.5em;min-height:1.5em;border-radius:50%;background:color-mix(in srgb,var(--sea) 12%,transparent);color:var(--sea);font-weight:700}
+.conversations .city-steps button[aria-current] {background:var(--sea);border-color:var(--sea);color:var(--paper)}
+.city-steps button[aria-current] span {background:var(--paper)}
+.conversations :is(.city-stops a,.city-steps button,.story-stop):hover {border-color:currentColor}
+.conversations :is(.city-stops a,.city-steps button,.story-stop,.city-opening):focus-visible {outline:3px solid var(--russet);outline-offset:2px}
+#conversation button.journey-art {position:relative;display:block;width:100%;padding:0;border:0;border-radius:0;margin:0;background:none;cursor:zoom-in}
+.journey-art::after {content:"看大圖 ⤢";font-size:.8rem}
+#conversation button.journey-art:focus-visible {outline:3px solid #ffca71;outline-offset:-4px}
+.bj-wall.journey-view {width:min(96vw,1100px)}
+.bj-wall.journey-view:not(.bj-wide) img {max-height:66dvh;object-fit:contain}
+.bj-wall.journey-view .bj-scroll {max-height:66dvh}
+.bj-wall.journey-view div {padding-block:4px}
+@media(max-width:360px){
+  .conversations .city-steps button {gap:3px;font-size:.83rem}
+  .city-stops {gap:4px}
+  .conversations .city-stops a {gap:2px;font-size:.84rem}
 }
