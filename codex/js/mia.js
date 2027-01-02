@@ -101,12 +101,21 @@ function beyond(){
   if(!Object.hasOwn(questions,market))return
   const base=radar+'/?lang='+t('zh','en')+'&object='+market+'&via=buyer'
   txt('beyond-title',t(...questions[market]))
-  txt('object-trade',t('物件誌 · 看這筆生意','Explore the deal')+' ↗')
+  const linked=!!study||!!brief
+  $('object-trade').hidden=linked
+  $('object-return').hidden=!linked
+  $('object-return').textContent=study?$('back').textContent:t('← 回原交易桌','← My Radar desk')
+  $('object-return').onclick=()=>$('back').click()
+  txt('object-trade',t('另開標準示範','Open standard example')+' ↗')
   txt('object-art',t('看美學故事','See the art story')+' ↗')
-  $('object-trade').href=base+'&lens=trade#signature-story'
+  if(linked)$('object-trade').removeAttribute('href')
+  else $('object-trade').href=base+'&lens=trade#signature-story'
   $('object-art').href=base+'&lens=art#signature-story'
-  txt('beyond-note',t('另開示範，談判和草稿留在這裡。','Opens a separate example. Your negotiation and draft stay here.'))
-  $('beyond').hidden=false
+  txt('beyond-note',linked?t('要保留草稿，請直接切回原分頁。藝術故事另開，不帶交易條件。','Switch tabs to keep drafts. Art opens separately without deal terms.'):t('另開物件誌的預設條件。這裡的練習與草稿會保留。','A separate study opens with default terms. Your work stays here.'))
+  const box=$('beyond')
+  box.hidden=false
+  if(turns.length===5&&!box.dataset.completed){box.open=true;box.dataset.completed='true'}
+  if(!turns.length&&box.dataset.completed){box.open=false;delete box.dataset.completed}
 }
 function render(){
   if(!$('studioRoute'))document.querySelector('.mast').insertAdjacentHTML('beforebegin','<div id="studioRoute"></div>')
@@ -133,8 +142,8 @@ function render(){
   txt('deck',london?t('客戶想先簽包樣。傘廠要等七天，還能如期出貨嗎？','The bag is ready for approval. Can the umbrella wait a week?'):c?.deck||t('客戶要首批降價 5%。七百個備蓋，最後由誰買單？','Mia wants 5% off the first order. Who pays for 700 spare lids?'))
   txt('buyerRole',c?.role||t('雪梨　·　禮贈品採購主管','Sydney · Merchandise buyer'))
   txt('room',t('談判桌','At the table'))
-  txt('back',port?t('← 返回原分頁','← Original tab'):'← TradeRadar')
-  $('back').href=radar+'/prototype/trade-radar/negotiation/?lang='+t('zh','en')+(c?'&case='+market:'')
+  txt('back',brief?t('← 回原交易桌','← My Radar desk'):'← TradeRadar')
+  $('back').href=brief?'#beyond':radar+'/prototype/trade-radar/negotiation/?lang='+t('zh','en')+(c?'&case='+market:'')
   txt('round',t('回合 ','ROUND ')+String(Math.min(5,turns.length+1)).padStart(2,'0')+' / 05')
   $('ticks').innerHTML=Array.from({length:5},(_,i)=>i<=turns.length?'<i class="on"></i>':'<i></i>').join('')
   txt('reset',t('↺　重練','↺　Restart'))
@@ -246,8 +255,9 @@ $('modal').onclose=()=>{
 $('history').onclick=()=>show('TRANSCRIPT',t('對話紀錄','Conversation'),
   '<small>'+name.toUpperCase()+'</small><p>'+esc(opening.en)+'</p>'+turns.map(line).join(''))
 $('back').onclick=e=>{
-  if(!port)return
+  if(!brief)return
   e.preventDefault()
+  if(status==='lost'){alert(t('請切回原分頁核對。這裡的草稿仍保留。','Switch to the original tab. Your draft stays here.'));return}
   if(confirm(t('關閉此練習，返回原本的 TradeRadar 分頁？未送回的草稿會遺失。','Close this rehearsal and go back to TradeRadar? Unsent changes will be lost.')))window.close()
 }
 $('lang').onclick=()=>{
@@ -598,7 +608,7 @@ function state(next){
   clearTimeout(timer)
   status=next
   port?.close();port=null
-  txt('back','← TradeRadar')
+  if(!brief)txt('back','← TradeRadar')
   drawStatus();syncReturn()
 }
 if(fromStudy){
