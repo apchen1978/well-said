@@ -1097,7 +1097,8 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
 #app.home-focus .day-rail .home-extra {display:none}
 #app .day-page:not([hidden]) ~ .buyer-call-link {border:1px solid var(--ws-edge);border-radius:14px;margin-top:12px}
 #app .day-page:not([hidden]) ~ #business-path {margin-top:18px}
-#app [data-page="explore"] .day-cover img {object-position:center 28%}
+#app [data-page="explore"] .day-cover img {object-position:center 38%}
+@media(max-width:760px){#app [data-page="explore"] .day-cover img {aspect-ratio:3/2}}
 .ct .ct-art img[src*="life-venice"] {object-position:center 14%}
 
 /* Today is the short route. The full desks remain in their tabs. */
@@ -1186,3 +1187,10 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
 #app .today-doors {margin:0 0 18px}
 #app .today-doors .learning-paths {margin:10px 0}
 @media(prefers-color-scheme:dark){#app .today-doors .ev-door span {color:#805326}}
+
+/* The card and its existing link share one destination and one keyboard stop. */
+#app [data-page="explore"] .day-cover {position:relative}
+/* Filters and press transforms would shrink the hit area to the button. */
+#app [data-page="explore"] .day-cover a {transform:none;filter:none;transition:none}
+#app [data-page="explore"] .day-cover a::after {content:"";position:absolute;inset:0;cursor:pointer}
+#app [data-page="explore"] .day-cover:has(a:focus-visible) {outline:3px solid var(--ws-ink);outline-offset:3px}

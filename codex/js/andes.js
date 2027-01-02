@@ -13,7 +13,7 @@ export function andesGallery(){
 }
 export function reveal(){
   return `<figure data-place="cloudridge" class="andes-view">
-    <div class="andes-frame"><img src="images/andes-clear.webp" alt="馬丘比丘的梯田和石牆沿著陡峭的山勢延伸"><img src="images/andes-mist.webp" alt=""></div>
+    <button type="button" class="andes-frame" aria-label="點圖撥開雲霧"><img src="images/andes-clear.webp" alt="馬丘比丘的梯田和石牆沿著陡峭的山勢延伸"><img src="images/andes-mist.webp" alt=""></button>
     <figcaption><b>DAY 04　/　MACHU PICCHU</b>
     <label>往右滑，等雲散開<input type="range" min="0" max="100" value="0" aria-valuetext="山谷籠罩在霧裡"></label>
     <button type="button" data-mist>一眼看全景</button>${play("air","聽山風")}</figcaption></figure>`;
@@ -24,6 +24,7 @@ export function liftMist(el){
   const n=slider.valueAsNumber;
   frame.style.setProperty("--fog",1-n/100);
   slider.setAttribute("aria-valuetext",n===100?"雲散了，梯田和石牆清晰可見":n?"撥開了 "+n+"% 的霧":"山谷籠罩在霧裡");
+  frame.querySelector(".andes-frame").setAttribute("aria-label",n===100?"點圖回到霧裡":"點圖撥開雲霧");
   frame.querySelector("[data-mist]").textContent=n===100?"回到霧裡":"一眼看全景";
 }
 export const exchange=[
