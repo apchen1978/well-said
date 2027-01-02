@@ -15,7 +15,7 @@ export function receiveStudy(id,origin,accept,failed){
     const {pick,token}=e.data
     const channel=e.ports[0]
     if(!channel||e.data.id!==id||e.data.v!==1||!validPick(id,pick)||typeof token!=='string'||token.length!==36)return failed()
-    accept({id,pick,token,channel})
+    accept({id,pick,token,channel,desk:e.data.desk===true})
   }
   const timer=setTimeout(()=>{detach();failed()},12000)
   window.addEventListener('message',receive)
@@ -66,8 +66,11 @@ export function studyPanel(session,ctx){
     $('suggest').textContent=t('＋ 試填一句','＋ Try a line')
     $('timeout').textContent='Ⅱ Time Out'
     if(turns.length===5)$('review').onclick=compare
-    $('back').textContent=t('← 回原分頁','← Original tab')
-    $('back').onclick=e=>{e.preventDefault();if(status==='sent'||confirm(t('離開試談？未送回的提案不會保存。','Leave this rehearsal? Unsent changes will be lost.')))window.close()}
+    $('back').textContent=session.desk?t('← 回原交易桌','← My Radar desk'):t('← 回我的方案','← My proposal')
+    $('back').href='#beyond'
+    $('back').setAttribute('role','button')
+    $('back').onclick=e=>{e.preventDefault();if(status==='lost'){alert(t('連線已結束。請切回原分頁核對條件，這裡的草稿仍保留。','Disconnected. Switch to the original tab to check terms. Your draft stays here.'));return}
+      if((!$('draft').value.trim()&&(status==='sent'||(!turns.length&&samePick(draft,pick))))||confirm(t('關閉試談並回原分頁？未送回的草稿和提案會遺失。要保留，請取消後直接切換分頁。','Close this rehearsal? Unsent drafts and proposals will be lost. Cancel and switch tabs to keep them.')))window.close()}
   }
   function compare(){
     const d=result(),old=current()
@@ -89,7 +92,7 @@ export function studyPanel(session,ctx){
       $('body').querySelector('[data-option="'+a+'-'+b+'"]').focus()
     }
     if($('useLine'))$('useLine').onclick=()=>insert(d.reply)
-    if($('closeStudy'))$('closeStudy').onclick=()=>window.close()
+    if($('closeStudy'))$('closeStudy').onclick=()=>$('back').click()
     $('sendStudy').onclick=()=>{
       if(locked||!turns.length||samePick(draft,pick))return
       status='sending';compare()
