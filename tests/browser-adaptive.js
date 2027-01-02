@@ -14,6 +14,7 @@ export default async function adaptive(page,base,snapshot=async()=>{}){
   const events=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("wellsaid.adaptive.v1")).events);
   const mini=async()=>click(".pw-shortcut>details:not(.ae-return)>summary");
   await page.goto(home);
+  await click(".today-more");
   await click(".pw-invite");
   await click("[data-value=travel]");
   await click('[data-pref=level][data-value="1"]');

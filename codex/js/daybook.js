@@ -96,15 +96,29 @@ function explore(state) {
   }).join("")+'</div>';
 }
 function me(model) {
+  return journeyHtml(model)+
+    '<div class="day-goals"></div><div class="day-heading"><h2>備份與安裝</h2></div>'+
+    '<p class="day-note">進度與收藏保存在這個瀏覽器。未收藏的錄音離開練習頁就會清除。收藏只存在這個瀏覽器，請另存備份。</p>'+installInfo();
+}
+// Everything a learner keeps, in three groups. Each door keeps its old class: other code updates it in place.
+function myShelf(settings) {
   const saved=(id,label)=>{
     const n=savedKeys(id).length;
-    return '<a href="#learn/'+id+(n?'/saved':'')+'">'+label+'<small>'+(n?n+" 項":"去選課")+' →</small></a>';
+    return '<a href="#learn/'+id+(n?'/saved':'')+'"><strong>'+label+'</strong><span>'+(n?n+" 項":"去選課")+'　→</span></a>';
   };
-  return '<a class="vd-door" href="voice-diary.html"><span><small>MY VOICE DIARY</small><strong>我的聲音日記</strong></span><span>回聽與比較　→</span></a>'+journeyHtml(model)+
-    '<div class="day-goals"></div><div class="day-heading"><h2>我的收藏</h2></div><div class="day-links">'+
-    saved("vocab","單字本")+saved("phrase","片語本")+
-    '<button data-action="mk-saved">會議常用句庫　→</button><a href="conversation.html#review">再練會話　→</a></div>'+
-    '<p class="day-note">進度與收藏保存在這個瀏覽器。未收藏的錄音離開練習頁就會清除。收藏只存在這個瀏覽器，請另存備份。</p>'+installInfo();
+  const shelf=document.createElement("section");
+  shelf.className="me-shelf";
+  shelf.setAttribute("aria-label","我的學習收藏");
+  shelf.innerHTML='<h2>我的錄音</h2><div>'+
+    '<a class="vd-door" href="voice-diary.html"><strong>聲音日記</strong><span>回聽與比較　→</span></a>'+
+    '<a class="folio-door" href="#collection"><strong>英文作品集</strong><span>前後對照聽　→</span></a></div>'+
+    '<h2>我的句子</h2><div data-lines>'+saved("vocab","單字本")+saved("phrase","片語本")+
+    '<button type="button" data-action="mk-saved"><strong>會議常用句</strong><span>翻開句庫　→</span></button></div>'+
+    '<h2>我的進度</h2><div>'+settings+
+    '<button type="button" data-to-strengths><strong>能力手帳</strong><span>看練習分布　↓</span></button>'+
+    '<a href="conversation.html#review"><strong>再練會話</strong><span>複習學過的　→</span></a></div>';
+  shelf.querySelector("[data-lines]").prepend(shelfDoor());
+  return shelf;
 }
 
 const included = {
@@ -119,7 +133,7 @@ const included = {
 export function mountDaybook(app, badge) {
   const nav=app.querySelector(".day-tabs");
   if(!nav)return;
-  let active="today";
+  let active="today", doors;
   const routeEntry=document.createElement("div");
   routeEntry.className="pw-entry";
   const practice=document.createElement("div");
@@ -145,16 +159,19 @@ export function mountDaybook(app, badge) {
     const picked=!!routeEntry.querySelector(".pw-shortcut");
     const copy=app.querySelector(".cover-copy");
     copy.classList.toggle("wk-active",picked);
-    copy.querySelector(picked?".opening-line":".voice-journal").before(routeEntry);
+    // A chosen route leads the day. The invitation to choose one waits with the other doors.
+    if(picked || !doors)copy.querySelector(picked?".opening-line":".voice-journal").before(routeEntry);
+    else doors.prepend(routeEntry);
   }
-  syncRoute();
   const settings='<a class="pw-settings-link" href="#paths">學習路線與偏好　→</a>';
+  const routeTile='<a class="pw-settings-link" href="#paths"><strong>學習路線</strong><span>目標與偏好　→</span></a>';
   function leavePaths(dest){
     const target=dest==="exam"?"today":dest||history.state?.pathFrom||"today";
     history.replaceState(null,"","#"+target);
     select(target,!dest);
     if(dest==="exam")app.querySelector('.day-rail [data-target="toeic"]').click();
     else {
+      if(target==="today" && doors.contains(routeEntry))setExpanded(true);
       if(dest)routeEntry.scrollIntoView({block:"center",behavior:"instant"});
       const el=app.querySelector(target==="today"?".pw-entry a":".pw-settings-link");
       el?.focus({preventScroll:true});
@@ -175,8 +192,16 @@ export function mountDaybook(app, badge) {
   const more=document.createElement("button");
   more.type="button";
   more.className="today-more";
+  // Calls, work and personal plans also live in the tabs below, so Today keeps them one tap away.
+  doors=document.createElement("section");
+  doors.className="today-doors today-extra";
+  doors.id="today-doors";
+  doors.setAttribute("aria-label","其他練習入口");
+  app.querySelector(".home-header").after(doors);
+  doors.append(practice,app.querySelector(".learning-paths"));
+  syncRoute();
   const extras=".life-shelf,.negotiation-feature,.buyer-call-link,#daily-path,.practice-pair,#business-path,.work-lessons,#offline-card,#voicecard";
-  const panels=[...app.children].filter(el=>el.matches(extras));
+  const panels=[doors,...[...app.children].filter(el=>el.matches(extras))];
   panels.forEach((el,i)=>{
     el.classList.add("today-extra");
     if(!el.id)el.id="day-extra-"+i;
@@ -187,7 +212,7 @@ export function mountDaybook(app, badge) {
   function setExpanded(value){
     expanded=value;
     more.setAttribute("aria-expanded",String(value));
-    more.textContent=value?"收起更多練習　−":"更多練習　·　城市、商務與聽讀　＋";
+    more.textContent=value?"收起更多練習　−":"更多練習　·　學習路線、職場、來電與聽讀　＋";
     panels.forEach(el=>el.classList.toggle("today-folded",active==="today"&&!value));
   }
   more.onclick=()=>setExpanded(!expanded);
@@ -296,8 +321,14 @@ export function mountDaybook(app, badge) {
     else {
       const model=journeyModel(state,loadDaily(),voiceDay(),lastRead(),new Date(),loadSrs());
       page.innerHTML=me(model);
-      page.querySelector(".j-mast").after(document.createRange().createContextualFragment('<a class="folio-door" href="#collection"><small>MY ENGLISH PORTFOLIO</small><b>我的英文作品集　→</b><span>聽前後的自己，收進私人紀念冊</span></a>'+settings+momentLetters()+myStrengths()));
-      page.querySelector(".j-mast").after(shelfDoor());
+      page.querySelector(".j-mast").after(myShelf(routeTile));
+      page.querySelector(".me-shelf").insertAdjacentHTML("afterend",momentLetters());
+      page.querySelector(".j-ledger").insertAdjacentHTML("afterend",'<div class="me-strengths" tabindex="-1">'+myStrengths()+'</div>');
+      page.querySelector("[data-to-strengths]").onclick=()=>{
+        const el=page.querySelector(".me-strengths");
+        el.focus({preventScroll:true});
+        el.scrollIntoView({block:"start"});
+      };
       releaseJourney=bindJourney(page,model);
       refreshLetters(model);
       if(journal){journal.open=false;page.querySelector(".day-goals").append(journal)}

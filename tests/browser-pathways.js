@@ -16,6 +16,7 @@ export default async function pathways(page,base,snapshot=async()=>{}){
   const fit=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label);
   const saved=()=>page.evaluate(()=>localStorage.getItem("wellsaid.pathways.v1"));
   await page.goto(home);
+  await click(".today-more");
   await page.waitForSelector(".pw-invite");
   assert.equal(await saved(),null);
   await page.evaluate(()=>{
