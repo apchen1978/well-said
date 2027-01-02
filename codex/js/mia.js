@@ -86,6 +86,28 @@ function drawStatus(){
   $('suggest').disabled=waiting
   $('mode').disabled=waiting
 }
+// Editorial links carry public identities only, never a draft or negotiating terms.
+const questions={
+  de:['窗簾洗完短了八公分，誰的報告說了算？','Eight centimetres short after washing. Whose test counts?'],
+  uk:['先簽背包還是雨傘，怎麼會差七天？','How can signing off the umbrella first save a week?'],
+  ae:['對方付快遞費，六本壁紙樣冊就都寄嗎？','They pay the courier. Would you send all six wallpaper books?'],
+  us:['輪組只要兩美元，為什麼郵費要花六倍？','Why spend six times the price of a wheel kit on postage?'],
+  sg:['五十只能印標，一百只就能改背包內袋嗎？','You can print fifty bags. Can you recut a hundred pockets?'],
+  jp:['水碗首批能混色，補貨能只買藍色嗎？','A mixed first order. Can the shop reorder just blue?'],
+  au:['一年的銷量預估，能抵掉七百個餘蓋的成本嗎？','Can a forecast cover the cost of 700 spare lids?'],
+  'tools-us':['工具報價鎖到季底，匯率和關稅變了誰吸收？','Who carries currency and duty risk on a fixed tool quote?']
+}
+function beyond(){
+  if(!Object.hasOwn(questions,market))return
+  const base=radar+'/?lang='+t('zh','en')+'&object='+market+'&via=buyer'
+  txt('beyond-title',t(...questions[market]))
+  txt('object-trade',t('物件誌 · 看這筆生意','Explore the deal')+' ↗')
+  txt('object-art',t('看美學故事','See the art story')+' ↗')
+  $('object-trade').href=base+'&lens=trade#signature-story'
+  $('object-art').href=base+'&lens=art#signature-story'
+  txt('beyond-note',t('另開示範，談判和草稿留在這裡。','Opens a separate example. Your negotiation and draft stay here.'))
+  $('beyond').hidden=false
+}
 function render(){
   if(!$('studioRoute'))document.querySelector('.mast').insertAdjacentHTML('beforebegin','<div id="studioRoute"></div>')
   $('studioRoute').innerHTML=context()?dealProgress(3,zh):''
@@ -138,6 +160,7 @@ function render(){
   drawStatus()
   drawTalk()
   coach()
+  beyond()
 }
 const line=(turn,i)=>`<div class="turn"><small>${i+1}　/　${t('你的回覆','YOU')}</small><p lang="en">${esc(turn.seller)}</p><small>${name.toUpperCase()}　·　${turn.source}</small><p lang="en">${esc(turn.en)}</p>${zh?'<p>'+esc(turn.zh)+'</p>':''}</div>`
 function drawTalk(){
