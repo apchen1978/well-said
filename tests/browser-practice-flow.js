@@ -43,6 +43,7 @@ export default async function practiceFlow(page,base,width,snapshot=async()=>{})
   await guide.locator('[data-start=work]').click();
   await page.waitForFunction(()=>document.querySelector("#business")?.getBoundingClientRect().top<100);
   await page.goto(home,{waitUntil:"domcontentloaded"});
+  await page.click('.today-more');
   await page.click('.learning-paths a[href="#business"]');
   await page.waitForFunction(()=>document.querySelector("#business")?.getBoundingClientRect().top<100);
   await fit("business");

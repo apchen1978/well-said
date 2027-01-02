@@ -15,6 +15,7 @@ export default async function week(page,base,snapshot=async()=>{}){
     await page.waitForSelector(".wk-go");
   };
   await page.goto(home);
+  await click(".today-more");
   await click(".pw-invite");
   await click("[data-value=travel]");
   await click('[data-pref=level][data-value="1"]');

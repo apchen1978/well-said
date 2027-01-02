@@ -8,6 +8,7 @@ export default async function englishVoice(page, base, width) {
   const click=selector=>page.locator(selector).first().click();
   const url=base+"/codex/";
   await page.goto(url);
+  await click(".today-more");
   await click(".ev-paths a:last-child");
   await page.waitForSelector("#say-better");
   await page.waitForFunction(()=>document.querySelector("#say-better").getBoundingClientRect().bottom<=innerHeight);

@@ -8,6 +8,7 @@ export default async function moments(p,base,snap=async()=>{}){
   };
   await p.clock.setFixedTime(new Date("2027-01-02T09:20:00+08:00"));
   await p.goto(home);
+  await p.click(".today-more");
   await p.waitForSelector(".rl-door");
   await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
   await p.evaluate(()=>{

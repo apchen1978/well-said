@@ -1166,3 +1166,23 @@ body:has(.desk) .intro #lead {color:#fff3d5;line-height:1.65}
 
 /* Keep the restored atlas position stable while the cover decodes. */
 @media(min-width:761px){#app .day-cover img{contain:size}}
+
+/* My page: what the learner keeps, in three groups of equal tiles. */
+#app .journey .me-shelf {margin:0 0 20px}
+#app .journey .me-shelf h2 {margin:14px 0 7px;font:700 1rem/1.4 var(--ws-ui);color:var(--ws-ink)}
+#app .me-shelf>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#app .journey .me-shelf :is(a,button) {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:auto;min-height:60px;margin:0;padding:10px 14px;
+  border:1px solid var(--ws-rule);border-radius:13px;background:var(--ws-panel);color:var(--ws-ink);text-align:left;text-decoration:none;cursor:pointer;box-shadow:none
+}
+#app .journey .me-shelf :is(a,button):hover {background:var(--ws-wash)}
+#app .journey .me-shelf :is(a,button):focus-visible {outline:3px solid var(--ws-focus);outline-offset:2px}
+#app .journey .me-shelf strong {font:650 1.02rem/1.4 var(--ws-ui);color:var(--ws-ink)}
+#app .journey .me-shelf span {max-width:none;font:400 .9rem/1.45 var(--ws-ui);color:var(--ws-muted)}
+#app .me-strengths:focus {outline:none}
+@media(max-width:760px){#app .me-shelf>div>:last-child:nth-child(odd) {grid-column:1/-1}}
+@media(min-width:761px){#app .me-shelf>div {grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Today: the doors that repeat the tabs, one tap away. */
+#app .today-doors {margin:0 0 18px}
+#app .today-doors .learning-paths {margin:10px 0}
+@media(prefers-color-scheme:dark){#app .today-doors .ev-door span {color:#805326}}
